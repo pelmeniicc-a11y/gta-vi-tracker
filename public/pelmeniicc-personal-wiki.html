@@ -612,7 +612,6 @@
 
   <script>
     const categories = {
-      profile: { name: "Profile", icon: "●", accent: "#a78bfa", rgb: "167,139,250", wall: [1,0], description: "Stable preferences, constraints and personal defaults." },
       home: { name: "Home", icon: "⌂", accent: "#31c98b", rgb: "49,201,139", wall: [2,0], description: "Renovation, heating, networking, appliances and household projects." },
       vehicles: { name: "Vehicles", icon: "◆", accent: "#f47c48", rgb: "244,124,72", wall: [3,0], description: "BMW ownership, diagnostics, repairs and future-car decisions." },
       computers: { name: "Computers", icon: "▣", accent: "#4c9cff", rgb: "76,156,255", wall: [0,1], description: "Hardware inventory, Windows, networking and troubleshooting." },
@@ -629,18 +628,6 @@
     };
 
     const pages = [
-      {
-        id: "profile-preferences", title: "Profile & Working Preferences", category: "profile", type: "Reference", updated: "2026-07-31",
-        summary: "Stable defaults ChatGPT should use when giving advice, creating plans or updating this wiki.",
-        tags: ["Latvia", "metric", "preferences", "support"],
-        sections: [
-          { kind: "facts", title: "Quick facts", items: [["Preferred name", "Pelmeniicc"], ["Location", "Latvia"], ["Role", "Customer support team lead"], ["Default language", "Match the language used: Latvian or English"], ["Units", "Metric"], ["Cooking quantity", "Usually 2 people"], ["Recipe exclusion", "Never include nutmeg"]] },
-          { kind: "bullets", title: "Answer style", items: ["Give clear, practical steps in a sensible order.", "Start troubleshooting with safe and free checks before parts or disassembly.", "Use tables when comparing several products or exact options.", "Verify current products, prices, software, regulations and availability online.", "Separate confirmed facts, assumptions, estimates and recommendations.", "End with a direct recommendation or next action when appropriate."] },
-          { kind: "bullets", title: "Technical preferences", items: ["Home-doable solutions are preferred for computers, electronics and DIY.", "Consider the complete system, including compatibility and safety.", "For 3D printing, prioritise finish, accuracy, adhesion and strength over speed.", "Use exact menus, connectors, measurements and commands where useful.", "Do not recommend replacement before reasonable diagnostics are completed."] },
-          { kind: "callout", title: "Customer replies in Latvian", text: "Normally begin with <strong>Sveiki!</strong><br>Paldies par Jūsu ziņu." }
-        ],
-        related: ["customer-communication", "printing-standards", "cooking-profile"]
-      },
       {
         id: "house-overview", title: "House & Renovation Overview", category: "home", type: "Project", updated: "2026-04-01",
         summary: "A central index for the current home-renovation plan. It links floor construction, heating, hot water and networking without duplicating their detailed specifications.",
@@ -708,7 +695,7 @@
           { kind: "table", title: "Information every saved profile should contain", headers: ["Area", "Record"], rows: [["Hotend", "Nozzle material/diameter and temperature"], ["Build plate", "Surface and bed temperature"], ["Geometry", "Layer height, line width, walls, top/bottom layers and infill"], ["Motion", "Outer/inner wall, infill, bridge and first-layer speeds"], ["Cooling", "Fan percentage and layer-time rules"], ["Setup", "Orientation, supports, brim and seam position"], ["Fit", "Designed clearance and measured dimensional error"], ["Result", "Photos, failure notes, strength and surface observations"]] },
           { kind: "callout", title: "Missing profile data", text: "Before creating machine-specific presets, record the <strong>printer model, nozzle size, build surface and materials normally used</strong>." }
         ],
-        related: ["profile-preferences"]
+        related: []
       },
       {
         id: "cooking-profile", title: "Cooking Profile", category: "cooking", type: "Reference", updated: "2026-07-31",
@@ -718,7 +705,7 @@
           { kind: "facts", title: "Defaults", items: [["Servings", "2 people"], ["Measurements", "Grams, millilitres and °C"], ["Excluded spice", "Nutmeg"], ["Instructions", "Order, time, temperature and visual doneness cues"], ["Storage", "Include guidance when relevant"]] },
           { kind: "bullets", title: "Recipe requirements", items: ["Use realistic ingredient amounts rather than vague portions.", "Give practical substitutions available in Latvia or the EU.", "State preparation order so components finish together.", "Include safe storage and reheating guidance when leftovers are likely.", "For appliance methods, name the cooking mode and whether preheating is required."] }
         ],
-        related: ["cherry-mead", "profile-preferences"]
+        related: ["cherry-mead"]
       },
       {
         id: "wiki-style-guide", title: "Wiki Style Guide", category: "knowledge", type: "Reference", updated: "2026-07-31",
@@ -730,7 +717,7 @@
           { kind: "steps", title: "Update protocol", items: ["Identify whether the new information belongs on an existing page.", "Keep uncertain information clearly marked until it is confirmed.", "Preserve useful older facts as a dated journal entry instead of silently erasing history.", "Update the page date and freshness status.", "Add or repair related-page links.", "Remove duplication after confirming the authoritative location."] },
           { kind: "callout", title: "ChatGPT workflow", text: "Ask ChatGPT to <strong>update the existing HTML wiki</strong> and describe what changed. The file is read-only in the browser; its embedded data is the source of truth." }
         ],
-        related: ["profile-preferences"]
+        related: []
       }
     ];
 
@@ -960,7 +947,7 @@
           { kind: "steps", title: "Update procedure", items: ["Open the latest statement for every account.", "Record current principal, available limit, interest rate and minimum payment.", "Add any account omitted from the old snapshot.", "Recalculate the total outstanding balance.", "Preserve the old date as history instead of overwriting it without a record.", "Use current rates and fees when choosing repayment order."] },
           { kind: "callout", title: "Important", text: "Do not treat these balances as current. The page is a <strong>historical snapshot</strong>, and exact repayment advice requires current APRs, fees and minimum payments." }
         ],
-        related: ["crypto-snapshot", "profile-preferences"]
+        related: ["crypto-snapshot"]
       },
       {
         id: "crypto-snapshot", title: "Crypto Snapshot · 8 February 2026", category: "finance", type: "Reference", updated: "2026-02-08",
@@ -986,7 +973,7 @@
           { kind: "steps", title: "Reply structure", items: ["Greeting and thanks.", "Brief acknowledgement or answer.", "Required explanation, checks or requested information.", "Concrete next step and responsibility.", "Friendly closing when appropriate."] },
           { kind: "bullets", title: "Internal colleague communication", items: ["Treat honest mistakes with understanding.", "Correct the issue first, then explain it constructively.", "When someone points out your mistake, respond respectfully and learn from it.", "Raise personal concerns privately with the team lead rather than escalating them in public chat."] }
         ],
-        related: ["quality-claim-checklist", "profile-preferences", "ebay-seller-call"]
+        related: ["quality-claim-checklist", "ebay-seller-call"]
       },
       {
         id: "quality-claim-checklist", title: "Product Quality Claim Intake", category: "work", type: "Checklist", updated: "2026-02-26",
