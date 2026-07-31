@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Pelmeniicc's private personal knowledge base">
+  <title>Pelmeniicc Wiki</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --accent: #8b9cff;
+      --accent-rgb: 139, 156, 255;
+      --bg: #080b12;
+      --bg-elevated: #0e131f;
+      --panel: rgba(17, 23, 36, .76);
+      --panel-solid: #111724;
+      --panel-hover: rgba(28, 36, 54, .9);
+      --text: #f5f7fb;
+      --muted: #99a3b6;
+      --subtle: #687386;
+      --border: rgba(255,255,255,.09);
+      --shadow: 0 20px 70px rgba(0,0,0,.34);
+      --radius: 18px;
+      --sidebar: 274px;
+      --toc: 220px;
+    }
+    html[data-mode="light"] {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --panel: rgba(255,255,255,.82);
+      --panel-solid: #ffffff;
+      --panel-hover: #f8faff;
+      --text: #151925;
+      --muted: #596579;
+      --subtle: #7c879a;
+      --border: rgba(24,35,55,.1);
+      --shadow: 0 20px 60px rgba(37,47,69,.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 82% -10%, rgba(var(--accent-rgb), .16), transparent 36rem),
+        radial-gradient(circle at 18% 115%, rgba(var(--accent-rgb), .08), transparent 34rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: var(--accent); }
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr) var(--toc);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 16px;
+      background: rgba(7,10,17,.76);
+      border-right: 1px solid var(--border);
+      backdrop-filter: blur(24px);
+      overflow: auto;
+      z-index: 30;
+    }
+    html[data-mode="light"] .sidebar { background: rgba(248,250,253,.82); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 8px 20px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      font-weight: 850;
+      letter-spacing: -.04em;
+      background: linear-gradient(145deg, var(--accent), rgba(var(--accent-rgb), .55));
+      box-shadow: 0 10px 28px rgba(var(--accent-rgb), .28);
+    }
+    .brand-copy strong { display: block; font-size: 14px; letter-spacing: -.01em; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 11px; margin-top: 1px; }
+    .nav-label {
+      margin: 11px 10px 7px;
+      color: var(--subtle);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-list { display: grid; gap: 3px; }
+    .nav-button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: .18s ease;
+    }
+    .nav-button:hover { color: var(--text); background: var(--panel-hover); }
+    .nav-button.active {
+      color: var(--text);
+      border-color: rgba(var(--accent-rgb), .22);
+      background: rgba(var(--accent-rgb), .12);
+    }
+    .nav-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(var(--accent-rgb), .1);
+      font-size: 14px;
+    }
+    .nav-name { font-size: 13px; font-weight: 650; }
+    .nav-count {
+      min-width: 21px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: var(--subtle);
+      background: rgba(255,255,255,.04);
+      font-size: 10px;
+      text-align: center;
+    }
+    .sidebar-note {
+      margin: 18px 7px 0;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(var(--accent-rgb), .06);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .sidebar-note strong { display: block; color: var(--text); margin-bottom: 4px; }
+    .workspace { min-width: 0; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,11,18,.72);
+      backdrop-filter: blur(22px);
+    }
+    html[data-mode="light"] .topbar { background: rgba(244,246,250,.78); }
+    .menu-button { display: none; }
+    .search-wrap { position: relative; flex: 1; max-width: 680px; }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 88px 0 42px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      outline: none;
+      color: var(--text);
+      background: var(--panel);
+      transition: .18s ease;
+    }
+    .search-input:focus {
+      border-color: rgba(var(--accent-rgb), .55);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .1);
+    }
+    .shortcut {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      gap: 4px;
+      color: var(--subtle);
+      font-size: 10px;
+    }
+    kbd {
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255,255,255,.04);
+      box-shadow: inset 0 -1px rgba(255,255,255,.04);
+    }
+    .top-actions { display: flex; gap: 8px; margin-left: auto; }
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .icon-button:hover { border-color: rgba(var(--accent-rgb), .4); background: var(--panel-hover); }
+    .icon-button.menu-button { display: none; }
+    .main-content {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+      padding: 44px 42px 90px;
+    }
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .title {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      max-width: 820px;
+    }
+    .page-title { font-size: clamp(32px, 4vw, 52px); }
+    .lede {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      background: var(--panel);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.accent { color: var(--accent); border-color: rgba(var(--accent-rgb), .3); background: rgba(var(--accent-rgb), .09); }
+    .badge.warn { color: #f7b955; border-color: rgba(247,185,85,.25); background: rgba(247,185,85,.08); }
+    .badge.good { color: #4ade80; border-color: rgba(74,222,128,.22); background: rgba(74,222,128,.07); }
+    .privacy-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 28px;
+      padding: 14px 16px;
+      border: 1px solid rgba(247,185,85,.2);
+      border-radius: 14px;
+      color: #d8b16b;
+      background: rgba(247,185,85,.06);
+      font-size: 12px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 34px 0;
+    }
+    .stat-card, .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      box-shadow: 0 1px rgba(255,255,255,.025) inset;
+      backdrop-filter: blur(16px);
+    }
+    .stat-card { padding: 18px; border-radius: 16px; }
+    .stat-value { display: block; font-size: 25px; font-weight: 800; letter-spacing: -.04em; }
+    .stat-label { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 42px 0 15px;
+    }
+    .section-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .card {
+      position: relative;
+      padding: 19px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    button.card { width: 100%; color: inherit; text-align: left; cursor: pointer; }
+    button.card:hover { transform: translateY(-2px); border-color: rgba(var(--accent-rgb), .36); background: var(--panel-hover); }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(var(--accent-rgb), .12);
+      font-size: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: -.015em; }
+    .card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .mini-label {
+      padding: 3px 7px;
+      border-radius: 7px;
+      color: var(--subtle);
+      background: rgba(255,255,255,.04);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .project-card:before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+    .recall-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .recall-card { padding: 15px; }
+    .recall-card .card-icon { width: 31px; height: 31px; margin-bottom: 11px; font-size: 14px; }
+    .recall-card h3 { font-size: 12px; }
+    .recall-card p { font-size: 11px; }
+    .page-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; color: var(--subtle); font-size: 11px; margin-bottom: 18px; }
+    .breadcrumb button { padding: 0; border: 0; color: var(--muted); background: none; cursor: pointer; }
+    .breadcrumb button:hover { color: var(--accent); }
+    .doc-section { padding: 31px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 96px; }
+    .doc-section:last-of-type { border-bottom: 0; }
+    .doc-section h2 { margin: 0 0 14px; font-size: 21px; letter-spacing: -.025em; }
+    .doc-section p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .bullet-list, .step-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+    .bullet-list li, .step-list li {
+      position: relative;
+      padding: 11px 13px 11px 36px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,.018);
+      font-size: 13px;
+    }
+    .bullet-list li:before {
+      content: "";
+      position: absolute;
+      left: 15px; top: 17px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .1);
+    }
+    .step-list { counter-reset: steps; }
+    .step-list li { counter-increment: steps; padding-left: 48px; }
+    .step-list li:before {
+      content: counter(steps);
+      position: absolute;
+      left: 12px; top: 9px;
+      width: 24px; height: 24px;
+      display: grid; place-items: center;
+      border-radius: 8px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .12);
+      font-size: 10px; font-weight: 850;
+    }
+    .facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .fact {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.018);
+    }
+    .fact-label { display: block; color: var(--subtle); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .fact-value { display: block; margin-top: 5px; color: var(--text); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--subtle); background: rgba(255,255,255,.025); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: 0; }
+    .callout {
+      padding: 15px 16px;
+      border: 1px solid rgba(var(--accent-rgb), .24);
+      border-radius: 13px;
+      color: var(--muted);
+      background: rgba(var(--accent-rgb), .07);
+      font-size: 13px;
+    }
+    .callout strong { color: var(--text); }
+    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .related-link {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.018);
+      cursor: pointer;
+      text-align: left;
+    }
+    .related-link:hover { border-color: rgba(var(--accent-rgb), .4); }
+    .related-link span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .category-hero {
+      position: relative;
+      padding: 28px;
+      border: 1px solid rgba(var(--accent-rgb), .22);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), .03));
+      overflow: hidden;
+    }
+    .category-hero:after {
+      content: attr(data-icon);
+      position: absolute;
+      right: 22px; top: 6px;
+      font-size: 96px;
+      opacity: .08;
+      filter: grayscale(1);
+    }
+    .category-hero h1 { margin: 0; font-size: 39px; letter-spacing: -.045em; }
+    .category-hero p { max-width: 650px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 96px 20px 24px 8px;
+      overflow: auto;
+    }
+    .toc-title { margin: 0 0 10px; color: var(--subtle); font-size: 9px; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    .toc-list { display: grid; gap: 3px; }
+    .toc-link {
+      padding: 6px 9px;
+      border: 0;
+      border-left: 1px solid var(--border);
+      color: var(--muted);
+      background: none;
+      cursor: pointer;
+      text-align: left;
+      font-size: 11px;
+    }
+    .toc-link:hover { color: var(--accent); border-left-color: var(--accent); }
+    .toc-meta { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--subtle); font-size: 10px; line-height: 1.7; }
+    .search-panel {
+      position: fixed;
+      inset: 72px auto auto calc(var(--sidebar) + 28px);
+      width: min(680px, calc(100vw - var(--sidebar) - 80px));
+      max-height: min(560px, calc(100vh - 100px));
+      z-index: 80;
+      display: none;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--panel-solid);
+      box-shadow: var(--shadow);
+      overflow: auto;
+    }
+    .search-panel.open { display: block; animation: pop .15s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.99); } }
+    .search-result {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 11px;
+      padding: 11px;
+      border: 0;
+      border-radius: 11px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+    .search-result:hover { background: var(--panel-hover); }
+    .search-result-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(var(--accent-rgb), .1); }
+    .search-result strong { display: block; font-size: 12px; }
+    .search-result span { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+    .search-result em { color: var(--subtle); font-size: 9px; font-style: normal; text-transform: uppercase; }
+    .empty-state { padding: 34px 20px; color: var(--muted); text-align: center; font-size: 12px; }
+    .sensitive { transition: filter .18s ease; }
+    html.privacy-on .sensitive { filter: blur(7px); user-select: none; }
+    .footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--subtle); font-size: 10px; }
+    .mobile-overlay { display: none; }
+    @media (max-width: 1120px) {
+      .app-shell { grid-template-columns: var(--sidebar) minmax(0,1fr); }
+      .toc { display: none; }
+      .recall-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 780px) {
+      :root { --sidebar: 286px; }
+      .app-shell { display: block; }
+      .sidebar { position: fixed; left: 0; transform: translateX(-105%); transition: transform .22s ease; box-shadow: var(--shadow); }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      .mobile-overlay { position: fixed; inset: 0; z-index: 25; display: none; background: rgba(0,0,0,.5); }
+      body.sidebar-open .mobile-overlay { display: block; }
+      .icon-button.menu-button { display: grid; }
+      .topbar { padding: 12px 16px; height: 68px; }
+      .search-panel { inset: 64px 12px auto 12px; width: auto; }
+      .shortcut { display: none; }
+      .search-input { padding-right: 12px; }
+      .main-content { padding: 32px 18px 70px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .card-grid, .related-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .top-actions .secondary-action { display: none; }
+      .stats-grid, .recall-grid, .facts-grid { grid-template-columns: 1fr; }
+      .title { font-size: 40px; }
+      .category-hero { padding: 22px; }
+      .category-hero h1 { font-size: 32px; }
+    }
+    @media print {
+      .sidebar, .topbar, .toc, .search-panel, .mobile-overlay { display: none !important; }
+      .app-shell { display: block; }
+      body { background: white; color: #111; }
+      .main-content { width: 100%; max-width: none; padding: 0; }
+      .card, .stat-card, .fact, .bullet-list li, .step-list li, .table-wrap { break-inside: avoid; border-color: #ddd; background: white; }
+      .doc-section p, td, .lede { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div class="brand-copy"><strong>Pelmeniicc Wiki</strong><span>Personal knowledge system</span></div>
+      </div>
+      <div class="nav-label">Start</div>
+      <nav class="nav-list" id="primaryNav"></nav>
+      <div class="nav-label">Library</div>
+      <nav class="nav-list" id="categoryNav"></nav>
+      <div class="sidebar-note"><strong>Read-only reference</strong>Ask ChatGPT to update this file when a fact, setting, repair, purchase, or decision changes.</div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input class="search-input" id="searchInput" type="search" autocomplete="off" placeholder="Search pages, parts, settings and notes..." aria-label="Search wiki">
+          <span class="shortcut"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button secondary-action" id="privacyButton" title="Screen privacy" aria-label="Toggle screen privacy">◉</button>
+          <button class="icon-button" id="modeButton" title="Light or dark mode" aria-label="Toggle light or dark mode">☼</button>
+        </div>
+      </header>
+      <main class="main-content" id="content"></main>
+    </div>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+  <div class="search-panel" id="searchPanel"></div>
+
+  <script>
+    const categories = {
+      inbox: { name: "Inbox", icon: "✦", accent: "#f5a524", rgb: "245,165,36", description: "Unsorted notes waiting to become durable pages." },
+      profile: { name: "Profile", icon: "●", accent: "#a78bfa", rgb: "167,139,250", description: "Stable preferences, constraints and personal defaults." },
+      home: { name: "Home", icon: "⌂", accent: "#31c98b", rgb: "49,201,139", description: "Renovation, heating, networking, appliances and household projects." },
+      vehicles: { name: "Vehicles", icon: "◆", accent: "#f47c48", rgb: "244,124,72", description: "BMW ownership, diagnostics, repairs and future-car decisions." },
+      computers: { name: "Computers", icon: "▣", accent: "#4c9cff", rgb: "76,156,255", description: "Hardware inventory, Windows, networking and troubleshooting." },
+      audio: { name: "Audio", icon: "◖", accent: "#f06aa7", rgb: "240,106,167", description: "Denon Home theater, HEOS, placement and signal-chain notes." },
+      printing: { name: "3D Printing", icon: "⬡", accent: "#28c6bd", rgb: "40,198,189", description: "Reliable print standards, materials, profiles and maintenance." },
+      cooking: { name: "Cooking", icon: "◒", accent: "#e3b341", rgb: "227,179,65", description: "Recipes, techniques, equipment and brewing projects." },
+      fitness: { name: "Fitness & Health", icon: "↗", accent: "#ef6262", rgb: "239,98,98", description: "Training constraints, workout records and progress snapshots.", sensitive: true },
+      finance: { name: "Finance", icon: "€", accent: "#39bd78", rgb: "57,189,120", description: "Dated debt and investment snapshots.", sensitive: true },
+      work: { name: "Work", icon: "▤", accent: "#8d7cf6", rgb: "141,124,246", description: "Customer-support standards, templates and repeatable processes." },
+      purchases: { name: "Purchases", icon: "□", accent: "#36b8d4", rgb: "54,184,212", description: "Owned equipment, wishlists and buying research." },
+      checklists: { name: "Checklists", icon: "✓", accent: "#8b98aa", rgb: "139,152,170", description: "Short, repeatable diagnostic and buying procedures." },
+      knowledge: { name: "Knowledge", icon: "◫", accent: "#7b88ff", rgb: "123,136,255", description: "The wiki system itself, research notes and maintenance rules." }
+    };
+
+    const pages = [
+      {
+        id: "inbox", title: "Inbox", category: "inbox", type: "Journal", updated: "2026-07-31",
+        summary: "A low-friction holding area for useful facts that have not yet found a permanent page. The first version starts clean because known information has already been sorted.",
+        tags: ["unsorted", "notes", "capture"],
+        sections: [
+          { kind: "callout", title: "Current state", text: "<strong>Inbox zero.</strong> Add new measurements, model numbers, repair outcomes, useful links and decisions here when their final home is unclear." },
+          { kind: "steps", title: "Weekly processing", items: ["Delete one-time or trivial notes.", "Merge facts into an existing page when the subject already exists.", "Create a new page only when the knowledge is reusable.", "Add related-page links and a dated update note.", "Leave uncertain information marked as unconfirmed until verified."] },
+          { kind: "bullets", title: "Good Inbox items", items: ["A newly discovered part number.", "A temporary product shortlist with prices and dates.", "A repair symptom that has not yet been diagnosed.", "A measurement taken during renovation.", "A setting that improved sound, printing or PC stability."] }
+        ],
+        related: ["wiki-style-guide", "profile-preferences"]
+      },
+      {
+        id: "profile-preferences", title: "Profile & Working Preferences", category: "profile", type: "Reference", updated: "2026-07-31",
+        summary: "Stable defaults ChatGPT should use when giving advice, creating plans or updating this wiki.",
+        tags: ["Latvia", "metric", "preferences", "support"],
+        sections: [
+          { kind: "facts", title: "Quick facts", items: [["Preferred name", "Pelmeniicc"], ["Location", "Latvia"], ["Role", "Customer support team lead"], ["Default language", "Match the language used: Latvian or English"], ["Units", "Metric"], ["Cooking quantity", "Usually 2 people"], ["Recipe exclusion", "Never include nutmeg"]] },
+          { kind: "bullets", title: "Answer style", items: ["Give clear, practical steps in a sensible order.", "Start troubleshooting with safe and free checks before parts or disassembly.", "Use tables when comparing several products or exact options.", "Verify current products, prices, software, regulations and availability online.", "Separate confirmed facts, assumptions, estimates and recommendations.", "End with a direct recommendation or next action when appropriate."] },
+          { kind: "bullets", title: "Technical preferences", items: ["Home-doable solutions are preferred for computers, electronics and DIY.", "Consider the complete system, including compatibility and safety.", "For 3D printing, prioritise finish, accuracy, adhesion and strength over speed.", "Use exact menus, connectors, measurements and commands where useful.", "Do not recommend replacement before reasonable diagnostics are completed."] },
+          { kind: "callout", title: "Customer replies in Latvian", text: "Normally begin with <strong>Sveiki!</strong><br>Paldies par Jūsu ziņu." }
+        ],
+        related: ["customer-communication", "printing-standards", "cooking-profile"]
+      },
+      {
+        id: "house-overview", title: "House & Renovation Overview", category: "home", type: "Project", updated: "2026-04-01",
+        summary: "A central index for the current home-renovation plan. It links floor construction, heating, hot water and networking without duplicating their detailed specifications.",
+        tags: ["renovation", "rooms", "house", "active"],
+        sections: [
+          { kind: "facts", title: "Quick facts", items: [["House size", "Approximately 250 m²"], ["Floors", "2"], ["Recorded room volume", "159.2 m³ total"], ["First-floor heating", "Underfloor heating installed"], ["Second-floor heating", "Radiators planned"], ["Floor target", "80 mm above concrete"]] },
+          { kind: "table", title: "Recorded room volumes", headers: ["Room", "Volume"], rows: [["Bedroom", "35.5 m³"], ["Room 3", "26.8 m³"], ["Living room", "26.3 m³"], ["Hallway", "23.9 m³"], ["Office", "23.5 m³"], ["Bathroom", "9.2 m³"], ["Kitchen", "14.2 m³"]] },
+          { kind: "bullets", title: "Current project decisions", items: ["Class 33 / AC5, 10 mm laminate for the living room, Room 3 and bedroom.", "Tile zones: doorstep 2.0 m², bathroom 4.3 m² and kitchen 7.2 m².", "A 16-port switch is planned for 14 room cables plus one incoming connection.", "One radiator per second-floor room; shorter, thicker units preferred where practical.", "Hot water must suit three people taking showers, including a rain shower."] },
+          { kind: "callout", title: "Status", text: "This is an <strong>active project</strong>. Recheck product quantities and final room measurements before ordering." }
+        ],
+        related: ["floor-build-up", "heating-hot-water", "home-network"]
+      },
+      {
+        id: "floor-build-up", title: "Floor Build-up & Materials", category: "home", type: "Reference", updated: "2026-04-01",
+        summary: "The selected floor structure is designed to reach the existing office level while providing a strong base for 10 mm laminate.",
+        tags: ["OSB", "laminate", "floor", "80 mm"],
+        sections: [
+          { kind: "facts", title: "Target and finish", items: [["Finished target height", "80 mm from concrete"], ["Laminate", "10 mm, class 33 / AC5"], ["Underlay", "Rocko PU 1 mm, 530 kPa"], ["OSB", "OSB-3 tongue-and-groove, 22 mm, 2500 × 675 mm"]] },
+          { kind: "table", title: "Selected structure", headers: ["Layer / material", "Specification", "Note"], rows: [["Treated battens", "45 × 45 mm", "Antiseptic treated; 150 mm spacing recorded"], ["Lath boards", "20 × 150 mm, KD18%", "Added to reach the target build-up"], ["Subfloor", "22 mm OSB-3 T&G", "Stagger joints and support edges"], ["Underlay", "1 mm PU, 530 kPa", "High compressive strength"], ["Finish", "10 mm laminate", "Class 33 / AC5"]] },
+          { kind: "table", title: "Tile zones and products", headers: ["Area", "Size / product"], rows: [["Doorstep", "2.0 m²"], ["Bathroom", "4.3 m²"], ["Kitchen", "7.2 m²"], ["Adhesive", "Atlas Ultra Geoflex C2TES1"], ["Waterproofing", "WODER E with Sakret band and corners"], ["Grout", "Atlas Waska 035"], ["Primer", "Sakret UG"]] },
+          { kind: "bullets", title: "Installation checks", items: ["Confirm the actual level at several points before fixing battens.", "Keep the timber dry and isolate it from possible concrete moisture.", "Stagger OSB joints and leave manufacturer-specified expansion gaps.", "Do not trap laminate under fixed cabinets or partitions.", "Use the selected high-density underlay; avoid adding another soft layer."] }
+        ],
+        related: ["house-overview", "renovation-materials"]
+      },
+      {
+        id: "bmw-overview", title: "BMW E91 Ownership Overview", category: "vehicles", type: "Reference", updated: "2026-03-06",
+        summary: "The current car record: a high-mileage 2005 BMW E91 diesel with several resolved and unresolved age-related issues. The working direction is to sell it and move to a newer, more comfortable automatic petrol car.",
+        tags: ["BMW", "E91", "M47", "diesel", "owned"],
+        sections: [
+          { kind: "facts", title: "Vehicle", items: [["Model", "BMW 3 Series E91 Touring, pre-LCI"], ["Year", "2005"], ["Engine", "M47TU2D20 diesel"], ["Transmission", "Manual"], ["DPF", "Present"], ["Tyres", "225/45 R17"], ["Bought", "3 April 2024"], ["Purchase price", "€3,000"], ["Mileage when bought", "Approximately 410,000 km"], ["Last reported mileage", "Approximately 470,000 km"]] },
+          { kind: "bullets", title: "Known equipment and behaviour", items: ["Boost becomes noticeable around 2,000 rpm.", "Single exhaust outlet.", "Panoramic sunroof is present; its front motor had been removed by a previous owner.", "Ride is considered hard even after spring and shock replacement.", "The shifter vibrates; vibration is also felt near 50 km/h without steering-wheel shake."] },
+          { kind: "callout", title: "Ownership decision", text: "The car has needed service roughly every <strong>2–3 months</strong>. The preferred next step is sale and replacement rather than further comfort-focused investment." }
+        ],
+        related: ["bmw-maintenance", "bmw-dpf-thermostats", "future-car"]
+      },
+      {
+        id: "desktop-pc", title: "Desktop PC Inventory", category: "computers", type: "Reference", updated: "2026-03-31",
+        summary: "Current desktop hardware and the main compatibility context for upgrades and troubleshooting.",
+        tags: ["Ryzen", "Radeon", "B550", "PC"],
+        sections: [
+          { kind: "facts", title: "Current hardware", items: [["CPU", "AMD Ryzen 5 5500"], ["Memory", "32 GB RAM"], ["GPU", "AMD Radeon RX 6600"], ["Motherboard", "ROG Strix B550-A"], ["Previous motherboard", "Asus Prime B550-Plus"], ["Storage", "SSD"], ["Power supply", "Seasonic G12 GC-550, 550 W"], ["Operating system", "Windows 11"]] },
+          { kind: "bullets", title: "Known issue", items: ["Intermittent no-POST condition has continued across two motherboards.", "White VGA and occasional orange DRAM diagnostic LEDs have been observed.", "A motherboard swap did not eliminate the fault, so GPU, memory, cabling, PSU delivery and firmware remain in the system-level diagnostic path."] },
+          { kind: "table", title: "GPU research snapshot", headers: ["Option", "Recorded price", "Context"], rows: [["Sapphire Nitro+ RX 9060 XT 16 GB", "€496", "Value-oriented candidate"], ["Sapphire Nitro+ RX 9070 16 GB", "€779", "Large performance step"], ["Sapphire Nitro+ RX 9070 XT 16 GB", "€785", "Only €6 above recorded 9070 price; PSU and CPU balance must be reviewed"]] },
+          { kind: "callout", title: "Upgrade caution", text: "Before a high-end GPU upgrade, verify <strong>power-supply capacity and connectors</strong>, case clearance, CPU bottleneck expectations and whether the intermittent POST fault is fully understood." }
+        ],
+        related: ["pc-no-post", "owned-tech"]
+      },
+      {
+        id: "denon-overview", title: "Denon Home Theater Overview", category: "audio", type: "Reference", updated: "2026-03-01",
+        summary: "The installed living-room system is a wireless Denon Home 5.1 setup connected to a Samsung TV by eARC.",
+        tags: ["Denon", "HEOS", "eARC", "5.1", "owned"],
+        sections: [
+          { kind: "facts", title: "Installed system", items: [["Soundbar", "Denon Home Soundbar 550"], ["Subwoofer", "Denon Home Subwoofer"], ["Surrounds", "2 × Denon Home 150"], ["Layout", "5.1"], ["TV link", "HDMI eARC"], ["Room", "Approximately 20–25 m²"], ["Viewing distance", "Approximately 300 cm"], ["Wall width", "365 cm"]] },
+          { kind: "bullets", title: "Signal chain", items: ["PC connects to the Samsung TV by HDMI.", "TV sends audio to the Soundbar 550 over eARC.", "HEOS links the subwoofer and two Home 150 speakers as part of the room.", "The current Denon Home soundbar system is a 5.1 arrangement, not a discrete 7.1 system."] },
+          { kind: "bullets", title: "Room constraints", items: ["A bed against the wall prevents the surrounds from being placed far behind the listener.", "Surrounds are positioned near the window and should be near ear height.", "A future TV upgrade target is 75–85 inches, QLED, for a dark room."] }
+        ],
+        related: ["denon-calibration", "earc-atmos", "whole-home-audio"]
+      },
+      {
+        id: "printing-standards", title: "3D Printing Standards", category: "printing", type: "Reference", updated: "2026-07-31",
+        summary: "Default decision rules for future slicer profiles and print advice. The printer model and regular materials are not yet recorded.",
+        tags: ["quality", "profiles", "tolerance", "strength"],
+        sections: [
+          { kind: "bullets", title: "Priority order", items: ["Surface quality and clean detail.", "Dimensional accuracy and predictable tolerances.", "Layer adhesion and functional strength.", "Reliability and repeatability.", "Print speed only after the above requirements are satisfied."] },
+          { kind: "table", title: "Information every saved profile should contain", headers: ["Area", "Record"], rows: [["Hotend", "Nozzle material/diameter and temperature"], ["Build plate", "Surface and bed temperature"], ["Geometry", "Layer height, line width, walls, top/bottom layers and infill"], ["Motion", "Outer/inner wall, infill, bridge and first-layer speeds"], ["Cooling", "Fan percentage and layer-time rules"], ["Setup", "Orientation, supports, brim and seam position"], ["Fit", "Designed clearance and measured dimensional error"], ["Result", "Photos, failure notes, strength and surface observations"]] },
+          { kind: "callout", title: "Missing profile data", text: "Before creating machine-specific presets, record the <strong>printer model, nozzle size, build surface and materials normally used</strong>." }
+        ],
+        related: ["profile-preferences", "inbox"]
+      },
+      {
+        id: "cooking-profile", title: "Cooking Profile", category: "cooking", type: "Reference", updated: "2026-07-31",
+        summary: "Default rules for recipes and cooking advice so portions and instructions remain consistent.",
+        tags: ["recipes", "portions", "metric"],
+        sections: [
+          { kind: "facts", title: "Defaults", items: [["Servings", "2 people"], ["Measurements", "Grams, millilitres and °C"], ["Excluded spice", "Nutmeg"], ["Instructions", "Order, time, temperature and visual doneness cues"], ["Storage", "Include guidance when relevant"]] },
+          { kind: "bullets", title: "Recipe requirements", items: ["Use realistic ingredient amounts rather than vague portions.", "Give practical substitutions available in Latvia or the EU.", "State preparation order so components finish together.", "Include safe storage and reheating guidance when leftovers are likely.", "For appliance methods, name the cooking mode and whether preheating is required."] }
+        ],
+        related: ["cherry-mead", "profile-preferences"]
+      },
+      {
+        id: "wiki-style-guide", title: "Wiki Style Guide", category: "knowledge", type: "Reference", updated: "2026-07-31",
+        summary: "Rules for keeping this personal wiki practical, searchable and maintainable as it grows.",
+        tags: ["wiki", "documentation", "maintenance"],
+        sections: [
+          { kind: "bullets", title: "Core rules", items: ["Save reusable knowledge so the same research does not need to be repeated.", "Update an existing page when the subject already exists.", "Avoid duplicate facts; link to the authoritative page.", "Keep dates with prices, measurements, maintenance and changing information.", "Mark assumptions and unconfirmed diagnoses clearly.", "Use tables for comparisons, specifications and troubleshooting matrices."] },
+          { kind: "table", title: "Page types", headers: ["Type", "Purpose"], rows: [["Guide", "How to do something"], ["Reference", "Facts, settings, specs, manuals and part numbers"], ["Comparison", "Options and trade-offs"], ["Project", "Ongoing work, decisions and next steps"], ["Journal", "What changed over time"], ["Checklist", "A repeatable sequence"]] },
+          { kind: "steps", title: "Update protocol", items: ["Identify whether the new information belongs on an existing page.", "If uncertain, add it to Inbox.", "Preserve useful older facts as a dated journal entry instead of silently erasing history.", "Update the page date and freshness status.", "Add or repair related-page links.", "Remove duplication after confirming the authoritative location."] },
+          { kind: "callout", title: "ChatGPT workflow", text: "Ask ChatGPT to <strong>update the existing HTML wiki</strong> and describe what changed. The file is read-only in the browser; its embedded data is the source of truth." }
+        ],
+        related: ["inbox", "profile-preferences"]
+      }
+    ];
+
+    /* MORE_PAGES */
+
+    const state = {
+      activePage: null,
+      activeCategory: null,
+      mode: localStorage.getItem("wiki-mode") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"),
+      privacy: localStorage.getItem("wiki-privacy") === "on"
+    };
+
+    const content = document.getElementById("content");
+    const toc = document.getElementById("toc");
+    const categoryNav = document.getElementById("categoryNav");
+    const primaryNav = document.getElementById("primaryNav");
+    const searchInput = document.getElementById("searchInput");
+    const searchPanel = document.getElementById("searchPanel");
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, function(char) {
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char];
+      });
+    }
+
+    function setTheme(categoryId) {
+      const category = categories[categoryId] || { accent: "#8b9cff", rgb: "139,156,255" };
+      document.documentElement.style.setProperty("--accent", category.accent);
+      document.documentElement.style.setProperty("--accent-rgb", category.rgb);
+      document.documentElement.dataset.mode = state.mode;
+      document.documentElement.classList.toggle("privacy-on", state.privacy);
+      document.getElementById("modeButton").textContent = state.mode === "dark" ? "☼" : "◐";
+      document.getElementById("privacyButton").textContent = state.privacy ? "◌" : "◉";
+    }
+
+    function slug(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    function daysOld(date) {
+      return Math.max(0, Math.floor((Date.now() - new Date(date + "T12:00:00").getTime()) / 86400000));
+    }
+
+    function freshness(page) {
+      const age = daysOld(page.updated);
+      if (age > 180) return { label: "Review recommended", className: "warn" };
+      if (age > 90) return { label: "Snapshot", className: "warn" };
+      return { label: "Current record", className: "good" };
+    }
+
+    function pageById(id) { return pages.find(function(page) { return page.id === id; }); }
+
+    function pageSearchText(page) {
+      return [
+        page.title, page.summary, page.type, categories[page.category].name,
+        (page.tags || []).join(" "),
+        JSON.stringify(page.sections)
+      ].join(" ").toLowerCase();
+    }
+
+    function navigate(target) {
+      if (target === "dashboard") location.hash = "home";
+      else if (target.indexOf("category:") === 0) location.hash = "category=" + target.split(":")[1];
+      else location.hash = "page=" + target;
+      closeMobileNav();
+      closeSearch();
+    }
+
+    function parseRoute() {
+      const hash = location.hash.replace(/^#/, "");
+      if (hash.indexOf("page=") === 0 && pageById(hash.slice(5))) {
+        state.activePage = hash.slice(5);
+        state.activeCategory = pageById(state.activePage).category;
+        renderPage(pageById(state.activePage));
+      } else if (hash.indexOf("category=") === 0 && categories[hash.slice(9)]) {
+        state.activePage = null;
+        state.activeCategory = hash.slice(9);
+        renderCategory(state.activeCategory);
+      } else {
+        state.activePage = null;
+        state.activeCategory = null;
+        renderDashboard();
+      }
+      renderNav();
+      window.scrollTo(0, 0);
+    }
+
+    function renderNav() {
+      primaryNav.innerHTML = [
+        navButton("dashboard", "⌁", "Overview", pages.length, !state.activeCategory && !state.activePage),
+        navButton("category:inbox", categories.inbox.icon, "Inbox", pages.filter(function(p){return p.category === "inbox";}).length, state.activeCategory === "inbox")
+      ].join("");
+      categoryNav.innerHTML = Object.keys(categories).filter(function(id){ return id !== "inbox"; }).map(function(id) {
+        const category = categories[id];
+        const count = pages.filter(function(page){ return page.category === id; }).length;
+        return navButton("category:" + id, category.icon, category.name, count, state.activeCategory === id);
+      }).join("");
+    }
+
+    function navButton(target, icon, name, count, active) {
+      return "<button class=\"nav-button " + (active ? "active" : "") + "\" data-nav=\"" + esc(target) + "\">" +
+        "<span class=\"nav-icon\">" + icon + "</span><span class=\"nav-name\">" + esc(name) + "</span>" +
+        "<span class=\"nav-count\">" + count + "</span></button>";
+    }
+
+    function renderDashboard() {
+      setTheme(null);
+      document.title = "Pelmeniicc Wiki";
+      const activeProjects = [
+        ["house-overview", "⌂", "House renovation", "Floor, heating, hot water and network decisions"],
+        ["future-car", "◆", "Replace the BMW", "Newer automatic petrol car with comfort priority"],
+        ["fitness-cut", "↗", "Fitness cut", "Weight and strength tracking with muscle retention"],
+        ["cherry-mead", "◒", "Cherry mead", "Bulk-aging batch last recorded near 18% ABV"]
+      ].filter(function(item){ return pageById(item[0]); });
+      const recalls = [
+        ["desktop-pc", "▣", "Desktop PC", "Ryzen 5 5500 · 32 GB · RX 6600"],
+        ["denon-overview", "◖", "Living-room audio", "Denon Home 550 · Sub · 2 × Home 150"],
+        ["bmw-overview", "◆", "Current car", "2005 BMW E91 · M47 diesel · manual"],
+        ["home-network", "⌁", "Home network", "14 room cables + 1 input · 16-port switch"]
+      ].filter(function(item){ return pageById(item[0]); });
+      const categoryCount = Object.keys(categories).filter(function(id){ return pages.some(function(page){return page.category === id;}); }).length;
+      content.innerHTML =
+        "<section><div class=\"eyebrow\">Private reference · Updated by ChatGPT</div>" +
+        "<h1 class=\"title\">Everything worth remembering, in one place.</h1>" +
+        "<p class=\"lede\">A practical record of your systems, decisions, settings, projects and lessons — organised so you do not need to research the same thing twice.</p>" +
+        "<div class=\"badge-row\"><span class=\"badge accent\">Read-only</span><span class=\"badge\">Single HTML file</span><span class=\"badge\">Offline-ready</span><span class=\"badge\">Category themes</span></div>" +
+        "<div class=\"privacy-banner\"><span>⚠</span><span><strong>Private file.</strong> It contains personal health and finance snapshots. Screen privacy only blurs them visually; it does not encrypt the HTML.</span></div></section>" +
+        "<section class=\"stats-grid\">" +
+          statCard(pages.length, "Wiki pages") + statCard(categoryCount, "Active categories") +
+          statCard(pages.filter(function(p){return p.type === "Project";}).length, "Tracked projects") + statCard("31 Jul", "Wiki edition · 2026") +
+        "</section>" +
+        sectionHeading("Active projects", "What is currently moving") +
+        "<section class=\"card-grid\">" + activeProjects.map(function(item){ return dashboardCard(item, "project-card"); }).join("") + "</section>" +
+        sectionHeading("Quick recall", "Core systems at a glance") +
+        "<section class=\"recall-grid\">" + recalls.map(function(item){ return dashboardCard(item, "recall-card"); }).join("") + "</section>" +
+        sectionHeading("Browse by category", "Each area has its own visual theme") +
+        "<section class=\"card-grid\">" + Object.keys(categories).filter(function(id){return pages.some(function(p){return p.category === id;});}).map(categoryCard).join("") + "</section>" +
+        "<div class=\"footer\">Pelmeniicc Wiki · Read-only personal reference · Last assembled 31 July 2026</div>";
+      toc.innerHTML = "";
+    }
+
+    function statCard(value, label) {
+      return "<div class=\"stat-card\"><span class=\"stat-value\">" + esc(value) + "</span><span class=\"stat-label\">" + esc(label) + "</span></div>";
+    }
+
+    function sectionHeading(title, note) {
+      return "<div class=\"section-heading\"><h2>" + esc(title) + "</h2><p>" + esc(note) + "</p></div>";
+    }
+
+    function dashboardCard(item, extraClass) {
+      const page = pageById(item[0]);
+      return "<button class=\"card " + extraClass + "\" data-page=\"" + esc(item[0]) + "\"><div class=\"card-icon\">" + item[1] + "</div>" +
+        "<h3>" + esc(item[2]) + "</h3><p>" + esc(item[3]) + "</p><div class=\"card-meta\"><span class=\"mini-label\">" + esc(page.type) + "</span><span class=\"mini-label\">" + esc(categories[page.category].name) + "</span></div></button>";
+    }
+
+    function categoryCard(id) {
+      const category = categories[id];
+      const count = pages.filter(function(page){return page.category === id;}).length;
+      return "<button class=\"card\" data-category=\"" + esc(id) + "\"><div class=\"card-icon\">" + category.icon + "</div><h3>" + esc(category.name) + "</h3>" +
+        "<p>" + esc(category.description) + "</p><div class=\"card-meta\"><span class=\"mini-label\">" + count + " page" + (count === 1 ? "" : "s") + "</span></div></button>";
+    }
+
+    function renderCategory(id) {
+      const category = categories[id];
+      setTheme(id);
+      document.title = category.name + " · Pelmeniicc Wiki";
+      const categoryPages = pages.filter(function(page){ return page.category === id; });
+      content.innerHTML =
+        "<section class=\"category-hero\" data-icon=\"" + category.icon + "\"><div class=\"eyebrow\">Knowledge area · " + categoryPages.length + " page" + (categoryPages.length === 1 ? "" : "s") + "</div>" +
+        "<h1>" + esc(category.name) + "</h1><p>" + esc(category.description) + "</p></section>" +
+        sectionHeading("Pages", "Open a page to view its saved record") +
+        "<section class=\"card-grid\">" + categoryPages.map(function(page) {
+          const fresh = freshness(page);
+          return "<button class=\"card\" data-page=\"" + esc(page.id) + "\"><div class=\"card-icon\">" + category.icon + "</div><h3>" + esc(page.title) + "</h3>" +
+            "<p>" + esc(page.summary) + "</p><div class=\"card-meta\"><span class=\"mini-label\">" + esc(page.type) + "</span><span class=\"mini-label\">" + esc(page.updated) + "</span><span class=\"mini-label\">" + fresh.label + "</span></div></button>";
+        }).join("") + "</section><div class=\"footer\">Category: " + esc(category.name) + " · " + categoryPages.length + " saved pages</div>";
+      toc.innerHTML = "";
+    }
+
+    function renderPage(page) {
+      const category = categories[page.category];
+      const fresh = freshness(page);
+      setTheme(page.category);
+      document.title = page.title + " · Pelmeniicc Wiki";
+      const sensitiveClass = category.sensitive ? " sensitive" : "";
+      content.innerHTML =
+        "<article class=\"" + sensitiveClass.trim() + "\"><header class=\"page-header\">" +
+          "<div class=\"breadcrumb\"><button data-category=\"" + esc(page.category) + "\">" + category.icon + " " + esc(category.name) + "</button><span>›</span><span>" + esc(page.title) + "</span></div>" +
+          "<div class=\"eyebrow\">" + esc(page.type) + " · Personal wiki</div><h1 class=\"title page-title\">" + esc(page.title) + "</h1><p class=\"lede\">" + esc(page.summary) + "</p>" +
+          "<div class=\"badge-row\"><span class=\"badge accent\">" + esc(category.name) + "</span><span class=\"badge " + fresh.className + "\">" + fresh.label + "</span><span class=\"badge\">Updated " + esc(page.updated) + "</span></div>" +
+        "</header>" +
+        page.sections.map(renderSection).join("") +
+        renderRelated(page) +
+        "<div class=\"footer\">Page ID: " + esc(page.id) + " · Last recorded " + esc(page.updated) + " · Ask ChatGPT to update this page when facts change.</div></article>";
+      renderToc(page);
+    }
+
+    function renderSection(section) {
+      const id = slug(section.title);
+      let body = "";
+      if (section.kind === "text") {
+        body = (section.paragraphs || []).map(function(p){return "<p>" + esc(p) + "</p>";}).join("");
+      } else if (section.kind === "facts") {
+        body = "<div class=\"facts-grid\">" + section.items.map(function(item){
+          return "<div class=\"fact\"><span class=\"fact-label\">" + esc(item[0]) + "</span><span class=\"fact-value\">" + esc(item[1]) + "</span></div>";
+        }).join("") + "</div>";
+      } else if (section.kind === "bullets") {
+        body = "<ul class=\"bullet-list\">" + section.items.map(function(item){return "<li>" + esc(item) + "</li>";}).join("") + "</ul>";
+      } else if (section.kind === "steps") {
+        body = "<ol class=\"step-list\">" + section.items.map(function(item){return "<li>" + esc(item) + "</li>";}).join("") + "</ol>";
+      } else if (section.kind === "table") {
+        body = "<div class=\"table-wrap\"><table><thead><tr>" + section.headers.map(function(h){return "<th>" + esc(h) + "</th>";}).join("") + "</tr></thead><tbody>" +
+          section.rows.map(function(row){return "<tr>" + row.map(function(cell){return "<td>" + esc(cell) + "</td>";}).join("") + "</tr>";}).join("") +
+          "</tbody></table></div>";
+      } else if (section.kind === "callout") {
+        body = "<div class=\"callout\">" + section.text + "</div>";
+      }
+      return "<section class=\"doc-section\" id=\"" + id + "\"><h2>" + esc(section.title) + "</h2>" + body + "</section>";
+    }
+
+    function renderRelated(page) {
+      const related = (page.related || []).map(pageById).filter(Boolean);
+      if (!related.length) return "";
+      return "<section class=\"doc-section\" id=\"related-pages\"><h2>Related pages</h2><div class=\"related-grid\">" +
+        related.map(function(item){return "<button class=\"related-link\" data-page=\"" + esc(item.id) + "\">" + esc(item.title) + "<span>" + esc(categories[item.category].name) + " · " + esc(item.type) + "</span></button>";}).join("") +
+        "</div></section>";
+    }
+
+    function renderToc(page) {
+      toc.innerHTML = "<p class=\"toc-title\">On this page</p><nav class=\"toc-list\">" +
+        page.sections.map(function(section){return "<button class=\"toc-link\" data-anchor=\"" + slug(section.title) + "\">" + esc(section.title) + "</button>";}).join("") +
+        ((page.related || []).length ? "<button class=\"toc-link\" data-anchor=\"related-pages\">Related pages</button>" : "") +
+        "</nav><div class=\"toc-meta\">Type: " + esc(page.type) + "<br>Updated: " + esc(page.updated) + "<br>Read-only source</div>";
+    }
+
+    function renderSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) { closeSearch(); return; }
+      const results = pages.filter(function(page){return pageSearchText(page).includes(q);}).slice(0, 14);
+      searchPanel.classList.add("open");
+      searchPanel.innerHTML = results.length ? results.map(function(page) {
+        const category = categories[page.category];
+        return "<button class=\"search-result\" data-page=\"" + esc(page.id) + "\"><span class=\"search-result-icon\">" + category.icon + "</span>" +
+          "<span><strong>" + esc(page.title) + "</strong><span>" + esc(category.name) + " · " + esc(page.summary.slice(0, 92)) + (page.summary.length > 92 ? "…" : "") + "</span></span><em>" + esc(page.type) + "</em></button>";
+      }).join("") : "<div class=\"empty-state\">No saved page matches <strong>" + esc(query) + "</strong>.<br>Consider adding it to Inbox.</div>";
+    }
+
+    function closeSearch() {
+      searchPanel.classList.remove("open");
+      if (document.activeElement !== searchInput) searchInput.value = "";
+    }
+
+    function closeMobileNav() { document.body.classList.remove("sidebar-open"); }
+
+    document.addEventListener("click", function(event) {
+      const pageTarget = event.target.closest("[data-page]");
+      const categoryTarget = event.target.closest("[data-category]");
+      const navTarget = event.target.closest("[data-nav]");
+      const anchorTarget = event.target.closest("[data-anchor]");
+      if (pageTarget) navigate(pageTarget.dataset.page);
+      else if (categoryTarget) navigate("category:" + categoryTarget.dataset.category);
+      else if (navTarget) navigate(navTarget.dataset.nav);
+      else if (anchorTarget) document.getElementById(anchorTarget.dataset.anchor)?.scrollIntoView({behavior:"smooth"});
+      if (!event.target.closest(".search-wrap") && !event.target.closest(".search-panel")) closeSearch();
+    });
+
+    searchInput.addEventListener("input", function(){ renderSearch(searchInput.value); });
+    searchInput.addEventListener("focus", function(){ if (searchInput.value) renderSearch(searchInput.value); });
+    document.getElementById("menuButton").addEventListener("click", function(){ document.body.classList.toggle("sidebar-open"); });
+    document.getElementById("mobileOverlay").addEventListener("click", closeMobileNav);
+    document.getElementById("modeButton").addEventListener("click", function(){
+      state.mode = state.mode === "dark" ? "light" : "dark";
+      localStorage.setItem("wiki-mode", state.mode);
+      setTheme(state.activeCategory);
+    });
+    document.getElementById("privacyButton").addEventListener("click", function(){
+      state.privacy = !state.privacy;
+      localStorage.setItem("wiki-privacy", state.privacy ? "on" : "off");
+      setTheme(state.activeCategory);
+    });
+    document.addEventListener("keydown", function(event) {
+      const typing = /input|textarea/i.test(document.activeElement.tagName);
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault(); searchInput.focus(); searchInput.select();
+      } else if (event.key === "/" && !typing) {
+        event.preventDefault(); searchInput.focus();
+      } else if (event.key === "Escape") {
+        closeSearch(); closeMobileNav(); searchInput.blur();
+      }
+    });
+    window.addEventListener("hashchange", parseRoute);
+
+    setTheme(null);
+    parseRoute();
+  </script>
+</body>
+</html>
