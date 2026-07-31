@@ -612,7 +612,6 @@
 
   <script>
     const categories = {
-      inbox: { name: "Inbox", icon: "✦", accent: "#f5a524", rgb: "245,165,36", wall: [0,0], description: "Unsorted notes waiting to become durable pages." },
       profile: { name: "Profile", icon: "●", accent: "#a78bfa", rgb: "167,139,250", wall: [1,0], description: "Stable preferences, constraints and personal defaults." },
       home: { name: "Home", icon: "⌂", accent: "#31c98b", rgb: "49,201,139", wall: [2,0], description: "Renovation, heating, networking, appliances and household projects." },
       vehicles: { name: "Vehicles", icon: "◆", accent: "#f47c48", rgb: "244,124,72", wall: [3,0], description: "BMW ownership, diagnostics, repairs and future-car decisions." },
@@ -630,17 +629,6 @@
     };
 
     const pages = [
-      {
-        id: "inbox", title: "Inbox", category: "inbox", type: "Journal", updated: "2026-07-31",
-        summary: "A low-friction holding area for useful facts that have not yet found a permanent page. The first version starts clean because known information has already been sorted.",
-        tags: ["unsorted", "notes", "capture"],
-        sections: [
-          { kind: "callout", title: "Current state", text: "<strong>Inbox zero.</strong> Add new measurements, model numbers, repair outcomes, useful links and decisions here when their final home is unclear." },
-          { kind: "steps", title: "Weekly processing", items: ["Delete one-time or trivial notes.", "Merge facts into an existing page when the subject already exists.", "Create a new page only when the knowledge is reusable.", "Add related-page links and a dated update note.", "Leave uncertain information marked as unconfirmed until verified."] },
-          { kind: "bullets", title: "Good Inbox items", items: ["A newly discovered part number.", "A temporary product shortlist with prices and dates.", "A repair symptom that has not yet been diagnosed.", "A measurement taken during renovation.", "A setting that improved sound, printing or PC stability."] }
-        ],
-        related: ["wiki-style-guide", "profile-preferences"]
-      },
       {
         id: "profile-preferences", title: "Profile & Working Preferences", category: "profile", type: "Reference", updated: "2026-07-31",
         summary: "Stable defaults ChatGPT should use when giving advice, creating plans or updating this wiki.",
@@ -720,7 +708,7 @@
           { kind: "table", title: "Information every saved profile should contain", headers: ["Area", "Record"], rows: [["Hotend", "Nozzle material/diameter and temperature"], ["Build plate", "Surface and bed temperature"], ["Geometry", "Layer height, line width, walls, top/bottom layers and infill"], ["Motion", "Outer/inner wall, infill, bridge and first-layer speeds"], ["Cooling", "Fan percentage and layer-time rules"], ["Setup", "Orientation, supports, brim and seam position"], ["Fit", "Designed clearance and measured dimensional error"], ["Result", "Photos, failure notes, strength and surface observations"]] },
           { kind: "callout", title: "Missing profile data", text: "Before creating machine-specific presets, record the <strong>printer model, nozzle size, build surface and materials normally used</strong>." }
         ],
-        related: ["profile-preferences", "inbox"]
+        related: ["profile-preferences"]
       },
       {
         id: "cooking-profile", title: "Cooking Profile", category: "cooking", type: "Reference", updated: "2026-07-31",
@@ -739,10 +727,10 @@
         sections: [
           { kind: "bullets", title: "Core rules", items: ["Save reusable knowledge so the same research does not need to be repeated.", "Update an existing page when the subject already exists.", "Avoid duplicate facts; link to the authoritative page.", "Keep dates with prices, measurements, maintenance and changing information.", "Mark assumptions and unconfirmed diagnoses clearly.", "Use tables for comparisons, specifications and troubleshooting matrices."] },
           { kind: "table", title: "Page types", headers: ["Type", "Purpose"], rows: [["Guide", "How to do something"], ["Reference", "Facts, settings, specs, manuals and part numbers"], ["Comparison", "Options and trade-offs"], ["Project", "Ongoing work, decisions and next steps"], ["Journal", "What changed over time"], ["Checklist", "A repeatable sequence"]] },
-          { kind: "steps", title: "Update protocol", items: ["Identify whether the new information belongs on an existing page.", "If uncertain, add it to Inbox.", "Preserve useful older facts as a dated journal entry instead of silently erasing history.", "Update the page date and freshness status.", "Add or repair related-page links.", "Remove duplication after confirming the authoritative location."] },
+          { kind: "steps", title: "Update protocol", items: ["Identify whether the new information belongs on an existing page.", "Keep uncertain information clearly marked until it is confirmed.", "Preserve useful older facts as a dated journal entry instead of silently erasing history.", "Update the page date and freshness status.", "Add or repair related-page links.", "Remove duplication after confirming the authoritative location."] },
           { kind: "callout", title: "ChatGPT workflow", text: "Ask ChatGPT to <strong>update the existing HTML wiki</strong> and describe what changed. The file is read-only in the browser; its embedded data is the source of truth." }
         ],
-        related: ["inbox", "profile-preferences"]
+        related: ["profile-preferences"]
       }
     ];
 
@@ -793,7 +781,7 @@
           { kind: "steps", title: "Reliable setup", items: ["Use containers with drainage holes and a tray.", "Keep the growing medium evenly moist during germination, not waterlogged.", "Provide bright light and rotate containers if seedlings lean.", "After sprouting, water when the surface begins to dry rather than by a fixed daily volume.", "Thin crowded seedlings so remaining plants have airflow and root space.", "Record germination dates and results for the next attempt."] },
           { kind: "callout", title: "Main lesson", text: "<strong>Drainage is essential.</strong> Without holes, excess water has nowhere to escape and root problems become much more likely." }
         ],
-        related: ["inbox", "house-overview"]
+        related: ["house-overview"]
       },
       {
         id: "bmw-maintenance", title: "BMW E91 Maintenance & Fault Journal", category: "vehicles", type: "Journal", updated: "2026-03-06",
@@ -922,7 +910,7 @@
           { kind: "bullets", title: "Before bottling", items: ["Confirm fermentation is fully stable with repeated gravity readings.", "Check clarity and whether additional sediment is still forming.", "Avoid bottling active fermentation after backsweetening unless it has been stabilised appropriately.", "Taste for sweetness, acidity, alcohol heat and oxidation.", "Sanitise all transfer and bottling equipment.", "Record final gravity, bottle date and yield."] },
           { kind: "callout", title: "Safety", text: "Backsweetening can restart fermentation. Do not rely on appearance alone; <strong>stable gravity and an appropriate stabilisation plan</strong> are needed before sealing still mead in ordinary bottles." }
         ],
-        related: ["cooking-profile", "inbox"]
+        related: ["cooking-profile"]
       },
       {
         id: "health-training", title: "Health & Training Constraints", category: "fitness", type: "Reference", updated: "2026-04-04",
@@ -1177,11 +1165,8 @@
     }
 
     function renderNav() {
-      primaryNav.innerHTML = [
-        navButton("dashboard", "⌁", "Overview", pages.length, !state.activeCategory && !state.activePage),
-        navButton("category:inbox", categories.inbox.icon, "Inbox", pages.filter(function(p){return p.category === "inbox";}).length, state.activeCategory === "inbox")
-      ].join("");
-      categoryNav.innerHTML = Object.keys(categories).filter(function(id){ return id !== "inbox"; }).map(function(id) {
+      primaryNav.innerHTML = navButton("dashboard", "⌁", "Overview", pages.length, !state.activeCategory && !state.activePage);
+      categoryNav.innerHTML = Object.keys(categories).map(function(id) {
         const category = categories[id];
         const count = pages.filter(function(page){ return page.category === id; }).length;
         return navButton("category:" + id, category.icon, category.name, count, state.activeCategory === id);
@@ -1333,7 +1318,7 @@
         const category = categories[page.category];
         return "<button class=\"search-result\" data-page=\"" + esc(page.id) + "\"><span class=\"search-result-icon\">" + category.icon + "</span>" +
           "<span><strong>" + esc(page.title) + "</strong><span>" + esc(category.name) + " · " + esc(page.summary.slice(0, 92)) + (page.summary.length > 92 ? "…" : "") + "</span></span><em>" + esc(page.type) + "</em></button>";
-      }).join("") : "<div class=\"empty-state\">No saved page matches <strong>" + esc(query) + "</strong>.<br>Consider adding it to Inbox.</div>";
+      }).join("") : "<div class=\"empty-state\">No saved page matches <strong>" + esc(query) + "</strong>.</div>";
     }
 
     function closeSearch() {
