@@ -24,6 +24,9 @@
       --radius: 18px;
       --sidebar: 274px;
       --toc: 220px;
+      --wallpaper:
+        radial-gradient(circle at 78% 22%, rgba(var(--accent-rgb), .17), transparent 28rem),
+        linear-gradient(135deg, transparent 0 48%, rgba(var(--accent-rgb), .055) 48% 49%, transparent 49% 100%);
     }
     html[data-mode="light"] {
       --bg: #f4f6fa;
@@ -50,6 +53,46 @@
       line-height: 1.55;
       transition: background-color .25s ease, color .25s ease;
     }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: var(--wallpaper);
+      background-size: cover, 72px 72px;
+      background-position: center;
+      opacity: .92;
+      transition: opacity .3s ease, background-image .3s ease;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(8,11,18,.3), transparent 32%, transparent 72%, rgba(8,11,18,.18));
+    }
+    html[data-mode="light"] body::before { opacity: .48; }
+    html[data-mode="light"] body::after { background: rgba(244,246,250,.22); }
+
+    /* Category wallpapers: quiet enough to read through, distinct enough to orient by. */
+    html[data-theme-category="inbox"] { --wallpaper: radial-gradient(circle at 76% 18%, rgba(245,165,36,.2), transparent 27rem), repeating-linear-gradient(120deg, transparent 0 34px, rgba(245,165,36,.055) 35px 36px, transparent 37px 70px); }
+    html[data-theme-category="profile"] { --wallpaper: radial-gradient(circle at 78% 20%, rgba(167,139,250,.2), transparent 28rem), radial-gradient(circle at 72% 38%, transparent 0 90px, rgba(167,139,250,.07) 91px 92px, transparent 93px 138px); }
+    html[data-theme-category="home"] { --wallpaper: linear-gradient(145deg, rgba(49,201,139,.17), transparent 36% 100%), repeating-linear-gradient(90deg, transparent 0 79px, rgba(49,201,139,.055) 80px 81px), repeating-linear-gradient(0deg, transparent 0 79px, rgba(49,201,139,.04) 80px 81px); }
+    html[data-theme-category="vehicles"] { --wallpaper: radial-gradient(ellipse at 76% 18%, rgba(244,124,72,.19), transparent 30rem), repeating-radial-gradient(ellipse at 102% 82%, transparent 0 62px, rgba(244,124,72,.055) 63px 65px, transparent 66px 112px); }
+    html[data-theme-category="computers"] { --wallpaper: radial-gradient(circle at 78% 18%, rgba(76,156,255,.2), transparent 27rem), linear-gradient(90deg, rgba(76,156,255,.055) 1px, transparent 1px), linear-gradient(rgba(76,156,255,.055) 1px, transparent 1px); --wallpaper-size: cover, 42px 42px, 42px 42px; }
+    html[data-theme-category="audio"] { --wallpaper: radial-gradient(circle at 78% 20%, rgba(240,106,167,.2), transparent 28rem), repeating-radial-gradient(ellipse at 96% 50%, transparent 0 38px, rgba(240,106,167,.065) 39px 41px, transparent 42px 70px); }
+    html[data-theme-category="printing"] { --wallpaper: linear-gradient(150deg, rgba(40,198,189,.18), transparent 38%), repeating-linear-gradient(0deg, transparent 0 18px, rgba(40,198,189,.05) 19px 20px), repeating-linear-gradient(60deg, transparent 0 64px, rgba(40,198,189,.04) 65px 66px); }
+    html[data-theme-category="cooking"] { --wallpaper: radial-gradient(circle at 78% 19%, rgba(227,179,65,.2), transparent 27rem), radial-gradient(circle at 86% 55%, transparent 0 42px, rgba(227,179,65,.055) 43px 45px, transparent 46px 86px); }
+    html[data-theme-category="fitness"] { --wallpaper: linear-gradient(150deg, rgba(239,98,98,.18), transparent 40%), repeating-linear-gradient(115deg, transparent 0 70px, rgba(239,98,98,.055) 71px 73px, transparent 74px 118px); }
+    html[data-theme-category="finance"] { --wallpaper: radial-gradient(circle at 78% 18%, rgba(57,189,120,.2), transparent 28rem), repeating-linear-gradient(0deg, transparent 0 45px, rgba(57,189,120,.045) 46px 47px), linear-gradient(125deg, transparent 58%, rgba(57,189,120,.07) 58.2% 58.7%, transparent 59%); }
+    html[data-theme-category="work"] { --wallpaper: linear-gradient(145deg, rgba(141,124,246,.18), transparent 38%), repeating-linear-gradient(135deg, transparent 0 82px, rgba(141,124,246,.045) 83px 84px); }
+    html[data-theme-category="purchases"] { --wallpaper: radial-gradient(circle at 79% 19%, rgba(54,184,212,.2), transparent 28rem), repeating-linear-gradient(45deg, transparent 0 58px, rgba(54,184,212,.045) 59px 60px), repeating-linear-gradient(-45deg, transparent 0 58px, rgba(54,184,212,.035) 59px 60px); }
+    html[data-theme-category="diy"] { --wallpaper: linear-gradient(145deg, rgba(208,138,75,.18), transparent 39%), repeating-linear-gradient(90deg, transparent 0 31px, rgba(208,138,75,.045) 32px 33px), repeating-linear-gradient(0deg, transparent 0 31px, rgba(208,138,75,.035) 32px 33px); }
+    html[data-theme-category="checklists"] { --wallpaper: radial-gradient(circle at 78% 18%, rgba(139,152,170,.18), transparent 28rem), repeating-linear-gradient(0deg, transparent 0 49px, rgba(139,152,170,.05) 50px 51px); }
+    html[data-theme-category="knowledge"] { --wallpaper: radial-gradient(circle at 78% 20%, rgba(123,136,255,.2), transparent 28rem), repeating-radial-gradient(circle at 88% 42%, transparent 0 54px, rgba(123,136,255,.05) 55px 56px, transparent 57px 98px); }
+    body::before { background-size: var(--wallpaper-size, cover, 72px 72px, 72px 72px); }
     button, input { font: inherit; }
     button { color: inherit; }
     a { color: var(--accent); }
@@ -1089,6 +1132,7 @@
       const category = categories[categoryId] || { accent: "#8b9cff", rgb: "139,156,255" };
       document.documentElement.style.setProperty("--accent", category.accent);
       document.documentElement.style.setProperty("--accent-rgb", category.rgb);
+      document.documentElement.dataset.themeCategory = categoryId || "knowledge";
       document.documentElement.dataset.mode = state.mode;
       document.documentElement.classList.toggle("privacy-on", state.privacy);
       document.getElementById("modeButton").textContent = state.mode === "dark" ? "☼" : "◐";
