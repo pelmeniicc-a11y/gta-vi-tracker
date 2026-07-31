@@ -598,6 +598,7 @@
       finance: { name: "Finance", icon: "€", accent: "#39bd78", rgb: "57,189,120", description: "Dated debt and investment snapshots.", sensitive: true },
       work: { name: "Work", icon: "▤", accent: "#8d7cf6", rgb: "141,124,246", description: "Customer-support standards, templates and repeatable processes." },
       purchases: { name: "Purchases", icon: "□", accent: "#36b8d4", rgb: "54,184,212", description: "Owned equipment, wishlists and buying research." },
+      diy: { name: "DIY", icon: "⌁", accent: "#d08a4b", rgb: "208,138,75", description: "Home-doable projects, materials, measurements and practical build notes." },
       checklists: { name: "Checklists", icon: "✓", accent: "#8b98aa", rgb: "139,152,170", description: "Short, repeatable diagnostic and buying procedures." },
       knowledge: { name: "Knowledge", icon: "◫", accent: "#7b88ff", rgb: "123,136,255", description: "The wiki system itself, research notes and maintenance rules." }
     };
@@ -719,7 +720,350 @@
       }
     ];
 
-    /* MORE_PAGES */
+    pages.push(...[
+      {
+        id: "heating-hot-water", title: "Heating & Hot Water Plan", category: "home", type: "Project", updated: "2026-04-01",
+        summary: "Recorded constraints for the existing heating system, planned second-floor radiators and domestic hot-water capacity.",
+        tags: ["boiler", "radiators", "DHW", "heating"],
+        sections: [
+          { kind: "facts", title: "Existing system", items: [["Boiler", "Attack wood boiler"], ["Age", "Approximately 20+ years"], ["Controls", "Analogue gauge and circulation pump"], ["Typical supply temperature", "Approximately 60°C"], ["First floor", "Underfloor heating installed"], ["Second floor", "Radiators planned"]] },
+          { kind: "bullets", title: "Radiator preferences", items: ["One radiator per room.", "Radiators will not necessarily sit below windows.", "Prefer shorter, thicker units when output allows.", "Bathroom may use only a towel radiator.", "Size each unit from actual room heat loss, not room volume alone."] },
+          { kind: "facts", title: "Hot water demand", items: [["Users", "3 people"], ["Use pattern", "Showers only"], ["Shower type", "Rain shower"], ["Typical duration", "15–20 minutes each"], ["Tank considered", "150 L combined electric + boiler-coil cylinder"], ["Installation area", "Cold, uninsulated attic"]] },
+          { kind: "bullets", title: "Before final purchase", items: ["Calculate heat loss using wall, window, roof and insulation data.", "Confirm radiator output at the real flow and return temperatures, not only catalogue test conditions.", "Measure the rain-shower flow rate in litres per minute.", "Check whether 150 L provides enough mixed water for three sequential showers.", "Insulate the cylinder and all attic pipework; include frost protection and safe drainage.", "Have the old boiler and safety components inspected before expanding the system."] },
+          { kind: "callout", title: "Unresolved decision", text: "A <strong>150 L cylinder may be adequate</strong>, but rain-shower flow and incoming-water temperature can change the result significantly. Measure flow before ordering." }
+        ],
+        related: ["house-overview", "floor-build-up"]
+      },
+      {
+        id: "home-network", title: "Home Network & LTE Plan", category: "home", type: "Project", updated: "2026-04-01",
+        summary: "The wired home network terminates centrally and uses a mobile-data connection with a rooftop antenna as the internet source.",
+        tags: ["LAN", "LTE", "Tele2", "switch", "antenna"],
+        sections: [
+          { kind: "facts", title: "Topology", items: [["Room cables", "14 outgoing LAN cables"], ["Internet uplink", "1 incoming connection"], ["Switch candidate", "TP-Link TL-SG116, 16-port unmanaged switch"], ["Operator / area", "Tele2 near Avotiņi, Ķeipenes pagasts, Ogres novads"], ["Router location", "Near the Room 3 window"], ["Earlier router", "Huawei B535"]] },
+          { kind: "text", title: "How it fits together", paragraphs: ["The SIM router receives mobile broadband through an external rooftop antenna. Its LAN output feeds the 16-port switch, which distributes the connection to the 14 room cables. The switch has enough ports for the uplink plus all recorded runs, leaving one port spare."] },
+          { kind: "steps", title: "Installation order", items: ["Check which Tele2 bands and tower direction provide the strongest usable signal at the house.", "Mount a suitable outdoor MIMO antenna with clear exposure.", "Keep antenna coaxial cables as short as practical; place the router near their entry point.", "Connect one router LAN port to the TL-SG116.", "Label and test all 14 room cables with a network tester.", "Record each port-to-room mapping in this page after installation.", "Run speed and stability tests at busy and quiet times."] },
+          { kind: "callout", title: "Capacity note", text: "The 16-port count is sufficient for <strong>14 room links + 1 router uplink</strong>. It leaves only one spare, so use a larger managed switch if cameras, access points or link aggregation are likely later." }
+        ],
+        related: ["house-overview", "lte-diagnostics", "owned-tech"]
+      },
+      {
+        id: "robot-vacuum", title: "Robot Vacuum Requirements", category: "home", type: "Comparison", updated: "2026-04-05",
+        summary: "A dated buying brief for replacing or supplementing the Xiaomi S10, with cleaning performance and long-hair handling above mopping.",
+        tags: ["robot vacuum", "dock", "long hair", "buying"],
+        sections: [
+          { kind: "facts", title: "Requirements", items: [["Budget", "€500–€700"], ["Floors", "Mostly hard flooring"], ["Carpets", "A few"], ["Main challenge", "Long hair"], ["Dock", "Required"], ["Mopping", "Optional; not the priority"], ["Primary goal", "Best practical cleaning performance"]] },
+          { kind: "table", title: "Recorded shortlist snapshot", headers: ["Model / family", "Recorded view", "What must be rechecked"], rows: [["Roborock Saros 1R", "Preferred option in the last comparison", "Current price, EU availability, hair handling and dock service"], ["Roborock Qrevo Curv", "Acceptable alternative", "Price and obstacle-clearance needs"], ["Ecovacs candidate", "Considered weaker than the leading Roborock option", "Exact model and independent test results"], ["Dreame candidate", "Insufficient confirmed information at the time", "Exact model, brush design and dock reliability"]] },
+          { kind: "bullets", title: "Decision criteria", items: ["Anti-tangle brush and accessible roller ends.", "Reliable debris pickup along edges and on the few carpets.", "Dock that empties consistently and is easy to maintain.", "Replacement brushes, bags and filters readily available in the EU.", "Obstacle avoidance suitable for cables and small objects.", "Good app reliability without making mopping performance the deciding factor."] },
+          { kind: "callout", title: "Fresh research required", text: "This shortlist is a <strong>5 April 2026 snapshot</strong>. Recheck current EU prices, firmware and long-term reviews immediately before buying." }
+        ],
+        related: ["owned-tech", "wishlist"]
+      },
+      {
+        id: "plants-dill-basil", title: "Dill & Basil Growing Notes", category: "home", type: "Journal", updated: "2026-04-01",
+        summary: "First recorded herb-growing attempt, including the main setup problem to avoid next time.",
+        tags: ["dill", "basil", "plants", "watering"],
+        sections: [
+          { kind: "facts", title: "Journal entry", items: [["Sown", "1 April 2026"], ["Plants", "Dill and basil"], ["Initial issue", "Containers did not have drainage holes"]] },
+          { kind: "steps", title: "Reliable setup", items: ["Use containers with drainage holes and a tray.", "Keep the growing medium evenly moist during germination, not waterlogged.", "Provide bright light and rotate containers if seedlings lean.", "After sprouting, water when the surface begins to dry rather than by a fixed daily volume.", "Thin crowded seedlings so remaining plants have airflow and root space.", "Record germination dates and results for the next attempt."] },
+          { kind: "callout", title: "Main lesson", text: "<strong>Drainage is essential.</strong> Without holes, excess water has nowhere to escape and root problems become much more likely." }
+        ],
+        related: ["inbox", "house-overview"]
+      },
+      {
+        id: "bmw-maintenance", title: "BMW E91 Maintenance & Fault Journal", category: "vehicles", type: "Journal", updated: "2026-03-06",
+        summary: "A dated record of major repairs, current faults and unresolved symptoms on the BMW E91.",
+        tags: ["BMW", "maintenance", "repairs", "faults"],
+        sections: [
+          { kind: "table", title: "Repair history", headers: ["Date", "Work / event", "Recorded detail"], rows: [["Summer 2024", "Springs and shocks", "Kilen springs; Bilstein front 19-135021 and rear 22-136589 / 22-136572"], ["December 2024", "Brakes", "Brake discs, pads and rear brake supports"], ["Summer 2025", "Rear hub", "Rear driver-side hub replaced after a wheel came off"], ["2026", "Battery", "78 Ah, 760 A battery fitted; registration status uncertain"], ["2026", "Panoramic roof seal", "Sealed twice with polyurethane; no longer reported leaking"]] },
+          { kind: "table", title: "Open faults and symptoms", headers: ["Item", "Current record", "Next useful check"], rows: [["Ride comfort", "Still hard", "Tyre pressure, tyre construction, bushing condition and spring compatibility"], ["Vibration near 50 km/h", "Not mainly in steering wheel", "Wheel/tyre runout, prop shaft, mounts, driveshaft and rear components"], ["Shifter vibration", "Persistent", "Engine and transmission mounts; driveline condition"], ["Rear wiper", "Not working", "Fuse, loom at tailgate hinge, motor power and ground"], ["Passenger DRL", "Dead", "Lamp/module supply and connector"], ["Sunroof", "Inoperative; front motor previously removed", "Mechanical condition before restoring motor"], ["Flex pipe", "Loose", "Inspect exhaust leak and supports"], ["Wind noise", "Panoramic roof area", "Seal alignment and roof position"]] },
+          { kind: "bullets", title: "Safety priorities", items: ["Any wheel, hub, bearing, brake or tyre concern comes before comfort work.", "Diagnose vibration before sustained high-speed driving.", "Do not restore sunroof movement until the mechanism is confirmed free and correctly aligned.", "Check exhaust leaks before assuming the loose flex section is only a noise issue."] }
+        ],
+        related: ["bmw-overview", "bmw-dpf-thermostats", "bmw-diagnostics"]
+      },
+      {
+        id: "bmw-dpf-thermostats", title: "BMW DPF & Thermostat Recovery", category: "vehicles", type: "Guide", updated: "2026-03-06",
+        summary: "The engine had run below normal temperature for roughly 1.5 years, contributing to DPF-regeneration concern. Thermostat repair is the first dependency before judging DPF health.",
+        tags: ["DPF", "thermostat", "regen", "M47"],
+        sections: [
+          { kind: "facts", title: "Recorded symptoms", items: [["Thermostat condition", "Faulty for approximately 1.5 years"], ["Coolant temperature", "Not reaching about 90°C"], ["Warning", "Yellow half-filled DPF symbol"], ["Drive attempt", "30 minutes around 2,500–3,000 rpm"], ["Result", "Partial apparent regeneration"], ["Thermostat parts", "Approximately €44 ordered"]] },
+          { kind: "text", title: "Why the thermostat matters", paragraphs: ["A diesel that runs too cool may not meet the operating conditions needed for reliable active DPF regeneration. Repeatedly attempting forced or high-load driving without first restoring normal temperature can hide the cause and add unnecessary thermal stress."] },
+          { kind: "steps", title: "Sensible recovery order", items: ["Replace the failed engine and EGR thermostats as applicable.", "Read actual coolant temperature with diagnostics during a normal drive.", "Confirm the engine reaches and holds its expected operating range.", "Read DPF soot load, exhaust-pressure values, regeneration status and relevant fault codes.", "Check pressure hoses and temperature sensors if readings are implausible.", "Only then perform an appropriate regeneration drive or workshop procedure if the calculated load allows it.", "Recheck soot load and differential pressure after the attempt."] },
+          { kind: "callout", title: "Safety warning", text: "Do not attempt regeneration with <strong>very high soot load, active engine faults, low fuel, oil-level concerns or a damaged exhaust</strong>. A workshop assessment is safer when loading is unknown." }
+        ],
+        related: ["bmw-overview", "bmw-maintenance", "bmw-diagnostics"]
+      },
+      {
+        id: "bmw-diagnostics", title: "BMW Diagnostic Setup", category: "vehicles", type: "Reference", updated: "2026-03-06",
+        summary: "Saved diagnostic tools and important limits for the E91, including the battery-registration question and intermittent ABS/DSC warnings.",
+        tags: ["INPA", "NCS", "Tool32", "K+D-CAN", "battery"],
+        sections: [
+          { kind: "facts", title: "Tools used", items: [["Cable", "K+D-CAN"], ["Diagnostics", "INPA"], ["Coding", "NCS Expert and NCS Dummy"], ["Job execution", "Tool32"], ["Replacement battery", "78 Ah, 760 A"]] },
+          { kind: "table", title: "Recorded diagnostic topics", headers: ["Topic", "Observation", "Interpretation"], rows: [["ABS / DSC warning", "Triangle and ABS/DSC lights in wet conditions; later absent around 0°C", "Intermittent fault still needs stored-code and live wheel-speed checks"], ["Battery registration", "New battery fitted; registration attempt uncertain", "Correct registration and capacity coding help charging strategy"], ["No stored code", "A warning later disappeared", "An intermittent electrical or sensor issue can still leave history or require live data"]] },
+          { kind: "steps", title: "Diagnostic discipline", items: ["Save full error text, module name, code and mileage before clearing anything.", "Check battery voltage and grounds before interpreting multiple unrelated faults.", "Use live data to compare all four wheel-speed sensors during a slow drive.", "After a repair, clear codes only once the original record has been saved.", "Repeat the same drive conditions and confirm the fault does not return."] },
+          { kind: "callout", title: "Coding caution", text: "Do not run unfamiliar Tool32 jobs or write coding data from an unstable power supply. Keep the laptop and vehicle voltage stable and save original coding traces." }
+        ],
+        related: ["bmw-maintenance", "bmw-dpf-thermostats", "pc-no-post"]
+      },
+      {
+        id: "future-car", title: "Future Car Requirements", category: "vehicles", type: "Comparison", updated: "2026-03-06",
+        summary: "The replacement-car brief prioritises comfort and lower ownership disruption over brand or maximum performance.",
+        tags: ["car buying", "petrol", "automatic", "comfort", "budget"],
+        sections: [
+          { kind: "facts", title: "Current brief", items: [["Budget", "Approximately €25,000; possibly new up to €30,000"], ["Seller", "Dealer or reseller"], ["Age", "Prefer no more than 10 years old"], ["Mileage", "Prefer no more than 100,000 km"], ["Transmission", "Automatic"], ["Fuel", "Petrol"], ["Hybrid", "No"], ["Sunroof", "No"], ["Body", "Sedan preferred; estate or SUV acceptable"], ["Power", "At least 100 kW"], ["Top priority", "Seat and ride comfort at least as good as the current Recaro seats"]] },
+          { kind: "table", title: "Research notes", headers: ["Candidate / idea", "Recorded view", "Concern"], rows: [["BMW 7 Series", "Appealing for comfort", "Age, complexity and running costs within budget"], ["Volkswagen Arteon", "Considered", "Mechanic warned about potentially costly ownership"], ["Volkswagen Passat 4Motion 2.0, 200 kW", "Example considered", "Drivetrain complexity, service history and real need for 4Motion"], ["New car under €30,000", "Possible direction", "Power, comfort and equipment may require compromise"]] },
+          { kind: "bullets", title: "Non-negotiable checks", items: ["Comfortable seat base and backrest over at least a 30-minute test drive.", "No panoramic or conventional sunroof.", "Smooth gearbox from cold and hot.", "Full service history and independent pre-purchase inspection.", "Real motorway noise and ride quality on rough Latvian roads.", "Insurance, scheduled-service and common-failure costs before purchase."] },
+          { kind: "callout", title: "Recommendation recorded", text: "Choose the <strong>best-maintained comfortable petrol automatic</strong> that meets the brief, not the most prestigious model that barely fits the budget." }
+        ],
+        related: ["car-buying", "bmw-overview"]
+      },
+      {
+        id: "windows-11-tools", title: "Windows 11 Useful Settings", category: "computers", type: "Guide", updated: "2026-02-12",
+        summary: "Small Windows settings worth keeping because they are easy to forget, starting with the taskbar End task command.",
+        tags: ["Windows 11", "End task", "developer settings"],
+        sections: [
+          { kind: "steps", title: "Enable End task on the taskbar", items: ["Open Settings.", "Go to System.", "Open For developers.", "Turn on End Task.", "Right-click a running app icon on the taskbar and confirm End task appears."] },
+          { kind: "callout", title: "Version note", text: "Menu wording can move between Windows 11 releases. Search Settings for <strong>End Task</strong> or <strong>For developers</strong> if the path is different." },
+          { kind: "bullets", title: "Use carefully", items: ["End task stops the process immediately.", "Unsaved work can be lost.", "Prefer closing normally first unless the app is frozen."] }
+        ],
+        related: ["desktop-pc", "pc-no-post"]
+      },
+      {
+        id: "laptop-shortlist", title: "ThinkPad Shortlist Snapshot", category: "computers", type: "Comparison", updated: "2026-03-20",
+        summary: "Models previously shortlisted for a laptop comparison. Prices and final ranking were not preserved, so this page is a research starting point rather than a current recommendation.",
+        tags: ["ThinkPad", "laptop", "E14", "E16"],
+        sections: [
+          { kind: "table", title: "Recorded models", headers: ["Model", "CPU", "Memory / storage", "Note"], rows: [["ThinkPad E14 Gen 7", "Intel Core 5 210H", "16 GB / 512 GB", "Performance-focused 14-inch candidate"], ["ThinkPad E14 Gen 7", "AMD Ryzen 5 230", "16 GB / 512 GB", "AMD 14-inch candidate"], ["ThinkPad E16 Gen 3", "AMD Ryzen 5 230", "16 GB / 512 GB", "Larger-screen candidate"], ["ThinkPad E15 Gen 3", "AMD Ryzen 3 5300U", "8 GB / unspecified", "Older and weaker baseline"]] },
+          { kind: "bullets", title: "Recheck before buying", items: ["Exact display panel brightness and colour quality.", "Whether RAM is soldered, socketed or mixed.", "USB-C charging, display output and docking support.", "Keyboard layout and warranty in Latvia.", "Battery capacity, real weight and current price.", "Upgrade the comparison with current CPU benchmarks only when purchase is active."] }
+        ],
+        related: ["owned-tech", "wishlist"]
+      },
+      {
+        id: "lte-diagnostics", title: "LTE Router & Antenna Diagnostics", category: "computers", type: "Guide", updated: "2026-04-01",
+        summary: "A practical measurement sequence for choosing and positioning the rural Tele2 internet setup before buying expensive antenna hardware.",
+        tags: ["LTE", "5G", "RSRP", "SINR", "antenna"],
+        sections: [
+          { kind: "steps", title: "Test before purchasing", items: ["Put the current SIM router near the planned Room 3 window.", "Record connected band, RSRP, RSRQ and SINR where the router interface exposes them.", "Run several wired speed tests in the morning, evening and late night.", "Test different window positions and router orientations.", "Identify the likely serving tower and whether line of sight is obstructed.", "Choose antenna type and supported bands from those measurements.", "After installation, compare signal and speed using the same test method."] },
+          { kind: "table", title: "What the measurements tell you", headers: ["Metric", "Meaning", "Use"], rows: [["RSRP", "Received signal power", "Helps judge signal strength"], ["RSRQ", "Signal quality including interference/load", "Poor quality can limit speed despite good strength"], ["SINR", "Useful signal versus noise/interference", "Higher values usually permit better modulation and throughput"], ["Band / aggregation", "Frequency and combined carriers", "Determines antenna compatibility and capacity potential"]] },
+          { kind: "callout", title: "Cable rule", text: "Long coax runs can waste antenna gain. Prefer <strong>short, low-loss coax</strong> and extend the network indoors with Ethernet where practical." }
+        ],
+        related: ["home-network", "owned-tech"]
+      }
+    ]);
+
+    pages.push(...[
+      {
+        id: "denon-calibration", title: "Denon Surround Placement & Calibration", category: "audio", type: "Guide", updated: "2026-03-01",
+        summary: "Saved placement constraints and the level adjustment that made the Home 150 surrounds more noticeable.",
+        tags: ["Denon Home 150", "surrounds", "placement", "levels"],
+        sections: [
+          { kind: "facts", title: "Current room result", items: [["Surround speakers", "2 × Denon Home 150"], ["Recorded level", "+12"], ["Effect", "Surround presence improved"], ["Placement constraint", "Bed at the rear wall"], ["Preferred height", "Near seated ear height"]] },
+          { kind: "bullets", title: "Placement guidance", items: ["Keep the left and right surrounds as symmetrical as the room allows.", "Place them near ear height or slightly above rather than close to the floor.", "Aim them toward the main listening area when they sit beside or only slightly behind the listener.", "Avoid pressing a rear port directly against a wall; leave practical breathing space.", "Keep the speaker surfaces stable and protect them from window moisture or direct heat."] },
+          { kind: "steps", title: "Level-setting method", items: ["Start with both surrounds at the same level.", "Use a familiar scene with clear side and rear effects.", "Raise or lower both until effects are audible without pulling attention away from the screen.", "Fine-tune left and right only if seating or placement is asymmetric.", "Recheck dialogue, music and a quiet scene before keeping the change."] },
+          { kind: "callout", title: "Recorded lesson", text: "A saved value of <strong>+12</strong> improved the current room, but it is a room-specific preference rather than a universal calibration target." }
+        ],
+        related: ["denon-overview", "earc-atmos"]
+      },
+      {
+        id: "earc-atmos", title: "PC → TV → eARC Audio Troubleshooting", category: "audio", type: "Guide", updated: "2026-03-01",
+        summary: "The PC uses the TV as the HDMI audio endpoint, and the TV forwards sound to the Denon over eARC. Enabling Dolby Atmos on the PC previously resulted in silence.",
+        tags: ["eARC", "Atmos", "PC audio", "Samsung TV", "HDMI"],
+        sections: [
+          { kind: "facts", title: "Known chain", items: [["Source", "Windows PC"], ["First link", "PC HDMI → Samsung TV"], ["Return link", "TV HDMI eARC → Denon Home Soundbar 550"], ["TV eARC mode", "Auto"], ["Observed fault", "No sound when Atmos was enabled on PC"]] },
+          { kind: "steps", title: "Safe diagnostic order", items: ["Confirm normal stereo or multichannel PCM audio works first.", "Verify the soundbar is connected to the TV port labelled HDMI eARC / ARC.", "Keep TV eARC enabled and review Digital Output Audio Format / Pass-Through options.", "In Windows, select the Samsung TV HDMI output rather than a motherboard or monitor device.", "Test a known Dolby Digital or Atmos title in an app that actually supports it.", "If Atmos causes silence, return to the last working format and restart the source app.", "Update GPU HDMI-audio and TV firmware only after recording the working baseline.", "Check the TV information screen or Denon app for the received format."] },
+          { kind: "table", title: "Likely failure points", headers: ["Symptom", "Likely area", "Verification"], rows: [["Stereo works, Atmos silent", "Format negotiation or app support", "Test known Atmos content and TV pass-through setting"], ["No audio at all", "Wrong Windows endpoint or HDMI/eARC link", "Confirm selected output and port labels"], ["Rear speakers quiet", "Content is stereo or surround levels/placement", "Test a 5.1 title and saved surround settings"], ["Audio drops", "Cable, HDMI handshake or format switching", "Test certified cables and a fixed output mode"]] },
+          { kind: "callout", title: "System limit", text: "The Soundbar 550 with subwoofer and two Home 150 surrounds forms a <strong>5.1 system</strong>. Selecting 7.1 at the PC does not create two additional discrete speakers." }
+        ],
+        related: ["denon-overview", "denon-calibration"]
+      },
+      {
+        id: "whole-home-audio", title: "Whole-home Denon Expansion", category: "audio", type: "Project", updated: "2026-03-01",
+        summary: "The planned expansion stays inside the Denon Home / HEOS ecosystem instead of returning to a wired multi-zone AVR design.",
+        tags: ["HEOS", "Denon Home 150", "multi-room"],
+        sections: [
+          { kind: "facts", title: "Planned additions", items: [["Office", "2 × Denon Home 150"], ["Bedroom", "2 × Denon Home 150"], ["Existing surrounds", "2 × Denon Home 150"], ["Total after expansion", "6 × Denon Home 150"], ["Platform", "HEOS / Denon Home"]] },
+          { kind: "bullets", title: "Planning checks", items: ["Confirm whether each room needs a stereo pair or a single speaker before buying pairs.", "Check Wi-Fi coverage where every speaker will sit.", "Use Ethernet where convenient for fixed speakers if supported and beneficial.", "Keep room names distinct in HEOS.", "Test grouped playback delay and stability before adding the second expansion room.", "Do not detach living-room surrounds from the theater room for ordinary whole-home listening without understanding the regrouping workflow."] },
+          { kind: "callout", title: "Current direction", text: "Add the <strong>office pair first</strong>, verify daily HEOS grouping and network reliability, then repeat in the bedroom." }
+        ],
+        related: ["denon-overview", "home-network", "wishlist"]
+      },
+      {
+        id: "cherry-mead", title: "Cherry Mead Batch Journal", category: "cooking", type: "Journal", updated: "2026-03-01",
+        summary: "A 5 L cherry-and-honey batch made with Bayanus yeast, later backsweetened and left to bulk age.",
+        tags: ["mead", "cherry", "Bayanus", "fermentation"],
+        sections: [
+          { kind: "facts", title: "Batch", items: [["Target volume", "5 L"], ["Cherries", "4 kg frozen, pitted"], ["Honey", "2 L initially"], ["Yeast", "Bayanus"], ["Measured alcohol", "Approximately 18% ABV"], ["Current phase at last record", "Bulk aging"]] },
+          { kind: "table", title: "Timeline", headers: ["Date", "Action", "Detail"], rows: [["6 August 2025", "First racking", "Moved off the main sediment"], ["1 December 2025", "Backsweetened", "Approximately 0.7 L water + 350 g honey"], ["March 2026", "Aging check", "Still bulk aging; approximately 18% ABV recorded"]] },
+          { kind: "bullets", title: "Before bottling", items: ["Confirm fermentation is fully stable with repeated gravity readings.", "Check clarity and whether additional sediment is still forming.", "Avoid bottling active fermentation after backsweetening unless it has been stabilised appropriately.", "Taste for sweetness, acidity, alcohol heat and oxidation.", "Sanitise all transfer and bottling equipment.", "Record final gravity, bottle date and yield."] },
+          { kind: "callout", title: "Safety", text: "Backsweetening can restart fermentation. Do not rely on appearance alone; <strong>stable gravity and an appropriate stabilisation plan</strong> are needed before sealing still mead in ordinary bottles." }
+        ],
+        related: ["cooking-profile", "inbox"]
+      },
+      {
+        id: "health-training", title: "Health & Training Constraints", category: "fitness", type: "Reference", updated: "2026-04-04",
+        summary: "Personal factors that should shape exercise selection and progression. This is a practical record, not a medical diagnosis or treatment plan.",
+        tags: ["cerebral palsy", "asymmetry", "asthma", "training"],
+        sections: [
+          { kind: "facts", title: "Recorded profile", items: [["Age at last record", "22"], ["Height", "Approximately 175 cm"], ["Movement condition", "Mild cerebral palsy with small movement restriction"], ["Side difference", "Left side weaker"], ["Leg length", "Left leg approximately 0.5 cm shorter"], ["Respiratory history", "Light asthma; no inhaler used for years"]] },
+          { kind: "bullets", title: "Training implications", items: ["Use stable machines and controlled repetitions when balance or asymmetry affects free-weight form.", "Track left-right differences and stop a set when compensation becomes obvious.", "Do not force both sides to use a load the weaker side cannot control.", "Watch the left shoulder during Monday training as previously requested.", "Progress slowly when changing stance, range of motion or unilateral load.", "Keep breathing controlled and stop for unusual wheeze, chest tightness, dizziness or breathlessness."] },
+          { kind: "callout", title: "Professional check", text: "Persistent pain, worsening asymmetry, new neurological symptoms or recurring asthma symptoms should be reviewed by a qualified clinician or physiotherapist familiar with your history." }
+        ],
+        related: ["fitness-cut", "workout-log"]
+      },
+      {
+        id: "fitness-cut", title: "Cut Progress Summary", category: "fitness", type: "Project", updated: "2026-04-04",
+        summary: "The cut began on 24 February 2026 with a muscle-retention focus. The last recorded morning weight was 88.7 kg.",
+        tags: ["weight loss", "cut", "body fat", "creatine"],
+        sections: [
+          { kind: "facts", title: "Goals and baseline", items: [["Start date", "24 February 2026"], ["Start weight", "Approximately 90.3 kg"], ["Start body fat", "Approximately 28%"], ["Typical recorded muscle mass", "60.8–61.3 kg"], ["Typical visceral fat", "14–15"], ["Short-term goal", "85 kg"], ["Long-term body-fat goal", "20–22% while keeping muscle"]] },
+          { kind: "table", title: "Morning weigh-ins", headers: ["Date", "Weight"], rows: [["15 Mar", "88.9 kg"], ["23 Mar", "88.1 kg"], ["24 Mar", "87.9 kg"], ["25 Mar", "88.6 kg"], ["26 Mar", "88.7 kg"], ["27 Mar", "88.6 kg"], ["30 Mar", "88.7 kg"], ["31 Mar", "88.8 kg"], ["1 Apr", "88.6 kg"], ["2 Apr", "88.9 kg"], ["3 Apr", "88.9 kg"], ["4 Apr", "88.7 kg"]] },
+          { kind: "facts", title: "Supplements and cardio", items: [["Creatine", "Daily since 24 March 2026"], ["Protein powder", "Since 25 March 2026"], ["Typical treadmill", "10 min, 5 km/h, 5% incline"], ["Typical heart rate", "Approximately 120–123 bpm"]] },
+          { kind: "bullets", title: "Tracking rules", items: ["Use morning weigh-ins for the trend.", "Compare each workout with the previous week on the same day.", "Keep pulldown and lat pulldown as separate exercises.", "Track cable-row strictness, not only weight.", "Use weekly averages rather than reacting to single-day water changes.", "Include last week's weight in each gym-day summary."] },
+          { kind: "callout", title: "Last recorded trend", text: "From about <strong>90.3 kg to 88.7 kg</strong>, a decrease of approximately 1.6 kg by 4 April 2026. Creatine can temporarily mask fat loss with additional water weight." }
+        ],
+        related: ["health-training", "workout-log"]
+      },
+      {
+        id: "workout-log", title: "Workout Split & Latest Sets", category: "fitness", type: "Journal", updated: "2026-04-03",
+        summary: "Latest recorded training split and working sets. Loads are preserved exactly as entered; machine units were not independently verified.",
+        tags: ["gym", "workout", "sets", "progress"],
+        sections: [
+          { kind: "table", title: "Weekly split", headers: ["Day", "Focus"], rows: [["Monday", "Arms / shoulders"], ["Tuesday", "Legs"], ["Wednesday", "Chest"], ["Thursday", "Back"], ["Friday", "Legs 2"]] },
+          { kind: "table", title: "Monday · 30 March", headers: ["Exercise", "Sets × load"], rows: [["Close-grip lat pulldown", "10×30 / 10×40 / 10×50"], ["Close-grip pulldown", "10×30 / 10×40 / 10×50"], ["Shoulder press", "10×5 / 10×10 / 10×15"], ["Seated dip", "10×20 / 10×30 / 10×40"], ["Biceps", "10×10 / 10×15 / 10×20"], ["Delts", "10×10 / 10×15 / 10×20"]] },
+          { kind: "table", title: "Wednesday · 1 April", headers: ["Exercise", "Sets × load"], rows: [["Pectoral", "10×25 / 10×35 / 8×45"], ["Chest press", "10×25 / 10×35 / 4×40"], ["Incline", "10×10 / 10×10 / 8×12.5"], ["Wide", "10×10 / 10×15 / 5×20"]] },
+          { kind: "table", title: "Thursday · 2 April", headers: ["Exercise", "Sets × load"], rows: [["Lat pulldown", "10×35 / 10×45 / 10×55"], ["Pulldown", "10×35 / 10×45 / 10×55"], ["Low row", "10×35 / 10×45 / 10×55"], ["T-bar", "10×15 / 10×25 / 10×35"], ["Cable row", "10×35 / 10×45 / 10×55"]] },
+          { kind: "table", title: "Legs · 3 April", headers: ["Exercise", "Sets × load"], rows: [["Hack", "10×25 / 10×40 / 10×55"], ["Leg press", "10×160 / 10×200 / 9×220"], ["Leg extension", "10×25 / 10×35 / 10×45"], ["Leg curl", "10×25 / 10×35 / 10×45"], ["Adductor", "10×25 / 10×35 / 10×45"], ["Abductor", "10×25 / 10×35 / 10×45"]] },
+          { kind: "callout", title: "Logging rule", text: "Record <strong>form, range of motion and side-to-side control</strong> with each top set. A cleaner set at the same load is progress." }
+        ],
+        related: ["fitness-cut", "health-training"]
+      },
+      {
+        id: "debt-snapshot", title: "Debt Snapshot · 7 March 2026", category: "finance", type: "Reference", updated: "2026-03-07",
+        summary: "A dated balance snapshot for planning and comparison. It is not a live statement and must be updated from current lender data before making financial decisions.",
+        tags: ["debt", "credit card", "loan", "snapshot"],
+        sections: [
+          { kind: "table", title: "Recorded balances", headers: ["Account", "Original / limit", "Outstanding"], rows: [["Bank credit card", "€1,000", "€658.92"], ["MFIDonor consumer loan", "€3,450", "€3,014.24"], ["MFIDonor revolving limit", "€2,500", "€2,479.17"]] },
+          { kind: "facts", title: "Snapshot totals", items: [["Recorded outstanding total", "€6,152.33"], ["Snapshot date", "7 March 2026"], ["Live status", "Unknown — update required"]] },
+          { kind: "steps", title: "Update procedure", items: ["Open the latest statement for every account.", "Record current principal, available limit, interest rate and minimum payment.", "Add any account omitted from the old snapshot.", "Recalculate the total outstanding balance.", "Preserve the old date as history instead of overwriting it without a record.", "Use current rates and fees when choosing repayment order."] },
+          { kind: "callout", title: "Important", text: "Do not treat these balances as current. The page is a <strong>historical snapshot</strong>, and exact repayment advice requires current APRs, fees and minimum payments." }
+        ],
+        related: ["crypto-snapshot", "profile-preferences"]
+      },
+      {
+        id: "crypto-snapshot", title: "Crypto Snapshot · 8 February 2026", category: "finance", type: "Reference", updated: "2026-02-08",
+        summary: "Recorded purchase-value allocation only. Current holdings, quantities and market value were not preserved.",
+        tags: ["Bitcoin", "Ethereum", "CRO", "Litecoin", "investment"],
+        sections: [
+          { kind: "table", title: "Recorded allocation", headers: ["Asset", "Recorded amount"], rows: [["Bitcoin (BTC)", "€100"], ["Ethereum (ETH)", "€100"], ["Cronos (CRO)", "€100"], ["Litecoin (LTC)", "€100"]] },
+          { kind: "facts", title: "Snapshot", items: [["Recorded total", "€400"], ["Date", "8 February 2026"], ["Earlier contribution idea", "€100 per month split across assets"], ["Current value", "Not recorded"]] },
+          { kind: "callout", title: "Risk note", text: "This page records history, not a recommendation. Before adding funds, compare the benefit of investing with the guaranteed cost of any <strong>high-interest revolving debt</strong>." }
+        ],
+        related: ["debt-snapshot"]
+      }
+    ]);
+
+    pages.push(...[
+      {
+        id: "customer-communication", title: "Customer Communication Standards", category: "work", type: "Reference", updated: "2026-07-31",
+        summary: "Default tone, structure and translation rules for natural customer-support communication.",
+        tags: ["customer support", "Latvian", "templates", "tone"],
+        sections: [
+          { kind: "callout", title: "Default Latvian opening", text: "<strong>Sveiki!</strong><br>Paldies par Jūsu ziņu." },
+          { kind: "bullets", title: "Tone", items: ["Clear, respectful and human rather than overly formal.", "Acknowledge the customer's actual problem before giving a procedure.", "Use natural Latvian instead of word-for-word translation.", "Avoid promises that have not been confirmed.", "Explain what information is needed and why when asking for evidence.", "Finish with the next action or expected response."] },
+          { kind: "steps", title: "Reply structure", items: ["Greeting and thanks.", "Brief acknowledgement or answer.", "Required explanation, checks or requested information.", "Concrete next step and responsibility.", "Friendly closing when appropriate."] },
+          { kind: "bullets", title: "Internal colleague communication", items: ["Treat honest mistakes with understanding.", "Correct the issue first, then explain it constructively.", "When someone points out your mistake, respond respectfully and learn from it.", "Raise personal concerns privately with the team lead rather than escalating them in public chat."] }
+        ],
+        related: ["quality-claim-checklist", "profile-preferences", "ebay-seller-call"]
+      },
+      {
+        id: "quality-claim-checklist", title: "Product Quality Claim Intake", category: "work", type: "Checklist", updated: "2026-02-26",
+        summary: "Information to collect before registering a product-quality claim so the quality team can make a decision without unnecessary back-and-forth.",
+        tags: ["claim", "damaged product", "photos", "customer"],
+        sections: [
+          { kind: "steps", title: "Required information", items: ["Order number and purchase document.", "Detailed description of what happened and when the damage or defect was noticed.", "Whether packaging damage was visible during delivery or collection.", "Photos of the packaging.", "Photos of the product from all sides with the damaged area clearly visible.", "Video evidence when movement, noise, missing function or another dynamic defect needs proof.", "The customer's expected resolution."] },
+          { kind: "bullets", title: "Quality checks before submission", items: ["Images are in focus and show both context and close detail.", "Order and item identification match.", "The description explains circumstances, not only that the item is damaged.", "All promised attachments are actually included.", "The requested resolution is stated without implying it has already been approved."] },
+          { kind: "callout", title: "Goal", text: "Collect enough evidence for a decision in the <strong>first submission</strong> while avoiding unnecessary or irrelevant personal data." }
+        ],
+        related: ["customer-communication"]
+      },
+      {
+        id: "shift-scheduling", title: "Support Shift Scheduling Rules", category: "work", type: "Reference", updated: "2026-03-07",
+        summary: "Saved constraints for building a monthly customer-support schedule. Legal and contract-specific rules still need separate verification for each schedule.",
+        tags: ["schedule", "shifts", "staffing", "Excel"],
+        sections: [
+          { kind: "facts", title: "Saved constraints", items: [["Maximum consecutive shifts", "5"], ["Weekday staffing", "6 workers"], ["Weekend staffing", "5 workers"], ["Daily fixed shifts", "07:00–16:00, 13:00–22:00 and 22:00–07:00"], ["Monthly hours", "No more than 152 hours per worker"]] },
+          { kind: "steps", title: "Validation order", items: ["Place required fixed shifts for every day.", "Meet weekday and weekend headcount.", "Check no employee exceeds five consecutive shifts.", "Calculate monthly hours for every worker.", "Check night-work, rest-time, leave and contract constraints.", "Flag uncovered shifts and resolve them without breaking a higher-priority rule.", "Run a final independent count by day and by employee."] },
+          { kind: "callout", title: "Important", text: "The saved rules are planning inputs, not a complete labour-law model. Verify applicable Latvian rest-time, night-work and contract requirements before publishing a roster." }
+        ],
+        related: ["customer-communication"]
+      },
+      {
+        id: "ebay-seller-call", title: "eBay Seller Outreach Call", category: "work", type: "Guide", updated: "2026-03-10",
+        summary: "A calm outbound-call structure for inviting automotive sellers active on Ovoko to supported eBay onboarding.",
+        tags: ["eBay", "Ovoko", "call script", "seller onboarding"],
+        sections: [
+          { kind: "steps", title: "Call flow", items: ["Confirm the seller's name and introduce yourself from Globertop.", "Explain the cooperation with eBay on business-development projects in the Baltics.", "State that selected Ovoko sellers are being invited to join eBay with free onboarding support.", "Pause and let the seller react.", "If sceptical, offer official references they can verify after the call.", "Ask one or two light qualification questions: where they sell now and whether they already have an eBay account.", "Agree on a concrete next step rather than forcing a commitment on the call."] },
+          { kind: "bullets", title: "Trust rules", items: ["Stay transparent about who Globertop is and why the call is being made.", "Do not imply urgency or guaranteed sales.", "Keep the explanation short before asking questions.", "Send only verifiable official references.", "Respect a clear refusal and record the outcome accurately."] }
+        ],
+        related: ["customer-communication"]
+      },
+      {
+        id: "owned-tech", title: "Owned Technology Inventory", category: "purchases", type: "Reference", updated: "2026-07-31",
+        summary: "A quick index of confirmed or strongly implied owned devices. Detailed settings and faults live on their subject pages.",
+        tags: ["owned", "devices", "inventory"],
+        sections: [
+          { kind: "table", title: "Core devices", headers: ["Area", "Device", "Detail page"], rows: [["Phone", "iPhone 17 Pro", "No dedicated page yet"], ["Desktop", "Ryzen 5 5500 / 32 GB / Radeon RX 6600", "Desktop PC Inventory"], ["TV", "Samsung 50-inch Crystal UHD", "Denon Home Theater Overview"], ["Soundbar", "Denon Home Soundbar 550", "Denon Home Theater Overview"], ["Subwoofer", "Denon Home Subwoofer", "Denon Home Theater Overview"], ["Speakers", "2 × Denon Home 150", "Denon Home Theater Overview"], ["Car", "2005 BMW E91 Touring", "BMW E91 Ownership Overview"], ["Robot vacuum", "Xiaomi S10", "Robot Vacuum Requirements"], ["LTE router", "Huawei B535 used previously / currently in setup context", "Home Network & LTE Plan"]] },
+          { kind: "facts", title: "Saved accessory", items: [["Bluetooth adapter", "TP-Link UB5A USB Bluetooth 5.0"], ["3D printer", "Model not recorded"], ["Air fryer", "Model not recorded"]] },
+          { kind: "callout", title: "Inventory gap", text: "Add serial numbers only if genuinely useful and stored securely. The next useful updates are the <strong>3D-printer and air-fryer models</strong>." }
+        ],
+        related: ["desktop-pc", "denon-overview", "bmw-overview", "wishlist"]
+      },
+      {
+        id: "wishlist", title: "Wishlist & Planned Upgrades", category: "purchases", type: "Project", updated: "2026-04-05",
+        summary: "A consolidated list of planned or researched purchases. It prevents old shortlists from being mistaken for final decisions.",
+        tags: ["wishlist", "upgrades", "buying"],
+        sections: [
+          { kind: "table", title: "Current directions", headers: ["Item", "Target", "Status"], rows: [["Replacement car", "Automatic petrol, comfort-focused, no sunroof, €25k–€30k", "Active research"], ["Living-room TV", "75–85 inch QLED for a dark room", "Planned"], ["Robot vacuum", "Dock, strong cleaning and long-hair handling, €500–€700", "Shortlist snapshot exists"], ["Office audio", "2 × Denon Home 150", "Planned first expansion"], ["Bedroom audio", "2 × Denon Home 150", "Planned after office"], ["Desktop GPU", "RX 9060 XT / 9070 class research", "Compatibility and value review needed"], ["Laptop", "ThinkPad E14/E16 candidates", "Snapshot only"], ["Rural internet", "SIM router + rooftop MIMO antenna", "Home project"]] },
+          { kind: "bullets", title: "Before any purchase", items: ["Refresh prices and Latvia/EU availability.", "Check whether the need still exists.", "Compare the full system cost, including accessories, installation and maintenance.", "Resolve known compatibility or reliability issues first.", "Record the chosen model, price, seller, date and reason after purchase."] },
+          { kind: "callout", title: "Priority principle", text: "Avoid buying a high-cost upgrade simply because research already exists. Buy when it solves a <strong>current, verified need</strong>." }
+        ],
+        related: ["future-car", "robot-vacuum", "whole-home-audio", "desktop-pc", "laptop-shortlist"]
+      },
+      {
+        id: "renovation-materials", title: "Renovation Materials Reference", category: "diy", type: "Reference", updated: "2026-04-01",
+        summary: "Selected floor and tile-system materials, with each product tied to its role rather than repeated as an unstructured shopping list.",
+        tags: ["materials", "tile", "OSB", "waterproofing"],
+        sections: [
+          { kind: "table", title: "Selected materials", headers: ["Material", "Specification / product", "Role"], rows: [["Battens", "45 × 45 mm, antiseptic treated", "Floor support structure"], ["Lath boards", "20 × 150 mm, KD18%", "Height build-up and support"], ["OSB", "OSB-3 T&G, 22 mm, 2500 × 675 mm", "Structural subfloor"], ["Underlay", "Rocko PU 1 mm, 530 kPa", "Laminate support"], ["Laminate", "10 mm, class 33 / AC5", "Finish in living room, Room 3 and bedroom"], ["Tile adhesive", "Atlas Ultra Geoflex C2TES1", "Flexible tile fixing"], ["Waterproofing", "WODER E", "Wet-area membrane"], ["Sealing accessories", "Sakret band and corners", "Junction and corner reinforcement"], ["Primer", "Sakret UG", "Substrate preparation"], ["Grout", "Atlas Waska 035", "Tile joints"]] },
+          { kind: "bullets", title: "Procurement rules", items: ["Confirm substrate compatibility from current technical sheets.", "Buy enough from one batch where colour variation matters.", "Include realistic waste for cuts and damaged pieces.", "Store timber and bagged products dry and within their permitted conditions.", "Record batch numbers and remaining quantity after work.", "Do not mix products from different waterproofing systems without confirming compatibility."] },
+          { kind: "callout", title: "Authoritative dimensions", text: "Use <strong>Floor Build-up & Materials</strong> for the final layer order, heights and tile-zone areas. This page is the product-purpose reference." }
+        ],
+        related: ["floor-build-up", "house-overview"]
+      },
+      {
+        id: "pc-no-post", title: "PC No-POST Checklist", category: "checklists", type: "Checklist", updated: "2026-07-31",
+        summary: "A system-level diagnostic sequence for the intermittent white VGA / orange DRAM LED fault that continued after the motherboard was changed.",
+        tags: ["POST", "VGA LED", "DRAM LED", "B550", "troubleshooting"],
+        sections: [
+          { kind: "callout", title: "System-specific fact", text: "The <strong>Ryzen 5 5500 has no integrated graphics</strong>. Motherboard display outputs will not provide a fallback image; a working discrete GPU is required." },
+          { kind: "steps", title: "Diagnostic sequence", items: ["Shut down, switch off the PSU and disconnect mains power.", "Hold the case power button briefly to discharge residual power.", "Inspect and firmly reconnect the 24-pin ATX, 8-pin CPU EPS and GPU PCIe power connectors.", "Reseat the GPU and check the PCIe slot and rear-bracket alignment.", "Connect the monitor directly to the GPU and test another known-good cable and input.", "Test one RAM module at a time in the motherboard-recommended single-module slot.", "Clear CMOS using the manual procedure, then allow extra time for the first memory training boot.", "Load UEFI defaults and disable overclocking or memory tuning while testing.", "Inspect CPU socket, cooler pressure and board mounting only if earlier checks fail.", "Cross-test with known-good RAM, GPU and PSU one component at a time.", "Record which debug LED remains lit and whether the fault changes after a cold start."] },
+          { kind: "table", title: "Interpret the debug LED", headers: ["LED", "Start with", "Do not assume"], rows: [["White VGA", "GPU seating, GPU power, display cable/input and known-good GPU test", "That the replacement motherboard is faulty"], ["Orange DRAM", "Single-stick testing, slot, CMOS and memory training", "That both RAM modules failed simultaneously"], ["Alternating LEDs", "Power delivery, training, socket/contact and firmware baseline", "That the last LED seen is always the root cause"]] },
+          { kind: "bullets", title: "Verification", items: ["A single successful boot is not enough for an intermittent fault.", "Perform several cold boots after the machine has been fully powered down.", "Keep the configuration unchanged during each test group.", "Do not buy a replacement until a component fails a controlled cross-test or shows independent evidence."] }
+        ],
+        related: ["desktop-pc", "windows-11-tools"]
+      },
+      {
+        id: "car-buying", title: "Replacement Car Buying Checklist", category: "checklists", type: "Checklist", updated: "2026-07-31",
+        summary: "A repeatable filter and inspection sequence based on the saved replacement-car requirements.",
+        tags: ["car", "inspection", "test drive", "dealer"],
+        sections: [
+          { kind: "steps", title: "Before viewing", items: ["Reject listings that violate automatic, petrol, non-hybrid or no-sunroof requirements.", "Check age, mileage, power and dealer status against the current brief.", "Request VIN, service history, accident information and cold-start availability.", "Check realistic insurance, tax, scheduled service and common-repair costs.", "Compare the asking price with similar current EU/Latvian listings."] },
+          { kind: "steps", title: "At the car", items: ["Inspect it cold before the seller starts the engine.", "Check panel gaps, paint variation, glass dates, tyres and underside.", "Scan all modules before and after the drive when permitted.", "Test every electrical feature, climate function, key and light.", "Drive on rough roads, city streets and a faster road for at least 30 minutes.", "Judge seat comfort, ride, noise and gearbox behaviour rather than only acceleration.", "Check for vibration, delayed engagement, harsh shifts, warning lights and fluid smells.", "Arrange an independent pre-purchase inspection."] },
+          { kind: "steps", title: "Decision gate", items: ["Write down defects and required work.", "Price the defects with a margin for uncertainty.", "Do not use the full budget on purchase price alone.", "Walk away if history, mileage or accident answers cannot be verified.", "Choose the best-maintained comfortable example, even if another listing has more equipment."] },
+          { kind: "callout", title: "Personal priority", text: "The successful replacement must reduce service disruption and improve comfort. A prestigious badge does not compensate for <strong>poor history, complexity or an uncomfortable test drive</strong>." }
+        ],
+        related: ["future-car", "bmw-overview"]
+      }
+    ]);
 
     const state = {
       activePage: null,
