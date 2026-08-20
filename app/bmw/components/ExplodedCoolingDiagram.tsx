@@ -10,7 +10,7 @@ const hotspots = [
   { n: "7", label: "Expansion tank", catalogue: "17_0347 · 12", x: 300, y: 52, part: "expansion-tank" },
   { n: "8", label: "Coolant level switch", catalogue: "17_0347 · 13", x: 300, y: 89, part: "coolant-level-switch" },
   { n: "9", label: "Expansion-tank return", catalogue: "17_0347 · 06", x: 282, y: 187, part: "expansion-tank-return-hose" },
-  { n: "10", label: "EGR thermostat", catalogue: "BMW · 08", x: 370, y: 116, part: "egr-thermostat" },
+  { n: "10", label: "EGR thermostat", catalogue: "11_3597 · 08", x: 370, y: 116, part: "egr-thermostat" },
   { n: "11", label: "Water-pump gasket", catalogue: "11_3465 · 02", x: 213, y: 128, part: "water-pump-steel-gasket" },
 ];
 

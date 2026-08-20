@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>37<\/strong>/);
+  assert.match(bmwHtml, /<strong>56<\/strong>/);
   assert.match(bmwHtml, /real component records/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
@@ -53,9 +53,30 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 37);
+  assert.equal(parts.length, 56);
+  assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
+  const componentIds = new Set(parts.map((part) => part.id));
+  for (const part of parts) {
+    for (const relatedId of part.relatedPartIds) assert.ok(componentIds.has(relatedId), `${part.id} links missing component ${relatedId}`);
+  }
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").compatibility, "Confirmed");
+  assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].groupCode, "18");
+  assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].diagramId, "18_0785");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].position, "5");
+  assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").mesh.regionId, "dpf-pressure-sensor");
+  assert.equal(parts.find((part) => part.id === "dpf-assembly").oem.find((number) => number.role === "current").number, "18307798307");
+  assert.equal(parts.find((part) => part.id === "dpf-assembly").catalogue[0].diagramId, "18_0591");
+  assert.equal(parts.find((part) => part.id === "dpf-assembly").catalogue[0].position, "1");
+  assert.deepEqual(parts.find((part) => part.id === "dpf-assembly").saEvaluation.matched, ["S200"]);
+  assert.equal(parts.find((part) => part.id === "dpf-assembly").mesh.regionId, "dpf-filter");
+  assert.equal(parts.find((part) => part.id === "egr-valve-s200").oem.find((number) => number.role === "previous").number, "11717793484");
+  assert.equal(parts.find((part) => part.id === "egr-valve-s200").oem.find((number) => number.role === "current").number, "11717804382");
+  assert.deepEqual(parts.find((part) => part.id === "egr-valve-s200").saEvaluation.matched, ["S200"]);
+  assert.deepEqual(parts.find((part) => part.id === "egr-valve-s200").saEvaluation.excludedPresent, []);
+  assert.equal(parts.find((part) => part.id === "egr-cooler").catalogue[0].diagramId, "11_3597");
+  assert.equal(parts.find((part) => part.id === "egr-cooler").mesh.regionId, "egr-cooler");
+  assert.equal(parts.find((part) => part.id === "exhaust-manifold").catalogue[0].position, "1");
+  assert.equal(parts.find((part) => part.id === "exhaust-temperature-sensor").oem.find((number) => number.role === "current").number, "13627809152");
   assert.equal(parts.find((part) => part.id === "intercooler-spring-clip").mesh.regionId, "charge-air-system");
   assert.equal(parts.find((part) => part.id === "front-wheel-speed-sensor").catalogue[0].position, "7");
   assert.equal(parts.find((part) => part.id === "intake-throttle-gasket-without-dpf").compatibility, "Not Compatible");
@@ -88,4 +109,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(expansionTankSearch.status, 200);
   const expansionTankParts = (await expansionTankSearch.json()).parts;
   assert.ok(expansionTankParts.some((part) => part.id === "expansion-tank"));
+
+  const dpfHoseSupersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=13627800380&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(dpfHoseSupersessionSearch.status, 200);
+  const dpfHoseParts = (await dpfHoseSupersessionSearch.json()).parts;
+  assert.ok(dpfHoseParts.some((part) => part.id === "dpf-pressure-hose"));
+
+  const egrValveSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=11717793484&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(egrValveSearch.status, 200);
+  const egrValveParts = (await egrValveSearch.json()).parts;
+  assert.ok(egrValveParts.some((part) => part.id === "egr-valve-s200"));
 });
