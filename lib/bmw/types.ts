@@ -43,6 +43,21 @@ export interface MeshTarget {
   target: [number, number, number];
 }
 
+export interface SaRestrictions {
+  requiresAll?: string[];
+  requiresAny?: string[];
+  excludes?: string[];
+  note?: string;
+}
+
+export interface SaEvaluation {
+  status: CompatibilityStatus;
+  matched: string[];
+  missing: string[];
+  excludedPresent: string[];
+  reason: string;
+}
+
 export interface PartComponent {
   id: string;
   name: string;
@@ -59,6 +74,8 @@ export interface PartComponent {
   transmissionCompatibility: string;
   productionCompatibility: string;
   optionRestrictions?: string;
+  saRestrictions?: SaRestrictions;
+  saEvaluation?: SaEvaluation;
   oem: OemReference[];
   aftermarket: AftermarketReference[];
   technical: Record<string, string>;
@@ -79,9 +96,16 @@ export interface PartComponent {
   tags: string[];
 }
 
+export interface FactoryOption {
+  code: string;
+  label: string;
+  category: "Vehicle" | "Chassis" | "Exterior" | "Interior" | "Lighting & HVAC" | "Audio" | "Market" | "Paint & trim";
+}
+
 export interface VehicleProfile {
   id: string;
   vin: string;
+  shortVin: string;
   make: string;
   series: string;
   chassis: string;
@@ -91,6 +115,8 @@ export interface VehicleProfile {
   typeCode: string;
   engine: string;
   engineVariant: string;
+  powerKw: number;
+  powerHp: number;
   fuel: string;
   transmission: string;
   drive: string;
@@ -100,6 +126,13 @@ export interface VehicleProfile {
   exactProductionDate: string;
   differential: string;
   factoryOptionsStatus: string;
+  exteriorColourCode: string;
+  exteriorColour: string;
+  interiorCode: string;
+  interior: string;
+  battery: string;
+  factoryOptions: FactoryOption[];
+  factoryOptionCodes: string[];
   notes: string[];
 }
 
@@ -132,4 +165,3 @@ export interface ProviderResult {
   fetchedAt: string;
   message: string;
 }
-
