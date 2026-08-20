@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>26<\/strong>/);
+  assert.match(bmwHtml, /<strong>37<\/strong>/);
   assert.match(bmwHtml, /real component records/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
@@ -53,7 +53,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 26);
+  assert.equal(parts.length, 37);
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").compatibility, "Confirmed");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].position, "5");
   assert.equal(parts.find((part) => part.id === "intercooler-spring-clip").mesh.regionId, "charge-air-system");
@@ -63,6 +63,16 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "rear-model-badge").compatibility, "Not Compatible");
   assert.equal(parts.find((part) => part.id === "rear-shock-m-sport").saEvaluation.matched[0], "S226");
   assert.equal(parts.find((part) => part.id === "headlight-washer-cover-right-m-sport").compatibility, "Not Compatible");
+  assert.equal(parts.find((part) => part.id === "radiator-main").oem.find((number) => number.role === "current").number, "17117790297");
+  assert.equal(parts.find((part) => part.id === "radiator-main").catalogue[0].diagramId, "17_0318");
+  assert.equal(parts.find((part) => part.id === "radiator-main").catalogue[0].position, "1");
+  assert.deepEqual(parts.find((part) => part.id === "radiator-main").saEvaluation.matched.sort(), ["S200", "S534"]);
+  assert.equal(parts.find((part) => part.id === "cooling-fan-600w").oem.find((number) => number.role === "current").number, "17425A3F108");
+  assert.equal(parts.find((part) => part.id === "cooling-fan-600w").mesh.regionId, "cooling-fan");
+  assert.equal(parts.find((part) => part.id === "expansion-tank").catalogue[0].diagramId, "17_0347");
+  assert.equal(parts.find((part) => part.id === "expansion-tank").catalogue[0].position, "12");
+  assert.equal(parts.find((part) => part.id === "water-pump-mechanical").catalogue[0].position, "1");
+  assert.equal(parts.find((part) => part.id === "lower-radiator-hose").oem[0].number, "17127789721");
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);
@@ -73,4 +83,9 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(supersessionSearch.status, 200);
   const supersessionParts = (await supersessionSearch.json()).parts;
   assert.ok(supersessionParts.some((part) => part.id === "main-thermostat"));
+
+  const expansionTankSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=17137800291&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(expansionTankSearch.status, 200);
+  const expansionTankParts = (await expansionTankSearch.json()).parts;
+  assert.ok(expansionTankParts.some((part) => part.id === "expansion-tank"));
 });

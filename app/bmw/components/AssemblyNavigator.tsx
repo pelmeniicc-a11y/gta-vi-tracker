@@ -2,12 +2,20 @@
 
 const assemblies = [
   {
-    title: "Cooling",
-    path: "Engine bay → Cooling circuit",
+    title: "Cooling · VU31",
+    path: "Engine bay → M47N2 cooling circuit",
     items: [
-      ["Main thermostat", "main-thermostat", "BMW pos. 4"],
-      ["EGR thermostat", "egr-thermostat", "BMW pos. 8"],
-      ["Coolant O-ring", "coolant-o-ring-19x2-5", "BMW pos. 10"],
+      ["Radiator", "radiator-main", "17_0318 · 01"],
+      ["Cooling fan 600 W", "cooling-fan-600w", "17_0317 · 01 · S200/S534"],
+      ["Upper radiator hose", "upper-radiator-hose", "17_0347 · 04"],
+      ["Lower radiator hose", "lower-radiator-hose", "17_0347 · 01"],
+      ["Mechanical water pump", "water-pump-mechanical", "11_3465 · 01"],
+      ["Water-pump gasket", "water-pump-steel-gasket", "11_3465 · 02"],
+      ["Main thermostat", "main-thermostat", "11_3465 · 04"],
+      ["Expansion tank", "expansion-tank", "17_0347 · 12"],
+      ["Coolant level switch", "coolant-level-switch", "17_0347 · 13"],
+      ["Expansion-tank cap", "expansion-tank-cap", "17_0347 · 17"],
+      ["EGR thermostat", "egr-thermostat", "BMW · 08"],
     ],
   },
   {

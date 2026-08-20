@@ -16,7 +16,7 @@ const tabs: Array<[Tab, string]> = [["overview", "3D Vehicle"], ["parts", "Parts
 
 const regionSystems: Record<string, string[]> = {
   "engine-bay": ["Engine", "Cooling", "Intake", "Turbo / Charge Air", "Fuel", "Exhaust / Emissions"], "engine-electrical": ["Engine Electrical", "Electrical"],
-  "cooling-system": ["Cooling"], "intake-system": ["Intake"], turbocharger: ["Turbo / Charge Air"], "charge-air-system": ["Turbo / Charge Air"], "egr-system": ["Cooling", "Exhaust / Emissions"], "dpf-system": ["Exhaust / Emissions"], "fuel-system": ["Fuel"], "engine-sensors": ["Engine Electrical", "Electrical"],
+  "cooling-system": ["Cooling"], radiator: ["Cooling"], "cooling-fan": ["Cooling"], "thermostat-housing": ["Cooling"], "water-pump": ["Cooling"], "expansion-tank": ["Cooling"], "coolant-hoses": ["Cooling"], "intake-system": ["Intake"], turbocharger: ["Turbo / Charge Air"], "charge-air-system": ["Turbo / Charge Air"], "egr-system": ["Cooling", "Exhaust / Emissions"], "egr-cooler": ["Cooling", "Exhaust / Emissions"], "dpf-system": ["Exhaust / Emissions"], "fuel-system": ["Fuel"], "engine-sensors": ["Engine Electrical", "Electrical"],
   "front-left": ["Front Suspension", "Brakes", "Wheels"], "front-right": ["Front Suspension", "Brakes", "Wheels"], "rear-left": ["Rear Suspension", "Brakes", "Wheels", "Drivetrain"], "rear-right": ["Rear Suspension", "Brakes", "Wheels", "Drivetrain"],
   "front-suspension": ["Front Suspension", "Steering"], "rear-suspension": ["Rear Suspension"], "front-brakes": ["Brakes"], "rear-brakes": ["Brakes"], wheels: ["Wheels"],
   "front-axle": ["Front Suspension", "Brakes", "Steering"], "rear-axle": ["Rear Suspension", "Brakes", "Drivetrain"], "steering-rack": ["Steering"], clutch: ["Transmission"],

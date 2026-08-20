@@ -11,7 +11,7 @@ export type CameraPreset = "perspective" | "front" | "rear" | "left" | "right" |
 
 export const vehicleRegions = [
   "engine-bay", "front-left", "front-right", "rear-left", "rear-right", "front-suspension", "rear-suspension",
-  "cooling-system", "intake-system", "turbocharger", "charge-air-system", "egr-system", "dpf-system", "fuel-system", "engine-sensors",
+  "cooling-system", "radiator", "cooling-fan", "thermostat-housing", "water-pump", "expansion-tank", "coolant-hoses", "intake-system", "turbocharger", "charge-air-system", "egr-system", "egr-cooler", "dpf-system", "fuel-system", "engine-sensors",
   "front-brakes", "rear-brakes", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft",
   "front-axle", "rear-axle", "steering-rack", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
@@ -139,9 +139,30 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <RoundedBox args={[1.55, 0.92, 1.18]} radius={0.12} smoothness={2} position={[1.65, 0.8, 0]} castShadow><meshStandardMaterial color="#6e7681" metalness={0.68} roughness={0.38} /></RoundedBox>
           <mesh position={[1.62, 1.36, 0]}><boxGeometry args={[1.3, 0.2, 0.85]} /><meshStandardMaterial color="#171b21" /></mesh>
         </Selectable>
-        <Selectable region="cooling-system" selected={selectedRegion === "cooling-system"} onSelect={onSelectRegion}>
-          <RoundedBox args={[0.18, 0.86, 1.38]} radius={0.04} smoothness={2} position={[2.65, 0.7, 0]}><meshStandardMaterial color="#4d7188" metalness={0.62} roughness={0.38} /></RoundedBox>
-          <mesh position={[2.18, 0.86, 0.22]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.14, 0.14, 0.72, 16]} /><meshStandardMaterial color="#5c8ba0" /></mesh>
+        <Selectable region="radiator" selected={selectedRegion === "radiator"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.16, 0.86, 1.38]} radius={0.04} smoothness={2} position={[2.72, 0.7, 0]}><meshStandardMaterial color="#4d7188" metalness={0.62} roughness={0.38} /></RoundedBox>
+          {[-0.46, -0.23, 0, 0.23, 0.46].map((z) => <mesh key={`radiator-fin-${z}`} position={[2.815, 0.7, z]}><boxGeometry args={[0.018, 0.7, 0.035]} /><meshStandardMaterial color="#91a9b7" metalness={0.75} roughness={0.3} /></mesh>)}
+        </Selectable>
+        <Selectable region="cooling-fan" selected={selectedRegion === "cooling-fan"} onSelect={onSelectRegion}>
+          <mesh position={[2.54, 0.7, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.42, 0.045, 10, 32]} /><meshStandardMaterial color="#415463" metalness={0.42} roughness={0.48} /></mesh>
+          <mesh position={[2.54, 0.7, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.1, 0.1, 0.1, 18]} /><meshStandardMaterial color="#668596" metalness={0.5} /></mesh>
+        </Selectable>
+        <Selectable region="thermostat-housing" selected={selectedRegion === "thermostat-housing"} onSelect={onSelectRegion}>
+          <mesh position={[2.12, 0.88, 0.22]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.14, 0.14, 0.38, 16]} /><meshStandardMaterial color="#69a2b5" metalness={0.48} roughness={0.4} /></mesh>
+        </Selectable>
+        <Selectable region="water-pump" selected={selectedRegion === "water-pump"} onSelect={onSelectRegion}>
+          <mesh position={[1.91, 0.52, 0.14]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.16, 18]} /><meshStandardMaterial color="#7d8992" metalness={0.72} roughness={0.34} /></mesh>
+          <mesh position={[1.91, 0.39, 0.14]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.16, 0.025, 8, 20]} /><meshStandardMaterial color="#a5adb6" metalness={0.8} /></mesh>
+        </Selectable>
+        <Selectable region="expansion-tank" selected={selectedRegion === "expansion-tank"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.38, 0.6, 0.32]} radius={0.08} smoothness={2} position={[2.28, 1.14, -0.58]}><meshPhysicalMaterial color="#b9c4c2" roughness={0.35} transparent opacity={0.68} /></RoundedBox>
+          <mesh position={[2.28, 1.46, -0.58]}><cylinderGeometry args={[0.12, 0.12, 0.08, 18]} /><meshStandardMaterial color="#242d37" roughness={0.55} /></mesh>
+          <mesh position={[2.28, 0.83, -0.58]}><sphereGeometry args={[0.065, 14, 10]} /><meshStandardMaterial color="#6ab3c7" emissive="#174452" emissiveIntensity={0.65} /></mesh>
+        </Selectable>
+        <Selectable region="coolant-hoses" selected={selectedRegion === "coolant-hoses" || selectedRegion === "cooling-system"} onSelect={onSelectRegion}>
+          <mesh position={[2.2, 1.07, 0.25]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.055, 0.055, 0.86, 14]} /><meshStandardMaterial color="#31576a" roughness={0.58} /></mesh>
+          <mesh position={[2.19, 0.48, 0.18]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.065, 0.065, 0.92, 14]} /><meshStandardMaterial color="#31576a" roughness={0.58} /></mesh>
+          <mesh position={[2.31, 1.02, -0.42]} rotation={[0, 0, 0.35]}><cylinderGeometry args={[0.045, 0.045, 0.7, 12]} /><meshStandardMaterial color="#31576a" roughness={0.58} /></mesh>
         </Selectable>
         <Selectable region="intake-system" selected={selectedRegion === "intake-system"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.58, 0.36, 0.48]} radius={0.08} smoothness={2} position={[2.1, 1.35, 0.48]}><meshStandardMaterial color="#242d38" roughness={0.72} /></RoundedBox>
@@ -156,6 +177,10 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         </Selectable>
         <Selectable region="egr-system" selected={selectedRegion === "egr-system"} onSelect={onSelectRegion}>
           <mesh position={[1.5, 1.2, -0.34]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.13, 0.16, 0.42, 14]} /><meshStandardMaterial color="#8c7966" metalness={0.55} roughness={0.45} /></mesh>
+        </Selectable>
+        <Selectable region="egr-cooler" selected={selectedRegion === "egr-cooler"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.52, 0.2, 0.24]} radius={0.05} smoothness={2} position={[1.55, 1.02, -0.47]}><meshStandardMaterial color="#927f6b" metalness={0.58} roughness={0.4} /></RoundedBox>
+          <mesh position={[1.82, 1.03, -0.47]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.055, 0.055, 0.22, 12]} /><meshStandardMaterial color="#426b78" /></mesh>
         </Selectable>
         <Selectable region="fuel-system" selected={selectedRegion === "fuel-system"} onSelect={onSelectRegion}>
           <mesh position={[1.54, 1.24, 0.4]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.055, 0.055, 0.72, 12]} /><meshStandardMaterial color="#b69252" metalness={0.7} /></mesh>
@@ -307,6 +332,10 @@ export default function Vehicle3D(props: Props) {
           <path className={selected("panorama-roof")} onClick={() => props.onSelectRegion("panorama-roof")} d="M403 143 L586 143 L617 168 L374 168 Z" fill="#07111d" stroke="#7f9abb" strokeWidth="3"/>
           <path className={selected("tailgate")} onClick={() => props.onSelectRegion("tailgate")} d="M701 199 L735 207 L761 284 L713 284 Z" fill="#344b6b" stroke="#ff925f" strokeWidth="3"/>
           <g className={selected("engine-bay")} onClick={() => props.onSelectRegion("engine-bay")}><rect x="188" y="226" width="142" height="74" rx="12" fill="#8b949f" stroke="#ff925f" strokeWidth="3"/><text x="259" y="270" textAnchor="middle">M47N2</text></g>
+          <g className={selected("radiator")} onClick={() => props.onSelectRegion("radiator")}><rect x="179" y="226" width="12" height="73" rx="4" fill="#5e8da4" stroke="#9fc6d5" strokeWidth="2"/></g>
+          <g className={selected("thermostat-housing")} onClick={() => props.onSelectRegion("thermostat-housing")}><circle cx="292" cy="259" r="11" fill="#72abc0" stroke="#d3f2ff" strokeWidth="2"/></g>
+          <g className={selected("water-pump")} onClick={() => props.onSelectRegion("water-pump")}><circle cx="274" cy="284" r="12" fill="#77848f" stroke="#d0d7de" strokeWidth="2"/></g>
+          <g className={selected("expansion-tank")} onClick={() => props.onSelectRegion("expansion-tank")}><rect x="307" y="232" width="18" height="27" rx="5" fill="#b7c6c4" stroke="#efffff" strokeWidth="2"/></g>
           <g className={selected("headlights")} onClick={() => props.onSelectRegion("headlights")}><rect x="132" y="232" width="42" height="25" rx="8" fill="#dcecff" stroke="#77a8e8" strokeWidth="3"/></g>
           <g className={selected("pdc")} onClick={() => props.onSelectRegion("pdc")}><circle cx="145" cy="278" r="7" fill="#87a1bf"/><circle cx="795" cy="278" r="7" fill="#87a1bf"/></g>
           <g className={selected("front-left")} onClick={() => props.onSelectRegion("front-left")}><circle cx="254" cy="294" r="67" fill="#111722" stroke="#73839a" strokeWidth="10"/><circle cx="254" cy="294" r="34" fill="#9ba7b5"/></g>
