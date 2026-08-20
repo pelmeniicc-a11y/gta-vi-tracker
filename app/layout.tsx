@@ -13,11 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Starter Project",
-  description: "A clean starting point for building your site.",
-  other: {
-    "codex-preview": "development",
-  },
+  title: "Pelmeniicc Personal Wiki",
+  description: "Personal technical wiki and BMW E91 ownership system.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

@@ -677,12 +677,13 @@
       },
       {
         id: "bmw-overview", title: "BMW E91 Ownership Overview", category: "vehicles", type: "Reference", updated: "2026-03-06",
-        summary: "The current car record: a high-mileage 2005 BMW E91 diesel with several resolved and unresolved age-related issues. The working direction is to sell it and move to a newer, more comfortable automatic petrol car.",
+        summary: "The current car record: a high-mileage 2005 BMW E91 diesel with several resolved and unresolved age-related issues. The car is being kept for now and has a dedicated interactive technical system.",
         tags: ["BMW", "E91", "M47", "diesel", "owned"],
         sections: [
+          { kind: "callout", title: "Interactive BMW technical system", text: "Open the <a href=\"/bmw\" target=\"_top\" style=\"color:#ffab82;font-weight:800\">BMW E91 3D parts, maintenance and supplier workspace</a> for VIN-linked component search, 3D locations, faults and ownership records." },
           { kind: "facts", title: "Vehicle", items: [["Model", "BMW 3 Series E91 Touring, pre-LCI"], ["Year", "2005"], ["Engine", "M47TU2D20 diesel"], ["Transmission", "Manual"], ["DPF", "Present"], ["Tyres", "225/45 R17"], ["Bought", "3 April 2024"], ["Purchase price", "€3,000"], ["Mileage when bought", "Approximately 410,000 km"], ["Last reported mileage", "Approximately 470,000 km"]] },
           { kind: "bullets", title: "Known equipment and behaviour", items: ["Boost becomes noticeable around 2,000 rpm.", "Single exhaust outlet.", "Panoramic sunroof is present; its front motor had been removed by a previous owner.", "Ride is considered hard even after spring and shock replacement.", "The shifter vibrates; vibration is also felt near 50 km/h without steering-wheel shake."] },
-          { kind: "callout", title: "Ownership decision", text: "The car has needed service roughly every <strong>2–3 months</strong>. The preferred next step is sale and replacement rather than further comfort-focused investment." }
+          { kind: "callout", title: "Ownership decision", text: "The car has needed service roughly every <strong>2–3 months</strong>. The current decision is to keep it for now, prioritise faults that affect reliability, safety, DPF operation and inspection, and avoid unnecessary cosmetic investment." }
         ],
         related: ["bmw-maintenance", "bmw-dpf-thermostats", "future-car"]
       },
@@ -1175,7 +1176,8 @@
     }
 
     function renderNav() {
-      primaryNav.innerHTML = navButton("dashboard", "⌁", "Overview", pages.length, !state.activeCategory && !state.activePage);
+      primaryNav.innerHTML = navButton("dashboard", "⌁", "Overview", pages.length, !state.activeCategory && !state.activePage) +
+        "<a class=\"nav-button\" href=\"/bmw\" target=\"_top\"><span class=\"nav-icon\">◆</span><span class=\"nav-name\">BMW E91 Lab</span><span class=\"nav-count\">3D</span></a>";
       categoryNav.innerHTML = Object.keys(categories).map(function(id) {
         const category = categories[id];
         const count = pages.filter(function(page){ return page.category === id; }).length;
