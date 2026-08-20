@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-20.3-catalogue-3d";
+const SOURCE_REVISION = "2026-08-20.4-normalized-catalogue-search";
 let initialized: Promise<void> | null = null;
 
 function db() {
@@ -14,12 +14,13 @@ function db() {
 function normalize(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, ""); }
 
 function searchText(part: PartComponent) {
-  return [part.name, part.description, part.system, part.assembly, part.subassembly, part.location, part.optionRestrictions, part.compatibilityReason, ...part.tags,
+  const raw = [part.name, part.description, part.system, part.assembly, part.subassembly, part.location, part.optionRestrictions, part.compatibilityReason, ...part.tags,
     ...(part.saRestrictions?.requiresAll ?? []), ...(part.saRestrictions?.requiresAny ?? []), ...(part.saRestrictions?.excludes ?? []),
     ...part.oem.flatMap((item) => [item.number, item.formatted]),
     ...part.aftermarket.flatMap((item) => [item.manufacturer, item.partNumber]),
     ...(part.catalogue ?? []).flatMap((item) => [item.source, item.groupCode, item.groupName, item.diagramId, item.diagramName, item.position])]
     .filter(Boolean).join(" ").toLowerCase();
+  return `${raw} ${normalize(raw)}`;
 }
 
 const schemaStatements = [
