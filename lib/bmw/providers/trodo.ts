@@ -44,11 +44,13 @@ export const trodoProvider: ProviderAdapter = {
       const payload = await response.json() as unknown;
       const rows = Array.isArray(payload) ? payload : Array.isArray((payload as { items?: unknown[] })?.items) ? (payload as { items: unknown[] }).items : [];
       const fetchedAt = new Date().toISOString();
-      const offers = rows.filter((row): row is FeedItem => Boolean(row && typeof row === "object")).map((row) => normalizeItem(row, fetchedAt)).filter((offer): offer is ProviderOffer => Boolean(offer));
-      return { provider: "Trodo", status: "live", offers, searchUrl: publicSearch, fetchedAt, message: offers.length ? "Live authorised product-feed results." : "Feed connected; no structured match was returned for this number." };
+      const requested = new Set(preferredNumbers(part).map((value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "")));
+      const offers = rows.filter((row): row is FeedItem => Boolean(row && typeof row === "object"))
+        .map((row) => normalizeItem(row, fetchedAt)).filter((offer): offer is ProviderOffer => Boolean(offer))
+        .filter((offer) => [offer.partNumber, ...offer.oemNumbers].some((value) => requested.has(value.toLowerCase().replace(/[^a-z0-9]+/g, ""))));
+      return { provider: "Trodo", status: "live", offers, searchUrl: publicSearch, fetchedAt, message: offers.length ? "Live authorised product-feed results with exact OEM/manufacturer-number matches." : "Feed connected; no exact structured part-number match was returned." };
     } catch {
       return emptyResult("Trodo", "unavailable", publicSearch, "Trodo feed request failed; cached catalogue data remains usable.");
     }
   },
 };
-

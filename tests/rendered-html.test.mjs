@@ -34,6 +34,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(html, siteDescription);
   assert.match(html, /pelmeniicc-personal-wiki\.html/);
 
+  const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(bmwPageResponse.status, 200);
+  const bmwHtml = await bmwPageResponse.text();
+  assert.match(bmwHtml, /BMW catalogue groups/);
+  assert.match(bmwHtml, /Technical assembly navigator/);
+  assert.match(bmwHtml, /<strong>26<\/strong>/);
+  assert.match(bmwHtml, /real component records/);
+
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
   const { vehicle } = await vehicleResponse.json();
@@ -45,9 +53,24 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 20);
+  assert.equal(parts.length, 26);
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").compatibility, "Confirmed");
+  assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].position, "5");
+  assert.equal(parts.find((part) => part.id === "intercooler-spring-clip").mesh.regionId, "charge-air-system");
+  assert.equal(parts.find((part) => part.id === "front-wheel-speed-sensor").catalogue[0].position, "7");
+  assert.equal(parts.find((part) => part.id === "intake-throttle-gasket-without-dpf").compatibility, "Not Compatible");
+  assert.deepEqual(parts.find((part) => part.id === "intake-throttle-gasket-without-dpf").saEvaluation.excludedPresent, ["S200"]);
   assert.equal(parts.find((part) => part.id === "rear-model-badge").compatibility, "Not Compatible");
   assert.equal(parts.find((part) => part.id === "rear-shock-m-sport").saEvaluation.matched[0], "S226");
   assert.equal(parts.find((part) => part.id === "headlight-washer-cover-right-m-sport").compatibility, "Not Compatible");
+
+  const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(catalogueSearch.status, 200);
+  const catalogueParts = (await catalogueSearch.json()).parts;
+  assert.ok(catalogueParts.some((part) => part.id === "front-brake-pad-wear-sensor"));
+
+  const supersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=11517789014&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(supersessionSearch.status, 200);
+  const supersessionParts = (await supersessionSearch.json()).parts;
+  assert.ok(supersessionParts.some((part) => part.id === "main-thermostat"));
 });

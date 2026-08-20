@@ -43,6 +43,24 @@ export interface MeshTarget {
   target: [number, number, number];
 }
 
+export interface CatalogueReference {
+  source: "RealOEM" | "BMW" | "BMW ETK-compatible";
+  groupCode: string;
+  groupName: string;
+  diagramId?: string;
+  diagramName?: string;
+  diagramUrl: string;
+  position?: string;
+  verification: "Position verified" | "Catalogue group root" | "Not verified";
+  note?: string;
+}
+
+export interface CatalogueGroup {
+  code: string;
+  name: string;
+  url: string;
+}
+
 export interface SaRestrictions {
   requiresAll?: string[];
   requiresAny?: string[];
@@ -88,6 +106,7 @@ export interface PartComponent {
   buyGuidance: BuyGuidance;
   buyGuidanceReason: string;
   mesh: MeshTarget;
+  catalogue?: CatalogueReference[];
   diagramId?: string;
   diagramPosition?: string;
   sources: SourceReference[];

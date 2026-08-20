@@ -1,5 +1,5 @@
 import { applySaCompatibility } from "./compatibility";
-import type { FactoryOption, PartComponent, SourceReference, VehicleProfile } from "./types";
+import type { CatalogueGroup, CatalogueReference, FactoryOption, PartComponent, SourceReference, VehicleProfile } from "./types";
 
 const checkedAt = "2026-08-20";
 const ownerSource: SourceReference = {
@@ -11,6 +11,41 @@ const ownerSource: SourceReference = {
 
 function bmw(label: string, url: string): SourceReference {
   return { label, url, kind: "BMW", checkedAt };
+}
+
+const realOemRoot = "https://www.realoem.com/bmw/enUS/partgrp?id=VU31-EUR-10-2005-E91-BMW-320d";
+
+export const catalogueTree: CatalogueGroup[] = [
+  ["11", "Engine"], ["12", "Engine electrical system"], ["13", "Fuel preparation"], ["16", "Fuel supply"], ["17", "Radiator/cooling"], ["18", "Exhaust system"],
+  ["21", "Clutch"], ["22", "Engine/transmission suspension"], ["23", "Manual transmission"], ["25", "Gearshift"], ["26", "Driveshaft"],
+  ["31", "Front axle"], ["32", "Steering"], ["33", "Rear axle"], ["34", "Brakes"], ["35", "Pedals"], ["36", "Wheels"],
+  ["41", "Bodywork"], ["51", "Vehicle trim"], ["52", "Seats"], ["54", "Sliding roof"],
+  ["61", "Vehicle electrical"], ["62", "Instruments"], ["63", "Lighting"], ["64", "Heater and air conditioning"], ["65", "Audio/navigation/electronics"], ["66", "Distance systems"],
+  ["71", "Equipment parts"], ["72", "Restraint systems"], ["83", "Fluids/materials"], ["85", "Wheels/tyres"],
+].map(([code, name]) => ({ code, name, url: `${realOemRoot}&mg=${code}` }));
+
+function catalogue(groupCode: string, details: Partial<CatalogueReference> = {}): CatalogueReference {
+  const group = catalogueTree.find((item) => item.code === groupCode);
+  return {
+    source: "RealOEM",
+    groupCode,
+    groupName: group?.name ?? "BMW catalogue",
+    diagramUrl: group?.url ?? realOemRoot,
+    verification: "Catalogue group root",
+    note: "Exact RealOEM diagram identifiers are stored only after independent verification; the catalogue root is VIN/type/date specific.",
+    ...details,
+  };
+}
+
+function inferredCatalogue(part: PartComponent): CatalogueReference[] {
+  if (part.catalogue?.length) {
+    const roots = [...new Set(part.catalogue.map((item) => item.groupCode))]
+      .filter((code) => !part.catalogue!.some((item) => item.groupCode === code && item.source === "RealOEM"))
+      .map((code) => catalogue(code));
+    return [...part.catalogue, ...roots];
+  }
+  const prefix = part.oem.find((item) => item.role === "current")?.number.slice(0, 2);
+  return prefix && catalogueTree.some((item) => item.code === prefix) ? [catalogue(prefix)] : [];
 }
 
 export const vehicleProfile: VehicleProfile = {
@@ -98,7 +133,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "A thermostat is a wear-sensitive temperature-control component; used condition cannot be verified reliably.",
-    mesh: { meshId: "engine-cooling", regionId: "engine-bay", camera: [5.6, 3.2, 6.4], target: [1.35, 0.85, 0] },
+    mesh: { meshId: "main-thermostat", regionId: "cooling-system", camera: [5.6, 3.2, 5.2], target: [1.65, 0.86, 0.22] },
+    catalogue: [catalogue("11", { source: "BMW", diagramName: "Water pump / thermostat", diagramUrl: "https://shop.bmw.co.uk/product/genuine-water-pump-thermostat-adapter-11-51-7-805-811", position: "4", verification: "Position verified", note: "BMW technical information identifies position 4 and lists M47N2 VU31." })],
     diagramId: "cooling-overview",
     diagramPosition: "3",
     sources: [
@@ -125,7 +161,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Easy",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Internal thermostat condition is not meaningfully inspectable on a used part.",
-    mesh: { meshId: "engine-egr", regionId: "engine-bay", camera: [5.2, 3.5, -5.8], target: [1.0, 1.0, -0.15] },
+    mesh: { meshId: "egr-thermostat", regionId: "egr-system", camera: [5.2, 3.5, -5.1], target: [1.55, 1.05, -0.25] },
+    catalogue: [catalogue("11", { source: "BMW", diagramName: "EGR cooling", diagramUrl: "https://shop.bmw.co.uk/product/genuine-engine-egr-cooling-thermostat", position: "8", verification: "Position verified", note: "BMW technical information identifies position 8 and lists M47N2 VU31." })],
     diagramId: "cooling-overview",
     diagramPosition: "4",
     sources: [bmw("BMW UK — EGR cooling thermostat 11 71 7 787 870", "https://shop.bmw.co.uk/product/genuine-engine-egr-cooling-thermostat")],
@@ -171,7 +208,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Fuel filters are single-use service components and contamination history matters.",
-    mesh: { meshId: "fuel-system", regionId: "underbody", camera: [1.5, -5.4, 7.2], target: [0.1, -0.4, 0] },
+    mesh: { meshId: "fuel-filter", regionId: "fuel-system", camera: [1.5, -5.4, 7.2], target: [0.1, -0.4, 0] },
+    catalogue: [catalogue("13", { source: "BMW", diagramName: "Fuel filter", diagramUrl: "https://shop.bmw.co.uk/product/genuine-fuel-filter-strainer-cartridge", position: "2", verification: "Position verified", note: "BMW technical information identifies position 2 and lists M47N2 VU31." })],
     sources: [bmw("BMW UK — fuel filter 13 32 7 793 672", "https://shop.bmw.co.uk/product/genuine-fuel-filter-strainer-cartridge")],
     tags: ["diesel filter", "fuel supply", "13327793672"],
   },
@@ -197,7 +235,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "A used sensor has unknown heat and contamination history; hoses still require separate diagnosis.",
-    mesh: { meshId: "exhaust-dpf", regionId: "exhaust", camera: [1.2, -4.8, 7.2], target: [0.0, -0.55, 0] },
+    mesh: { meshId: "dpf-pressure-sensor", regionId: "dpf-system", camera: [2.2, 2.6, -5.8], target: [0.65, 0.28, -0.42] },
+    catalogue: [catalogue("13", { source: "BMW", diagramName: "DPF pressure measurement", diagramUrl: "https://shop.bmw.co.uk/product/genuine-diesel-particulate-filter-dpf-pressure-sensor-13-62-7-789-219", position: "5", verification: "Position verified", note: "BMW technical information identifies position 5 and requires S200." })],
     sources: [bmw("BMW UK — DPF pressure sensor 13 62 7 789 219", "https://shop.bmw.co.uk/product/genuine-diesel-particulate-filter-dpf-pressure-sensor-13-62-7-789-219")],
     tags: ["DPF sensor", "differential pressure", "regeneration", "13627789219"],
   },
@@ -316,7 +355,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Damper wear and internal condition cannot be judged reliably from appearance alone.",
-    mesh: { meshId: "rear-suspension", regionId: "rear-suspension", camera: [-5.1, 2.6, 5.2], target: [-2.0, 0.1, 0.75] },
+    mesh: { meshId: "rear-shock", regionId: "rear-suspension", camera: [-5.1, 2.6, 5.2], target: [-2.0, 0.1, 0.75] },
+    catalogue: [catalogue("33", { source: "BMW", diagramName: "Rear spring strut", diagramUrl: "https://shop.bmw.co.uk/product/genuine-m-sport-suspension-rear-shock-absorber-33-52-8-036-026", position: "2", verification: "Position verified", note: "BMW lists VU31 through 2007-02; S226 is present. Associated guide support and nut must be checked." })],
     sources: [bmw("BMW UK — M Sport rear shock 33 52 8 036 026", "https://shop.bmw.co.uk/product/genuine-m-sport-suspension-rear-shock-absorber-33-52-8-036-026")],
     tags: ["rear damper", "M Sport", "33528036026"],
   },
@@ -391,7 +431,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Easy",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Elastomer seals take a compression set and should not be reused.",
-    mesh: { meshId: "engine-cooling-seals", regionId: "engine-bay", camera: [5.6, 3.2, 6.4], target: [1.35, 0.85, 0] },
+    mesh: { meshId: "engine-cooling-seals", regionId: "cooling-system", camera: [5.6, 3.2, 5.2], target: [1.65, 0.86, 0.22] },
+    catalogue: [catalogue("11", { source: "BMW", diagramName: "Cooling-system connection", diagramUrl: "https://shop.bmw.co.uk/product/genuine-rubber-coolant-o-ring-seal-gasket-19-0x2-5mm", position: "10", verification: "Position verified", note: "BMW technical information identifies position 10 and lists M47N2 VU31; exact joint and quantity still depend on the assembly." })],
     diagramId: "cooling-overview",
     diagramPosition: "7",
     sources: [bmw("BMW UK — coolant O-ring 19.0 × 2.5 mm 11 53 2 248 435", "https://shop.bmw.co.uk/product/genuine-rubber-coolant-o-ring-seal-gasket-19-0x2-5mm")],
@@ -420,7 +461,8 @@ const rawSeedParts: PartComponent[] = [
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Lighting bulbs are wear items and used remaining life is unknown.",
-    mesh: { meshId: "headlight-right", regionId: "headlights", camera: [7.3, 2.2, -4.4], target: [2.85, 1.0, -0.65] },
+    mesh: { meshId: "headlight-right", regionId: "xenon-modules", camera: [7.3, 2.2, -4.4], target: [2.85, 1.0, -0.65] },
+    catalogue: [catalogue("63", { source: "BMW", diagramName: "Xenon headlight", diagramUrl: "https://shop.bmw.co.uk/product/genuine-angel-eye-bulb-on-halogen-for-zkw-headlights-63-11-7-161-444", position: "9", verification: "Position verified", note: "BMW technical information identifies position 9 and requires S522." })],
     sources: [bmw("BMW UK — angel-eye bulb 63 11 7 161 444", "https://shop.bmw.co.uk/product/genuine-angel-eye-bulb-on-halogen-for-zkw-headlights-63-11-7-161-444")],
     tags: ["xenon", "angel eye", "corona ring", "S522", "63117161444"],
   },
@@ -478,6 +520,167 @@ const rawSeedParts: PartComponent[] = [
     mesh: { meshId: "headlight-washer-right", regionId: "headlight-washers", camera: [7.6, 1.35, -3.9], target: [3.16, 0.72, -0.55] },
     sources: [bmw("BMW UK — M Sport headlight washer cover right 61 67 8 041 138", "https://shop.bmw.co.uk/product/genuine-m-sport-headlight-washer-cover-right-61-67-8-041-138")],
     tags: ["headlight washer", "S502", "S715", "M Sport", "61678041138", "not compatible"],
+  },
+  {
+    ...baseCompatibility,
+    id: "intercooler-spring-clip",
+    name: "Intercooler hose spring clip",
+    description: "BMW retaining clip for an applicable charge-air hose connection at the intercooler. It must seat fully in the pipe groove to retain boost pressure.",
+    system: "Turbo / Charge Air",
+    assembly: "Intercooler and charge pipes",
+    subassembly: "Charge-air connection hardware",
+    location: "Front lower charge-air circuit at the intercooler connection",
+    position: "Front",
+    quantity: null,
+    oem: [{ number: "17517787821", formatted: "17 51 7 787 821", role: "current" }],
+    technical: { Type: "Spring retaining clip", Dimensions: "Not verified", Material: "Not verified" },
+    symptoms: ["Charge pipe separates from intercooler", "Boost leak", "Oil mist around an insecure charge-air joint", "Reduced power"],
+    diagnostics: ["Inspect the clip groove and both mating lugs", "Pressure- or smoke-test the charge-air circuit", "Check the hose seal and pipe end for damage"],
+    installationNotes: ["Confirm the correct connection and quantity from the assembly before ordering", "Replace damaged seals or pipe ends; a new clip cannot retain a broken joint", "Verify full engagement before applying boost"],
+    relatedPartIds: [],
+    difficulty: "Easy",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "A distorted or corroded retaining clip can release the charge pipe and is inexpensive relative to repeat access.",
+    mesh: { meshId: "intercooler-clip", regionId: "charge-air-system", camera: [6.6, 1.1, 4.8], target: [2.65, 0.18, 0.35] },
+    catalogue: [catalogue("17", { source: "BMW", diagramName: "Intercooler / charge-air duct", diagramUrl: "https://shop.bmw.co.uk/product/genuine-intercooler-spring-clip", position: "2", verification: "Position verified", note: "BMW technical information identifies position 2 and explicitly lists E91 320d M47N2 VU31." })],
+    sources: [bmw("BMW UK — intercooler spring clip 17 51 7 787 821", "https://shop.bmw.co.uk/product/genuine-intercooler-spring-clip")],
+    tags: ["intercooler", "boost pipe", "charge air", "spring clip", "17517787821"],
+  },
+  {
+    ...baseCompatibility,
+    id: "crankshaft-position-sensor",
+    name: "Crankshaft position sensor",
+    description: "Engine-speed and crank-position input used by the DDE for injection timing and engine synchronisation.",
+    system: "Engine Electrical",
+    assembly: "DDE sensors",
+    subassembly: "Engine position sensing",
+    location: "Engine block / crankshaft sensing point; verify service access in BMW repair data",
+    quantity: 1,
+    oem: [{ number: "13627809334", formatted: "13 62 7 809 334", role: "current" }],
+    technical: { Connector: "Not verified", "Electrical test values": "Not verified", Calibration: "No coding claim stored; check BMW service procedure" },
+    symptoms: ["Engine cranks but does not start", "Intermittent engine cut-out", "Engine-speed signal missing during cranking", "DDE crankshaft-sensor faults"],
+    diagnostics: ["Read DDE faults and live engine speed while cranking", "Inspect connector, wiring and supply/ground before replacement", "Correlate crank and cam signals with suitable diagnostic equipment"],
+    installationNotes: ["Protect the sensor tip and sealing surface from contamination", "Route wiring exactly as installed", "Torque and adaptation requirements remain unverified in this record"],
+    relatedPartIds: ["dpf-pressure-sensor"],
+    difficulty: "Advanced",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "A used position sensor has unknown heat-cycle and intermittent-failure history.",
+    mesh: { meshId: "crankshaft-sensor", regionId: "engine-sensors", camera: [4.8, 2.5, -4.7], target: [1.35, 0.55, -0.3] },
+    catalogue: [catalogue("13", { source: "BMW", diagramName: "Engine sensors", diagramUrl: "https://shop.bmw.co.uk/product/genuine-crankshaft-sensor", position: "9", verification: "Position verified", note: "BMW technical information identifies position 9 and lists M47N2 VU31." })],
+    sources: [bmw("BMW UK — crankshaft sensor 13 62 7 809 334", "https://shop.bmw.co.uk/product/genuine-crankshaft-sensor")],
+    tags: ["crank sensor", "engine speed", "DDE", "no start", "13627809334"],
+  },
+  {
+    ...baseCompatibility,
+    id: "front-wheel-speed-sensor",
+    name: "Front DSC wheel-speed sensor",
+    description: "Front wheel pulse generator used by ABS/DSC to measure individual wheel speed.",
+    system: "Brakes",
+    assembly: "ABS / DSC",
+    subassembly: "Wheel-speed sensing",
+    location: "Front wheel carrier, left or right",
+    position: "Front left/right",
+    quantity: 2,
+    oem: [{ number: "34526762465", formatted: "34 52 6 762 465", role: "current" }],
+    technical: { Connector: "Not verified", "Signal type": "Not verified", Side: "Same catalogued number left/right" },
+    symptoms: ["ABS/DSC warning lamps", "Implausible or missing wheel-speed value", "Stability-control intervention faults"],
+    diagnostics: ["Read all four live wheel-speed values", "Inspect harness routing and connector for damage", "Check the encoder/bearing and air gap before replacing the sensor"],
+    installationNotes: ["Clean the sensor bore without damaging the encoder", "Route and clip the harness away from the tyre and suspension", "A corroded or damaged encoder can mimic a failed sensor"],
+    relatedPartIds: ["front-brake-pad-wear-sensor", "rear-wheel-bearing-record"],
+    difficulty: "Moderate",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "Wheel-speed sensors are safety-system electrical components with hidden cable and heat-cycle damage risk.",
+    mesh: { meshId: "front-wheel-speed-sensor", regionId: "front-axle", camera: [5.1, 1.5, 5.5], target: [2.0, 0.1, 0.9] },
+    catalogue: [catalogue("34", { source: "BMW", diagramName: "DSC pulse generator", diagramUrl: "https://shop.bmw.co.uk/product/genuine-front-dsc-pulse-generator-wheel-speed-sensor-34-52-6-762-465", position: "7", verification: "Position verified", note: "BMW technical information identifies position 7 and lists M47N2 VU31." })],
+    sources: [bmw("BMW UK — front DSC wheel-speed sensor 34 52 6 762 465", "https://shop.bmw.co.uk/product/genuine-front-dsc-pulse-generator-wheel-speed-sensor-34-52-6-762-465")],
+    tags: ["ABS sensor", "DSC sensor", "front wheel speed", "34526762465"],
+  },
+  {
+    ...baseCompatibility,
+    id: "front-brake-pad-wear-sensor",
+    name: "Front brake-pad wear sensor",
+    description: "Single-use electrical wear indicator routed to the front brake pad. The catalogue number is type-code matched; routing and installed brake hardware should be inspected before ordering.",
+    system: "Brakes",
+    assembly: "Front wheel brake",
+    subassembly: "Brake-pad wear indication",
+    location: "Front brake assembly; exact side/routing should be confirmed from the vehicle and diagram",
+    position: "Front",
+    quantity: 1,
+    compatibility: "Very Likely",
+    compatibilityReason: "BMW ETK-compatible catalogues list this sensor for E91 320d M47N2 type VU31. Exact live BMW diagram access was unavailable, so the record remains Very Likely rather than VIN-confirmed.",
+    oem: [{ number: "34356789439", formatted: "34 35 6 789 439", role: "current" }],
+    technical: { Reuse: "Single-use after wear circuit is triggered", Connector: "Not verified", Routing: "Confirm against removed sensor" },
+    symptoms: ["Brake-pad warning remains active", "Sensor cable open or damaged", "Wear warning after pads reach sensor"],
+    diagnostics: ["Inspect pad thickness mechanically", "Check sensor continuity and cable routing", "Reset the service item only after the pads and sensor are correctly installed"],
+    installationNotes: ["Replace a sensor that has contacted the disc", "Secure the harness in every original clip", "Do not use the warning system as a substitute for pad inspection"],
+    relatedPartIds: ["front-wheel-speed-sensor", "rear-brake-pad-kit"],
+    difficulty: "Easy",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "The wear element is sacrificial and the cable is exposed to heat, water and road debris.",
+    mesh: { meshId: "front-pad-wear-sensor", regionId: "front-brakes", camera: [5.1, 1.4, 5.4], target: [2.0, 0.08, 0.92] },
+    catalogue: [catalogue("34", { source: "BMW ETK-compatible", diagramId: "34_2249", diagramName: "Front brake pad wear sensor", diagramUrl: "https://partsouq.com/en/catalog/genuine/vehicle?c=BMW&cid=171464&cname=Brakes", verification: "Not verified", note: "The VU31 catalogue indexes diagram 34_2249; exact hotspot position was not accessible without the protected catalogue page." })],
+    sources: [
+      { label: "PartSouq BMW VU31 brakes catalogue — diagram 34_2249", url: "https://partsouq.com/en/catalog/genuine/vehicle?c=BMW&cid=171464&cname=Brakes", kind: "Technical", checkedAt },
+      { label: "Genuine BMW sensor 34 35 6 789 439 — VU31 application", url: "https://www.emiauto.eu/en/home/3646-genuine-bmw-brake-pad-wear-sensor-34356789439.html", kind: "Supplier", checkedAt },
+    ],
+    verification: "Type-code confirmed",
+    tags: ["front brake sensor", "wear indicator", "34_2249", "34356789439"],
+  },
+  {
+    ...baseCompatibility,
+    id: "rear-brake-pad-kit",
+    name: "Rear brake-pad repair kit",
+    description: "Genuine BMW rear pad-set catalogue record for VU31. The exact installed caliper/disc configuration is not yet stored, so this is deliberately not promoted to VIN-confirmed.",
+    system: "Brakes",
+    assembly: "Rear wheel brake",
+    subassembly: "Brake pads",
+    location: "Rear brake calipers, both sides",
+    position: "Rear axle",
+    quantity: 1,
+    compatibility: "VIN / Option Verification Required",
+    compatibilityReason: "A genuine BMW catalogue supplier lists this kit for VU31, but the build sheet does not state brake dimensions and a live BMW diagram restriction has not yet been verified.",
+    oem: [{ number: "34216791938", formatted: "34 21 6 791 938", role: "current" }],
+    technical: { Contents: "Rear axle brake-pad repair kit; exact hardware contents not verified", "Disc/caliper restriction": "Not verified", Dimensions: "Not verified" },
+    symptoms: ["Pad friction material worn", "Brake noise", "Uneven pad wear", "Rear brake service due"],
+    diagnostics: ["Measure inner and outer pad thickness on both sides", "Identify the installed caliper and disc dimensions", "Inspect sliders, boots, hoses and parking-brake components"],
+    installationNotes: ["Verify the exact brake configuration before purchase", "Replace wear sensor/hardware where required", "Use verified BMW torque data and bedding guidance"],
+    relatedPartIds: ["front-brake-pad-wear-sensor", "front-wheel-speed-sensor"],
+    difficulty: "Moderate",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "Brake pads are safety-critical wear components and must never be reused from another vehicle.",
+    mesh: { meshId: "rear-brake-pads", regionId: "rear-brakes", camera: [-5.0, 1.4, 5.4], target: [-1.95, 0.08, 0.92] },
+    catalogue: [catalogue("34", { source: "BMW ETK-compatible", diagramName: "Rear brake / brake pad / wear sensor", diagramUrl: "https://partsouq.com/en/catalog/genuine/vehicle?c=BMW&cid=171464&cname=Brakes", verification: "Not verified", note: "The VU31 rear-brake assembly is indexed, but the exact position and brake-size restriction remain unverified." })],
+    sources: [{ label: "Genuine BMW rear brake-pad kit 34 21 6 791 938 — VU31 application", url: "https://www.emiauto.eu/en/home/3226-genuine-bmw-repair-kit-brake-pads-asbestos-free-34216791938.html", kind: "Supplier", checkedAt }],
+    verification: "Type-code confirmed",
+    tags: ["rear brake pads", "brake kit", "34216791938", "brake configuration verify"],
+  },
+  {
+    ...baseCompatibility,
+    id: "intake-throttle-gasket-without-dpf",
+    name: "Intake/throttle gasket — non-DPF variant",
+    description: "Catalogue comparison record retained to stop the non-DPF gasket variant being ordered for this S200-equipped car.",
+    system: "Intake",
+    assembly: "Intake manifold",
+    subassembly: "Throttle-body sealing",
+    location: "Intake-manifold / throttle-body connection",
+    quantity: 1,
+    compatibility: "Not Compatible",
+    compatibilityReason: "BMW technical information explicitly restricts this part to vehicles without option S200 Diesel particulate filter.",
+    optionRestrictions: "Only for vehicles without S200 Diesel particulate filter",
+    saRestrictions: { excludes: ["S200"], note: "Verified car has S200; this catalogue variant is rejected automatically." },
+    oem: [{ number: "11612245439", formatted: "11 61 2 245 439", role: "current" }],
+    technical: { Material: "Rubber; exact compound not verified", Variant: "Non-DPF catalogue branch" },
+    symptoms: ["Wrong catalogue variant for the verified vehicle"],
+    diagnostics: ["Compare the SA restriction before ordering", "Identify the correct S200-specific assembly and gasket from the live catalogue"],
+    installationNotes: ["Do not order for KY01909", "Retained as a searchable exclusion/safety record"],
+    relatedPartIds: ["dpf-pressure-sensor"],
+    difficulty: "Moderate",
+    buyGuidance: "Normally buy new",
+    buyGuidanceReason: "Gaskets are single-use; this specific variant is not compatible with the verified car.",
+    mesh: { meshId: "intake-gasket", regionId: "intake-system", camera: [5.1, 3.0, -4.8], target: [1.55, 1.05, -0.2] },
+    catalogue: [catalogue("11", { source: "BMW", diagramName: "Intake manifold / throttle body", diagramUrl: "https://shop.bmw.co.uk/product/genuine-intake-manifold-throttle-body-gasket-rubber-seal", position: "4", verification: "Position verified", note: "BMW technical information identifies position 4 and explicitly excludes S200." })],
+    sources: [bmw("BMW UK — intake/throttle gasket 11 61 2 245 439 (without S200)", "https://shop.bmw.co.uk/product/genuine-intake-manifold-throttle-body-gasket-rubber-seal")],
+    tags: ["intake gasket", "throttle gasket", "S200 excluded", "11612245439", "not compatible"],
   },
   ...[
     ["recorded-bilstein-19-135021", "Recorded Bilstein damper", "19-135021", "Front", "front-suspension", [5.0, 2.4, 5.0]],
@@ -537,7 +740,7 @@ const rawSeedParts: PartComponent[] = [
   },
 ];
 
-export const seedParts: PartComponent[] = rawSeedParts.map((part) => applySaCompatibility(vehicleProfile, part));
+export const seedParts: PartComponent[] = rawSeedParts.map((part) => applySaCompatibility(vehicleProfile, { ...part, catalogue: inferredCatalogue(part) }));
 
 export const systemTree = [
   { id: "engine", name: "Engine", assemblies: ["Engine block", "Cylinder head", "Timing", "Oil system", "Crankcase ventilation", "Engine mounts"] },
