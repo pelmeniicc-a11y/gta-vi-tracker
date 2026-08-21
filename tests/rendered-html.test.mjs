@@ -39,10 +39,12 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>110<\/strong>/);
+  assert.match(bmwHtml, /<strong>131<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
+  assert.match(bmwHtml, /VU31 · LHD hydraulic steering/);
+  assert.match(bmwHtml, /Front steering/);
   assert.match(bmwHtml, /Technical views/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
@@ -53,10 +55,10 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.ok(vehicle.factoryOptionCodes.includes("S522"));
   assert.ok(vehicle.factoryOptionCodes.includes("S200"));
 
-  const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
+  const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 110);
+  assert.equal(parts.length, 131);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -150,6 +152,20 @@ test("renders the retained wiki shell and production metadata", async () => {
   const rearBumpStop = parts.find((part) => part.id === "rear-bump-stop");
   assert.equal(rearBumpStop.compatibility, "Very Likely");
   assert.deepEqual(rearBumpStop.saEvaluation.matched, ["S226"]);
+  const steeringRack = parts.find((part) => part.id === "steering-rack-zf-lhd");
+  assert.equal(steeringRack.compatibility, "Confirmed");
+  assert.deepEqual(steeringRack.oem.map((number) => number.number), ["32106777463", "32105A38E98"]);
+  assert.equal(steeringRack.catalogue[0].diagramId, "32_1509");
+  assert.equal(steeringRack.catalogue[0].position, "1");
+  assert.equal(steeringRack.mesh.regionId, "steering-rack-housing");
+  assert.equal(parts.find((part) => part.id === "tie-rod-left-zf").oem[0].number, "32106765235");
+  assert.equal(parts.find((part) => part.id === "tie-rod-right-zf").oem[0].number, "32106765236");
+  assert.equal(parts.find((part) => part.id === "lower-steering-shaft-lhd").oem[0].number, "32306769157");
+  assert.equal(parts.find((part) => part.id === "power-steering-pump").catalogue[0].diagramId, "32_1512");
+  assert.equal(parts.find((part) => part.id === "power-steering-reservoir").technical.Fluid, "CHF 11.S");
+  assert.equal(parts.find((part) => part.id === "power-steering-expansion-hose-lhd").mesh.regionId, "power-steering-pressure-hose");
+  assert.equal(parts.find((part) => part.id === "power-steering-cooler-loop").oem[0].number, "17117522050");
+  assert.equal(parts.find((part) => part.id === "upper-steering-column-lhd").compatibility, "VIN / Option Verification Required");
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);
@@ -160,6 +176,11 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(brakeSupersessionSearch.status, 200);
   const brakeSupersessionParts = (await brakeSupersessionSearch.json()).parts;
   assert.ok(brakeSupersessionParts.some((part) => part.id === "rear-brake-pad-wear-sensor"));
+
+  const rackSupersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=32106777463&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(rackSupersessionSearch.status, 200);
+  const rackSupersessionParts = (await rackSupersessionSearch.json()).parts;
+  assert.ok(rackSupersessionParts.some((part) => part.id === "steering-rack-zf-lhd"));
 
   const supersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=11517789014&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(supersessionSearch.status, 200);

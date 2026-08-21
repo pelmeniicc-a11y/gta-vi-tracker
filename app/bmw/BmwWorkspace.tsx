@@ -9,6 +9,7 @@ import { ExplodedCoolingDiagram } from "./components/ExplodedCoolingDiagram";
 import { ExplodedEmissionsDiagram } from "./components/ExplodedEmissionsDiagram";
 import { ExplodedSuspensionDiagram } from "./components/ExplodedSuspensionDiagram";
 import { ExplodedBrakeDiagram } from "./components/ExplodedBrakeDiagram";
+import { ExplodedSteeringDiagram } from "./components/ExplodedSteeringDiagram";
 import type { PartComponent, ProviderOffer, ProviderResult, VehicleProfile } from "@/lib/bmw/types";
 import { catalogueTree, systemTree } from "@/lib/bmw/seed";
 
@@ -25,7 +26,7 @@ const regionSystems: Record<string, string[]> = {
   "front-hub-left": ["Brakes", "Front Suspension", "Wheels"], "front-hub-right": ["Brakes", "Front Suspension", "Wheels"], "rear-hub-left": ["Brakes", "Rear Suspension", "Wheels"], "rear-hub-right": ["Brakes", "Rear Suspension", "Wheels"], "front-wheel-bearing-left": ["Brakes", "Front Suspension", "Wheels"], "front-wheel-bearing-right": ["Brakes", "Front Suspension", "Wheels"], "rear-wheel-bearing-left": ["Brakes", "Rear Suspension", "Wheels"], "rear-wheel-bearing-right": ["Brakes", "Rear Suspension", "Wheels"],
   "front-strut-left": ["Front Suspension"], "front-strut-right": ["Front Suspension"], "front-control-arms-left": ["Front Suspension"], "front-control-arms-right": ["Front Suspension"], "front-stabilizer": ["Front Suspension"], "front-stabilizer-left": ["Front Suspension"], "front-stabilizer-right": ["Front Suspension"], "front-subframe": ["Front Suspension"],
   "rear-shocks": ["Rear Suspension"], "rear-springs": ["Rear Suspension"], "rear-control-arms": ["Rear Suspension"], "rear-wheel-carrier-left": ["Rear Suspension", "Brakes", "Drivetrain"], "rear-wheel-carrier-right": ["Rear Suspension", "Brakes", "Drivetrain"], "rear-stabilizer": ["Rear Suspension"], "rear-subframe": ["Rear Suspension", "Drivetrain"],
-  "front-axle": ["Front Suspension", "Brakes", "Steering"], "rear-axle": ["Rear Suspension", "Brakes", "Drivetrain"], "steering-rack": ["Steering"], clutch: ["Transmission"],
+  "front-axle": ["Front Suspension", "Brakes", "Steering"], "rear-axle": ["Rear Suspension", "Brakes", "Drivetrain"], "steering-rack": ["Steering"], "steering-rack-housing": ["Steering"], "steering-rack-mounts": ["Steering"], "steering-rack-bellows": ["Steering"], "tie-rod-left": ["Steering"], "tie-rod-right": ["Steering"], "outer-tie-rod-left": ["Steering"], "outer-tie-rod-right": ["Steering"], "steering-column": ["Steering"], "steering-lower-shaft": ["Steering"], "steering-column-joints": ["Steering"], "power-steering-pump": ["Steering"], "power-steering-reservoir": ["Steering"], "power-steering-pressure-hose": ["Steering"], "power-steering-return-line": ["Steering"], "power-steering-cooler": ["Steering"], clutch: ["Transmission"],
   exhaust: ["Exhaust / Emissions"], underbody: ["Fuel", "Exhaust / Emissions", "Transmission", "Drivetrain"], "fuel-tank": ["Fuel"], transmission: ["Transmission"], differential: ["Drivetrain"], driveshaft: ["Drivetrain"],
   "front-bumper": ["Body", "Lighting", "PDC"], "rear-bumper": ["Body", "PDC"], "left-side-body": ["Body"], "right-side-body": ["Body"], tailgate: ["Body", "Washer / Wipers", "Electrical"],
   interior: ["Interior", "Safety"], dashboard: ["Interior", "HVAC / AC", "Electrical"], "exterior-electrical": ["Lighting", "Electrical"],
@@ -172,12 +173,13 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
     if (exact.length === 1) openPart(exact[0].id);
   };
 
-  const technicalView = (view: "body" | "transparent" | "engine" | "underbody" | "wheels-off") => {
+  const technicalView = (view: "body" | "transparent" | "engine" | "underbody" | "wheels-off" | "steering") => {
     setFocusTarget(null);
     if (view === "body") { setVisibility((state) => ({ ...state, body: !state.body })); return; }
     if (view === "transparent") { setVisibility((state) => ({ ...state, body: true, transparentBody: !state.transparentBody })); return; }
     if (view === "engine") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: true, engine: true })); setPreset("perspective"); setSelectedRegion("engine-bay"); return; }
     if (view === "underbody") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, drivetrain: true, suspension: true, brakes: true, exhaust: true })); setPreset("underside"); setSelectedRegion("underbody"); return; }
+    if (view === "steering") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, engine: true, suspension: true, brakes: true })); setPreset("left"); setSelectedRegion("steering-rack"); return; }
     setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, suspension: true, brakes: true })); setPreset("left"); setSelectedRegion("front-left");
   };
 
@@ -192,7 +194,7 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
           <section className="vehicle-hero"><div className="vehicle-title"><div><span className="eyebrow">VIN-linked technical workspace</span><h2>BMW 320d Touring</h2><p>E91 · M47N2 · 120 kW · RWD · German-market LHD · S200 DPF</p></div><CompatibilityBadge value="Verified build sheet · 2005-10-06" /></div>
             <div className="vehicle-stage"><Vehicle3D selectedRegion={selectedRegion} onSelectRegion={selectRegion} visibility={visibility} explode={explode} preset={preset} focusTarget={focusTarget} />
               <div className="view-controls"><div className="preset-row">{(["perspective", "front", "rear", "left", "right", "top", "underside"] as CameraPreset[]).map((view) => <button className={preset === view ? "active" : ""} key={view} onClick={() => { setPreset(view); setFocusTarget(null); }}>{camel(view)}</button>)}</div>
-                <div className="technical-view-row"><span>Technical views</span><button onClick={() => technicalView("body")}>{visibility.body ? "Hide body" : "Show body"}</button><button className={visibility.transparentBody ? "active" : ""} onClick={() => technicalView("transparent")}>Transparent body</button><button onClick={() => technicalView("engine")}>Engine bay</button><button onClick={() => technicalView("underbody")}>Underbody</button><button className={!visibility.wheels ? "active" : ""} onClick={() => technicalView("wheels-off")}>Wheels off</button></div>
+                <div className="technical-view-row"><span>Technical views</span><button onClick={() => technicalView("body")}>{visibility.body ? "Hide body" : "Show body"}</button><button className={visibility.transparentBody ? "active" : ""} onClick={() => technicalView("transparent")}>Transparent body</button><button onClick={() => technicalView("engine")}>Engine bay</button><button onClick={() => technicalView("underbody")}>Underbody</button><button className={!visibility.wheels ? "active" : ""} onClick={() => technicalView("wheels-off")}>Wheels off</button><button onClick={() => technicalView("steering")}>Front steering</button></div>
                 <div className="explode-control"><span>Exploded view</span><input aria-label="Exploded view amount" type="range" min="0" max="1" step="0.05" value={explode} onChange={(event) => setExplode(Number(event.target.value))} /></div>
                 <div className="visibility-controls">{Object.keys(visibility).map((key) => <label key={key}><input type="checkbox" checked={visibility[key as keyof VisibilityState]} onChange={(event) => setVisibility((state) => ({ ...state, [key]: event.target.checked }))} /><span>{camel(key)}</span></label>)}</div>
               </div>
@@ -204,6 +206,7 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
           <ExplodedEmissionsDiagram onPart={openPart} />
           <ExplodedSuspensionDiagram onPart={openPart} />
           <ExplodedBrakeDiagram onPart={openPart} />
+          <ExplodedSteeringDiagram onPart={openPart} />
           <AssemblyNavigator onPart={openPart} />
           <section className="catalogue-tree"><div className="section-title"><div><span className="eyebrow">VIN/type/date catalogue structure</span><h3>BMW catalogue groups</h3></div><a href="https://www.realoem.com/bmw/enUS/partgrp?id=VU31-EUR-10-2005-E91-BMW-320d" target="_blank" rel="noreferrer">Open VU31 RealOEM root ↗</a></div><p>Group roots follow BMW&apos;s catalogue hierarchy. Exact diagram IDs and positions are only displayed on component records when separately verified.</p><div>{catalogueTree.map((group) => { const count = parts.filter((part) => part.catalogue?.some((reference) => reference.groupCode === group.code)).length; return <a href={group.url} target="_blank" rel="noreferrer" key={group.code}><code>{group.code}</code><span>{group.name}</span><strong>{count}</strong></a>; })}</div></section>
           <section className="system-tree"><div className="section-title"><div><span className="eyebrow">Scalable hierarchy</span><h3>Vehicle systems</h3></div><span>{systemTree.length} top-level systems</span></div><div>{systemTree.map((item) => <details key={item.id}><summary>{item.name}<span>{item.assemblies.length}</span></summary><p>{item.assemblies.join(" · ")}</p></details>)}</div></section>

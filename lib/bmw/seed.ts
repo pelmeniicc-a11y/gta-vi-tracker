@@ -37,6 +37,13 @@ const vu31RearDisc = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/
 const vu31ParkingBrake = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-brakes-vu31/vu31-341485-festste/";
 const vu31FrontBrakePipe = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-brakes-vu31/vu31-341486-bremsle/";
 const vu31RearBrakePipe = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-brakes-vu31/vu31-341808-bremsle/";
+const vu31SteeringRack = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321509-hydrole/";
+const vu31SteeringLinkage = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321510-lenkges/";
+const vu31SteeringColumn = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321515-lenksae/";
+const vu31LowerSteeringShaft = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321516-lenksae/";
+const vu31PowerSteeringPump = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321512-lenkhil/";
+const vu31PowerSteeringReservoir = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321514-oelbeha/";
+const vu31PowerSteeringLines = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321576-hydrole/";
 
 export const catalogueTree: CatalogueGroup[] = [
   ["11", "Engine"], ["12", "Engine electrical system"], ["13", "Fuel preparation"], ["16", "Fuel supply"], ["17", "Radiator/cooling"], ["18", "Exhaust system"],
@@ -856,9 +863,179 @@ const vinBrakeParts: PartComponent[] = [
   }),
 ];
 
+function steeringCatalogue(diagramId: string, diagramName: string, position: string, note: string): CatalogueReference {
+  return catalogue("32", { source: "RealOEM", diagramId, diagramName, diagramUrl: realOemDiagram(diagramId), position, verification: "Position verified", note });
+}
+
+type SteeringPartInput = Pick<PartComponent, "id" | "name" | "description" | "assembly" | "location" | "quantity" | "oem" | "mesh" | "catalogue" | "sources"> & Partial<PartComponent>;
+
+function steeringPart(part: SteeringPartInput): PartComponent {
+  return {
+    ...baseCompatibility,
+    system: "Steering",
+    subassembly: "VU31 LHD hydraulic steering",
+    position: "Front / left-hand drive",
+    transmissionCompatibility: "VU31 RWD; no steering restriction from the recorded manual gearbox on the checked board",
+    optionRestrictions: "Left-hand-drive hydraulic steering branch; Active Steering/EPS branches are not treated as compatible",
+    technical: {
+      "Configuration rule": "Exact VU31/M47N2 left-hand-drive hydraulic-steering catalogue branch. No Active Steering option is present in the verified build.",
+      "Steering fluid": "CHF 11.S is specified on the exact VU31 reservoir board; verify the reservoir-cap label before mixing fluids.",
+      "Torque specifications": "Not verified — use BMW TIS for the exact fastener, joint and service revision.",
+      ...(part.technical ?? {}),
+    },
+    symptoms: part.symptoms ?? ["Steering play or wandering", "Knock while changing steering direction", "Fluid leakage or abnormal assistance"],
+    diagnostics: part.diagnostics ?? ["Inspect the complete steering path with the vehicle safely supported", "Separate wheel-bearing, suspension-joint and steering-joint play", "Match the BMW OEM chain before supplier comparison"],
+    installationNotes: part.installationNotes ?? ["Centre and secure the steering wheel before disconnecting shafts or rack", "Renew single-use fasteners where BMW specifies", "Perform wheel alignment after rack or tie-rod work"],
+    specialTools: part.specialTools ?? [],
+    relatedPartIds: part.relatedPartIds ?? [],
+    difficulty: part.difficulty ?? "Advanced",
+    buyGuidance: part.buyGuidance ?? "Normally buy new",
+    buyGuidanceReason: part.buyGuidanceReason ?? "Steering wear, sealing and joint condition are safety-critical and cannot be established reliably from an unknown used component.",
+    tags: part.tags ?? [],
+    verification: part.verification ?? "VIN confirmed",
+    ...part,
+    technical: {
+      "Configuration rule": "Exact VU31/M47N2 left-hand-drive hydraulic-steering catalogue branch. No Active Steering option is present in the verified build.",
+      "Steering fluid": "CHF 11.S is specified on the exact VU31 reservoir board; verify the reservoir-cap label before mixing fluids.",
+      "Torque specifications": "Not verified — use BMW TIS for the exact fastener, joint and service revision.",
+      ...(part.technical ?? {}),
+    },
+    symptoms: part.symptoms ?? ["Steering play or wandering", "Knock while changing steering direction", "Fluid leakage or abnormal assistance"],
+    diagnostics: part.diagnostics ?? ["Inspect the complete steering path with the vehicle safely supported", "Separate wheel-bearing, suspension-joint and steering-joint play", "Match the BMW OEM chain before supplier comparison"],
+    installationNotes: part.installationNotes ?? ["Centre and secure the steering wheel before disconnecting shafts or rack", "Renew single-use fasteners where BMW specifies", "Perform wheel alignment after rack or tie-rod work"],
+    specialTools: part.specialTools ?? [], relatedPartIds: part.relatedPartIds ?? [], tags: part.tags ?? [],
+  };
+}
+
+const vinSteeringParts: PartComponent[] = [
+  steeringPart({
+    id: "steering-rack-zf-lhd", name: "Hydraulic steering rack / steering gear — LHD service chain", description: "Hydraulic rack-and-pinion steering gear for the exact VU31 left-hand-drive branch. The installed manufacturer label must still be checked before aftermarket matching.",
+    assembly: "Hydraulic steering gear", location: "Front axle support, behind the engine", quantity: 1,
+    oem: [bmwOem("32106777463", "previous", "Earlier new-service steering gear"), { number: "32105A38E98", formatted: "32 10 5 A38 E98", role: "current", note: "Current BMW new-service replacement" }],
+    technical: { Type: "Hydraulic rack-and-pinion", Orientation: "Left-hand drive", "Supplier matching": "Match BMW number and installed rack manufacturer/label; title-only matching is not accepted" },
+    symptoms: ["Free play or knock at the rack", "Hydraulic fluid leakage", "Uneven or heavy assistance", "Steering does not return consistently"],
+    diagnostics: ["Check inner/outer joints before condemning the rack", "Inspect pinion and bellows areas for leakage", "Confirm pump pressure and fluid condition", "Read the installed rack label before ordering"],
+    installationNotes: ["Lock steering wheel and preserve clock-spring position", "Disconnect the lower shaft without rotating either side", "Flush contaminated fluid and align the vehicle after installation"],
+    difficulty: "Specialist", buyGuidance: "Depends on condition", buyGuidanceReason: "A properly remanufactured rack may be reasonable, but exact OEM/manufacturer identity, test evidence and warranty are essential.",
+    relatedPartIds: ["tie-rod-left-zf", "tie-rod-right-zf", "lower-steering-shaft-lhd", "power-steering-expansion-hose-lhd"],
+    mesh: { meshId: "steering-rack-zf-lhd", regionId: "steering-rack-housing", camera: [5.0, 1.4, 4.8], target: [2.15, 0.26, 0] },
+    catalogue: [steeringCatalogue("32_1509", "Hydro steering box", "1", "Exact VU31 LHD board; the new-service supersession chain is stored, while manufacturer matching remains label-dependent.")],
+    sources: [etkSource("BMW ETK-compatible VU31 hydro steering-box board", vu31SteeringRack)], tags: ["steering rack", "LHD", "hydraulic", "32106777463", "32105A38E98"],
+  }),
+  steeringPart({
+    id: "steering-rack-mounting-bolt", name: "Steering-rack mounting ASA bolt M10×70-10.9", description: "High-strength ASA bolt attaching the hydraulic steering gear to the front axle support.",
+    assembly: "Hydraulic steering gear", location: "Steering-rack mounting points on front axle support", quantity: 2,
+    oem: [bmwOem("32106773068", "current")], technical: { Thread: "M10", Length: "70 mm", "Strength class": "10.9" }, symptoms: ["Corroded or damaged bolt", "Damaged threads", "Fastener removed where renewal is specified"],
+    relatedPartIds: ["steering-rack-zf-lhd"], difficulty: "Moderate",
+    mesh: { meshId: "steering-rack-mounting-bolt", regionId: "steering-rack-mounts", camera: [4.8, 1.2, 4.5], target: [2.15, 0.17, 0.36] },
+    catalogue: [steeringCatalogue("32_1509", "Hydro steering box", "2", "Fastener identity, dimensions and position verified on the exact VU31 board.")], sources: [etkSource("BMW ETK-compatible VU31 hydro steering-box board", vu31SteeringRack)], tags: ["rack bolt", "M10x70", "32106773068"],
+  }),
+  steeringPart({
+    id: "steering-rack-heat-shield", name: "Steering-rack heat shield", description: "Shield protecting the hydraulic steering gear from nearby exhaust and underbody heat.", assembly: "Hydraulic steering gear", location: "Between steering rack and exhaust-side heat sources", quantity: 1,
+    oem: [bmwOem("32106763728", "current")], technical: { Material: "Heat-shielding metal; exact alloy not verified" }, symptoms: ["Missing or bent shield", "Heat exposure at rack boots or lines", "Rattle from loose shield"], relatedPartIds: ["steering-rack-zf-lhd"], difficulty: "Moderate",
+    mesh: { meshId: "steering-rack-heat-shield", regionId: "steering-rack-housing", camera: [4.8, 1.4, 4.2], target: [2.05, 0.4, -0.15] }, catalogue: [steeringCatalogue("32_1509", "Hydro steering box", "4", "Heat-shield identity and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydro steering-box board", vu31SteeringRack)], tags: ["rack heat shield", "32106763728"],
+  }),
+  ...([[
+    "tie-rod-left-zf", "Steering tie-rod assembly — left, ZF branch", "Left", "32106765235", "tie-rod-left", 0.88,
+  ], [
+    "tie-rod-right-zf", "Steering tie-rod assembly — right, ZF branch", "Right", "32106765236", "tie-rod-right", -0.88,
+  ]] as const).map(([id, name, side, number, regionId, z]) => steeringPart({
+    id, name, description: `${side} inner steering-link assembly from rack to outer track-rod end on the checked ZF branch.`, assembly: "Steering linkage", location: `Front ${side.toLowerCase()}, steering rack to wheel carrier`, position: `Front ${side.toLowerCase()}`, quantity: 1,
+    oem: [bmwOem(number, "current")], technical: { Side: side, Branch: "ZF steering linkage", "Alignment": "Toe adjustment required after replacement" }, symptoms: ["Inner-joint axial or radial play", "Knock over steering inputs", "Unstable toe or tyre wear"],
+    relatedPartIds: [side === "Left" ? "outer-tie-rod-end-left" : "outer-tie-rod-end-right", "steering-rack-zf-lhd"], specialTools: ["Suitable inner tie-rod tool", "Wheel-alignment equipment"],
+    mesh: { meshId: id, regionId, camera: [4.9, 1.25, side === "Left" ? 5.0 : -5.0], target: [2.08, 0.2, z] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "4", "Exact VU31 board; left and right ZF assemblies have separate OEM numbers.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["inner tie rod", side.toLowerCase(), number, "ZF"],
+  })),
+  ...([[
+    "outer-tie-rod-end-left", "Outer track-rod end — left", "Left", "32106767781", "outer-tie-rod-left", 1.02,
+  ], [
+    "outer-tie-rod-end-right", "Outer track-rod end — right", "Right", "32106767782", "outer-tie-rod-right", -1.02,
+  ]] as const).map(([id, name, side, number, regionId, z]) => steeringPart({
+    id, name, description: `${side} ball-jointed outer track-rod end connecting the tie rod to the steering knuckle.`, assembly: "Steering linkage", location: `Front ${side.toLowerCase()} steering knuckle`, position: `Front ${side.toLowerCase()}`, quantity: 1,
+    oem: [bmwOem(number, "current")], technical: { Side: side, Joint: "Ball joint", "Alignment": "Toe adjustment required after replacement" }, symptoms: ["Ball-joint play", "Torn dust boot", "Steering knock", "Toe-related tyre wear"], relatedPartIds: [side === "Left" ? "tie-rod-left-zf" : "tie-rod-right-zf"], specialTools: ["Ball-joint separator", "Wheel-alignment equipment"],
+    mesh: { meshId: id, regionId, camera: [4.9, 1.3, side === "Left" ? 5.2 : -5.2], target: [2.02, 0.19, z] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "5", "Exact VU31 board; left and right outer joints are stored independently.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["track rod end", side.toLowerCase(), number],
+  })),
+  steeringPart({
+    id: "steering-rack-bellows-selection", name: "Steering-rack bellows / boot — exact rack selection required", description: "Protective bellows over the inner tie-rod and rack end. BMW 32 10 6 765 234 is visible on the VU31 linkage board, but the rack/manufacturer branch must be verified before purchase.",
+    assembly: "Steering linkage", location: "Both ends of steering rack", quantity: 2, compatibility: "VIN / Option Verification Required", verification: "Type-code confirmed", compatibilityReason: "The exact VU31 board exposes this boot, but the current evidence does not establish it for every LHD rack manufacturer/revision.",
+    oem: [bmwOem("32106765234", "alternative", "Catalogue candidate only; confirm installed rack manufacturer and boot dimensions")], technical: { Material: "Flexible protective bellows; exact material not verified", "Selection warning": "Do not supplier-match until installed rack identity and dimensions are confirmed" }, symptoms: ["Split or detached bellows", "Water/dirt ingress", "Corroded inner joint or rack bar"],
+    relatedPartIds: ["tie-rod-left-zf", "tie-rod-right-zf", "steering-rack-zf-lhd", "steering-bellows-small-clamp"], mesh: { meshId: "steering-rack-bellows-selection", regionId: "steering-rack-bellows", camera: [4.9, 1.25, 4.9], target: [2.12, 0.22, 0.62] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "1", "Position verified; final rack-specific applicability deliberately remains verification-required.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["rack boot", "bellows", "32106765234", "verify rack"],
+  }),
+  steeringPart({
+    id: "steering-bellows-small-clamp", name: "Steering-bellows small clamp 19.4–22.5 mm", description: "Small clamp retaining the steering-rack bellows at the tie-rod end.", assembly: "Steering linkage", location: "Outer neck of both rack bellows", quantity: 2,
+    oem: [bmwOem("32136756011", "current")], technical: { "Clamp range": "19.4–22.5 mm" }, symptoms: ["Loose or missing clamp", "Boot displaced from tie rod", "Contamination ingress"], difficulty: "Easy", relatedPartIds: ["steering-rack-bellows-selection"],
+    mesh: { meshId: "steering-bellows-small-clamp", regionId: "steering-rack-bellows", camera: [4.9, 1.2, 4.9], target: [2.1, 0.2, 0.72] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "2", "Clamp size, identity and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["bellows clamp", "32136756011", "19.4 22.5"],
+  }),
+  steeringPart({
+    id: "lower-steering-shaft-lhd", name: "Lower steering shaft / universal-joint assembly — LHD", description: "Collapsible lower shaft with universal joints connecting the steering column to the rack pinion.", assembly: "Steering column and shafts", location: "Bulkhead to steering-rack pinion", quantity: 1,
+    oem: [bmwOem("32306769157", "current")], technical: { Orientation: "Left-hand drive", Construction: "Jointed lower steering shaft" }, symptoms: ["Knock or notchiness through steering wheel", "Corroded or seized universal joint", "Rotational play"], diagnostics: ["Check each universal joint while an assistant reverses steering load", "Exclude rack and column play", "Inspect pinch-bolt joints and corrosion"],
+    installationNotes: ["Centre and secure the steering wheel", "Preserve rack/column relationship", "Use the correct new pinch fastener if BMW specifies renewal"], relatedPartIds: ["steering-rack-zf-lhd", "upper-steering-column-lhd", "lower-steering-shaft-torx-bolt"],
+    mesh: { meshId: "lower-steering-shaft-lhd", regionId: "steering-lower-shaft", camera: [4.5, 2.3, 4.3], target: [1.35, 0.78, 0.12] }, catalogue: [steeringCatalogue("32_1516", "Lower steering-column joint assembly", "1", "The LHD shaft is explicitly selected; the RHD shaft is excluded.")], sources: [etkSource("BMW ETK-compatible VU31 lower steering-shaft board", vu31LowerSteeringShaft)], tags: ["lower steering shaft", "universal joint", "LHD", "32306769157"],
+  }),
+  steeringPart({
+    id: "lower-steering-shaft-torx-bolt", name: "Lower steering-shaft Torx bolt M8×33", description: "Pinch bolt securing the lower steering shaft at its splined connection.", assembly: "Steering column and shafts", location: "Lower steering-shaft joint", quantity: 2,
+    oem: [bmwOem("32306778609", "current")], technical: { Thread: "M8", Length: "33 mm", Head: "Torx" }, symptoms: ["Damaged head or threads", "Fastener removed where renewal is specified"], difficulty: "Moderate", relatedPartIds: ["lower-steering-shaft-lhd"],
+    mesh: { meshId: "lower-steering-shaft-torx-bolt", regionId: "steering-column-joints", camera: [4.5, 2.1, 4.2], target: [1.5, 0.62, 0.1] }, catalogue: [steeringCatalogue("32_1516", "Lower steering-column joint assembly", "4", "Fastener identity, dimensions and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 lower steering-shaft board", vu31LowerSteeringShaft)], tags: ["steering pinch bolt", "M8x33", "32306778609"],
+  }),
+  steeringPart({
+    id: "upper-steering-column-lhd", name: "Manually adjustable upper steering column — LHD candidate", description: "Upper manually adjustable column connecting the steering wheel to the lower shaft. The LHD service number is retained as a candidate pending installed-column/ELV revision verification.", assembly: "Steering column and shafts", location: "Dashboard, steering wheel to bulkhead", quantity: 1,
+    compatibility: "VIN / Option Verification Required", verification: "Type-code confirmed", compatibilityReason: "32 30 6 786 899 is documented for LHD E91 applications, but the exact VU31 board evidence does not resolve every column/locking revision for this production date.",
+    oem: [bmwOem("32306786899", "alternative", "LHD service candidate; verify installed column and steering-lock revision")], technical: { Adjustment: "Manual reach/height", Orientation: "Left-hand drive", "Selection warning": "Confirm installed part and steering-lock/column revision" }, symptoms: ["Column play", "Adjustment mechanism does not lock", "Noise or roughness within upper column"],
+    relatedPartIds: ["lower-steering-shaft-lhd", "steering-column-adjust-lever", "steering-column-guide-unit"], buyGuidance: "Depends on condition", buyGuidanceReason: "Used columns require correct revision, undamaged collapse features and verified lock/adjustment operation.",
+    mesh: { meshId: "upper-steering-column-lhd", regionId: "steering-column", camera: [4.2, 2.5, 4.2], target: [0.72, 1.15, 0.18] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "1", "LHD service number is documented, but the exact production/locking revision remains verification-required.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn), etkSource("BMW LHD manual steering-column service listing", "https://www.hubauer-shop.de/en/manually-adjust-steering-column-32306786899.html")], tags: ["upper steering column", "LHD", "manual adjustment", "32306786899", "verify revision"],
+  }),
+  steeringPart({
+    id: "steering-column-adjust-lever", name: "Steering-column adjustment lever", description: "Lever used to release and lock the manually adjustable steering-column mechanism.", assembly: "Steering column and shafts", location: "Under the steering column", quantity: 1,
+    oem: [bmwOem("32306767203", "current")], technical: { Function: "Manual column-adjustment locking lever" }, symptoms: ["Column does not lock", "Lever damaged or loose", "Adjustment is difficult"], difficulty: "Moderate", relatedPartIds: ["upper-steering-column-lhd", "steering-column-guide-unit"],
+    mesh: { meshId: "steering-column-adjust-lever", regionId: "steering-column", camera: [4.0, 2.5, 4.0], target: [0.78, 1.02, 0.2] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "2", "Adjustment-lever identity and position verified.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn)], tags: ["steering column lever", "32306767203"],
+  }),
+  steeringPart({
+    id: "steering-column-guide-unit", name: "Steering-column guide unit", description: "Guide component within the manual steering-column adjustment mechanism.", assembly: "Steering column and shafts", location: "Upper steering-column adjustment mechanism", quantity: 1,
+    oem: [bmwOem("32306767205", "current")], technical: { Function: "Guides manual column adjustment; exact material not verified" }, symptoms: ["Excess column movement", "Adjustment binds", "Column fails to clamp consistently"], difficulty: "Advanced", relatedPartIds: ["upper-steering-column-lhd", "steering-column-adjust-lever"],
+    mesh: { meshId: "steering-column-guide-unit", regionId: "steering-column", camera: [4.0, 2.5, 4.0], target: [0.7, 1.12, 0.18] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "4", "Guide-unit identity and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn)], tags: ["steering column guide", "32306767205"],
+  }),
+  steeringPart({
+    id: "power-steering-pump", name: "Hydraulic power-steering pump", description: "Engine-driven hydraulic pump providing steering-assistance pressure for the exact VU31/M47N2 system.", assembly: "Power steering hydraulics", location: "Engine front accessory drive", quantity: 1,
+    oem: [bmwOem("32416768155", "current")], technical: { Drive: "Accessory-belt driven", Fluid: "CHF 11.S system; confirm cap label", "Pressure/output": "Not verified" }, symptoms: ["Whine increasing with steering load", "Heavy or intermittent steering", "Shaft or housing leakage", "Aerated fluid"], diagnostics: ["Check level, fluid condition and suction leaks first", "Inspect belt drive and pulley", "Pressure-test only with approved equipment and BMW procedure"],
+    installationNotes: ["Do not run the pump dry", "Flush contaminated fluid and bleed without holding against full lock", "Verify hose sealing washers and belt routing"], specialTools: ["Power-steering pressure test equipment if diagnosing output"], relatedPartIds: ["power-steering-reservoir", "power-steering-expansion-hose-lhd", "power-steering-pump-bracket"],
+    mesh: { meshId: "power-steering-pump", regionId: "power-steering-pump", camera: [5.2, 2.7, 4.7], target: [1.45, 0.52, 0.58] }, catalogue: [steeringCatalogue("32_1512", "Power-steering pump", "1", "Pump identity and position verified on the exact VU31/M47N2 board.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering-pump board", vu31PowerSteeringPump)], tags: ["power steering pump", "hydraulic pump", "32416768155"],
+  }),
+  steeringPart({
+    id: "power-steering-pump-bracket", name: "Power-steering pump mounting bracket", description: "M47N2 engine bracket carrying the hydraulic steering pump.", assembly: "Power steering hydraulics", location: "Front of engine at power-steering pump", quantity: 1,
+    oem: [bmwOem("32427794455", "current")], technical: { Material: "Metal bracket; exact alloy not verified" }, symptoms: ["Cracked or distorted bracket", "Pulley misalignment", "Loose pump mounting"], difficulty: "Advanced", relatedPartIds: ["power-steering-pump"],
+    mesh: { meshId: "power-steering-pump-bracket", regionId: "power-steering-pump", camera: [5.2, 2.6, 4.7], target: [1.4, 0.48, 0.54] }, catalogue: [steeringCatalogue("32_1512", "Power-steering pump", "2", "Bracket identity and drawing position verified on the exact engine board.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering-pump board", vu31PowerSteeringPump)], tags: ["pump bracket", "32427794455"],
+  }),
+  steeringPart({
+    id: "power-steering-reservoir", name: "Power-steering fluid reservoir with internal filter", description: "Hydraulic-fluid reservoir for the VU31 steering system; the exact board specifies CHF 11.S fluid. Filter construction is treated as part of the reservoir assembly.", assembly: "Power steering hydraulics", location: "Engine bay, left-hand-drive hydraulic circuit", quantity: 1,
+    oem: [bmwOem("32416851217", "current")], technical: { Fluid: "CHF 11.S", Filter: "Integral reservoir filter; BMW does not list a separate filter on this board", Capacity: "Not verified" }, symptoms: ["Low or contaminated fluid", "Foaming/aeration", "Reservoir or hose-neck leakage", "Restricted return flow"], diagnostics: ["Read the cap label", "Check level at the specified temperature", "Inspect return flow and suction-side clamps", "Find the leak before topping up"], difficulty: "Moderate", relatedPartIds: ["power-steering-pump", "power-steering-reservoir-cap", "power-steering-return-line-selection"],
+    mesh: { meshId: "power-steering-reservoir", regionId: "power-steering-reservoir", camera: [5.0, 3.3, 4.7], target: [1.78, 1.28, 0.58] }, catalogue: [steeringCatalogue("32_1514", "Power-steering oil carrier / single parts", "1", "Current reservoir identity and CHF 11.S marking verified on the exact VU31 board.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering reservoir board", vu31PowerSteeringReservoir)], tags: ["steering reservoir", "CHF 11.S", "32416851217"],
+  }),
+  steeringPart({
+    id: "power-steering-reservoir-cap", name: "Power-steering reservoir cap", description: "Service cap for the CHF 11.S hydraulic-steering reservoir.", assembly: "Power steering hydraulics", location: "Top of power-steering reservoir", quantity: 1,
+    oem: [bmwOem("32416851332", "current")], technical: { Fluid: "CHF 11.S marking context", Seal: "Cap seal specification not verified" }, symptoms: ["Damaged cap or seal", "Fluid seepage", "Unreadable fluid marking"], difficulty: "Easy", relatedPartIds: ["power-steering-reservoir"],
+    mesh: { meshId: "power-steering-reservoir-cap", regionId: "power-steering-reservoir", camera: [5.0, 3.4, 4.7], target: [1.78, 1.38, 0.58] }, catalogue: [steeringCatalogue("32_1514", "Power-steering oil carrier / single parts", "2", "Cap identity and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering reservoir board", vu31PowerSteeringReservoir)], tags: ["reservoir cap", "CHF 11.S", "32416851332"],
+  }),
+  steeringPart({
+    id: "power-steering-expansion-hose-lhd", name: "Power-steering expansion / pressure hose — LHD", description: "High-pressure/expansion hose linking the pump and hydraulic steering system on the exact left-hand-drive VU31 branch.", assembly: "Power steering lines", location: "Engine bay to steering rack hydraulic circuit", quantity: 1,
+    oem: [bmwOem("32416779314", "current")], technical: { Orientation: "Left-hand drive", Construction: "Hydraulic expansion hose", "Working pressure": "Not verified" }, symptoms: ["Fluid seepage at crimps or fittings", "Visible hose damage", "Loss of assistance", "Hydraulic noise"], diagnostics: ["Clean and trace the leak source", "Inspect banjo/fitting seals", "Do not confuse residue from another engine-bay leak"], relatedPartIds: ["power-steering-pump", "steering-rack-zf-lhd", "power-steering-return-line-selection"],
+    mesh: { meshId: "power-steering-expansion-hose-lhd", regionId: "power-steering-pressure-hose", camera: [5.0, 2.2, 4.6], target: [1.75, 0.62, 0.3] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "3", "LHD restriction and exact VU31/M47N2 expansion-hose identity verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines), etkSource("BMW expansion-hose application detail", "https://www.hubauer-shop.de/en/expansion-hose-32416779314.html")], tags: ["pressure hose", "expansion hose", "LHD", "32416779314"],
+  }),
+  steeringPart({
+    id: "power-steering-return-line-selection", name: "Power-steering return line — LHD revision selection", description: "Low-pressure return-line branch from the steering gear/cooler circuit. Multiple service revisions are visible on the exact board, so installed routing must be confirmed.", assembly: "Power steering lines", location: "Steering rack/cooler return to reservoir", quantity: 1,
+    compatibility: "VIN / Option Verification Required", verification: "Type-code confirmed", compatibilityReason: "The VU31 oil-pipe board shows the 32 41 6 781 377 → 32 41 6 796 352 chain and an LHD 32 41 6 796 350 branch without enough date/routing evidence to select one automatically.",
+    oem: [bmwOem("32416781377", "previous", "Earlier return pipe"), bmwOem("32416796352", "current", "Replacement chain shown for the earlier pipe"), bmwOem("32416796350", "alternative", "Separate LHD branch; verify installed routing")], technical: { Pressure: "Low-pressure return", "Selection warning": "Compare installed routing, fittings and BMW supersession before order" }, symptoms: ["Fluid seepage", "Perished flexible section", "Aeration from suction/return-side fault"], relatedPartIds: ["power-steering-reservoir", "power-steering-cooler-loop", "power-steering-expansion-hose-lhd"],
+    mesh: { meshId: "power-steering-return-line-selection", regionId: "power-steering-return-line", camera: [5.0, 2.0, 4.5], target: [1.7, 0.45, 0.42] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "9", "OEM chains are preserved; exact early-production routing remains verification-required.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["return line", "LHD", "32416781377", "32416796352", "32416796350", "verify routing"],
+  }),
+  steeringPart({
+    id: "power-steering-cooler-loop", name: "Power-steering fluid cooler loop", description: "Front-mounted cooling loop that rejects heat from the hydraulic steering fluid before return to the reservoir.", assembly: "Power steering lines", location: "Low front cooling module / underbody edge", quantity: 1,
+    oem: [bmwOem("17117522050", "current")], technical: { Type: "Air-cooled hydraulic-fluid loop", Dimensions: "Not verified" }, symptoms: ["Fluid leakage from corrosion or impact", "Bent cooler pipe", "Persistently overheated or degraded fluid"], diagnostics: ["Inspect the exposed front loop for stone damage and corrosion", "Pressure-clean only gently", "Trace both connected lines before replacement"], relatedPartIds: ["power-steering-return-line-selection", "power-steering-expansion-hose-lhd", "power-steering-reservoir"],
+    mesh: { meshId: "power-steering-cooler-loop", regionId: "power-steering-cooler", camera: [5.5, 1.3, 4.8], target: [2.9, 0.12, 0] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "17", "Exact VU31/M47N2 board references the cooler in main group 17; the stored position follows the checked VU31 listing.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines), etkSource("BMW power-steering cooler application reference", "https://www.hubauer-shop.de/en/expansion-hose-32416779314.html")], tags: ["steering cooler", "cooler loop", "17117522050"],
+  }),
+];
+
 const rawSeedParts: PartComponent[] = [
   ...s226SuspensionParts,
   ...vinBrakeParts,
+  ...vinSteeringParts,
   {
     ...baseCompatibility,
     id: "main-thermostat",

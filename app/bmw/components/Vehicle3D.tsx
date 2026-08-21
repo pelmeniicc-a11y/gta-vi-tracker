@@ -15,7 +15,7 @@ export const vehicleRegions = [
   "rear-shocks", "rear-springs", "rear-control-arms", "rear-wheel-carrier-left", "rear-wheel-carrier-right", "rear-stabilizer", "rear-subframe",
   "cooling-system", "radiator", "cooling-fan", "thermostat-housing", "water-pump", "expansion-tank", "coolant-hoses", "intake-system", "turbocharger", "charge-air-system", "egr-system", "egr-cooler", "egr-cooler-pipe", "egr-valve", "vacuum-components", "exhaust-manifold", "turbo-outlet", "dpf-system", "dpf-filter", "dpf-pressure-sensor", "dpf-pressure-lines", "exhaust-temperature-sensor", "oxygen-sensor", "dpf-clamps", "fuel-system", "engine-sensors",
   "front-brakes", "rear-brakes", "front-brake-disc", "rear-brake-disc", "front-brake-pads", "rear-brake-pads", "front-brake-caliper-left", "front-brake-caliper-right", "rear-brake-caliper-left", "rear-brake-caliper-right", "front-brake-carrier", "rear-brake-carrier", "front-brake-hose", "rear-brake-hose", "front-brake-wear-sensor", "rear-brake-wear-sensor", "parking-brake", "parking-brake-cables", "front-hub-left", "front-hub-right", "rear-hub-left", "rear-hub-right", "front-wheel-bearing-left", "front-wheel-bearing-right", "rear-wheel-bearing-left", "rear-wheel-bearing-right", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft", "fuel-tank",
-  "front-axle", "rear-axle", "steering-rack", "clutch",
+  "front-axle", "rear-axle", "steering-rack", "steering-rack-housing", "steering-rack-mounts", "steering-rack-bellows", "tie-rod-left", "tie-rod-right", "outer-tie-rod-left", "outer-tie-rod-right", "steering-column", "steering-lower-shaft", "steering-column-joints", "power-steering-pump", "power-steering-reservoir", "power-steering-pressure-hose", "power-steering-return-line", "power-steering-cooler", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
   "headlights", "headlight-washers", "panorama-roof", "pdc", "mirrors", "hvac", "ac-compressor", "blower-motor", "audio", "battery", "alternator", "starter", "dde", "frm-jbe-cas", "xenon-modules", "pdc-module",
 ] as const;
@@ -251,6 +251,23 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         <Selectable region="ac-compressor" selected={selectedRegion === "ac-compressor"} onSelect={onSelectRegion}>
           <mesh position={[1.76, 0.38, 0.57]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.16, 0.16, 0.28, 16]} /><meshStandardMaterial color="#4f8a91" metalness={0.55} /></mesh>
         </Selectable>
+        <Selectable region="power-steering-pump" selected={selectedRegion === "power-steering-pump"} onSelect={onSelectRegion}>
+          <mesh position={[1.45, 0.52, 0.58]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.22, 16]} /><meshStandardMaterial color="#b8894f" metalness={0.7} roughness={0.32} /></mesh>
+          <mesh position={[1.45, 0.39, 0.58]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.022, 8, 20]} /><meshStandardMaterial color="#d1a262" metalness={0.76} /></mesh>
+        </Selectable>
+        <Selectable region="power-steering-reservoir" selected={selectedRegion === "power-steering-reservoir"} onSelect={onSelectRegion}>
+          <mesh position={[1.78, 1.28, 0.58]}><cylinderGeometry args={[0.14, 0.16, 0.34, 16]} /><meshStandardMaterial color="#4d5965" roughness={0.58} /></mesh>
+          <mesh position={[1.78, 1.48, 0.58]}><cylinderGeometry args={[0.12, 0.12, 0.07, 16]} /><meshStandardMaterial color="#1d252e" /></mesh>
+        </Selectable>
+        <Selectable region="power-steering-pressure-hose" selected={selectedRegion === "power-steering-pressure-hose"} onSelect={onSelectRegion}>
+          <mesh position={[1.76, 0.65, 0.38]} rotation={[0, 0, -0.52]}><cylinderGeometry args={[0.025, 0.025, 0.78, 10]} /><meshStandardMaterial color="#b78f5c" metalness={0.42} /></mesh>
+        </Selectable>
+        <Selectable region="power-steering-return-line" selected={selectedRegion === "power-steering-return-line"} onSelect={onSelectRegion}>
+          <mesh position={[1.72, 0.85, 0.48]} rotation={[0, 0, 0.22]}><cylinderGeometry args={[0.022, 0.022, 0.82, 10]} /><meshStandardMaterial color="#426c76" /></mesh>
+        </Selectable>
+        <Selectable region="power-steering-cooler" selected={selectedRegion === "power-steering-cooler"} onSelect={onSelectRegion}>
+          <mesh position={[2.9, 0.12, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.48, 0.025, 8, 28, Math.PI]} /><meshStandardMaterial color="#9a754b" metalness={0.68} roughness={0.38} /></mesh>
+        </Selectable>
         <Selectable region="engine-electrical" selected={selectedRegion === "engine-electrical"} onSelect={onSelectRegion}>
           <mesh position={[1.35, 1.05 + electricalOffset * 0.3, -0.72]} castShadow><boxGeometry args={[0.46, 0.28, 0.34]} /><meshStandardMaterial color="#b8a33f" emissive="#453a12" /></mesh>
         </Selectable>
@@ -279,7 +296,26 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <RoundedBox args={[0.72, 0.16, 1.58]} radius={0.06} smoothness={2} position={[2.0, 0.02, 0]}><meshStandardMaterial color="#536577" metalness={0.62} roughness={0.42} /></RoundedBox>
         </Selectable>
         <Selectable region="steering-rack" selected={selectedRegion === "steering-rack"} onSelect={onSelectRegion}>
-          <mesh position={[2.15, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.075, 0.075, 1.75, 14]} /><meshStandardMaterial color="#a68a57" metalness={0.64} /></mesh>
+          <mesh position={[2.15, 0.26, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.065, 0.065, 1.55, 14]} /><meshStandardMaterial color="#a68a57" metalness={0.64} /></mesh>
+        </Selectable>
+        <Selectable region="steering-rack-housing" selected={selectedRegion === "steering-rack-housing"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.32, 0.25, 0.52]} radius={0.06} smoothness={2} position={[2.15, 0.26, 0]}><meshStandardMaterial color="#c1995d" metalness={0.66} roughness={0.3} /></RoundedBox>
+        </Selectable>
+        <Selectable region="steering-rack-mounts" selected={selectedRegion === "steering-rack-mounts"} onSelect={onSelectRegion}>
+          {[0.36, -0.36].map((z) => <mesh key={z} position={[2.15, 0.13, z]}><cylinderGeometry args={[0.05, 0.05, 0.24, 10]} /><meshStandardMaterial color="#d0b17b" metalness={0.75} /></mesh>)}
+        </Selectable>
+        <Selectable region="steering-rack-bellows" selected={selectedRegion === "steering-rack-bellows"} onSelect={onSelectRegion}>
+          {[0.62, -0.62].map((z) => <group key={z} position={[2.15, 0.26, z]}>{[-0.11, -0.055, 0, 0.055, 0.11].map((offset) => <mesh key={offset} position={[0, 0, offset]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.08, 0.018, 7, 14]} /><meshStandardMaterial color="#303b45" roughness={0.7} /></mesh>)}</group>)}
+        </Selectable>
+        {[{ region: "tie-rod-left", z: 0.86 }, { region: "tie-rod-right", z: -0.86 }].map(({ region, z }) => <Selectable key={region} region={region} selected={selectedRegion === region} onSelect={onSelectRegion}>
+          <mesh position={[2.1, 0.22, z]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.028, 0.028, 0.48, 10]} /><meshStandardMaterial color="#c3a36b" metalness={0.7} /></mesh>
+        </Selectable>)}
+        {[{ region: "outer-tie-rod-left", z: 1.02 }, { region: "outer-tie-rod-right", z: -1.02 }].map(({ region, z }) => <Selectable key={region} region={region} selected={selectedRegion === region} onSelect={onSelectRegion}>
+          <mesh position={[2.03, 0.2, z]}><sphereGeometry args={[0.07, 12, 10]} /><meshStandardMaterial color="#d1ad70" metalness={0.68} /></mesh>
+        </Selectable>)}
+        <Selectable region="steering-lower-shaft" selected={selectedRegion === "steering-lower-shaft" || selectedRegion === "steering-column-joints"} onSelect={onSelectRegion}>
+          <mesh position={[1.48, 0.7, 0.1]} rotation={[0, 0, -0.72]}><cylinderGeometry args={[0.045, 0.045, 1.32, 12]} /><meshStandardMaterial color="#b7bdc5" metalness={0.78} /></mesh>
+          <mesh position={[1.88, 0.33, 0.1]}><sphereGeometry args={[0.075, 12, 10]} /><meshStandardMaterial color="#d3b179" metalness={0.72} /></mesh>
         </Selectable>
         <Selectable region="front-strut-left" selected={selectedRegion === "front-strut-left" || selectedRegion === "front-suspension"} onSelect={onSelectRegion}>
           <mesh position={[2.0, 0.68, 0.82]}><cylinderGeometry args={[0.085, 0.11, 1.12, 14]} /><meshStandardMaterial color="#527ca0" metalness={0.5} roughness={0.38} /></mesh>
@@ -377,6 +413,10 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         </Selectable>
         <Selectable region="dashboard" selected={selectedRegion === "dashboard"} onSelect={onSelectRegion}>
           <mesh position={[0.92, 1.28, 0]}><boxGeometry args={[0.44, 0.35, 1.56]} /><meshStandardMaterial color="#292a2e" /></mesh>
+        </Selectable>
+        <Selectable region="steering-column" selected={selectedRegion === "steering-column"} onSelect={onSelectRegion}>
+          <mesh position={[0.74, 1.14, 0.2]} rotation={[0, 0, 0.62]}><cylinderGeometry args={[0.055, 0.055, 0.86, 12]} /><meshStandardMaterial color="#adb5bf" metalness={0.74} /></mesh>
+          <mesh position={[0.48, 1.36, 0.2]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.22, 0.035, 10, 26]} /><meshStandardMaterial color="#313943" roughness={0.55} /></mesh>
         </Selectable>
         <Selectable region="hvac" selected={selectedRegion === "hvac"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.34, 0.46, 0.62]} radius={0.06} smoothness={2} position={[0.58, 1.04, 0]}><meshStandardMaterial color="#39788f" emissive="#123745" emissiveIntensity={0.7} /></RoundedBox>

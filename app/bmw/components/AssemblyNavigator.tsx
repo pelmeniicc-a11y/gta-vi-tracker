@@ -43,6 +43,20 @@ const assemblies = [
       ["Right wheel carrier", "rear-wheel-carrier-right", "33_1230 · 01"],
     ],
   },
+  {
+    title: "LHD hydraulic steering",
+    path: "3D front axle → column → rack → linkage → hydraulics",
+    items: [
+      ["Upper column selection", "upper-steering-column-lhd", "32_1515 · 01 · verify"],
+      ["Lower steering shaft", "lower-steering-shaft-lhd", "32_1516 · 01"],
+      ["Hydraulic steering rack", "steering-rack-zf-lhd", "32_1509 · 01"],
+      ["Left tie rod", "tie-rod-left-zf", "32_1510 · 04"],
+      ["Left track-rod end", "outer-tie-rod-end-left", "32_1510 · 05"],
+      ["Hydraulic pump", "power-steering-pump", "32_1512 · 01"],
+      ["CHF 11.S reservoir", "power-steering-reservoir", "32_1514 · 01"],
+      ["LHD expansion hose", "power-steering-expansion-hose-lhd", "32_1576 · 03"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {
