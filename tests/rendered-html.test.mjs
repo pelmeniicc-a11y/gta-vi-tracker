@@ -39,9 +39,11 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>88<\/strong>/);
+  assert.match(bmwHtml, /<strong>110<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
+  assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
+  assert.match(bmwHtml, /Technical views/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -54,7 +56,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 88);
+  assert.equal(parts.length, 110);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -80,6 +82,32 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "exhaust-temperature-sensor").oem.find((number) => number.role === "current").number, "13627809152");
   assert.equal(parts.find((part) => part.id === "intercooler-spring-clip").mesh.regionId, "charge-air-system");
   assert.equal(parts.find((part) => part.id === "front-wheel-speed-sensor").catalogue[0].position, "7");
+  const frontDisc = parts.find((part) => part.id === "front-brake-disc-300x24");
+  assert.equal(frontDisc.compatibility, "Confirmed");
+  assert.equal(frontDisc.oem.find((number) => number.role === "current").number, "34116854998");
+  assert.equal(frontDisc.catalogue[0].diagramId, "34_2249");
+  assert.equal(frontDisc.catalogue[0].position, "2");
+  assert.equal(frontDisc.technical.Diameter, "300 mm");
+  assert.equal(frontDisc.mesh.regionId, "front-brake-disc");
+  const frontWearSensor = parts.find((part) => part.id === "front-brake-pad-wear-sensor");
+  assert.deepEqual(frontWearSensor.oem.map((number) => number.number), ["34356789439", "34356792559"]);
+  assert.equal(frontWearSensor.catalogue[0].position, "14");
+  const rearPads = parts.find((part) => part.id === "rear-brake-pad-kit");
+  assert.deepEqual(rearPads.oem.map((number) => number.number), ["34216774692", "34216790761"]);
+  assert.equal(rearPads.catalogue[0].diagramId, "34_1476");
+  assert.equal(rearPads.catalogue[0].position, "11");
+  const rearDisc = parts.find((part) => part.id === "rear-brake-disc-300x20-selection");
+  assert.equal(rearDisc.compatibility, "VIN / Option Verification Required");
+  assert.equal(rearDisc.technical["Minimum thickness"], "18.4 mm");
+  assert.equal(rearDisc.catalogue[0].diagramId, "34_1478");
+  const rearHose = parts.find((part) => part.id === "rear-brake-hose-caliper-lhd");
+  assert.equal(rearHose.compatibility, "Confirmed");
+  assert.equal(rearHose.oem[0].number, "34306792253");
+  assert.equal(rearHose.catalogue[0].position, "11");
+  const parkingShoes = parts.find((part) => part.id === "parking-brake-shoe-kit");
+  assert.equal(parkingShoes.oem[0].number, "34416761292");
+  assert.equal(parkingShoes.catalogue[0].diagramId, "34_1485");
+  assert.equal(parkingShoes.catalogue[0].position, "5");
   assert.equal(parts.find((part) => part.id === "intake-throttle-gasket-without-dpf").compatibility, "Not Compatible");
   assert.deepEqual(parts.find((part) => part.id === "intake-throttle-gasket-without-dpf").saEvaluation.excludedPresent, ["S200"]);
   assert.equal(parts.find((part) => part.id === "rear-model-badge").compatibility, "Not Compatible");
@@ -127,6 +155,11 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(catalogueSearch.status, 200);
   const catalogueParts = (await catalogueSearch.json()).parts;
   assert.ok(catalogueParts.some((part) => part.id === "front-brake-pad-wear-sensor"));
+
+  const brakeSupersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34356789445&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(brakeSupersessionSearch.status, 200);
+  const brakeSupersessionParts = (await brakeSupersessionSearch.json()).parts;
+  assert.ok(brakeSupersessionParts.some((part) => part.id === "rear-brake-pad-wear-sensor"));
 
   const supersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=11517789014&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(supersessionSearch.status, 200);

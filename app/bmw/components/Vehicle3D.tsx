@@ -6,7 +6,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MeshTarget } from "@/lib/bmw/types";
 
-export type VisibilityState = { body: boolean; engine: boolean; drivetrain: boolean; suspension: boolean; brakes: boolean; exhaust: boolean; electrical: boolean; interior: boolean };
+export type VisibilityState = { body: boolean; transparentBody: boolean; wheels: boolean; engine: boolean; drivetrain: boolean; suspension: boolean; brakes: boolean; exhaust: boolean; electrical: boolean; interior: boolean };
 export type CameraPreset = "perspective" | "front" | "rear" | "left" | "right" | "top" | "underside";
 
 export const vehicleRegions = [
@@ -14,7 +14,7 @@ export const vehicleRegions = [
   "front-strut-left", "front-strut-right", "front-control-arms-left", "front-control-arms-right", "front-stabilizer-left", "front-stabilizer-right", "front-stabilizer", "front-subframe",
   "rear-shocks", "rear-springs", "rear-control-arms", "rear-wheel-carrier-left", "rear-wheel-carrier-right", "rear-stabilizer", "rear-subframe",
   "cooling-system", "radiator", "cooling-fan", "thermostat-housing", "water-pump", "expansion-tank", "coolant-hoses", "intake-system", "turbocharger", "charge-air-system", "egr-system", "egr-cooler", "egr-cooler-pipe", "egr-valve", "vacuum-components", "exhaust-manifold", "turbo-outlet", "dpf-system", "dpf-filter", "dpf-pressure-sensor", "dpf-pressure-lines", "exhaust-temperature-sensor", "oxygen-sensor", "dpf-clamps", "fuel-system", "engine-sensors",
-  "front-brakes", "rear-brakes", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft",
+  "front-brakes", "rear-brakes", "front-brake-disc", "rear-brake-disc", "front-brake-pads", "rear-brake-pads", "front-brake-caliper-left", "front-brake-caliper-right", "rear-brake-caliper-left", "rear-brake-caliper-right", "front-brake-carrier", "rear-brake-carrier", "front-brake-hose", "rear-brake-hose", "front-brake-wear-sensor", "rear-brake-wear-sensor", "parking-brake", "parking-brake-cables", "front-hub-left", "front-hub-right", "rear-hub-left", "rear-hub-right", "front-wheel-bearing-left", "front-wheel-bearing-right", "rear-wheel-bearing-left", "rear-wheel-bearing-right", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft", "fuel-tank",
   "front-axle", "rear-axle", "steering-rack", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
   "headlights", "headlight-washers", "panorama-roof", "pdc", "mirrors", "hvac", "ac-compressor", "blower-motor", "audio", "battery", "alternator", "starter", "dde", "frm-jbe-cas", "xenon-modules", "pdc-module",
@@ -44,17 +44,47 @@ function Selectable({ region, selected, children, onSelect }: { region: string; 
   );
 }
 
-function Wheel({ x, z, region, brakeRegion, selected, onSelect, showBrakes }: { x: number; z: number; region: string; brakeRegion: string; selected: string | null; onSelect: (id: string) => void; showBrakes: boolean }) {
+function Wheel({ x, z, region, axle, selected, onSelect, showWheel, showBrakes }: { x: number; z: number; region: string; axle: "front" | "rear"; selected: string | null; onSelect: (id: string) => void; showWheel: boolean; showBrakes: boolean }) {
+  const side = z > 0 ? "left" : "right";
+  const brakeRegion = `${axle}-brakes`;
+  const caliperRegion = `${axle}-brake-caliper-${side}`;
+  const hubRegion = `${axle}-hub-${side}`;
+  const bearingRegion = `${axle}-wheel-bearing-${side}`;
   return (
     <group position={[x, 0.08, z]}>
-      <Selectable region={region} selected={selected === region || selected === "wheels"} onSelect={onSelect}>
+      {showWheel && <Selectable region={region} selected={selected === region || selected === "wheels"} onSelect={onSelect}>
         <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.62, 0.62, 0.3, 28]} /><meshStandardMaterial color="#11141a" roughness={0.72} /></mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.38, 0.38, 0.315, 12]} /><meshStandardMaterial color="#aeb7c2" metalness={0.75} roughness={0.28} /></mesh>
-      </Selectable>
-      {showBrakes && <Selectable region={brakeRegion} selected={selected === brakeRegion} onSelect={onSelect}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.28, 0.28, 0.33, 24]} /><meshStandardMaterial color="#7d8793" metalness={0.7} roughness={0.3} /></mesh>
-        <mesh position={[0.05, 0, z > 0 ? 0.18 : -0.18]} castShadow><boxGeometry args={[0.24, 0.42, 0.14]} /><meshStandardMaterial color="#e66732" roughness={0.4} /></mesh>
       </Selectable>}
+      {showBrakes && <>
+        <Selectable region={`${axle}-brake-disc`} selected={selected === `${axle}-brake-disc` || selected === brakeRegion} onSelect={onSelect}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[axle === "front" ? 0.3 : 0.28, axle === "front" ? 0.3 : 0.28, 0.11, 28]} /><meshStandardMaterial color="#8c97a4" metalness={0.72} roughness={0.28} /></mesh>
+        </Selectable>
+        <Selectable region={caliperRegion} selected={selected === caliperRegion || selected === brakeRegion} onSelect={onSelect}>
+          <mesh position={[0.05, 0, z > 0 ? 0.19 : -0.19]} castShadow><boxGeometry args={[0.24, 0.42, 0.13]} /><meshStandardMaterial color="#e66732" roughness={0.4} /></mesh>
+        </Selectable>
+        <Selectable region={`${axle}-brake-carrier`} selected={selected === `${axle}-brake-carrier`} onSelect={onSelect}>
+          <mesh position={[-0.02, 0, z > 0 ? 0.14 : -0.14]}><torusGeometry args={[0.23, 0.025, 8, 18, Math.PI * 1.2]} /><meshStandardMaterial color="#5f6975" metalness={0.68} /></mesh>
+        </Selectable>
+        <Selectable region={`${axle}-brake-pads`} selected={selected === `${axle}-brake-pads`} onSelect={onSelect}>
+          <mesh position={[0.05, 0, z > 0 ? 0.125 : -0.125]}><boxGeometry args={[0.18, 0.3, 0.025]} /><meshStandardMaterial color="#caa36d" roughness={0.6} /></mesh>
+        </Selectable>
+        <Selectable region={`${axle}-brake-hose`} selected={selected === `${axle}-brake-hose`} onSelect={onSelect}>
+          <mesh position={[0.02, 0.32, z > 0 ? 0.16 : -0.16]} rotation={[0, 0, 0.55]}><cylinderGeometry args={[0.018, 0.018, 0.45, 8]} /><meshStandardMaterial color="#4f6d7d" /></mesh>
+        </Selectable>
+        <Selectable region={`${axle}-brake-wear-sensor`} selected={selected === `${axle}-brake-wear-sensor`} onSelect={onSelect}>
+          <mesh position={[0.15, -0.2, z > 0 ? 0.21 : -0.21]}><sphereGeometry args={[0.035, 10, 8]} /><meshStandardMaterial color="#5bc3d4" emissive="#174c56" /></mesh>
+        </Selectable>
+        {axle === "rear" && <Selectable region="parking-brake" selected={selected === "parking-brake"} onSelect={onSelect}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.18, 0.025, 8, 22]} /><meshStandardMaterial color="#d3a55f" metalness={0.5} /></mesh>
+        </Selectable>}
+      </>}
+      <Selectable region={hubRegion} selected={selected === hubRegion} onSelect={onSelect}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.13, 0.13, 0.2, 18]} /><meshStandardMaterial color="#8392a2" metalness={0.76} /></mesh>
+      </Selectable>
+      <Selectable region={bearingRegion} selected={selected === bearingRegion} onSelect={onSelect}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.115, 0.018, 8, 20]} /><meshStandardMaterial color="#d0d7de" metalness={0.85} /></mesh>
+      </Selectable>
     </group>
   );
 }
@@ -96,14 +126,16 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
   const driveOffset = explode * 0.9;
   const axleOffset = explode * 1.05;
   const electricalOffset = explode * 1.8;
+  const bodyOpacity = visibility.transparentBody ? 0.16 : 0.88;
+  const bodyDepthWrite = !visibility.transparentBody;
   return (
     <group rotation={[0, 0, 0]}>
       {visibility.body && <group position={[0, bodyOffset, 0]}>
         <Selectable region="left-side-body" selected={selectedRegion === "left-side-body"} onSelect={onSelectRegion}>
-          <RoundedBox args={[5.9, 1.05, 0.16]} radius={0.16} smoothness={3} position={[-0.1, 0.85, 1.02]} castShadow><meshStandardMaterial color="#384a65" metalness={0.45} roughness={0.33} transparent opacity={0.88} /></RoundedBox>
+          <RoundedBox args={[5.9, 1.05, 0.16]} radius={0.16} smoothness={3} position={[-0.1, 0.85, 1.02]} castShadow><meshStandardMaterial color="#384a65" metalness={0.45} roughness={0.33} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></RoundedBox>
         </Selectable>
         <Selectable region="right-side-body" selected={selectedRegion === "right-side-body"} onSelect={onSelectRegion}>
-          <RoundedBox args={[5.9, 1.05, 0.16]} radius={0.16} smoothness={3} position={[-0.1, 0.85, -1.02]} castShadow><meshStandardMaterial color="#384a65" metalness={0.45} roughness={0.33} transparent opacity={0.88} /></RoundedBox>
+          <RoundedBox args={[5.9, 1.05, 0.16]} radius={0.16} smoothness={3} position={[-0.1, 0.85, -1.02]} castShadow><meshStandardMaterial color="#384a65" metalness={0.45} roughness={0.33} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></RoundedBox>
         </Selectable>
         <Selectable region="front-bumper" selected={selectedRegion === "front-bumper"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.55, 0.7, 2.04]} radius={0.22} smoothness={3} position={[3.18, 0.58, 0]} castShadow><meshStandardMaterial color="#26364e" metalness={0.42} roughness={0.38} /></RoundedBox>
@@ -111,11 +143,11 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         <Selectable region="rear-bumper" selected={selectedRegion === "rear-bumper"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.42, 0.66, 2.04]} radius={0.2} smoothness={3} position={[-3.1, 0.55, 0]} castShadow><meshStandardMaterial color="#26364e" metalness={0.42} roughness={0.38} /></RoundedBox>
         </Selectable>
-        <mesh position={[0.05, 0.44, 0]} castShadow><boxGeometry args={[5.8, 0.58, 1.9]} /><meshStandardMaterial color="#2e405c" metalness={0.42} roughness={0.34} /></mesh>
-        <mesh position={[-0.55, 1.62, 0]} castShadow><boxGeometry args={[3.95, 1.15, 1.78]} /><meshStandardMaterial color="#334760" metalness={0.4} roughness={0.34} /></mesh>
-        <mesh position={[1.8, 1.3, 0]} rotation={[0, 0, -0.19]} castShadow><boxGeometry args={[1.65, 0.72, 1.8]} /><meshStandardMaterial color="#344a68" metalness={0.42} roughness={0.34} /></mesh>
+        <mesh position={[0.05, 0.44, 0]} castShadow><boxGeometry args={[5.8, 0.58, 1.9]} /><meshStandardMaterial color="#2e405c" metalness={0.42} roughness={0.34} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></mesh>
+        <mesh position={[-0.55, 1.62, 0]} castShadow><boxGeometry args={[3.95, 1.15, 1.78]} /><meshStandardMaterial color="#334760" metalness={0.4} roughness={0.34} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></mesh>
+        <mesh position={[1.8, 1.3, 0]} rotation={[0, 0, -0.19]} castShadow><boxGeometry args={[1.65, 0.72, 1.8]} /><meshStandardMaterial color="#344a68" metalness={0.42} roughness={0.34} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></mesh>
         <Selectable region="tailgate" selected={selectedRegion === "tailgate"} onSelect={onSelectRegion}>
-          <mesh position={[-2.7, 1.45, 0]} rotation={[0, 0, 0.04]}><boxGeometry args={[0.16, 1.55, 1.76]} /><meshStandardMaterial color="#2d4059" metalness={0.42} roughness={0.34} /></mesh>
+          <mesh position={[-2.7, 1.45, 0]} rotation={[0, 0, 0.04]}><boxGeometry args={[0.16, 1.55, 1.76]} /><meshStandardMaterial color="#2d4059" metalness={0.42} roughness={0.34} transparent opacity={bodyOpacity} depthWrite={bodyDepthWrite} /></mesh>
         </Selectable>
         <mesh position={[-0.55, 1.72, 0]}><boxGeometry args={[3.55, 0.76, 1.83]} /><meshPhysicalMaterial color="#111c29" metalness={0.2} roughness={0.2} transmission={0.25} transparent opacity={0.78} /></mesh>
         <Selectable region="panorama-roof" selected={selectedRegion === "panorama-roof"} onSelect={onSelectRegion}>
@@ -294,10 +326,14 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
       </group>}
 
       <group position={[0, visibility.suspension ? -axleOffset : 0, 0]}>
-        <Wheel x={2.0} z={1.08} region="front-left" brakeRegion="front-brakes" selected={selectedRegion} onSelect={onSelectRegion} showBrakes={visibility.brakes} />
-        <Wheel x={2.0} z={-1.08} region="front-right" brakeRegion="front-brakes" selected={selectedRegion} onSelect={onSelectRegion} showBrakes={visibility.brakes} />
-        <Wheel x={-1.95} z={1.08} region="rear-left" brakeRegion="rear-brakes" selected={selectedRegion} onSelect={onSelectRegion} showBrakes={visibility.brakes} />
-        <Wheel x={-1.95} z={-1.08} region="rear-right" brakeRegion="rear-brakes" selected={selectedRegion} onSelect={onSelectRegion} showBrakes={visibility.brakes} />
+        <Wheel x={2.0} z={1.08} region="front-left" axle="front" selected={selectedRegion} onSelect={onSelectRegion} showWheel={visibility.wheels} showBrakes={visibility.brakes} />
+        <Wheel x={2.0} z={-1.08} region="front-right" axle="front" selected={selectedRegion} onSelect={onSelectRegion} showWheel={visibility.wheels} showBrakes={visibility.brakes} />
+        <Wheel x={-1.95} z={1.08} region="rear-left" axle="rear" selected={selectedRegion} onSelect={onSelectRegion} showWheel={visibility.wheels} showBrakes={visibility.brakes} />
+        <Wheel x={-1.95} z={-1.08} region="rear-right" axle="rear" selected={selectedRegion} onSelect={onSelectRegion} showWheel={visibility.wheels} showBrakes={visibility.brakes} />
+        {visibility.brakes && <Selectable region="parking-brake-cables" selected={selectedRegion === "parking-brake-cables"} onSelect={onSelectRegion}>
+          <mesh position={[-0.95, -0.02, 0.52]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.018, 0.018, 1.85, 8]} /><meshStandardMaterial color="#b7925d" /></mesh>
+          <mesh position={[-0.95, -0.02, -0.52]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.018, 0.018, 1.85, 8]} /><meshStandardMaterial color="#b7925d" /></mesh>
+        </Selectable>}
       </group>
 
       {visibility.exhaust && <group position={[0, -explode * 1.3, -explode * 0.6]}>
@@ -329,6 +365,10 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <mesh position={[0.24, 0.03, -0.58]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.04, 0.024, 0.25, 10]} /><meshStandardMaterial color="#73a9c4" emissive="#173d50" emissiveIntensity={0.7} /></mesh>
         </Selectable>
       </group>}
+
+      <Selectable region="fuel-tank" selected={selectedRegion === "fuel-tank"} onSelect={onSelectRegion}>
+        <RoundedBox args={[1.25, 0.28, 1.5]} radius={0.12} smoothness={2} position={[-1.0, -0.1 - explode * 0.7, 0.25]}><meshStandardMaterial color="#3c4a55" metalness={0.28} roughness={0.6} /></RoundedBox>
+      </Selectable>
 
       {visibility.interior && <group position={[0, bodyOffset + explode * 0.65, 0]}>
         <Selectable region="interior" selected={selectedRegion === "interior"} onSelect={onSelectRegion}>
