@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-21.6-vu31-emissions-depth";
+const SOURCE_REVISION = "2026-08-21.7-vu31-s226-suspension";
 let initialized: Promise<void> | null = null;
 
 function db() {

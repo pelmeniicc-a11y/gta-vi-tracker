@@ -45,11 +45,12 @@ export function evaluateSaRestrictions(vehicle: VehicleProfile, restrictions?: S
 export function applySaCompatibility(vehicle: VehicleProfile, part: PartComponent): PartComponent {
   const saEvaluation = evaluateSaRestrictions(vehicle, part.saRestrictions);
   if (!saEvaluation) return part;
+  const compatibility = saEvaluation.status === "Confirmed" ? part.compatibility : saEvaluation.status;
   return {
     ...part,
-    compatibility: saEvaluation.status,
+    compatibility,
     compatibilityReason: `${part.compatibilityReason} ${saEvaluation.reason}`,
-    verification: saEvaluation.status === "Confirmed" ? "VIN confirmed" : part.verification,
+    verification: compatibility === "Confirmed" && saEvaluation.status === "Confirmed" ? "VIN confirmed" : part.verification,
     saEvaluation,
   };
 }

@@ -39,8 +39,9 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>56<\/strong>/);
+  assert.match(bmwHtml, /<strong>88<\/strong>/);
   assert.match(bmwHtml, /real component records/);
+  assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -53,7 +54,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=100"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 56);
+  assert.equal(parts.length, 88);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -94,6 +95,33 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "expansion-tank").catalogue[0].position, "12");
   assert.equal(parts.find((part) => part.id === "water-pump-mechanical").catalogue[0].position, "1");
   assert.equal(parts.find((part) => part.id === "lower-radiator-hose").oem[0].number, "17127789721");
+  const frontStrutLeft = parts.find((part) => part.id === "front-s226-strut-left");
+  assert.equal(frontStrutLeft.compatibility, "Confirmed");
+  assert.deepEqual(frontStrutLeft.saEvaluation.matched, ["S226"]);
+  assert.deepEqual(frontStrutLeft.oem.map((number) => number.number), ["31316768223", "31316772923", "31316786015"]);
+  assert.equal(frontStrutLeft.catalogue[0].diagramId, "31_0735");
+  assert.equal(frontStrutLeft.catalogue[0].position, "1");
+  assert.equal(frontStrutLeft.mesh.regionId, "front-strut-left");
+  const frontStabilizer = parts.find((part) => part.id === "front-stabilizer-s226");
+  assert.equal(frontStabilizer.compatibility, "Confirmed");
+  assert.deepEqual(frontStabilizer.oem.map((number) => number.number), ["31356766288", "31356793312"]);
+  assert.deepEqual(frontStabilizer.saEvaluation.matched, ["S226"]);
+  assert.deepEqual(frontStabilizer.saEvaluation.excludedPresent, []);
+  assert.equal(frontStabilizer.catalogue[0].diagramId, "31_0728");
+  const rearStabilizer = parts.find((part) => part.id === "rear-stabilizer-s226-s402");
+  assert.equal(rearStabilizer.compatibility, "Confirmed");
+  assert.deepEqual(rearStabilizer.saEvaluation.matched.sort(), ["S226", "S402"]);
+  assert.equal(rearStabilizer.technical.Diameter, "14 mm");
+  assert.equal(rearStabilizer.catalogue[0].diagramId, "33_1280");
+  assert.equal(rearStabilizer.catalogue[0].position, "1");
+  assert.equal(rearStabilizer.mesh.regionId, "rear-stabilizer");
+  const frontSpringSelection = parts.find((part) => part.id === "front-spring-selection-s226");
+  assert.equal(frontSpringSelection.oem.length, 0);
+  assert.equal(frontSpringSelection.compatibility, "VIN / Option Verification Required");
+  assert.equal(frontSpringSelection.catalogue[0].position, "Spring table");
+  const rearBumpStop = parts.find((part) => part.id === "rear-bump-stop");
+  assert.equal(rearBumpStop.compatibility, "Very Likely");
+  assert.deepEqual(rearBumpStop.saEvaluation.matched, ["S226"]);
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);
