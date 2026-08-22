@@ -39,13 +39,16 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>131<\/strong>/);
+  assert.match(bmwHtml, /<strong>149<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
   assert.match(bmwHtml, /VU31 · LHD hydraulic steering/);
   assert.match(bmwHtml, /Front steering/);
   assert.match(bmwHtml, /Technical views/);
+  assert.match(bmwHtml, /EGR \+ vacuum control/);
+  assert.match(bmwHtml, /Turbo exhaust side/);
+  assert.match(bmwHtml, /S200 DPF \+ sensors/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -58,7 +61,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 131);
+  assert.equal(parts.length, 149);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -69,6 +72,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].diagramId, "18_0785");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].position, "5");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").mesh.regionId, "dpf-pressure-sensor");
+  assert.deepEqual(parts.find((part) => part.id === "dpf-pressure-sensor").oem.map((number) => number.number), ["13627789219", "13627805152"]);
   assert.equal(parts.find((part) => part.id === "dpf-assembly").oem.find((number) => number.role === "current").number, "18307798307");
   assert.equal(parts.find((part) => part.id === "dpf-assembly").catalogue[0].diagramId, "18_0591");
   assert.equal(parts.find((part) => part.id === "dpf-assembly").catalogue[0].position, "1");
@@ -81,7 +85,32 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "egr-cooler").catalogue[0].diagramId, "11_3597");
   assert.equal(parts.find((part) => part.id === "egr-cooler").mesh.regionId, "egr-cooler");
   assert.equal(parts.find((part) => part.id === "exhaust-manifold").catalogue[0].position, "1");
+  assert.equal(parts.find((part) => part.id === "exhaust-manifold-gasket-metal").quantity, 2);
+  assert.equal(parts.find((part) => part.id === "egr-manifold-gasket").name, "Turbo-to-exhaust-manifold asbestos-free gasket");
   assert.equal(parts.find((part) => part.id === "exhaust-temperature-sensor").oem.find((number) => number.role === "current").number, "13627809152");
+  const egrPressureConverter = parts.find((part) => part.id === "egr-pressure-converter");
+  assert.deepEqual(egrPressureConverter.oem.map((number) => number.number), ["11742247906", "11747796634"]);
+  assert.equal(egrPressureConverter.catalogue[0].diagramId, "11_3659");
+  assert.equal(egrPressureConverter.catalogue[0].position, "1");
+  assert.equal(egrPressureConverter.mesh.regionId, "egr-vacuum-control");
+  const turbocharger = parts.find((part) => part.id === "turbocharger-m47n2");
+  assert.equal(turbocharger.oem.find((number) => number.role === "current").number, "11652432660");
+  assert.equal(turbocharger.catalogue[0].diagramId, "11_3667");
+  assert.equal(turbocharger.catalogue[0].position, "1");
+  assert.equal(turbocharger.mesh.regionId, "turbocharger");
+  assert.match(parts.find((part) => part.id === "turbo-actuator-integral").technical["Standalone BMW service number"], /Not published/);
+  assert.equal(parts.find((part) => part.id === "turbo-actuator-integral").compatibility, "VIN / Option Verification Required");
+  assert.deepEqual(parts.find((part) => part.id === "turbo-mounting-screw").oem.map((number) => number.number), ["11652243402", "07145B5ABD4"]);
+  const secondTemperatureSensor = parts.find((part) => part.id === "dpf-temperature-sensor-110");
+  assert.deepEqual(secondTemperatureSensor.oem.map((number) => number.number), ["13627798486", "13627809157"]);
+  assert.equal(secondTemperatureSensor.catalogue[0].position, "8");
+  assert.deepEqual(secondTemperatureSensor.saEvaluation.matched, ["S200"]);
+  const dpfOutletClamp = parts.find((part) => part.id === "dpf-outlet-clamp");
+  assert.equal(dpfOutletClamp.oem[0].number, "18308506992");
+  assert.equal(dpfOutletClamp.technical["Catalogue dimensions"], "66.6 × 31.8 mm");
+  assert.equal(parts.find((part) => part.id === "dpf-inlet-gasket").oem[0].number, "18308518970");
+  assert.equal(parts.find((part) => part.id === "dpf-front-holder").oem[0].number, "18207793211");
+  assert.equal(parts.find((part) => part.id === "dpf-mounting-brace").mesh.regionId, "dpf-mounting");
   assert.equal(parts.find((part) => part.id === "intercooler-spring-clip").mesh.regionId, "charge-air-system");
   assert.equal(parts.find((part) => part.id === "front-wheel-speed-sensor").catalogue[0].position, "7");
   const frontDisc = parts.find((part) => part.id === "front-brake-disc-300x24");

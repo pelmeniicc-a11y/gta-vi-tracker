@@ -2,6 +2,48 @@
 
 const assemblies = [
   {
+    title: "EGR + vacuum control",
+    path: "3D engine bay → EGR circuit → exact OEM record",
+    items: [
+      ["EGR valve · S200", "egr-valve-s200", "11_3327 · 14"],
+      ["EGR cooler", "egr-cooler", "11_3597 · 01"],
+      ["EGR cooler pipe", "egr-cooler-pipe", "11_3597 · 06"],
+      ["EGR thermostat", "egr-thermostat", "11_3597 · 08"],
+      ["EGR pressure converter", "egr-pressure-converter", "11_3659 · 01"],
+      ["Black vacuum hose", "egr-vacuum-hose-black", "11_3659 · 05"],
+      ["Blue vacuum hose", "egr-vacuum-hose-blue", "11_3659 · 06"],
+      ["Vacuum caps", "egr-vacuum-cap", "11_3659 · 07"],
+    ],
+  },
+  {
+    title: "Turbo exhaust side",
+    path: "Exhaust manifold → turbo/actuator → S200 DPF inlet",
+    items: [
+      ["Exhaust manifold", "exhaust-manifold", "11_3329 · 01"],
+      ["Metal gaskets · qty 2", "exhaust-manifold-gasket-metal", "11_3329 · 02"],
+      ["M47N2 turbocharger", "turbocharger-m47n2", "11_3667 · 01"],
+      ["Integral electronic actuator", "turbo-actuator-integral", "11_3667 · 01 integral"],
+      ["Turbo support", "turbo-support", "11_3667 · 04"],
+      ["Turbo-area heat shield", "turbo-area-heat-shield", "51_5857 · 02"],
+      ["DPF inlet clamp", "dpf-vband-clamp", "18_0591 · 02"],
+      ["DPF inlet gasket", "dpf-inlet-gasket", "18_0591 · with 02"],
+    ],
+  },
+  {
+    title: "S200 DPF + sensors",
+    path: "3D exhaust path → filter → sensors → mounts",
+    items: [
+      ["S200 DPF assembly", "dpf-assembly", "18_0591 · 01"],
+      ["Pressure sensor", "dpf-pressure-sensor", "18_0785 · 05"],
+      ["Pressure hose · LHD", "dpf-pressure-hose", "18_0785 · 07"],
+      ["Temperature sensor", "exhaust-temperature-sensor", "18_0785 · 01"],
+      ["Second EGT · L=110", "dpf-temperature-sensor-110", "18_0785 · 08"],
+      ["Oxygen sensor", "dpf-oxygen-sensor", "18_0785 · 03"],
+      ["S200 outlet clamp", "dpf-outlet-clamp", "18_0591 · 04"],
+      ["Holder + brace", "dpf-front-holder", "18_0591 · 05–08"],
+    ],
+  },
+  {
     title: "Front axle · S226",
     path: "3D front axle → sports strut and wheel location",
     items: [
