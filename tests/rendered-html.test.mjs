@@ -39,11 +39,13 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>149<\/strong>/);
+  assert.match(bmwHtml, /<strong>169<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
   assert.match(bmwHtml, /VU31 · LHD hydraulic steering/);
+  assert.match(bmwHtml, /VU31 · wheel hubs and bearings/);
+  assert.match(bmwHtml, /Hub &amp; bearing/);
   assert.match(bmwHtml, /Front steering/);
   assert.match(bmwHtml, /Technical views/);
   assert.match(bmwHtml, /EGR \+ vacuum control/);
@@ -61,7 +63,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 149);
+  assert.equal(parts.length, 169);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -195,6 +197,31 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "power-steering-expansion-hose-lhd").mesh.regionId, "power-steering-pressure-hose");
   assert.equal(parts.find((part) => part.id === "power-steering-cooler-loop").oem[0].number, "17117522050");
   assert.equal(parts.find((part) => part.id === "upper-steering-column-lhd").compatibility, "VIN / Option Verification Required");
+  const lhdReturnPipe = parts.find((part) => part.id === "power-steering-return-line-selection");
+  assert.equal(lhdReturnPipe.compatibility, "Confirmed");
+  assert.deepEqual(lhdReturnPipe.oem.map((number) => number.number), ["32416796350"]);
+  assert.doesNotMatch(JSON.stringify(lhdReturnPipe.oem), /32416796352/);
+  assert.equal(lhdReturnPipe.catalogue[0].position, "9");
+  assert.equal(parts.find((part) => part.id === "steering-column-asa-bolt").oem.find((number) => number.role === "current").number, "32306783165");
+  assert.equal(parts.find((part) => part.id === "power-steering-banjo-check-bolt").technical.Thread, "M14×1.5");
+  assert.equal(parts.find((part) => part.id === "power-steering-pump-pulley").technical.Diameter, "138.3 mm");
+  const frontHubBearing = parts.find((part) => part.id === "front-wheel-hub-bearing");
+  assert.equal(frontHubBearing.compatibility, "Confirmed");
+  assert.equal(frontHubBearing.oem[0].number, "31216765157");
+  assert.equal(frontHubBearing.catalogue[0].diagramId, "31_0735");
+  assert.equal(frontHubBearing.catalogue[0].position, "5");
+  assert.equal(frontHubBearing.mesh.regionId, "front-wheel-bearing-left");
+  assert.equal(parts.find((part) => part.id === "front-steering-knuckle-left").oem[0].number, "31216793923");
+  assert.equal(parts.find((part) => part.id === "front-steering-knuckle-right").oem[0].number, "31216793924");
+  assert.equal(parts.find((part) => part.id === "front-wheel-speed-sensor").catalogue[0].diagramId, "31_0735");
+  const rearBearing = parts.find((part) => part.id === "rear-wheel-bearing-record");
+  assert.equal(rearBearing.oem[0].number, "33416775842");
+  assert.equal(rearBearing.catalogue[0].diagramId, "33_1231");
+  assert.equal(rearBearing.catalogue[0].position, "2");
+  assert.equal(rearBearing.technical.Dimensions, "45×85×41 mm");
+  assert.equal(parts.find((part) => part.id === "rear-drive-flange-hub").oem[0].number, "33416760058");
+  assert.equal(parts.find((part) => part.id === "rear-wheel-bearing-lock-ring").catalogue[0].position, "3");
+  assert.equal(parts.find((part) => part.id === "rear-axle-collar-nut").technical.Thread, "M27×1.5");
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);

@@ -97,6 +97,21 @@ const assemblies = [
       ["Hydraulic pump", "power-steering-pump", "32_1512 · 01"],
       ["CHF 11.S reservoir", "power-steering-reservoir", "32_1514 · 01"],
       ["LHD expansion hose", "power-steering-expansion-hose-lhd", "32_1576 · 03"],
+      ["LHD return pipe", "power-steering-return-line-selection", "32_1576 · 09"],
+    ],
+  },
+  {
+    title: "Wheel hubs & bearings",
+    path: "3D wheel → wheel removed → carrier → hub → bearing",
+    items: [
+      ["Front carrier · left", "front-steering-knuckle-left", "31_0735 · 02"],
+      ["Front carrier · right", "front-steering-knuckle-right", "31_0735 · 02"],
+      ["Front hub with bearing", "front-wheel-hub-bearing", "31_0735 · 05"],
+      ["Front DSC sensor", "front-wheel-speed-sensor", "31_0735 · 07"],
+      ["Rear drive flange", "rear-drive-flange-hub", "33_1231 · 01"],
+      ["Rear bearing · 45×85×41", "rear-wheel-bearing-record", "33_1231 · 02"],
+      ["Rear lock ring", "rear-wheel-bearing-lock-ring", "33_1231 · 03"],
+      ["Rear axle nut", "rear-axle-collar-nut", "33_1231 · 04"],
     ],
   },
 ] as const;

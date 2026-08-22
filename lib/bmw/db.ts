@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.10-vu31-s200-emissions-turbo-vacuum";
+const SOURCE_REVISION = "2026-08-22.11-vu31-lhd-steering-wheel-hubs-bearings";
 let initialized: Promise<void> | null = null;
 
 function db() {

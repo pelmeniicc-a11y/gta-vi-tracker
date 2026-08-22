@@ -47,6 +47,7 @@ const vu31LowerSteeringShaft = "https://www.hubauer-shop.de/en/carparts/3er-part
 const vu31PowerSteeringPump = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321512-lenkhil/";
 const vu31PowerSteeringReservoir = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321514-oelbeha/";
 const vu31PowerSteeringLines = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-steering-vu31/vu31-321576-hydrole/";
+const vu31RearWheelBearings = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-rear-axle-vu31/vu31-331231-hintera/";
 
 export const catalogueTree: CatalogueGroup[] = [
   ["11", "Engine"], ["12", "Engine electrical system"], ["13", "Fuel preparation"], ["16", "Fuel supply"], ["17", "Radiator/cooling"], ["18", "Exhaust system"],
@@ -557,7 +558,7 @@ const s226SuspensionParts: PartComponent[] = [
     oem: [bmwOem(number, "current")], technical: { Side: side, Weight: side.endsWith("left") ? "5.232 kg catalogue value" : "5.31 kg catalogue value" },
     symptoms: ["Impact or corrosion damage", "Damaged ball-joint or bearing bores", "Persistent geometry error"],
     diagnostics: ["Inspect all arm and bearing bores", "Check for impact deformation and cracks", "Confirm left/right identity before ordering"],
-    difficulty: "Specialist", relatedPartIds: ["rear-wheel-bearing-record", "rear-trailing-arm-kit", "rear-track-control-arm-kit", "rear-wishbone-kit"],
+    difficulty: "Specialist", relatedPartIds: ["rear-wheel-bearing-record", "rear-drive-flange-hub", "rear-axle-collar-nut", "rear-trailing-arm-kit", "rear-track-control-arm-kit", "rear-wishbone-kit"],
     mesh: { meshId: id, regionId, camera: camera as [number, number, number], target: [-1.95, 0.08, side.endsWith("left") ? 0.9 : -0.9] },
     catalogue: [suspensionCatalogue("33", "33_1230", "Rear axle support / wheel suspension", "1", "Exact VU31 rear carrier board; left/right OEM identities stored separately.")],
     sources: [etkSource("BMW ETK-compatible VU31 rear-wheel-suspension board", vu31RearArms)], tags: ["rear wheel carrier", side.toLowerCase(), number],
@@ -1023,15 +1024,171 @@ const vinSteeringParts: PartComponent[] = [
     mesh: { meshId: "power-steering-expansion-hose-lhd", regionId: "power-steering-pressure-hose", camera: [5.0, 2.2, 4.6], target: [1.75, 0.62, 0.3] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "3", "LHD restriction and exact VU31/M47N2 expansion-hose identity verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines), etkSource("BMW expansion-hose application detail", "https://www.hubauer-shop.de/en/expansion-hose-32416779314.html")], tags: ["pressure hose", "expansion hose", "LHD", "32416779314"],
   }),
   steeringPart({
-    id: "power-steering-return-line-selection", name: "Power-steering return line — LHD revision selection", description: "Low-pressure return-line branch from the steering gear/cooler circuit. Multiple service revisions are visible on the exact board, so installed routing must be confirmed.", assembly: "Power steering lines", location: "Steering rack/cooler return to reservoir", quantity: 1,
-    compatibility: "VIN / Option Verification Required", verification: "Type-code confirmed", compatibilityReason: "The VU31 oil-pipe board shows the 32 41 6 781 377 → 32 41 6 796 352 chain and an LHD 32 41 6 796 350 branch without enough date/routing evidence to select one automatically.",
-    oem: [bmwOem("32416781377", "previous", "Earlier return pipe"), bmwOem("32416796352", "current", "Replacement chain shown for the earlier pipe"), bmwOem("32416796350", "alternative", "Separate LHD branch; verify installed routing")], technical: { Pressure: "Low-pressure return", "Selection warning": "Compare installed routing, fittings and BMW supersession before order" }, symptoms: ["Fluid seepage", "Perished flexible section", "Aeration from suction/return-side fault"], relatedPartIds: ["power-steering-reservoir", "power-steering-cooler-loop", "power-steering-expansion-hose-lhd"],
-    mesh: { meshId: "power-steering-return-line-selection", regionId: "power-steering-return-line", camera: [5.0, 2.0, 4.5], target: [1.7, 0.45, 0.42] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "9", "OEM chains are preserved; exact early-production routing remains verification-required.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["return line", "LHD", "32416781377", "32416796352", "32416796350", "verify routing"],
+    id: "power-steering-return-line-selection", name: "Power-steering return pipe — LHD", description: "Low-pressure return pipe from the steering gear/cooler circuit on the left-hand-drive VU31 branch. The adjacent right-hand-drive 32 41 6 796 352 branch is explicitly excluded.", assembly: "Power steering lines", location: "Steering rack/cooler return to reservoir", quantity: 1,
+    compatibilityReason: "The exact VU31 hydraulic-line board identifies BMW 32 41 6 796 350 as the left-hand-drive return pipe. The adjacent 32 41 6 796 352 service branch is right-hand drive and is not retained as a searchable alternative for this car.",
+    optionRestrictions: "Left-hand-drive return-pipe branch only; RHD 32 41 6 796 352 is incompatible",
+    oem: [bmwOem("32416796350", "current", "Exact LHD return-pipe branch")], technical: { Pressure: "Low-pressure return", Orientation: "Left-hand drive", "Excluded catalogue branch": "32 41 6 796 352 — right-hand drive" }, symptoms: ["Fluid seepage", "Perished flexible section", "Aeration from suction/return-side fault"], relatedPartIds: ["power-steering-reservoir", "power-steering-cooler-loop", "power-steering-expansion-hose-lhd"],
+    mesh: { meshId: "power-steering-return-pipe-lhd", regionId: "power-steering-return-line", camera: [5.0, 2.0, 4.5], target: [1.7, 0.45, 0.42] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "9", "Exact LHD return-pipe identity selected; the RHD branch is excluded.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["return pipe", "LHD", "32416796350"],
   }),
   steeringPart({
     id: "power-steering-cooler-loop", name: "Power-steering fluid cooler loop", description: "Front-mounted cooling loop that rejects heat from the hydraulic steering fluid before return to the reservoir.", assembly: "Power steering lines", location: "Low front cooling module / underbody edge", quantity: 1,
     oem: [bmwOem("17117522050", "current")], technical: { Type: "Air-cooled hydraulic-fluid loop", Dimensions: "Not verified" }, symptoms: ["Fluid leakage from corrosion or impact", "Bent cooler pipe", "Persistently overheated or degraded fluid"], diagnostics: ["Inspect the exposed front loop for stone damage and corrosion", "Pressure-clean only gently", "Trace both connected lines before replacement"], relatedPartIds: ["power-steering-return-line-selection", "power-steering-expansion-hose-lhd", "power-steering-reservoir"],
     mesh: { meshId: "power-steering-cooler-loop", regionId: "power-steering-cooler", camera: [5.5, 1.3, 4.8], target: [2.9, 0.12, 0] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "17", "Exact VU31/M47N2 board references the cooler in main group 17; the stored position follows the checked VU31 listing.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines), etkSource("BMW power-steering cooler application reference", "https://www.hubauer-shop.de/en/expansion-hose-32416779314.html")], tags: ["steering cooler", "cooler loop", "17117522050"],
+  }),
+  steeringPart({
+    id: "steering-bellows-rack-clamp", name: "Steering-rack bellows pipe clamp", description: "Large retaining clamp securing each protective rack bellows to the steering-gear housing.", assembly: "Steering linkage", location: "Inner end of both steering-rack bellows", quantity: 2,
+    oem: [bmwOem("32106765232", "current")], technical: { Type: "Reusable/service pipe clamp; renewal condition not verified" }, symptoms: ["Loose or missing clamp", "Bellows detached from rack housing", "Water and dirt ingress"], difficulty: "Easy", relatedPartIds: ["steering-rack-bellows-selection", "steering-bellows-small-clamp"],
+    mesh: { meshId: "steering-bellows-rack-clamp", regionId: "steering-rack-bellows", camera: [4.9, 1.2, 4.9], target: [2.1, 0.2, 0.55] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "3", "Clamp identity and exact drawing position verified on the VU31 linkage board.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["rack bellows clamp", "32106765232"],
+  }),
+  steeringPart({
+    id: "outer-tie-rod-combination-nut", name: "Outer tie-rod self-locking combination nut M14×1.5", description: "Self-locking nut securing each outer track-rod ball pin to the steering knuckle.", assembly: "Steering linkage", location: "Front left and right steering knuckles", quantity: 2,
+    oem: [bmwOem("33306787062", "current")], technical: { Thread: "M14×1.5", Type: "Self-locking combination nut" }, symptoms: ["Removed self-locking nut", "Damaged threads or corrosion", "Joint cannot be clamped correctly"], difficulty: "Moderate", relatedPartIds: ["outer-tie-rod-end-left", "outer-tie-rod-end-right"],
+    mesh: { meshId: "outer-tie-rod-combination-nut", regionId: "outer-tie-rod-left", camera: [4.9, 1.3, 5.2], target: [2.02, 0.19, 1.02] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "7", "Thread, identity and position verified on the exact VU31 board.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["track rod nut", "M14x1.5", "33306787062"],
+  }),
+  steeringPart({
+    id: "tie-rod-clamping-bolt", name: "Tie-rod clamping bolt M10×1×22", description: "Clamp fastener used at the track-rod adjustment connection.", assembly: "Steering linkage", location: "Front tie-rod adjustment clamps", quantity: 2,
+    oem: [bmwOem("32106765080", "current")], technical: { Thread: "M10×1", Length: "22 mm" }, symptoms: ["Seized adjustment clamp", "Damaged bolt or threads", "Toe adjustment cannot be secured"], difficulty: "Moderate", relatedPartIds: ["tie-rod-left-zf", "tie-rod-right-zf", "outer-tie-rod-combination-nut"],
+    mesh: { meshId: "tie-rod-clamping-bolt", regionId: "tie-rod-left", camera: [4.9, 1.25, 5.0], target: [2.08, 0.2, 0.82] }, catalogue: [steeringCatalogue("32_1510", "Steering linkage / tie rods", "8", "Dimensions, identity and position verified on the VU31 linkage board.")], sources: [etkSource("BMW ETK-compatible VU31 steering-linkage board", vu31SteeringLinkage)], tags: ["tie rod clamp bolt", "M10x1x22", "32106765080"],
+  }),
+  steeringPart({
+    id: "steering-column-return-spring", name: "Steering-column adjustment return spring", description: "Return spring in the manually adjustable upper steering-column clamp mechanism.", assembly: "Steering column and shafts", location: "Upper steering-column adjustment mechanism", quantity: 1,
+    oem: [bmwOem("32306767204", "current")], technical: { Function: "Returns/preloads the manual adjustment mechanism" }, symptoms: ["Adjustment lever does not return", "Loose or poorly controlled column adjustment", "Spring missing or damaged"], difficulty: "Advanced", relatedPartIds: ["upper-steering-column-lhd", "steering-column-adjust-lever", "steering-column-guide-unit"],
+    mesh: { meshId: "steering-column-return-spring", regionId: "steering-column", camera: [4.0, 2.5, 4.0], target: [0.74, 1.08, 0.18] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "3", "Spring identity and drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn)], tags: ["steering column spring", "32306767204"],
+  }),
+  steeringPart({
+    id: "steering-column-asa-bolt", name: "Steering-column ASA bolt — service chain", description: "Specified ASA fastener in the manually adjustable steering-column mounting assembly.", assembly: "Steering column and shafts", location: "Upper steering-column mounting/adjustment assembly", quantity: 1,
+    oem: [bmwOem("32306762999", "previous"), bmwOem("32306783165", "current")], technical: { Type: "ASA bolt", Dimensions: "Not verified" }, symptoms: ["Fastener removed where renewal is specified", "Damaged threads or head", "Column mounting cannot be secured"], difficulty: "Advanced", relatedPartIds: ["upper-steering-column-lhd", "steering-column-guide-unit"],
+    mesh: { meshId: "steering-column-asa-bolt", regionId: "steering-column", camera: [4.0, 2.5, 4.0], target: [0.68, 1.13, 0.18] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "5", "BMW supersession and exact drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn)], tags: ["steering column bolt", "32306762999", "32306783165"],
+  }),
+  steeringPart({
+    id: "steering-column-sleeve-lhd", name: "Steering-shaft sleeve — LHD", description: "Left-hand-drive sleeve/grommet supporting and sealing the steering-shaft passage at the body.", assembly: "Steering column and shafts", location: "Steering-shaft passage at bulkhead", quantity: 1,
+    oem: [bmwOem("32306763071", "current")], technical: { Orientation: "Left-hand drive", Function: "Shaft guidance and body-passage sealing" }, symptoms: ["Water, dust or noise at steering-shaft passage", "Sleeve split or displaced", "Shaft contact or chafing"], difficulty: "Advanced", relatedPartIds: ["lower-steering-shaft-lhd", "upper-steering-column-lhd"],
+    mesh: { meshId: "steering-column-sleeve-lhd", regionId: "steering-column-joints", camera: [4.4, 2.1, 4.2], target: [1.18, 0.82, 0.14] }, catalogue: [steeringCatalogue("32_1515", "Manually adjustable steering column", "6", "LHD restriction, identity and drawing position verified; RHD sleeve is excluded.")], sources: [etkSource("BMW ETK-compatible VU31 manually adjustable steering-column board", vu31SteeringColumn)], tags: ["steering shaft sleeve", "bulkhead seal", "LHD", "32306763071"],
+  }),
+  steeringPart({
+    id: "power-steering-pump-torx-bolt", name: "Power-steering pump Torx bolt M8×11.5", description: "Torx fastener in the M47N2 hydraulic-pump mounting assembly.", assembly: "Power steering hydraulics", location: "Power-steering pump and bracket", quantity: 3,
+    oem: [bmwOem("32427792470", "current")], technical: { Thread: "M8", Length: "11.5 mm", Head: "Torx" }, symptoms: ["Damaged or missing pump fastener", "Pump movement or pulley misalignment"], difficulty: "Moderate", relatedPartIds: ["power-steering-pump", "power-steering-pump-bracket"],
+    mesh: { meshId: "power-steering-pump-torx-bolt", regionId: "power-steering-pump", camera: [5.2, 2.6, 4.7], target: [1.42, 0.5, 0.56] }, catalogue: [steeringCatalogue("32_1512", "Power-steering pump", "3", "Dimensions, identity and exact drawing position verified on the M47N2 board.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering-pump board", vu31PowerSteeringPump)], tags: ["pump Torx bolt", "M8x11.5", "32427792470"],
+  }),
+  steeringPart({
+    id: "power-steering-pump-pulley", name: "Power-steering pump pulley 138.3 mm", description: "Accessory-belt pulley driving the hydraulic power-steering pump.", assembly: "Power steering hydraulics", location: "Front of engine on power-steering pump", quantity: 1,
+    oem: [bmwOem("32427790453", "current")], technical: { Diameter: "138.3 mm", Drive: "Accessory belt" }, symptoms: ["Pulley run-out or damage", "Belt tracking noise", "Cracks or damaged grooves"], diagnostics: ["Inspect pulley run-out and grooves", "Check belt/tensioner condition", "Confirm pump shaft has no play"], difficulty: "Advanced", relatedPartIds: ["power-steering-pump", "power-steering-pump-torx-bolt"],
+    mesh: { meshId: "power-steering-pump-pulley", regionId: "power-steering-pump", camera: [5.3, 2.6, 4.8], target: [1.48, 0.5, 0.6] }, catalogue: [steeringCatalogue("32_1512", "Power-steering pump", "4", "Pulley diameter, identity and exact drawing position verified on the VU31/M47N2 board.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering-pump board", vu31PowerSteeringPump)], tags: ["power steering pulley", "138.3 mm", "32427790453"],
+  }),
+  steeringPart({
+    id: "power-steering-reservoir-bracket", name: "Power-steering reservoir mounting bracket", description: "Body/engine-bay bracket supporting the CHF 11.S power-steering reservoir.", assembly: "Power steering hydraulics", location: "Engine bay at hydraulic-fluid reservoir", quantity: 1,
+    oem: [bmwOem("32411094917", "current")], technical: { Material: "Metal; exact alloy not verified" }, symptoms: ["Reservoir moves or rattles", "Bracket cracked, bent or corroded", "Hoses loaded by incorrect reservoir position"], difficulty: "Moderate", relatedPartIds: ["power-steering-reservoir", "power-steering-reservoir-cap"],
+    mesh: { meshId: "power-steering-reservoir-bracket", regionId: "power-steering-reservoir", camera: [5.0, 3.2, 4.7], target: [1.78, 1.18, 0.58] }, catalogue: [steeringCatalogue("32_1514", "Power-steering oil carrier / single parts", "4", "Bracket identity and exact drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 power-steering reservoir board", vu31PowerSteeringReservoir)], tags: ["reservoir bracket", "32411094917"],
+  }),
+  steeringPart({
+    id: "power-steering-pressure-hose-clamp", name: "Power-steering hose clamp", description: "Clamp securing the hydraulic steering hose at its routed support point.", assembly: "Power steering lines", location: "Engine-bay hydraulic-line routing", quantity: 1,
+    oem: [bmwOem("32416751128", "current")], technical: { Type: "Hydraulic-hose routing clamp" }, symptoms: ["Missing clamp", "Hose rub or movement", "Noise transmitted into body"], difficulty: "Moderate", relatedPartIds: ["power-steering-expansion-hose-lhd"],
+    mesh: { meshId: "power-steering-pressure-hose-clamp", regionId: "power-steering-pressure-hose", camera: [5.0, 2.2, 4.6], target: [1.82, 0.66, 0.32] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "4", "Clamp identity and exact drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["steering hose clamp", "32416751128"],
+  }),
+  steeringPart({
+    id: "power-steering-banjo-check-bolt", name: "Power-steering banjo bolt with check valve M14×1.5×27.4", description: "Hollow hydraulic fitting bolt containing a check-valve function in the pressure-line connection.", assembly: "Power steering lines", location: "Power-steering pressure-line union", quantity: 1,
+    oem: [bmwOem("32416781261", "current")], technical: { Thread: "M14×1.5", Length: "27.4 mm", Function: "Banjo/hollow bolt with check valve" }, symptoms: ["Leak at pressure-line union", "Damaged threads or sealing faces", "Abnormal hydraulic response where valve is contaminated"], diagnostics: ["Locate the exact leaking union", "Inspect the mating hose fitting and both sealing rings", "Do not substitute a plain hollow bolt"], difficulty: "Advanced", relatedPartIds: ["power-steering-expansion-hose-lhd", "power-steering-pump"],
+    mesh: { meshId: "power-steering-banjo-check-bolt", regionId: "power-steering-pressure-hose", camera: [5.1, 2.3, 4.7], target: [1.58, 0.58, 0.42] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "6", "Check-valve function, dimensions and exact position verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["banjo bolt", "check valve", "M14x1.5", "32416781261"],
+  }),
+  steeringPart({
+    id: "power-steering-line-clamp-lhd", name: "Power-steering line clamp — LHD", description: "Left-hand-drive routing clamp retaining the hydraulic line assembly.", assembly: "Power steering lines", location: "LHD steering-line routing near rack/engine bay", quantity: 1,
+    oem: [bmwOem("32416751127", "current")], technical: { Orientation: "Left-hand drive", Type: "Hydraulic-line routing clamp" }, symptoms: ["Line movement or rubbing", "Missing/broken clamp", "Hydraulic noise transmitted into body"], difficulty: "Moderate", relatedPartIds: ["power-steering-expansion-hose-lhd", "power-steering-return-line-selection"],
+    mesh: { meshId: "power-steering-line-clamp-lhd", regionId: "power-steering-pressure-hose", camera: [5.0, 2.0, 4.5], target: [1.66, 0.5, 0.34] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "7", "LHD restriction, identity and exact drawing position verified.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["steering line clamp", "LHD", "32416751127"],
+  }),
+  steeringPart({
+    id: "power-steering-line-bracket", name: "Power-steering line support bracket", description: "Support bracket locating the routed hydraulic steering pipes at the front of the vehicle.", assembly: "Power steering lines", location: "Front hydraulic steering-line routing", quantity: 1,
+    oem: [bmwOem("32416770473", "current")], technical: { Material: "Metal bracket; exact alloy not verified" }, symptoms: ["Hydraulic line vibration or contact", "Bracket cracked/corroded", "Hose routing displaced"], difficulty: "Moderate", relatedPartIds: ["power-steering-return-line-selection", "power-steering-cooler-loop"],
+    mesh: { meshId: "power-steering-line-bracket", regionId: "power-steering-cooler", camera: [5.3, 1.4, 4.7], target: [2.72, 0.16, 0.18] }, catalogue: [steeringCatalogue("32_1576", "Hydro steering oil pipes", "15", "Bracket identity and exact drawing position verified on the VU31 hydraulic-line board.")], sources: [etkSource("BMW ETK-compatible VU31 hydraulic-line board", vu31PowerSteeringLines)], tags: ["steering line bracket", "32416770473"],
+  }),
+];
+
+type HubPartInput = Pick<PartComponent, "id" | "name" | "description" | "system" | "assembly" | "location" | "quantity" | "oem" | "mesh" | "catalogue" | "sources"> & Partial<PartComponent>;
+
+function hubPart(part: HubPartInput): PartComponent {
+  return {
+    ...baseCompatibility,
+    subassembly: "Wheel hub, bearing and carrier",
+    transmissionCompatibility: "VU31 rear-wheel drive; front carrier/hub is non-driven and rear hub connects to the RWD axle shaft",
+    optionRestrictions: "No S226 spring/damper substitution rule applies; the checked hub/carrier boards are the exact VU31 branch",
+    technical: {
+      "Configuration rule": "Exact VU31/M47N2 2004-02 to 2007-08 catalogue board; VIN production 2005-10-06 is inside the published range.",
+      "S226 relationship": "S226 changes springs/dampers, not the hub/bearing identity shown on these checked boards.",
+      "Torque specifications": "Not verified — use BMW TIS for current bearing, hub and axle-fastener procedures.",
+      ...(part.technical ?? {}),
+    },
+    symptoms: part.symptoms ?? ["Road-speed-related humming or growling", "Wheel play or roughness", "ABS/DSC signal disturbance where the encoder is affected"],
+    diagnostics: part.diagnostics ?? ["Compare noise while gently loading each side during a road test", "Check play and roughness with the vehicle safely supported", "Inspect tyre, brake and driveshaft faults before condemning the bearing", "Read wheel-speed values if ABS/DSC faults are present"],
+    installationNotes: part.installationNotes ?? ["Wheel-bearing work is safety-critical", "Use BMW TIS pressing/support points and verified torque/angle data", "Renew single-use fasteners and retaining hardware where BMW specifies", "Do not transmit press force through the bearing rolling elements"],
+    specialTools: part.specialTools ?? ["Suitable hub/bearing puller or press fixtures", "Torque-angle equipment"],
+    relatedPartIds: part.relatedPartIds ?? [],
+    difficulty: part.difficulty ?? "Specialist",
+    buyGuidance: part.buyGuidance ?? "Normally buy new",
+    buyGuidanceReason: part.buyGuidanceReason ?? "Bearing wear and installation damage cannot be established reliably on a used hub/bearing service component.",
+    tags: part.tags ?? [],
+    ...part,
+    technical: {
+      "Configuration rule": "Exact VU31/M47N2 2004-02 to 2007-08 catalogue board; VIN production 2005-10-06 is inside the published range.",
+      "S226 relationship": "S226 changes springs/dampers, not the hub/bearing identity shown on these checked boards.",
+      "Torque specifications": "Not verified — use BMW TIS for current bearing, hub and axle-fastener procedures.",
+      ...(part.technical ?? {}),
+    },
+    symptoms: part.symptoms ?? ["Road-speed-related humming or growling", "Wheel play or roughness", "ABS/DSC signal disturbance where the encoder is affected"],
+    diagnostics: part.diagnostics ?? ["Compare noise while gently loading each side during a road test", "Check play and roughness with the vehicle safely supported", "Inspect tyre, brake and driveshaft faults before condemning the bearing", "Read wheel-speed values if ABS/DSC faults are present"],
+    installationNotes: part.installationNotes ?? ["Wheel-bearing work is safety-critical", "Use BMW TIS pressing/support points and verified torque/angle data", "Renew single-use fasteners and retaining hardware where BMW specifies", "Do not transmit press force through the bearing rolling elements"],
+    specialTools: part.specialTools ?? ["Suitable hub/bearing puller or press fixtures", "Torque-angle equipment"],
+    relatedPartIds: part.relatedPartIds ?? [],
+    tags: part.tags ?? [],
+  };
+}
+
+const vinWheelHubParts: PartComponent[] = [
+  ...([[
+    "front-steering-knuckle-left", "Front steering knuckle / wheel carrier — left", "Left", "31216793923", "front-steering-knuckle-left", 0.9,
+  ], [
+    "front-steering-knuckle-right", "Front steering knuckle / wheel carrier — right", "Right", "31216793924", "front-steering-knuckle-right", -0.9,
+  ]] as const).map(([id, name, side, number, regionId, z]) => hubPart({
+    id, name, description: `${side} structural carrier joining the S226 strut, control arms, outer tie rod, front hub/bearing, DSC sensor and brake assembly.`, system: "Front Suspension", assembly: "Front wheel carrier", location: `Front ${side.toLowerCase()} wheel housing`, position: `Front ${side.toLowerCase()}`, quantity: 1,
+    compatibilityReason: `The exact VU31/M47N2 front spring-strut/carrier/wheel-bearing board lists the ${side.toLowerCase()} current service carrier at position 2; LHD/RHD does not change this side-specific carrier identity.`,
+    oem: [bmwOem(number, "current")], technical: { Side: side, Weight: side === "Left" ? "2.535 kg catalogue value" : "2.46 kg catalogue value", Function: "Locates strut, steering linkage, hub/bearing and brake" },
+    symptoms: ["Impact damage or persistent geometry error", "Damaged bearing/ball-joint bores", "Crack, corrosion or stripped mounting thread"], diagnostics: ["Inspect all machined bores and mounting ears", "Measure wheel geometry and check for impact deformation", "Confirm left/right identity before ordering"],
+    buyGuidance: "Depends on condition", buyGuidanceReason: "A verified straight, crack-free used carrier can be reasonable, but all bores, threads and geometry must be inspected.", relatedPartIds: ["front-wheel-hub-bearing", "front-wheel-speed-sensor", side === "Left" ? "outer-tie-rod-end-left" : "outer-tie-rod-end-right", side === "Left" ? "front-s226-strut-left" : "front-s226-strut-right"],
+    mesh: { meshId: id, regionId, camera: [5.0, 1.65, side === "Left" ? 5.5 : -5.5], target: [2.0, 0.12, z] }, catalogue: [suspensionCatalogue("31", "31_0735", "Front spring strut / carrier / wheel bearing", "2", "Exact VU31 board; left and right current service carriers are stored independently.")],
+    sources: [etkSource("BMW ETK-compatible VU31 front carrier/wheel-bearing board", vu31FrontStrut)], tags: ["front steering knuckle", "front wheel carrier", side.toLowerCase(), number, "31_0735"],
+  })),
+  hubPart({
+    id: "front-wheel-hub-bearing", name: "Front wheel hub with integrated bearing M12×1.5", description: "Bolt-on front hub/bearing unit carrying the road wheel and brake disc while rotating in the steering knuckle.", system: "Front Suspension", assembly: "Front wheel hub and bearing", location: "Both front steering knuckles", position: "Front left/right", quantity: 2,
+    oem: [bmwOem("31216765157", "current")], technical: { Construction: "Integrated front hub and bearing unit", "Wheel-bolt thread": "M12×1.5", Weight: "3.014 kg catalogue value per piece", Side: "Same BMW number left/right" },
+    symptoms: ["Humming/growling increasing with road speed", "Roughness or play at the front wheel", "Brake-disc runout after hub damage", "ABS/DSC fault if the encoder interface is damaged"],
+    relatedPartIds: ["front-steering-knuckle-left", "front-steering-knuckle-right", "front-wheel-hub-mounting-bolt", "front-wheel-speed-sensor", "front-brake-disc-300x24"],
+    mesh: { meshId: "front-wheel-hub-bearing", regionId: "front-wheel-bearing-left", camera: [5.0, 1.45, 5.7], target: [2.0, 0.08, 0.9] }, catalogue: [suspensionCatalogue("31", "31_0735", "Front spring strut / carrier / wheel bearing", "5", "Integrated M12×1.5 front hub/bearing identity and drawing position verified on the exact VU31 board.")],
+    sources: [etkSource("BMW ETK-compatible VU31 front carrier/wheel-bearing board", vu31FrontStrut)], tags: ["front wheel bearing", "front hub", "integrated bearing", "31216765157", "M12x1.5", "31_0735"],
+  }),
+  hubPart({
+    id: "front-wheel-hub-mounting-bolt", name: "Front hub/bearing mounting bolt M12×1.5×60-10.9", description: "High-strength bolt fastening the front hub/bearing unit to the steering knuckle.", system: "Front Suspension", assembly: "Front wheel hub and bearing", location: "Rear face of both front steering knuckles", position: "Front left/right", quantity: 8,
+    oem: [bmwOem("31126760203", "current")], technical: { Thread: "M12×1.5", Length: "60 mm", "Strength class": "10.9", Quantity: "Four per hub / eight per vehicle" },
+    symptoms: ["Removed fastener where renewal is required", "Corroded or damaged threads", "Hub cannot be clamped evenly"], difficulty: "Advanced", relatedPartIds: ["front-wheel-hub-bearing", "front-steering-knuckle-left", "front-steering-knuckle-right"],
+    mesh: { meshId: "front-wheel-hub-mounting-bolt", regionId: "front-hub-left", camera: [5.0, 1.4, 5.6], target: [2.0, 0.08, 0.82] }, catalogue: [suspensionCatalogue("31", "31_0735", "Front spring strut / carrier / wheel bearing", "6", "Fastener identity and dimensions verified; the VU31 drawing assigns the hub-mounting fastener to position 6.")],
+    sources: [etkSource("BMW ETK-compatible VU31 front carrier/wheel-bearing board", vu31FrontStrut)], tags: ["front hub bolt", "M12x1.5x60", "10.9", "31126760203", "31_0735"],
+  }),
+  hubPart({
+    id: "rear-drive-flange-hub", name: "Rear drive-flange wheel hub", description: "Rear splined flange carrying the road wheel and brake disc and transferring drive from the axle shaft through the wheel bearing.", system: "Rear Suspension", assembly: "Rear wheel hub and bearing", location: "Both rear wheel carriers", position: "Rear left/right", quantity: 2,
+    oem: [bmwOem("33416760058", "current")], technical: { Construction: "Splined drive flange", Weight: "1.724 kg catalogue value per piece", Side: "Same BMW number left/right" },
+    symptoms: ["Damaged wheel-bolt threads", "Scored bearing seat or axle spline", "Runout at rear brake disc/wheel", "Corrosion or impact damage"], diagnostics: ["Inspect wheel-bolt threads, bearing seat and axle splines", "Measure flange runout using an approved method", "Check bearing and axle-shaft condition together"],
+    relatedPartIds: ["rear-wheel-bearing-record", "rear-wheel-bearing-lock-ring", "rear-axle-collar-nut", "rear-wheel-carrier-left", "rear-wheel-carrier-right", "rear-brake-disc-300x20-selection"],
+    mesh: { meshId: "rear-drive-flange-hub", regionId: "rear-hub-left", camera: [-5.0, 1.45, 5.7], target: [-2.0, 0.08, 0.9] }, catalogue: [suspensionCatalogue("33", "33_1231", "Side shaft / wheel bearings", "1", "Drive-flange hub identity, quantity and exact drawing position verified on the VU31 board.")],
+    sources: [etkSource("BMW ETK-compatible VU31 rear side-shaft/wheel-bearing board", vu31RearWheelBearings)], tags: ["rear hub", "drive flange", "33416760058", "33_1231"],
+  }),
+  hubPart({
+    id: "rear-wheel-bearing-lock-ring", name: "Rear wheel-bearing lock ring 85×3", description: "Retaining ring securing each rear wheel bearing in its wheel-carrier bore.", system: "Rear Suspension", assembly: "Rear wheel hub and bearing", location: "Both rear wheel carriers at bearing bore", position: "Rear left/right", quantity: 2,
+    oem: [bmwOem("07119934755", "current")], technical: { Diameter: "85 mm", Thickness: "3 mm", Weight: "0.031 kg catalogue value" }, symptoms: ["Corroded, distorted or damaged retaining ring", "Ring removed during bearing service", "Ring does not seat fully in clean groove"], difficulty: "Advanced", relatedPartIds: ["rear-wheel-bearing-record", "rear-drive-flange-hub", "rear-wheel-carrier-left", "rear-wheel-carrier-right"],
+    mesh: { meshId: "rear-wheel-bearing-lock-ring", regionId: "rear-wheel-bearing-left", camera: [-5.0, 1.4, 5.7], target: [-2.0, 0.08, 0.82] }, catalogue: [suspensionCatalogue("33", "33_1231", "Side shaft / wheel bearings", "3", "85×3 lock-ring identity and exact drawing position verified on the VU31 board.")],
+    sources: [etkSource("BMW ETK-compatible VU31 rear side-shaft/wheel-bearing board", vu31RearWheelBearings)], tags: ["rear bearing lock ring", "85x3", "07119934755", "33_1231"],
+  }),
+  hubPart({
+    id: "rear-axle-collar-nut", name: "Rear axle-shaft collar nut M27×1.5", description: "Large collar nut clamping each rear axle shaft into the drive-flange hub.", system: "Rear Suspension", assembly: "Rear wheel hub and bearing", location: "Centre of each rear drive flange", position: "Rear left/right", quantity: 2,
+    oem: [bmwOem("33411133785", "current")], technical: { Thread: "M27×1.5", Weight: "0.062 kg catalogue value", Function: "Axle-to-hub clamping" }, symptoms: ["Nut removed during axle/hub service", "Damaged locking feature or threads", "Axle/hub cannot be clamped correctly"], difficulty: "Specialist", relatedPartIds: ["rear-drive-flange-hub", "rear-wheel-bearing-record"],
+    mesh: { meshId: "rear-axle-collar-nut", regionId: "rear-hub-left", camera: [-5.0, 1.4, 5.8], target: [-2.0, 0.08, 0.98] }, catalogue: [suspensionCatalogue("33", "33_1231", "Side shaft / wheel bearings", "4", "M27×1.5 collar-nut identity and exact drawing position verified on the VU31 board.")],
+    sources: [etkSource("BMW ETK-compatible VU31 rear side-shaft/wheel-bearing board", vu31RearWheelBearings)], tags: ["rear axle nut", "collar nut", "M27x1.5", "33411133785", "33_1231"],
   }),
 ];
 
@@ -1039,6 +1196,7 @@ const rawSeedParts: PartComponent[] = [
   ...s226SuspensionParts,
   ...vinBrakeParts,
   ...vinSteeringParts,
+  ...vinWheelHubParts,
   {
     ...baseCompatibility,
     id: "main-thermostat",
@@ -2896,13 +3054,13 @@ const rawSeedParts: PartComponent[] = [
     symptoms: ["ABS/DSC warning lamps", "Implausible or missing wheel-speed value", "Stability-control intervention faults"],
     diagnostics: ["Read all four live wheel-speed values", "Inspect harness routing and connector for damage", "Check the encoder/bearing and air gap before replacing the sensor"],
     installationNotes: ["Clean the sensor bore without damaging the encoder", "Route and clip the harness away from the tyre and suspension", "A corroded or damaged encoder can mimic a failed sensor"],
-    relatedPartIds: ["front-brake-pad-wear-sensor", "rear-wheel-bearing-record"],
+    relatedPartIds: ["front-wheel-hub-bearing", "front-steering-knuckle-left", "front-steering-knuckle-right", "front-brake-pad-wear-sensor"],
     difficulty: "Moderate",
     buyGuidance: "Normally buy new",
     buyGuidanceReason: "Wheel-speed sensors are safety-system electrical components with hidden cable and heat-cycle damage risk.",
     mesh: { meshId: "front-wheel-speed-sensor", regionId: "front-hub-left", camera: [5.1, 1.5, 5.5], target: [2.0, 0.1, 0.9] },
-    catalogue: [catalogue("34", { source: "BMW", diagramName: "DSC pulse generator", diagramUrl: "https://shop.bmw.co.uk/product/genuine-front-dsc-pulse-generator-wheel-speed-sensor-34-52-6-762-465", position: "7", verification: "Position verified", note: "BMW technical information identifies position 7 and lists M47N2 VU31." })],
-    sources: [bmw("BMW UK — front DSC wheel-speed sensor 34 52 6 762 465", "https://shop.bmw.co.uk/product/genuine-front-dsc-pulse-generator-wheel-speed-sensor-34-52-6-762-465")],
+    catalogue: [suspensionCatalogue("31", "31_0735", "Front spring strut / carrier / wheel bearing", "7", "Exact VU31/M47N2 carrier board identifies the front DSC pulse generator at position 7.")],
+    sources: [etkSource("BMW ETK-compatible VU31 front carrier/wheel-bearing board", vu31FrontStrut), bmw("BMW UK — front DSC wheel-speed sensor 34 52 6 762 465", "https://shop.bmw.co.uk/product/genuine-front-dsc-pulse-generator-wheel-speed-sensor-34-52-6-762-465")],
     tags: ["ABS sensor", "DSC sensor", "front wheel speed", "34526762465"],
   },
   {
@@ -2963,32 +3121,27 @@ const rawSeedParts: PartComponent[] = [
     verification: "Owner record" as const,
     tags: ["installed", "Bilstein", String(partNumber)],
   })),
-  {
-    ...baseCompatibility,
+  hubPart({
     id: "rear-wheel-bearing-record",
-    name: "Rear wheel hub / bearing — installed record",
-    description: "Rear driver-side hub was replaced in summer 2025. Manufacturer and part number are not recorded.",
+    name: "Rear angular-contact wheel bearing 45×85×41",
+    description: "Separate press-fit rear wheel bearing for the VU31 drive flange and wheel carrier. The ownership record notes that the rear-left hub/bearing area was serviced in summer 2025, but the installed bearing manufacturer remains unknown.",
     system: "Rear Suspension",
-    assembly: "Wheel hub",
-    subassembly: "Wheel bearing",
-    location: "Rear driver side",
-    position: "Rear left on LHD vehicle",
-    quantity: 1,
-    compatibility: "Confirmed",
-    compatibilityReason: "Confirmed as an installed component by the ownership record; replacement part identity is unknown.",
-    oem: [],
-    symptoms: ["Previously replaced; monitor for humming, play, heat or ABS faults"],
-    diagnostics: ["Check wheel play and noise under load", "Compare hub temperature", "Read wheel-speed values if ABS/DSC faults occur"],
-    installationNotes: ["Installed in summer 2025", "Exact mileage and brand not recorded"],
-    relatedPartIds: [],
-    difficulty: "Advanced",
-    buyGuidance: "Normally buy new",
-    buyGuidanceReason: "Wheel bearings are safety-critical wear components; used bearing life is unknown.",
-    mesh: { meshId: "rear-left-wheel-bearing", regionId: "rear-wheel-bearing-left", camera: [-4.5, 1.4, 5.6], target: [-2.0, 0.15, 0.85] },
-    sources: [ownerSource],
-    verification: "Owner record",
-    tags: ["installed", "wheel bearing", "hub", "rear left"],
-  },
+    assembly: "Rear wheel hub and bearing",
+    location: "Both rear wheel carriers",
+    position: "Rear left/right",
+    quantity: 2,
+    compatibilityReason: "The exact VU31/M47N2 side-shaft/wheel-bearing board lists BMW 33 41 6 775 842 at position 2 for both sides; VIN production 2005-10-06 is inside the board range.",
+    oem: [bmwOem("33416775842", "current")],
+    technical: { Type: "Angular-contact radial ball bearing", Dimensions: "45×85×41 mm", Weight: "0.932 kg catalogue value per piece", Construction: "Separate press-fit rear bearing" },
+    symptoms: ["Road-speed-related humming or growling", "Play or roughness at rear wheel", "Heat at hub", "ABS/DSC fault if encoder/air-gap area is affected"],
+    diagnostics: ["Compare noise while loading each rear side", "Check play and roughness with brake influence excluded", "Inspect drive flange, wheel carrier and axle splines", "Read live wheel speeds for DSC faults"],
+    installationNotes: ["Rear-left hub/bearing area serviced in summer 2025; exact installed brand and mileage are not recorded", "Press using the correct race support", "Renew the retaining ring and axle collar nut where BMW specifies", "Use verified BMW TIS torque/angle data"],
+    relatedPartIds: ["rear-drive-flange-hub", "rear-wheel-bearing-lock-ring", "rear-axle-collar-nut", "rear-wheel-carrier-left", "rear-wheel-carrier-right"],
+    mesh: { meshId: "rear-wheel-bearing", regionId: "rear-wheel-bearing-left", camera: [-5.0, 1.4, 5.7], target: [-2.0, 0.08, 0.9] },
+    catalogue: [suspensionCatalogue("33", "33_1231", "Side shaft / wheel bearings", "2", "45×85×41 bearing identity, quantity and exact drawing position verified on the VU31 board.")],
+    sources: [etkSource("BMW ETK-compatible VU31 rear side-shaft/wheel-bearing board", vu31RearWheelBearings), ownerSource],
+    tags: ["rear wheel bearing", "angular contact bearing", "45x85x41", "33416775842", "33_1231", "rear-left serviced 2025"],
+  }),
 ];
 
 export const seedParts: PartComponent[] = rawSeedParts.map((part) => applySaCompatibility(vehicleProfile, { ...part, catalogue: inferredCatalogue(part) }));

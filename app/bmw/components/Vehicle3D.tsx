@@ -11,7 +11,7 @@ export type CameraPreset = "perspective" | "front" | "rear" | "left" | "right" |
 
 export const vehicleRegions = [
   "engine-bay", "front-left", "front-right", "rear-left", "rear-right", "front-suspension", "rear-suspension",
-  "front-strut-left", "front-strut-right", "front-control-arms-left", "front-control-arms-right", "front-stabilizer-left", "front-stabilizer-right", "front-stabilizer", "front-subframe",
+  "front-strut-left", "front-strut-right", "front-steering-knuckle-left", "front-steering-knuckle-right", "front-control-arms-left", "front-control-arms-right", "front-stabilizer-left", "front-stabilizer-right", "front-stabilizer", "front-subframe",
   "rear-shocks", "rear-springs", "rear-control-arms", "rear-wheel-carrier-left", "rear-wheel-carrier-right", "rear-stabilizer", "rear-subframe",
   "cooling-system", "radiator", "cooling-fan", "thermostat-housing", "water-pump", "expansion-tank", "coolant-hoses", "intake-system", "turbocharger", "turbo-actuator", "turbo-mount", "turbo-heat-shield", "charge-air-system", "egr-system", "egr-cooler", "egr-cooler-pipe", "egr-valve", "vacuum-components", "egr-vacuum-control", "exhaust-manifold", "turbo-outlet", "dpf-system", "dpf-filter", "dpf-pressure-sensor", "dpf-pressure-lines", "exhaust-temperature-sensor", "dpf-temperature-sensor-110", "dpf-sensor-heat-shield", "dpf-mounting", "oxygen-sensor", "dpf-clamps", "fuel-system", "engine-sensors",
   "front-brakes", "rear-brakes", "front-brake-disc", "rear-brake-disc", "front-brake-pads", "rear-brake-pads", "front-brake-caliper-left", "front-brake-caliper-right", "rear-brake-caliper-left", "rear-brake-caliper-right", "front-brake-carrier", "rear-brake-carrier", "front-brake-hose", "rear-brake-hose", "front-brake-wear-sensor", "rear-brake-wear-sensor", "parking-brake", "parking-brake-cables", "front-hub-left", "front-hub-right", "rear-hub-left", "rear-hub-right", "front-wheel-bearing-left", "front-wheel-bearing-right", "rear-wheel-bearing-left", "rear-wheel-bearing-right", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft", "fuel-tank",
@@ -340,6 +340,13 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <mesh position={[2.0, 0.68, -0.82]}><cylinderGeometry args={[0.085, 0.11, 1.12, 14]} /><meshStandardMaterial color="#527ca0" metalness={0.5} roughness={0.38} /></mesh>
           <TechnicalSpring position={[2.0, 0.72, -0.82]} />
         </Selectable>
+        {[{ region: "front-steering-knuckle-left", z: 0.9 }, { region: "front-steering-knuckle-right", z: -0.9 }].map(({ region, z }) => <Selectable key={region} region={region} selected={selectedRegion === region} onSelect={onSelectRegion}>
+          <group position={[2.0, 0.12, z]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.23, 0.23, 0.16, 16]} /><meshStandardMaterial color="#72869a" metalness={0.68} roughness={0.36} /></mesh>
+            <mesh position={[0, 0.34, z > 0 ? -0.035 : 0.035]}><boxGeometry args={[0.16, 0.62, 0.13]} /><meshStandardMaterial color="#708397" metalness={0.66} roughness={0.38} /></mesh>
+            <mesh position={[-0.2, -0.12, 0]} rotation={[0, 0, -0.55]}><boxGeometry args={[0.46, 0.12, 0.12]} /><meshStandardMaterial color="#687b8f" metalness={0.66} roughness={0.38} /></mesh>
+          </group>
+        </Selectable>)}
         <Selectable region="front-control-arms-left" selected={selectedRegion === "front-control-arms-left"} onSelect={onSelectRegion}>
           <mesh position={[2.04, 0.02, 0.62]} rotation={[0, -0.25, 0]}><boxGeometry args={[0.9, 0.09, 0.13]} /><meshStandardMaterial color="#7f91a4" metalness={0.62} /></mesh>
           <mesh position={[2.18, 0.04, 0.75]} rotation={[0, 0.48, 0]}><boxGeometry args={[0.78, 0.08, 0.11]} /><meshStandardMaterial color="#75879a" metalness={0.62} /></mesh>
@@ -523,6 +530,7 @@ export default function Vehicle3D(props: Props) {
           <g className={selected("headlights")} onClick={() => props.onSelectRegion("headlights")}><rect x="132" y="232" width="42" height="25" rx="8" fill="#dcecff" stroke="#77a8e8" strokeWidth="3"/></g>
           <g className={selected("pdc")} onClick={() => props.onSelectRegion("pdc")}><circle cx="145" cy="278" r="7" fill="#87a1bf"/><circle cx="795" cy="278" r="7" fill="#87a1bf"/></g>
           <g className={selected("front-left")} onClick={() => props.onSelectRegion("front-left")}><circle cx="254" cy="294" r="67" fill="#111722" stroke="#73839a" strokeWidth="10"/><circle cx="254" cy="294" r="34" fill="#9ba7b5"/></g>
+          <circle className={selected("front-steering-knuckle-left")} onClick={() => props.onSelectRegion("front-steering-knuckle-left")} cx="254" cy="294" r="27" fill="#71869b" stroke="#d2dbe5" strokeWidth="4"/>
           <g className={selected("rear-left")} onClick={() => props.onSelectRegion("rear-left")}><circle cx="678" cy="294" r="67" fill="#111722" stroke="#73839a" strokeWidth="10"/><circle cx="678" cy="294" r="34" fill="#9ba7b5"/></g>
           <g className={selected("front-strut-left")} onClick={() => props.onSelectRegion("front-strut-left")}><path d="M254 219 V282" stroke="#5f9dcc" strokeWidth="13" strokeLinecap="round"/><path d="M237 228 q17 12 34 0 q-17 12 -34 24 q17 12 34 0 q-17 12 -34 24" fill="none" stroke="#e18a50" strokeWidth="5"/></g>
           <g className={selected("front-control-arms-left")} onClick={() => props.onSelectRegion("front-control-arms-left")}><path d="M254 309 L315 325 M254 309 L211 332" fill="none" stroke="#9aaaba" strokeWidth="9" strokeLinecap="round"/></g>
