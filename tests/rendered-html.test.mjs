@@ -72,6 +72,9 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, />Touring tailgate<\/button>/);
   assert.match(bmwHtml, />S402 roof<\/button>/);
   assert.match(bmwHtml, />Maintenance status<\/button>/);
+  assert.match(bmwHtml, />Normal E91 view<\/button>/);
+  assert.match(bmwHtml, />Front suspension<\/button>/);
+  assert.match(bmwHtml, />Rear suspension<\/button>/);
   assert.match(bmwHtml, /Ownership history/);
   assert.match(bmwHtml, /Maintenance planner/);
   assert.match(bmwHtml, /Known issues/);
