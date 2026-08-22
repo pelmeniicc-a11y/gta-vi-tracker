@@ -182,6 +182,46 @@ const assemblies = [
       ["Connector repair set", "clutch-line-connector-kit", "21_0208 · 19"],
     ],
   },
+  {
+    title: "Power & engine management",
+    path: "SB080 battery → fused distribution → starter/alternator → DDE and glow control",
+    items: [
+      ["Factory 80 Ah specification", "factory-battery-80ah", "61_1986 · 01 · SB080"],
+      ["Rear power distribution", "rear-power-distribution-box", "61_1946 · 03"],
+      ["Battery safety terminal", "battery-safety-terminal", "61_1946 · 04"],
+      ["Starter motor", "starter-motor-m47n2", "12_1165 · 01"],
+      ["Alternator branch", "alternator-selection-pre-2006-11", "12_1198 · 01 · verify"],
+      ["DDE basic control unit", "dde-basic-control-unit", "13_0966 · 01"],
+      ["Glow-plug controller", "glow-control-unit", "12_1166 · 02"],
+    ],
+  },
+  {
+    title: "S522 / S508 / S676 equipment",
+    path: "Early lighting control → xenon → PDC → Professional/HiFi audio",
+    items: [
+      ["Early non-AHL footwell module", "early-footwell-module-non-ahl", "61_2094 · 01"],
+      ["Left S522 ZKW headlamp", "xenon-headlamp-left", "63_0907 · 01"],
+      ["D1 xenon bulb", "xenon-bulb-d1", "63_0918 · 01"],
+      ["Xenon ballast", "xenon-ballast-control-unit", "63_0918 · 08"],
+      ["A22 PDC sensors · eight", "pdc-sensor-a22", "66_0229 · 01"],
+      ["S508 PDC module", "pdc-control-unit-s508", "66_0117 · 01"],
+      ["S676 HiFi amplifier", "hifi-amplifier-s676", "65_1524 · 01"],
+    ],
+  },
+  {
+    title: "S534 automatic climate",
+    path: "Compressor → condenser/drier → metering/evaporator → blower → early IHKA",
+    items: [
+      ["A/C compressor", "ac-compressor-s534", "64_1447 · 01"],
+      ["Condenser with drier", "ac-condenser-with-drier", "64_1429 · 01"],
+      ["Pressure sensor", "ac-pressure-sensor", "64_1431 · 11"],
+      ["Expansion valve", "ac-expansion-valve", "64_1439 · 01"],
+      ["Evaporator selection", "ac-evaporator-manufacturer-selection", "64_1439 · 03 · verify"],
+      ["Blower unit", "blower-unit", "64_1454 · 01"],
+      ["Final-stage regulator", "blower-final-stage-regulator", "64_1454 · 02"],
+      ["Early IHKA control", "ihka-control-unit-early-s534", "64_1443 · 01"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {

@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.13-vu31-clutch-gs6-37dz-transmission";
+const SOURCE_REVISION = "2026-08-22.14-vu31-electrical-s534-hvac";
 let initialized: Promise<void> | null = null;
 
 function db() {

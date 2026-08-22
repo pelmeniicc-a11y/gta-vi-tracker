@@ -1,4 +1,5 @@
 import { applySaCompatibility } from "./compatibility";
+import { primaryElectricalParts, primaryHvacParts } from "./seedElectrical";
 import type { CatalogueGroup, CatalogueReference, FactoryOption, PartComponent, SourceReference, VehicleProfile } from "./types";
 
 const checkedAt = "2026-08-22";
@@ -56,10 +57,8 @@ const vu31ClutchControl = "https://www.hubauer-shop.de/en/carparts/3er-parts-cat
 const vu31Flywheel = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-engine-vu31/vu31-113533-schwung/";
 const vu31ManualGearbox = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-manual-transmission-vu31/vu31-230918-schaltg/";
 const vu31GearboxSeals = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-manual-transmission-vu31/vu31-231053-gs6-37b/";
-const vu31TransmissionMounting = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-manual-transmission-vu31/vu31-231034-getrieb/";
 const vu31GearboxSuspension = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-engine-and-gearbox-suspension-vu31/vu31-220104-getrieb/";
 const vu31ExternalGearshift = "https://www.hubauer-shop.de/en/carparts/3er-parts-catalog/touring-3er/vu31-e91-m47n2/320d-touring-gearshift-vu31/vu31-250387-schaltu/";
-
 export const catalogueTree: CatalogueGroup[] = [
   ["11", "Engine"], ["12", "Engine electrical system"], ["13", "Fuel preparation"], ["16", "Fuel supply"], ["17", "Radiator/cooling"], ["18", "Exhaust system"],
   ["21", "Clutch"], ["22", "Engine/transmission suspension"], ["23", "Manual transmission"], ["25", "Gearshift"], ["26", "Driveshaft"],
@@ -1528,6 +1527,8 @@ const vinClutchTransmissionParts: PartComponent[] = [
 ];
 
 const rawSeedParts: PartComponent[] = [
+  ...primaryElectricalParts,
+  ...primaryHvacParts,
   ...s226SuspensionParts,
   ...vinBrakeParts,
   ...vinSteeringParts,
@@ -3500,9 +3501,9 @@ export const systemTree = [
   { id: "body", name: "Body", assemblies: ["Bumpers", "Fenders", "Hood", "Doors", "Rocker panels", "Tailgate", "Roof", "Trim", "Underbody panels", "Arch liners"] },
   { id: "lighting", name: "Lighting", assemblies: ["Headlights", "Modules", "Bulbs", "Fog lights", "Tail lights", "Indicators", "Interior lighting"] },
   { id: "washers", name: "Washer / Wipers", assemblies: ["Front wipers", "Rear wiper", "Pumps", "Tank", "Headlight washers", "Hoses", "Nozzles"] },
-  { id: "electrical", name: "Electrical", assemblies: ["Battery", "Alternator", "Starter", "Ground straps", "Fuses", "Relays", "DDE", "CAS", "FRM", "JBE", "Sensors", "Antennas"] },
-  { id: "pdc", name: "PDC", assemblies: ["Sensors", "Wiring", "Control module", "Audio integration"] },
-  { id: "hvac", name: "HVAC / AC", assemblies: ["Compressor", "Condenser", "Evaporator", "Expansion valve", "Pressure sensor", "Pipes", "Blower", "Heater core", "Climate control"] },
+  { id: "electrical", name: "Electrical", assemblies: ["SB080 battery and mounting", "Rear fused power distribution and SBK", "Starting and charging cables", "Starter and solenoid", "Pre-2006/11 alternator selection", "DDE and e-box", "Glow control", "CAS3 / start authorisation", "JBE / junction box", "Early non-AHL footwell module", "S522 ZKW xenon", "S663/S676/S672 audio"] },
+  { id: "pdc", name: "PDC", assemblies: ["S508 front and rear sensors", "A22 sensor bodies", "PDC control module", "Audio integration"] },
+  { id: "hvac", name: "HVAC / AC", assemblies: ["S534 compressor", "Condenser with integrated drier", "Refrigerant pressure and suction lines", "Pressure sensor", "Expansion valve", "Denso/Valeo evaporator selection", "Blower and final-stage regulator", "Early heater-core selection", "Pre-2007/03 IHKA control"] },
   { id: "interior", name: "Interior", assemblies: ["Dashboard", "Cluster", "Steering wheel", "Console", "Seats", "Door cards", "Carpets", "Headliner", "Cargo trim", "Switches"] },
   { id: "safety", name: "Safety", assemblies: ["Airbags", "Seatbelts", "Crash sensors", "DSC/ABS"] },
   { id: "hardware", name: "Hardware", assemblies: ["Bolts", "Nuts", "Washers", "Clips", "Brackets", "Retainers", "O-rings", "Gaskets", "Seals", "Clamps", "Rivets", "Mounts", "Spacers", "Snap rings"] },

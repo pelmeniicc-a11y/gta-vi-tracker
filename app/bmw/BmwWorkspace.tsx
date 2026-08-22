@@ -34,7 +34,8 @@ const regionSystems: Record<string, string[]> = {
   "front-bumper": ["Body", "Lighting", "PDC"], "rear-bumper": ["Body", "PDC"], "left-side-body": ["Body"], "right-side-body": ["Body"], tailgate: ["Body", "Washer / Wipers", "Electrical"],
   interior: ["Interior", "Safety"], dashboard: ["Interior", "HVAC / AC", "Electrical"], "exterior-electrical": ["Lighting", "Electrical"],
   headlights: ["Lighting"], "headlight-washers": ["Washer / Wipers"], "panorama-roof": ["Body", "Interior"], pdc: ["PDC"], mirrors: ["Body", "Electrical"],
-  hvac: ["HVAC / AC"], "ac-compressor": ["HVAC / AC"], "blower-motor": ["HVAC / AC"], audio: ["Electrical", "Interior"], battery: ["Electrical"], alternator: ["Engine Electrical"], starter: ["Engine Electrical"], dde: ["Engine Electrical", "Electrical"], "frm-jbe-cas": ["Electrical"], "xenon-modules": ["Lighting", "Electrical"], "pdc-module": ["PDC", "Electrical"],
+  hvac: ["HVAC / AC"], "ac-compressor": ["HVAC / AC"], "blower-motor": ["HVAC / AC"], "hvac-condenser": ["HVAC / AC"], "hvac-lines": ["HVAC / AC"], "hvac-pressure-sensor": ["HVAC / AC"], "hvac-evaporator": ["HVAC / AC"], "hvac-heater-core": ["HVAC / AC"], "hvac-control": ["HVAC / AC"],
+  audio: ["Electrical", "Interior"], battery: ["Electrical"], "rear-power-distribution": ["Electrical"], alternator: ["Engine Electrical"], starter: ["Engine Electrical"], dde: ["Engine Electrical", "Electrical"], "frm-jbe-cas": ["Electrical"], "cas-module": ["Electrical"], "jbe-module": ["Electrical"], "footwell-module": ["Electrical", "Lighting"], "xenon-modules": ["Lighting", "Electrical"], "pdc-module": ["PDC", "Electrical"], "professional-radio": ["Electrical", "Interior"], "hifi-amplifier": ["Electrical", "Interior"], "cd-changer": ["Electrical", "Interior"],
 };
 
 function fmtNumber(value: unknown) { const n = Number(value); return Number.isFinite(n) ? n.toLocaleString("en-GB") : "—"; }
@@ -166,17 +167,17 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
     const q = search.toLowerCase().replace(/[^a-z0-9]+/g, "");
     return parts.filter((part) => (!system || part.system === system) && (!compatibility || part.compatibility === compatibility) && (!q || JSON.stringify(part).toLowerCase().replace(/[^a-z0-9]+/g, "").includes(q)));
   }, [parts, search, system, compatibility]);
-  const regionParts = useMemo(() => selectedRegion ? parts.filter((part) => regionSystems[selectedRegion]?.includes(part.system) || part.mesh.regionId === selectedRegion) : [], [selectedRegion, parts]);
+  const regionParts = useMemo(() => selectedRegion ? parts.filter((part) => regionSystems[selectedRegion]?.includes(part.system) || part.mesh.regionId === selectedRegion || part.mesh.meshId === selectedRegion) : [], [selectedRegion, parts]);
 
   const openPart = (id: string) => { setSelectedPartId(id); setTab("parts"); requestAnimationFrame(() => document.getElementById("part-detail")?.scrollIntoView({ behavior: "smooth", block: "start" })); };
   const showOn3D = (part: PartComponent) => { setFocusTarget(part.mesh); setSelectedRegion(part.mesh.regionId); setTab("overview"); setPreset("perspective"); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const selectRegion = (id: string) => {
     setSelectedRegion(id); setFocusTarget(null);
-    const exact = parts.filter((part) => part.mesh.regionId === id);
+    const exact = parts.filter((part) => part.mesh.regionId === id || part.mesh.meshId === id);
     if (exact.length === 1) openPart(exact[0].id);
   };
 
-  const technicalView = (view: "body" | "transparent" | "engine" | "underbody" | "wheels-off" | "steering" | "hubs" | "drivetrain" | "transmission") => {
+  const technicalView = (view: "body" | "transparent" | "engine" | "underbody" | "wheels-off" | "steering" | "hubs" | "drivetrain" | "transmission" | "electrical" | "hvac") => {
     setFocusTarget(null);
     if (view === "body") { setVisibility((state) => ({ ...state, body: !state.body })); return; }
     if (view === "transparent") { setVisibility((state) => ({ ...state, body: true, transparentBody: !state.transparentBody })); return; }
@@ -186,6 +187,8 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
     if (view === "hubs") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, suspension: true, brakes: false })); setPreset("left"); setSelectedRegion("front-wheel-bearing-left"); return; }
     if (view === "drivetrain") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, engine: false, drivetrain: true, suspension: true, brakes: false, exhaust: false })); setPreset("underside"); setExplode(0.28); setSelectedRegion("propeller-shaft"); return; }
     if (view === "transmission") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, engine: true, drivetrain: true, suspension: false, brakes: false, exhaust: false, interior: true })); setPreset("perspective"); setExplode(0.38); setSelectedRegion("clutch-assembly"); setFocusTarget({ meshId: "clutch-kit-240mm", regionId: "clutch-assembly", camera: [5.4, -2.4, 5.5], target: [0.85, 0.48, 0] }); return; }
+    if (view === "electrical") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: true, engine: true, electrical: true, interior: true })); setPreset("perspective"); setExplode(0.18); setSelectedRegion("rear-power-distribution"); setFocusTarget({ meshId: "rear-power-distribution", regionId: "rear-power-distribution", camera: [-5.8, 3, -4.8], target: [-2.4, .72, -.76] }); return; }
+    if (view === "hvac") { setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: true, engine: true, electrical: true, interior: true })); setPreset("perspective"); setExplode(0.2); setSelectedRegion("hvac-condenser"); setFocusTarget({ meshId: "ac-condenser", regionId: "hvac-condenser", camera: [7.2, 2.2, 0], target: [2.78, .72, 0] }); return; }
     setVisibility((state) => ({ ...state, body: true, transparentBody: true, wheels: false, suspension: true, brakes: true })); setPreset("left"); setSelectedRegion("front-left");
   };
 
@@ -200,7 +203,7 @@ export function BmwWorkspace({ initialParts, vehicle, initialPartId, initialTab 
           <section className="vehicle-hero"><div className="vehicle-title"><div><span className="eyebrow">VIN-linked technical workspace</span><h2>BMW 320d Touring</h2><p>E91 · M47N2 · 120 kW · RWD · German-market LHD · S200 DPF</p></div><CompatibilityBadge value="Verified build sheet · 2005-10-06" /></div>
             <div className="vehicle-stage"><Vehicle3D selectedRegion={selectedRegion} onSelectRegion={selectRegion} visibility={visibility} explode={explode} preset={preset} focusTarget={focusTarget} />
               <div className="view-controls"><div className="preset-row">{(["perspective", "front", "rear", "left", "right", "top", "underside"] as CameraPreset[]).map((view) => <button className={preset === view ? "active" : ""} key={view} onClick={() => { setPreset(view); setFocusTarget(null); }}>{camel(view)}</button>)}</div>
-                <div className="technical-view-row"><span>Technical views</span><button onClick={() => technicalView("body")}>{visibility.body ? "Hide body" : "Show body"}</button><button className={visibility.transparentBody ? "active" : ""} onClick={() => technicalView("transparent")}>Transparent body</button><button onClick={() => technicalView("engine")}>Engine bay</button><button onClick={() => technicalView("underbody")}>Underbody</button><button onClick={() => technicalView("drivetrain")}>Drivetrain path</button><button onClick={() => technicalView("transmission")}>Clutch & gearbox</button><button className={!visibility.wheels ? "active" : ""} onClick={() => technicalView("wheels-off")}>Wheels off</button><button onClick={() => technicalView("hubs")}>Hub & bearing</button><button onClick={() => technicalView("steering")}>Front steering</button></div>
+                <div className="technical-view-row"><span>Technical views</span><button onClick={() => technicalView("body")}>{visibility.body ? "Hide body" : "Show body"}</button><button className={visibility.transparentBody ? "active" : ""} onClick={() => technicalView("transparent")}>Transparent body</button><button onClick={() => technicalView("engine")}>Engine bay</button><button onClick={() => technicalView("underbody")}>Underbody</button><button onClick={() => technicalView("drivetrain")}>Drivetrain path</button><button onClick={() => technicalView("transmission")}>Clutch & gearbox</button><button onClick={() => technicalView("electrical")}>Electrical</button><button onClick={() => technicalView("hvac")}>S534 HVAC</button><button className={!visibility.wheels ? "active" : ""} onClick={() => technicalView("wheels-off")}>Wheels off</button><button onClick={() => technicalView("hubs")}>Hub & bearing</button><button onClick={() => technicalView("steering")}>Front steering</button></div>
                 <div className="explode-control"><span>Exploded view</span><input aria-label="Exploded view amount" type="range" min="0" max="1" step="0.05" value={explode} onChange={(event) => setExplode(Number(event.target.value))} /></div>
                 <div className="visibility-controls">{Object.keys(visibility).map((key) => <label key={key}><input type="checkbox" checked={visibility[key as keyof VisibilityState]} onChange={(event) => setVisibility((state) => ({ ...state, [key]: event.target.checked }))} /><span>{camel(key)}</span></label>)}</div>
               </div>

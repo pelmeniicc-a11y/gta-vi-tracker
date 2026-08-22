@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>230<\/strong>/);
+  assert.match(bmwHtml, /<strong>271<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
@@ -60,6 +60,11 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /Clutch &amp; flywheel/);
   assert.match(bmwHtml, /GS6-37DZ &amp; shift linkage/);
   assert.match(bmwHtml, /LHD clutch hydraulics/);
+  assert.match(bmwHtml, /Power &amp; engine management/);
+  assert.match(bmwHtml, /S522 \/ S508 \/ S676 equipment/);
+  assert.match(bmwHtml, /S534 automatic climate/);
+  assert.match(bmwHtml, />Electrical<\/button>/);
+  assert.match(bmwHtml, />S534 HVAC<\/button>/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -72,12 +77,49 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 230);
+  assert.equal(parts.length, 271);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
     for (const relatedId of part.relatedPartIds) assert.ok(componentIds.has(relatedId), `${part.id} links missing component ${relatedId}`);
   }
+  const factoryBattery = parts.find((part) => part.id === "factory-battery-80ah");
+  assert.equal(factoryBattery.oem[0].number, "61217604816");
+  assert.deepEqual(factoryBattery.saEvaluation.matched, ["SB080"]);
+  assert.equal(factoryBattery.technical["Current installed battery"], "Unknown / not recorded");
+  assert.equal(parts.find((part) => part.id === "battery-negative-cable-selection").compatibility, "VIN / Option Verification Required");
+  assert.equal(parts.find((part) => part.id === "alternator-selection-pre-2006-11").compatibility, "VIN / Option Verification Required");
+  const dde = parts.find((part) => part.id === "dde-basic-control-unit");
+  assert.equal(dde.catalogue[0].diagramId, "13_0966");
+  assert.equal(dde.catalogue[0].position, "1");
+  const jbe = parts.find((part) => part.id === "jbe-electronic-junction-box");
+  assert.equal(jbe.oem[0].number, "61359364821");
+  assert.equal(jbe.catalogue[0].diagramId, "61_2093");
+  const earlyFootwell = parts.find((part) => part.id === "early-footwell-module-non-ahl");
+  assert.equal(earlyFootwell.oem[0].number, "61359128184");
+  assert.deepEqual(earlyFootwell.saEvaluation.excludedPresent, []);
+  assert.match(earlyFootwell.technical["Rejected branch"], /S524/);
+  const leftXenon = parts.find((part) => part.id === "xenon-headlamp-left");
+  assert.equal(leftXenon.oem[0].number, "63117161667");
+  assert.deepEqual(leftXenon.saEvaluation.matched, ["S522"]);
+  assert.equal(parts.find((part) => part.id === "xenon-headlamp-right").oem[0].number, "63117161668");
+  const pdcSensor = parts.find((part) => part.id === "pdc-sensor-a22");
+  assert.equal(pdcSensor.quantity, 8);
+  assert.equal(pdcSensor.oem[0].number, "66216955997");
+  assert.deepEqual(pdcSensor.saEvaluation.matched.sort(), ["S508", "SA22"]);
+  assert.equal(parts.find((part) => part.id === "pdc-control-unit-s508").oem[0].number, "66209252638");
+  assert.equal(parts.find((part) => part.id === "professional-radio-s663-early").oem[0].number, "65129130046");
+  assert.equal(parts.find((part) => part.id === "hifi-amplifier-s676").oem[0].number, "65129143161");
+  assert.equal(parts.find((part) => part.id === "cd-changer-s672-early").oem[0].number, "65129133076");
+  assert.equal(parts.find((part) => part.id === "ac-compressor-s534").oem[0].number, "64526987766");
+  assert.equal(parts.find((part) => part.id === "ac-condenser-with-drier").catalogue[0].diagramId, "64_1429");
+  assert.equal(parts.find((part) => part.id === "ac-pressure-sensor").catalogue[0].position, "11");
+  const evaporator = parts.find((part) => part.id === "ac-evaporator-manufacturer-selection");
+  assert.equal(evaporator.compatibility, "VIN / Option Verification Required");
+  assert.deepEqual(evaporator.oem.map((number) => number.number), ["64119179802", "64119290888"]);
+  const ihka = parts.find((part) => part.id === "ihka-control-unit-early-s534");
+  assert.equal(ihka.oem[0].number, "64119199259");
+  assert.deepEqual(ihka.saEvaluation.matched.sort(), ["S494", "S534"]);
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").compatibility, "Confirmed");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].groupCode, "18");
   assert.equal(parts.find((part) => part.id === "dpf-pressure-sensor").catalogue[0].diagramId, "18_0785");
@@ -322,6 +364,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   const manualShaftSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=26107527342&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(manualShaftSearch.status, 200);
   assert.ok((await manualShaftSearch.json()).parts.some((part) => part.id === "manual-propeller-shaft-1516"));
+
+  const ddeSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=13617808125&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(ddeSearch.status, 200);
+  assert.ok((await ddeSearch.json()).parts.some((part) => part.id === "dde-basic-control-unit"));
+
+  const hvacSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=64539323658&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(hvacSearch.status, 200);
+  assert.ok((await hvacSearch.json()).parts.some((part) => part.id === "ac-pressure-sensor"));
 
   const hardSleeveSupersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=26117526806&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(hardSleeveSupersessionSearch.status, 200);

@@ -18,6 +18,7 @@ export const vehicleRegions = [
   "front-axle", "rear-axle", "steering-rack", "steering-rack-housing", "steering-rack-mounts", "steering-rack-bellows", "tie-rod-left", "tie-rod-right", "outer-tie-rod-left", "outer-tie-rod-right", "steering-column", "steering-lower-shaft", "steering-column-joints", "power-steering-pump", "power-steering-reservoir", "power-steering-pressure-hose", "power-steering-return-line", "power-steering-cooler", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
   "headlights", "headlight-washers", "panorama-roof", "pdc", "mirrors", "hvac", "ac-compressor", "blower-motor", "audio", "battery", "alternator", "starter", "dde", "frm-jbe-cas", "xenon-modules", "pdc-module",
+  "rear-power-distribution", "cas-module", "jbe-module", "footwell-module", "professional-radio", "hifi-amplifier", "cd-changer", "hvac-condenser", "hvac-lines", "hvac-pressure-sensor", "hvac-evaporator", "hvac-heater-core", "hvac-control",
 ] as const;
 
 type Props = {
@@ -540,6 +541,15 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         <Selectable region="hvac" selected={selectedRegion === "hvac"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.34, 0.46, 0.62]} radius={0.06} smoothness={2} position={[0.58, 1.04, 0]}><meshStandardMaterial color="#39788f" emissive="#123745" emissiveIntensity={0.7} /></RoundedBox>
         </Selectable>
+        <Selectable region="hvac-evaporator" selected={selectedRegion === "hvac-evaporator"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.12, 0.38, 0.48]} radius={0.025} smoothness={2} position={[0.5, 1.02, -0.08]}><meshStandardMaterial color="#58a9bb" emissive="#174b56" emissiveIntensity={0.55} /></RoundedBox>
+        </Selectable>
+        <Selectable region="hvac-heater-core" selected={selectedRegion === "hvac-heater-core"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.1, 0.34, 0.42]} radius={0.025} smoothness={2} position={[0.42, 1.02, 0.12]}><meshStandardMaterial color="#c57a4d" emissive="#572715" emissiveIntensity={0.5} /></RoundedBox>
+        </Selectable>
+        <Selectable region="hvac-control" selected={selectedRegion === "hvac-control"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.08, 0.14, 0.4]} radius={0.02} smoothness={2} position={[0.78, 1.25, 0]}><meshStandardMaterial color="#67a0bf" emissive="#17394d" emissiveIntensity={0.65} /></RoundedBox>
+        </Selectable>
         <Selectable region="blower-motor" selected={selectedRegion === "blower-motor"} onSelect={onSelectRegion}>
           <mesh position={[0.48, 0.88, -0.42]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.2, 16]} /><meshStandardMaterial color="#4e8796" emissive="#123844" /></mesh>
         </Selectable>
@@ -547,6 +557,9 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <mesh position={[0.67, 1.38, 0]}><boxGeometry args={[0.14, 0.17, 0.5]} /><meshStandardMaterial color="#617eb2" emissive="#1d3562" emissiveIntensity={0.8} /></mesh>
           <mesh position={[-0.25, 1.1, 0.93]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.16, 0.16, 0.04, 18]} /><meshStandardMaterial color="#253e63" /></mesh>
           <mesh position={[-0.25, 1.1, -0.93]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.16, 0.16, 0.04, 18]} /><meshStandardMaterial color="#253e63" /></mesh>
+        </Selectable>
+        <Selectable region="professional-radio" selected={selectedRegion === "professional-radio"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.13, 0.16, 0.42]} radius={0.025} smoothness={2} position={[0.69, 1.39, 0]}><meshStandardMaterial color="#6d91c2" emissive="#203f6d" emissiveIntensity={0.75} /></RoundedBox>
         </Selectable>
       </group>}
 
@@ -558,8 +571,17 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
           <RoundedBox args={[0.7, 0.36, 0.42]} radius={0.05} smoothness={2} position={[-2.2, 0.36, -0.58]}><meshStandardMaterial color="#3c4654" metalness={0.2} roughness={0.6} /></RoundedBox>
           <mesh position={[-2.05, 0.58, -0.7]}><boxGeometry args={[0.12, 0.05, 0.12]} /><meshStandardMaterial color="#c94f45" emissive="#401511" /></mesh>
         </Selectable>
-        <Selectable region="frm-jbe-cas" selected={selectedRegion === "frm-jbe-cas"} onSelect={onSelectRegion}>
-          <RoundedBox args={[0.48, 0.18, 0.34]} radius={0.03} smoothness={2} position={[0.5, 0.72, -0.5]}><meshStandardMaterial color="#8f6fae" emissive="#2d1740" emissiveIntensity={0.55} /></RoundedBox>
+        <Selectable region="rear-power-distribution" selected={selectedRegion === "rear-power-distribution"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.34, 0.12, 0.28]} radius={0.025} smoothness={2} position={[-2.38, 0.58, -0.55]}><meshStandardMaterial color="#c25a47" emissive="#511c16" emissiveIntensity={0.65} /></RoundedBox>
+        </Selectable>
+        <Selectable region="cas-module" selected={selectedRegion === "cas-module" || selectedRegion === "frm-jbe-cas"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.23, 0.15, 0.24]} radius={0.025} smoothness={2} position={[0.42, 0.8, 0.48]}><meshStandardMaterial color="#9b6db5" emissive="#351847" emissiveIntensity={0.6} /></RoundedBox>
+        </Selectable>
+        <Selectable region="jbe-module" selected={selectedRegion === "jbe-module" || selectedRegion === "frm-jbe-cas"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.28, 0.18, 0.32]} radius={0.025} smoothness={2} position={[0.45, 0.7, -0.52]}><meshStandardMaterial color="#7865a8" emissive="#251945" emissiveIntensity={0.6} /></RoundedBox>
+        </Selectable>
+        <Selectable region="footwell-module" selected={selectedRegion === "footwell-module" || selectedRegion === "frm-jbe-cas"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.22, 0.15, 0.28]} radius={0.025} smoothness={2} position={[0.34, 0.61, 0.68]}><meshStandardMaterial color="#a274b9" emissive="#391c4b" emissiveIntensity={0.6} /></RoundedBox>
         </Selectable>
         <Selectable region="xenon-modules" selected={selectedRegion === "xenon-modules"} onSelect={onSelectRegion}>
           <mesh position={[2.83, 0.72, 0.65]}><boxGeometry args={[0.18, 0.13, 0.35]} /><meshStandardMaterial color="#7398c7" emissive="#1e3f67" /></mesh>
@@ -567,6 +589,22 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         </Selectable>
         <Selectable region="pdc-module" selected={selectedRegion === "pdc-module"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.34, 0.16, 0.28]} radius={0.03} smoothness={2} position={[-2.4, 0.52, 0.62]}><meshStandardMaterial color="#5e8c72" emissive="#173a26" /></RoundedBox>
+        </Selectable>
+        <Selectable region="hifi-amplifier" selected={selectedRegion === "hifi-amplifier"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.38, 0.14, 0.3]} radius={0.025} smoothness={2} position={[-2.32, 0.64, 0.88]}><meshStandardMaterial color="#4d75a8" emissive="#142c4e" emissiveIntensity={0.65} /></RoundedBox>
+        </Selectable>
+        <Selectable region="cd-changer" selected={selectedRegion === "cd-changer"} onSelect={onSelectRegion}>
+          <RoundedBox args={[0.42, 0.18, 0.32]} radius={0.025} smoothness={2} position={[-2.18, 0.85, 0.7]}><meshStandardMaterial color="#657c9b" emissive="#1d3049" emissiveIntensity={0.55} /></RoundedBox>
+        </Selectable>
+        <Selectable region="hvac-condenser" selected={selectedRegion === "hvac-condenser"} onSelect={onSelectRegion}>
+          <mesh position={[2.75, 0.7, 0]}><boxGeometry args={[0.08, 1.18, 1.38]} /><meshStandardMaterial color="#58a1aa" wireframe /></mesh>
+        </Selectable>
+        <Selectable region="hvac-lines" selected={selectedRegion === "hvac-lines"} onSelect={onSelectRegion}>
+          <mesh position={[1.75, 0.7, 0.35]} rotation={[0, 0, 1.05]}><cylinderGeometry args={[0.025, 0.025, 1.9, 10]} /><meshStandardMaterial color="#70b4c1" metalness={0.55} /></mesh>
+          <mesh position={[1.45, 0.82, -0.3]} rotation={[0, 0, 0.85]}><cylinderGeometry args={[0.035, 0.035, 1.45, 10]} /><meshStandardMaterial color="#5594a7" metalness={0.55} /></mesh>
+        </Selectable>
+        <Selectable region="hvac-pressure-sensor" selected={selectedRegion === "hvac-pressure-sensor"} onSelect={onSelectRegion}>
+          <mesh position={[1.95, 0.72, 0.42]}><cylinderGeometry args={[0.05, 0.04, 0.13, 10]} /><meshStandardMaterial color="#5bc6d8" emissive="#174a54" /></mesh>
         </Selectable>
       </group>}
 
