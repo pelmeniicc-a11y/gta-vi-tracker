@@ -71,6 +71,10 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, />Door internals<\/button>/);
   assert.match(bmwHtml, />Touring tailgate<\/button>/);
   assert.match(bmwHtml, />S402 roof<\/button>/);
+  assert.match(bmwHtml, />Maintenance status<\/button>/);
+  assert.match(bmwHtml, /Ownership history/);
+  assert.match(bmwHtml, /Maintenance planner/);
+  assert.match(bmwHtml, /Known issues/);
   assert.match(bmwHtml, /Ownership snapshot/);
   assert.match(bmwHtml, /E91 Touring rear doors/);
   assert.match(bmwHtml, /Touring tailgate closing/);
@@ -108,6 +112,31 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "panorama-roof-front-glass-s402").oem[0].number, "54137176307");
   assert.deepEqual(parts.find((part) => part.id === "panorama-roof-frame-seal").saEvaluation.matched, ["S402"]);
   assert.equal(parts.find((part) => part.id === "panorama-roof-drain-valve").catalogue[0].position, "4");
+
+  const serviceResponse = await worker.fetch(new Request("http://localhost/api/bmw/records?kind=service"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(serviceResponse.status, 200);
+  const serviceData = await serviceResponse.json();
+  assert.ok(serviceData.records.length >= 19);
+  assert.equal(serviceData.records.find((row) => row.id === "owner-coolant-440k").purchase_price, 44);
+  assert.match(serviceData.records.find((row) => row.id === "owner-brakes-front-420-440k").mileage_precision, /420,000–440,000/);
+
+  const installationsResponse = await worker.fetch(new Request("http://localhost/api/bmw/records?kind=installations"), {}, { waitUntil() {}, passThroughOnException() {} });
+  const installationData = await installationsResponse.json();
+  assert.equal(installationData.records.find((row) => row.id === "factory-battery-sb080").status, "factory-specification");
+  assert.equal(installationData.records.find((row) => row.id === "current-battery-amega").part_number, "Premium 12V 78Ah 760A");
+
+  const plansResponse = await worker.fetch(new Request("http://localhost/api/bmw/records?kind=plans"), {}, { waitUntil() {}, passThroughOnException() {} });
+  const planData = await plansResponse.json();
+  assert.ok(planData.records.length >= 13);
+  assert.equal(planData.records.find((row) => row.id === "plan-differential-fluid").status, "blocked");
+  assert.match(planData.records.find((row) => row.id === "plan-clutch-dmf").basis, /shifter vibration/);
+  for (const row of planData.records) assert.ok(componentIds.has(row.component_id), `plan ${row.id} links missing component ${row.component_id}`);
+  for (const row of installationData.records) assert.ok(componentIds.has(row.component_id), `installation ${row.id} links missing component ${row.component_id}`);
+
+  const issueLinksResponse = await worker.fetch(new Request("http://localhost/api/bmw/records?kind=issue-links"), {}, { waitUntil() {}, passThroughOnException() {} });
+  const issueLinkData = await issueLinksResponse.json();
+  assert.ok(issueLinkData.records.some((row) => row.fault_id === "fault-high-rpm-surge" && row.component_id === "turbo-actuator-integral"));
+  for (const row of issueLinkData.records) assert.ok(componentIds.has(row.component_id), `issue link ${row.id} links missing component ${row.component_id}`);
   assert.equal(parts.find((part) => part.id === "battery-negative-cable-selection").compatibility, "VIN / Option Verification Required");
   assert.equal(parts.find((part) => part.id === "alternator-selection-pre-2006-11").compatibility, "VIN / Option Verification Required");
   const dde = parts.find((part) => part.id === "dde-basic-control-unit");

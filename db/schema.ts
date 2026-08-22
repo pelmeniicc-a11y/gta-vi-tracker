@@ -22,12 +22,40 @@ export const maintenanceRecords = sqliteTable("maintenance_records", {
   receiptUrl: text("receipt_url"), removedComponent: text("removed_component"), reason: text("reason"), createdAt: text("created_at").notNull(),
 });
 
+export const serviceEventDetails = sqliteTable("service_event_details", {
+  recordId: text("record_id").primaryKey(), system: text("system").notNull(), action: text("action").notNull(), status: text("status").notNull(),
+  datePrecision: text("date_precision").notNull(), mileagePrecision: text("mileage_precision").notNull(), documentLabel: text("document_label"), updatedAt: text("updated_at").notNull(),
+}, (table) => [index("service_event_details_system_idx").on(table.system), index("service_event_details_status_idx").on(table.status)]);
+
+export const componentInstallations = sqliteTable("component_installations", {
+  id: text("id").primaryKey(), vehicleId: text("vehicle_id").notNull(), componentId: text("component_id").notNull(), lifecycleState: text("lifecycle_state").notNull(),
+  status: text("status").notNull(), manufacturer: text("manufacturer"), partNumber: text("part_number"), oemNumber: text("oem_number"), installedDate: text("installed_date"),
+  installedMileage: integer("installed_mileage"), removedDate: text("removed_date"), removedMileage: integer("removed_mileage"), datePrecision: text("date_precision"),
+  mileagePrecision: text("mileage_precision"), sourceServiceEventId: text("source_service_event_id"), notes: text("notes").notNull(), createdAt: text("created_at").notNull(), updatedAt: text("updated_at").notNull(),
+}, (table) => [index("component_installations_vehicle_component_idx").on(table.vehicleId, table.componentId), index("component_installations_status_idx").on(table.status)]);
+
+export const maintenancePlans = sqliteTable("maintenance_plans", {
+  id: text("id").primaryKey(), vehicleId: text("vehicle_id").notNull(), componentId: text("component_id").notNull(), currentState: text("current_state").notNull(),
+  lastServiceEventId: text("last_service_event_id"), inspectionMileage: integer("inspection_mileage"), intervalKm: integer("interval_km"), priority: text("priority").notNull(),
+  status: text("status").notNull(), estimatedCost: real("estimated_cost"), basis: text("basis").notNull(), notes: text("notes").notNull(), createdAt: text("created_at").notNull(), updatedAt: text("updated_at").notNull(),
+}, (table) => [index("maintenance_plans_vehicle_status_idx").on(table.vehicleId, table.status), index("maintenance_plans_component_idx").on(table.componentId)]);
+
 export const faults = sqliteTable("faults", {
   id: text("id").primaryKey(), vehicleId: text("vehicle_id").notNull(), fault: text("fault").notNull(), system: text("system").notNull(), symptoms: text("symptoms"),
   severity: text("severity").notNull(), firstNoticed: text("first_noticed"), mileage: integer("mileage"), diagnosisStatus: text("diagnosis_status"),
   suspectedComponentId: text("suspected_component_id"), confirmedComponentId: text("confirmed_component_id"), notes: text("notes"), repairStatus: text("repair_status").notNull(),
   estimatedCost: real("estimated_cost"), actualCost: real("actual_cost"), createdAt: text("created_at").notNull(),
 });
+
+export const faultComponentLinks = sqliteTable("fault_component_links", {
+  id: text("id").primaryKey(), faultId: text("fault_id").notNull(), componentId: text("component_id").notNull(), relationship: text("relationship").notNull(),
+  confidence: text("confidence").notNull(), notes: text("notes").notNull(), createdAt: text("created_at").notNull(),
+}, (table) => [uniqueIndex("fault_component_links_unique_idx").on(table.faultId, table.componentId, table.relationship), index("fault_component_links_fault_idx").on(table.faultId), index("fault_component_links_component_idx").on(table.componentId)]);
+
+export const faultActions = sqliteTable("fault_actions", {
+  id: text("id").primaryKey(), faultId: text("fault_id").notNull(), date: text("date").notNull(), datePrecision: text("date_precision").notNull(), mileage: integer("mileage"),
+  action: text("action").notNull(), result: text("result").notNull(), notes: text("notes").notNull(), createdAt: text("created_at").notNull(),
+}, (table) => [index("fault_actions_fault_date_idx").on(table.faultId, table.date)]);
 
 export const shoppingList = sqliteTable("shopping_list", {
   id: text("id").primaryKey(), vehicleId: text("vehicle_id").notNull(), componentId: text("component_id").notNull(), preferredManufacturer: text("preferred_manufacturer"),

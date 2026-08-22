@@ -28,6 +28,7 @@ type Props = {
   explode: number;
   preset: CameraPreset;
   focusTarget?: MeshTarget | null;
+  maintenanceMode?: boolean;
 };
 
 function Selectable({ region, selected, children, onSelect }: { region: string; selected: boolean; children: React.ReactNode; onSelect: (region: string) => void }) {
@@ -121,7 +122,7 @@ function CameraRig({ preset, focusTarget }: { preset: CameraPreset; focusTarget?
   return <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={0.08} minDistance={3.2} maxDistance={18} maxPolarAngle={Math.PI * 0.96} />;
 }
 
-function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }: Omit<Props, "preset" | "focusTarget">) {
+function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode, maintenanceMode }: Omit<Props, "preset" | "focusTarget">) {
   const bodyOffset = explode * 1.2;
   const engineOffset = explode * 1.5;
   const driveOffset = explode * 0.9;
@@ -657,6 +658,18 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         </Selectable>
       </group>}
 
+      {maintenanceMode && <group>
+        {[
+          ["thermostat-housing",[2.12,1.18,.22]], ["front-brakes",[2,.55,.95]], ["rear-wheel-bearing-left",[-1.95,.5,1.03]], ["front-strut-left",[2,1.25,.84]], ["engine-ground-cable",[.2,.42,-.58]],
+        ].map(([region,position]) => <Selectable key={String(region)} region={String(region)} selected={selectedRegion===region} onSelect={onSelectRegion}><mesh position={position as [number,number,number]}><sphereGeometry args={[.105,16,12]}/><meshStandardMaterial color="#4fd08b" emissive="#147447" emissiveIntensity={1.4}/></mesh></Selectable>)}
+        {[
+          ["dpf-pressure-sensor",[.55,.35,-.45]], ["water-pump",[1.9,.68,.14]], ["front-control-arms-left",[2,.26,.72]], ["differential-housing",[-1.95,.35,0]], ["battery",[-2.2,.72,-.58]],
+        ].map(([region,position]) => <Selectable key={String(region)} region={String(region)} selected={selectedRegion===region} onSelect={onSelectRegion}><mesh position={position as [number,number,number]}><sphereGeometry args={[.105,16,12]}/><meshStandardMaterial color="#f1b84b" emissive="#8a5b08" emissiveIntensity={1.5}/></mesh></Selectable>)}
+        {[
+          ["starter",[.62,.4,-.38]], ["turbo-actuator",[1.08,1.18,-.64]], ["pdc-module",[-2.4,.78,.62]], ["ac-compressor",[1.35,.58,.55]], ["door-internals-left",[-1.05,1.35,1.08]], ["panorama-roof",[-.55,2.36,0]], ["exhaust",[-.4,.08,-.38]],
+        ].map(([region,position]) => <Selectable key={String(region)} region={String(region)} selected={selectedRegion===region} onSelect={onSelectRegion}><mesh position={position as [number,number,number]}><sphereGeometry args={[.115,16,12]}/><meshStandardMaterial color="#ef5d5d" emissive="#8b1717" emissiveIntensity={1.65}/></mesh></Selectable>)}
+      </group>}
+
       <Selectable region="underbody" selected={selectedRegion === "underbody"} onSelect={onSelectRegion}>
         <mesh position={[0, -0.18 - explode * 0.25, 0]}><boxGeometry args={[5.5, 0.08, 1.72]} /><meshStandardMaterial color="#25303b" transparent opacity={0.58} /></mesh>
       </Selectable>
@@ -748,7 +761,7 @@ export default function Vehicle3D(props: Props) {
         <directionalLight position={[5, 9, 6]} intensity={2.7} castShadow shadow-mapSize={[1024, 1024]} />
         <directionalLight position={[-5, 3, -4]} intensity={1.3} color="#6c8dff" />
         <Suspense fallback={null}>
-          <TechnicalWagon selectedRegion={props.selectedRegion} onSelectRegion={props.onSelectRegion} visibility={props.visibility} explode={props.explode} />
+          <TechnicalWagon selectedRegion={props.selectedRegion} onSelectRegion={props.onSelectRegion} visibility={props.visibility} explode={props.explode} maintenanceMode={props.maintenanceMode} />
         </Suspense>
         <ContactShadows position={[0, -1.2, 0]} opacity={0.4} scale={11} blur={2.2} far={4} />
         <gridHelper args={[20, 20, "#253650", "#182231"]} position={[0, -1.18, 0]} />

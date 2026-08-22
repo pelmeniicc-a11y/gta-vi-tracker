@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
+import { installationSeeds, issueActionSeeds, issueLinkSeeds, planSeeds, serviceSeeds } from "./ownershipSeed";
 import type { PartComponent, ProviderOffer } from "./types";
 
 const SOURCE_REVISION = "2026-08-22.17-vu31-body-workshop-ownership";
@@ -34,7 +35,21 @@ const schemaStatements = [
   `CREATE INDEX IF NOT EXISTS part_numbers_lookup_idx ON part_numbers(normalized_number)`,
   `CREATE INDEX IF NOT EXISTS part_numbers_component_idx ON part_numbers(component_id)`,
   `CREATE TABLE IF NOT EXISTS maintenance_records (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, date TEXT NOT NULL, mileage INTEGER, component_id TEXT, oem_number TEXT, manufacturer TEXT, manufacturer_part_number TEXT, supplier TEXT, purchase_price REAL, labour_cost REAL, installation_notes TEXT, warranty TEXT, receipt_url TEXT, removed_component TEXT, reason TEXT, created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS service_event_details (record_id TEXT PRIMARY KEY, system TEXT NOT NULL, action TEXT NOT NULL, status TEXT NOT NULL, date_precision TEXT NOT NULL, mileage_precision TEXT NOT NULL, document_label TEXT, updated_at TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS service_event_details_system_idx ON service_event_details(system)`,
+  `CREATE INDEX IF NOT EXISTS service_event_details_status_idx ON service_event_details(status)`,
+  `CREATE TABLE IF NOT EXISTS component_installations (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, component_id TEXT NOT NULL, lifecycle_state TEXT NOT NULL, status TEXT NOT NULL, manufacturer TEXT, part_number TEXT, oem_number TEXT, installed_date TEXT, installed_mileage INTEGER, removed_date TEXT, removed_mileage INTEGER, date_precision TEXT, mileage_precision TEXT, source_service_event_id TEXT, notes TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS component_installations_vehicle_component_idx ON component_installations(vehicle_id, component_id)`,
+  `CREATE INDEX IF NOT EXISTS component_installations_status_idx ON component_installations(status)`,
+  `CREATE TABLE IF NOT EXISTS maintenance_plans (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, component_id TEXT NOT NULL, current_state TEXT NOT NULL, last_service_event_id TEXT, inspection_mileage INTEGER, interval_km INTEGER, priority TEXT NOT NULL, status TEXT NOT NULL, estimated_cost REAL, basis TEXT NOT NULL, notes TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS maintenance_plans_vehicle_status_idx ON maintenance_plans(vehicle_id, status)`,
+  `CREATE INDEX IF NOT EXISTS maintenance_plans_component_idx ON maintenance_plans(component_id)`,
   `CREATE TABLE IF NOT EXISTS faults (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, fault TEXT NOT NULL, system TEXT NOT NULL, symptoms TEXT, severity TEXT NOT NULL, first_noticed TEXT, mileage INTEGER, diagnosis_status TEXT, suspected_component_id TEXT, confirmed_component_id TEXT, notes TEXT, repair_status TEXT NOT NULL, estimated_cost REAL, actual_cost REAL, created_at TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS fault_component_links (id TEXT PRIMARY KEY, fault_id TEXT NOT NULL, component_id TEXT NOT NULL, relationship TEXT NOT NULL, confidence TEXT NOT NULL, notes TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(fault_id, component_id, relationship))`,
+  `CREATE INDEX IF NOT EXISTS fault_component_links_fault_idx ON fault_component_links(fault_id)`,
+  `CREATE INDEX IF NOT EXISTS fault_component_links_component_idx ON fault_component_links(component_id)`,
+  `CREATE TABLE IF NOT EXISTS fault_actions (id TEXT PRIMARY KEY, fault_id TEXT NOT NULL, date TEXT NOT NULL, date_precision TEXT NOT NULL, mileage INTEGER, action TEXT NOT NULL, result TEXT NOT NULL, notes TEXT NOT NULL, created_at TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS fault_actions_fault_date_idx ON fault_actions(fault_id, date)`,
   `CREATE TABLE IF NOT EXISTS shopping_list (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, component_id TEXT NOT NULL, preferred_manufacturer TEXT, quantity INTEGER NOT NULL DEFAULT 1, preferred_supplier TEXT, priority TEXT NOT NULL, notes TEXT, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS part_states (id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL, component_id TEXT NOT NULL, state TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(vehicle_id, component_id, state))`,
   `CREATE TABLE IF NOT EXISTS supplier_offers (id TEXT PRIMARY KEY, component_id TEXT NOT NULL, provider TEXT NOT NULL, provider_key TEXT NOT NULL, json_data TEXT NOT NULL, price REAL, currency TEXT NOT NULL DEFAULT 'EUR', availability TEXT, fetched_at TEXT NOT NULL, UNIQUE(provider, provider_key))`,
@@ -126,6 +141,45 @@ async function seedDatabase() {
     .bind("No PDC operation from the factory S508 front-and-rear system.", "Module communication and eight-sensor circuit require BMW-capable diagnosis", "Do not replace sensors from acoustic behavior alone; read PDC faults and test the exact sensor circuits.", "fault-pdc").run();
   await d1.prepare(`UPDATE faults SET symptoms = ?, diagnosis_status = ?, notes = ? WHERE id = ?`)
     .bind("S534 automatic air conditioning produces no cooling.", "Refrigerant pressure, compressor command and leak state not yet recorded", "Compressor failure is not confirmed; record static/running pressures and IHKA/DDE request before selecting parts.", "fault-ac").run();
+
+  const ownershipFaults: Array<[string,string,string,string,string,string,string]> = [
+    ["fault-harsh-ride","Harsh ride","Front / Rear Suspension","Medium","Ride is noticeably harsh; tyre construction/pressure, S226 spring compatibility, bushings and installed dampers need systematic inspection.","Testing","Monitoring"],
+    ["fault-driveline-vibration","Vibration near 50 km/h and persistent shifter vibration","Drivetrain / Transmission","High","Vibration occurs around 50 km/h and is visible/felt through the shifter. Wheel/tyre, mounts, propeller shaft, couplings, centre bearing, clutch/DMF and rear driveline remain possible sources.","Diagnosis needed","Open"],
+    ["fault-rear-wiper","Rear wiper inoperative","Washer / Wipers","Medium","Rear wiper does not operate.","Power, ground, loom and motor not yet separated","Open"],
+    ["fault-passenger-drl","Passenger-side daytime running light inoperative","Lighting","Low","Passenger-side DRL/angel-eye function is dead on the pre-LCI S522 xenon system.","Bulb, ballast-independent supply and wiring require testing","Open"],
+    ["fault-panorama-roof","S402 panorama roof inoperative","Body / Electrical","High","Panorama roof does not operate; the front motor was previously removed.","Mechanism must be assessed before motor restoration or initialization","Open"],
+    ["fault-exhaust-flex","Loose exhaust flex-pipe area","Exhaust / Emissions","High","Loose flex-pipe area reported; leak, soot and excess movement have not yet been documented.","Cold visual/leak inspection required","Open"],
+    ["fault-roof-wind-noise","Wind noise around panorama-roof area","Body","Medium","Wind noise reported around the S402 roof area.","Seal condition, panel height/alignment and drainage area require inspection","Monitoring"],
+  ];
+  for (const [id,fault,system,severity,symptoms,diagnosis,status] of ownershipFaults) {
+    await d1.prepare(`INSERT OR IGNORE INTO faults (id, vehicle_id, fault, system, symptoms, severity, diagnosis_status, repair_status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, vehicleProfile.id, fault, system, symptoms, severity, diagnosis, status, now).run();
+  }
+  await d1.prepare(`UPDATE faults SET diagnosis_status = ?, repair_status = ?, notes = ? WHERE id = ?`)
+    .bind("Completed — verify post-repair DPF baseline", "Resolved", "Main and EGR thermostats were replaced around 440,000 km. Normal operating temperature returned; DPF soot/pressure/regeneration baseline remains planned.", "fault-thermostats").run();
+
+  for (const event of serviceSeeds) {
+    await d1.prepare(`INSERT OR IGNORE INTO maintenance_records (id, vehicle_id, date, mileage, component_id, oem_number, manufacturer, manufacturer_part_number, supplier, purchase_price, labour_cost, installation_notes, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(event.id, vehicleProfile.id, event.date, event.mileage, event.componentId, event.oemNumber ?? null, event.manufacturer ?? null, event.manufacturerPartNumber ?? null, event.supplier ?? null, event.purchasePrice ?? null, event.labourCost ?? null, event.notes, event.reason ?? event.action, now).run();
+    await d1.prepare(`INSERT INTO service_event_details (record_id, system, action, status, date_precision, mileage_precision, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(record_id) DO UPDATE SET system=excluded.system, action=excluded.action, status=excluded.status, date_precision=excluded.date_precision, mileage_precision=excluded.mileage_precision, updated_at=excluded.updated_at`)
+      .bind(event.id, event.system, event.action, event.status, event.datePrecision, event.mileagePrecision, now).run();
+  }
+  for (const item of installationSeeds) {
+    await d1.prepare(`INSERT INTO component_installations (id, vehicle_id, component_id, lifecycle_state, status, manufacturer, part_number, oem_number, installed_date, installed_mileage, date_precision, mileage_precision, source_service_event_id, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET lifecycle_state=excluded.lifecycle_state, status=excluded.status, manufacturer=excluded.manufacturer, part_number=excluded.part_number, oem_number=excluded.oem_number, installed_date=excluded.installed_date, installed_mileage=excluded.installed_mileage, date_precision=excluded.date_precision, mileage_precision=excluded.mileage_precision, source_service_event_id=excluded.source_service_event_id, notes=excluded.notes, updated_at=excluded.updated_at`)
+      .bind(item.id, vehicleProfile.id, item.componentId, item.lifecycleState, item.status, item.manufacturer ?? null, item.partNumber ?? null, item.oemNumber ?? null, item.installedDate ?? null, item.installedMileage ?? null, item.datePrecision ?? null, item.mileagePrecision ?? null, item.sourceServiceEventId ?? null, item.notes, now, now).run();
+  }
+  for (const item of planSeeds) {
+    await d1.prepare(`INSERT INTO maintenance_plans (id, vehicle_id, component_id, current_state, last_service_event_id, inspection_mileage, interval_km, priority, status, estimated_cost, basis, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET current_state=excluded.current_state, last_service_event_id=excluded.last_service_event_id, inspection_mileage=excluded.inspection_mileage, interval_km=excluded.interval_km, priority=excluded.priority, status=excluded.status, estimated_cost=excluded.estimated_cost, basis=excluded.basis, notes=excluded.notes, updated_at=excluded.updated_at`)
+      .bind(item.id, vehicleProfile.id, item.componentId, item.currentState, item.lastServiceEventId ?? null, item.inspectionMileage, item.intervalKm ?? null, item.priority, item.status, item.estimatedCost ?? null, item.basis, item.notes, now, now).run();
+  }
+  for (const item of issueLinkSeeds) {
+    await d1.prepare(`INSERT OR IGNORE INTO fault_component_links (id, fault_id, component_id, relationship, confidence, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .bind(item.id, item.issueId, item.componentId, item.relationship, item.confidence, item.notes, now).run();
+  }
+  for (const item of issueActionSeeds) {
+    await d1.prepare(`INSERT INTO fault_actions (id, fault_id, date, date_precision, mileage, action, result, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET date=excluded.date, date_precision=excluded.date_precision, mileage=excluded.mileage, action=excluded.action, result=excluded.result, notes=excluded.notes`)
+      .bind(item.id, item.issueId, item.date, item.datePrecision, item.mileage, item.action, item.result, item.notes, now).run();
+  }
 }
 
 export async function ensureBmwDatabase() {
@@ -179,29 +233,49 @@ export async function saveComponent(part: PartComponent) {
   return part;
 }
 
-export async function listRecords(kind: "maintenance" | "faults" | "shopping" | "states") {
+export type RecordKind = "maintenance" | "service" | "faults" | "shopping" | "states" | "installations" | "plans" | "issue-links" | "issue-actions";
+
+export async function listRecords(kind: RecordKind) {
   await ensureBmwDatabase();
-  const table = { maintenance: "maintenance_records", faults: "faults", shopping: "shopping_list", states: "part_states" }[kind];
+  if (kind === "service") {
+    const result = await db().prepare(`SELECT m.*, COALESCE(d.system, c.system, 'Unclassified') AS system, COALESCE(d.action, m.reason, 'Service') AS action, COALESCE(d.status, 'completed') AS status, COALESCE(d.date_precision, 'Recorded date') AS date_precision, COALESCE(d.mileage_precision, CASE WHEN m.mileage IS NULL THEN 'Unknown' ELSE 'Recorded mileage' END) AS mileage_precision, d.document_label FROM maintenance_records m LEFT JOIN service_event_details d ON d.record_id = m.id LEFT JOIN components c ON c.id = m.component_id ORDER BY m.date DESC, m.created_at DESC`).all();
+    return result.results ?? [];
+  }
+  const table = { maintenance: "maintenance_records", faults: "faults", shopping: "shopping_list", states: "part_states", installations: "component_installations", plans: "maintenance_plans", "issue-links": "fault_component_links", "issue-actions": "fault_actions" }[kind];
   const result = await db().prepare(`SELECT * FROM ${table} ORDER BY created_at DESC`).all();
   return result.results ?? [];
 }
 
-export async function createRecord(kind: "maintenance" | "faults" | "shopping" | "states", input: Record<string, unknown>) {
+export async function createRecord(kind: RecordKind, input: Record<string, unknown>) {
   await ensureBmwDatabase();
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
-  if (kind === "maintenance") {
+  if (kind === "maintenance" || kind === "service") {
     await db().prepare(`INSERT INTO maintenance_records (id, vehicle_id, date, mileage, component_id, oem_number, manufacturer, manufacturer_part_number, supplier, purchase_price, labour_cost, installation_notes, warranty, receipt_url, removed_component, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, vehicleProfile.id, input.date, input.mileage ?? null, input.componentId ?? null, input.oemNumber ?? null, input.manufacturer ?? null, input.manufacturerPartNumber ?? null, input.supplier ?? null, input.purchasePrice ?? null, input.labourCost ?? null, input.installationNotes ?? null, input.warranty ?? null, input.receiptUrl ?? null, input.removedComponent ?? null, input.reason ?? null, now).run();
+    if (kind === "service") await db().prepare(`INSERT INTO service_event_details (record_id, system, action, status, date_precision, mileage_precision, document_label, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, input.system ?? "Unclassified", input.action ?? "Service", input.status ?? "completed", input.datePrecision ?? "Recorded date", input.mileagePrecision ?? (input.mileage ? "Recorded mileage" : "Unknown"), input.documentLabel ?? null, now).run();
   } else if (kind === "faults") {
     await db().prepare(`INSERT INTO faults (id, vehicle_id, fault, system, symptoms, severity, first_noticed, mileage, diagnosis_status, suspected_component_id, confirmed_component_id, notes, repair_status, estimated_cost, actual_cost, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, vehicleProfile.id, input.fault, input.system, input.symptoms ?? null, input.severity ?? "Medium", input.firstNoticed ?? null, input.mileage ?? null, input.diagnosisStatus ?? "Not started", input.suspectedComponentId ?? null, input.confirmedComponentId ?? null, input.notes ?? null, input.repairStatus ?? "Open", input.estimatedCost ?? null, input.actualCost ?? null, now).run();
   } else if (kind === "shopping") {
     await db().prepare(`INSERT INTO shopping_list (id, vehicle_id, component_id, preferred_manufacturer, quantity, preferred_supplier, priority, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, vehicleProfile.id, input.componentId, input.preferredManufacturer ?? null, input.quantity ?? 1, input.preferredSupplier ?? null, input.priority ?? "Normal", input.notes ?? null, now).run();
-  } else {
+  } else if (kind === "states") {
     await db().prepare(`INSERT OR IGNORE INTO part_states (id, vehicle_id, component_id, state, created_at) VALUES (?, ?, ?, ?, ?)`)
       .bind(id, vehicleProfile.id, input.componentId, input.state, now).run();
+  } else if (kind === "installations") {
+    await db().prepare(`INSERT INTO component_installations (id, vehicle_id, component_id, lifecycle_state, status, manufacturer, part_number, oem_number, installed_date, installed_mileage, date_precision, mileage_precision, source_service_event_id, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, vehicleProfile.id, input.componentId, input.lifecycleState ?? "installed", input.status ?? "current", input.manufacturer ?? null, input.partNumber ?? null, input.oemNumber ?? null, input.installedDate ?? null, input.installedMileage ?? null, input.datePrecision ?? null, input.mileagePrecision ?? null, input.sourceServiceEventId ?? null, input.notes ?? "", now, now).run();
+  } else if (kind === "plans") {
+    await db().prepare(`INSERT INTO maintenance_plans (id, vehicle_id, component_id, current_state, last_service_event_id, inspection_mileage, interval_km, priority, status, estimated_cost, basis, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, vehicleProfile.id, input.componentId, input.currentState ?? "Not recorded", input.lastServiceEventId ?? null, input.inspectionMileage ?? null, input.intervalKm ?? null, input.priority ?? "Medium", input.status ?? "planned", input.estimatedCost ?? null, input.basis ?? "Owner-created plan", input.notes ?? "", now, now).run();
+  } else if (kind === "issue-links") {
+    await db().prepare(`INSERT INTO fault_component_links (id, fault_id, component_id, relationship, confidence, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, input.faultId, input.componentId, input.relationship ?? "possible-cause", input.confidence ?? "Unknown", input.notes ?? "", now).run();
+  } else {
+    await db().prepare(`INSERT INTO fault_actions (id, fault_id, date, date_precision, mileage, action, result, notes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, input.faultId, input.date, input.datePrecision ?? "Recorded date", input.mileage ?? null, input.action, input.result ?? "Not recorded", input.notes ?? "", now).run();
   }
   return { id, ...input, createdAt: now };
 }
