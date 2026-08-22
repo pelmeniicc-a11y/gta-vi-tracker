@@ -18,7 +18,7 @@ export const vehicleRegions = [
   "front-axle", "rear-axle", "steering-rack", "steering-rack-housing", "steering-rack-mounts", "steering-rack-bellows", "tie-rod-left", "tie-rod-right", "outer-tie-rod-left", "outer-tie-rod-right", "steering-column", "steering-lower-shaft", "steering-column-joints", "power-steering-pump", "power-steering-reservoir", "power-steering-pressure-hose", "power-steering-return-line", "power-steering-cooler", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
   "headlights", "headlight-washers", "panorama-roof", "pdc", "mirrors", "hvac", "ac-compressor", "blower-motor", "audio", "battery", "alternator", "starter", "dde", "frm-jbe-cas", "xenon-modules", "pdc-module",
-  "rear-power-distribution", "cas-module", "jbe-module", "footwell-module", "professional-radio", "hifi-amplifier", "cd-changer", "hvac-condenser", "hvac-lines", "hvac-pressure-sensor", "hvac-evaporator", "hvac-heater-core", "hvac-control",
+  "rear-power-distribution", "cas-module", "jbe-module", "footwell-module", "professional-radio", "hifi-amplifier", "cd-changer", "hvac-condenser", "hvac-lines", "hvac-pressure-sensor", "hvac-evaporator", "hvac-heater-core", "hvac-control", "front-level-sensor", "rear-level-sensor", "mirror-left-electrical", "mirror-right-electrical", "heated-seat-left", "heated-seat-right", "panorama-roof-motor", "panorama-roof-switch", "hvac-flap-motors", "hvac-auc-sensor", "hvac-solar-sensor", "hvac-condensation-sensor", "hvac-microfilter-housing",
 ] as const;
 
 type Props = {
@@ -553,6 +553,11 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         <Selectable region="blower-motor" selected={selectedRegion === "blower-motor"} onSelect={onSelectRegion}>
           <mesh position={[0.48, 0.88, -0.42]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.14, 0.14, 0.2, 16]} /><meshStandardMaterial color="#4e8796" emissive="#123844" /></mesh>
         </Selectable>
+        <Selectable region="heated-seat-left" selected={selectedRegion === "heated-seat-left"} onSelect={onSelectRegion}><RoundedBox args={[0.58,0.08,0.42]} radius={0.03} smoothness={2} position={[-.15,.98,.58]}><meshStandardMaterial color="#d87945" emissive="#6b2810" emissiveIntensity={.75}/></RoundedBox></Selectable>
+        <Selectable region="heated-seat-right" selected={selectedRegion === "heated-seat-right"} onSelect={onSelectRegion}><RoundedBox args={[0.58,0.08,0.42]} radius={0.03} smoothness={2} position={[-.15,.98,-.58]}><meshStandardMaterial color="#d87945" emissive="#6b2810" emissiveIntensity={.75}/></RoundedBox></Selectable>
+        <Selectable region="hvac-flap-motors" selected={selectedRegion === "hvac-flap-motors"} onSelect={onSelectRegion}><mesh position={[.48,1.06,.34]}><boxGeometry args={[.12,.12,.12]}/><meshStandardMaterial color="#58b9cf" emissive="#175263"/></mesh></Selectable>
+        <Selectable region="hvac-solar-sensor" selected={selectedRegion === "hvac-solar-sensor"} onSelect={onSelectRegion}><mesh position={[.45,1.47,.08]}><sphereGeometry args={[.045,12,8]}/><meshStandardMaterial color="#e8c56f" emissive="#6f4c0d"/></mesh></Selectable>
+        <Selectable region="hvac-condensation-sensor" selected={selectedRegion === "hvac-condensation-sensor"} onSelect={onSelectRegion}><mesh position={[.36,1.61,0]}><boxGeometry args={[.08,.09,.14]}/><meshStandardMaterial color="#79bdd0" emissive="#1a4a59"/></mesh></Selectable>
         <Selectable region="audio" selected={selectedRegion === "audio"} onSelect={onSelectRegion}>
           <mesh position={[0.67, 1.38, 0]}><boxGeometry args={[0.14, 0.17, 0.5]} /><meshStandardMaterial color="#617eb2" emissive="#1d3562" emissiveIntensity={0.8} /></mesh>
           <mesh position={[-0.25, 1.1, 0.93]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.16, 0.16, 0.04, 18]} /><meshStandardMaterial color="#253e63" /></mesh>
@@ -564,6 +569,14 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
       </group>}
 
       {visibility.electrical && <group position={[0, electricalOffset, explode * 1.3]}>
+        <Selectable region="front-level-sensor" selected={selectedRegion === "front-level-sensor"} onSelect={onSelectRegion}><mesh position={[1.65,.22,-.78]}><boxGeometry args={[.12,.16,.12]}/><meshStandardMaterial color="#79b7df" emissive="#1e5274"/></mesh></Selectable>
+        <Selectable region="rear-level-sensor" selected={selectedRegion === "rear-level-sensor"} onSelect={onSelectRegion}><mesh position={[-1.65,.22,.78]}><boxGeometry args={[.12,.16,.12]}/><meshStandardMaterial color="#79b7df" emissive="#1e5274"/></mesh></Selectable>
+        <Selectable region="mirror-left-electrical" selected={selectedRegion === "mirror-left-electrical"} onSelect={onSelectRegion}><RoundedBox args={[.28,.18,.18]} radius={.05} smoothness={2} position={[.35,1.25,.96]}><meshStandardMaterial color="#769dc9" emissive="#244b73"/></RoundedBox></Selectable>
+        <Selectable region="mirror-right-electrical" selected={selectedRegion === "mirror-right-electrical"} onSelect={onSelectRegion}><RoundedBox args={[.28,.18,.18]} radius={.05} smoothness={2} position={[.35,1.25,-.96]}><meshStandardMaterial color="#769dc9" emissive="#244b73"/></RoundedBox></Selectable>
+        <Selectable region="panorama-roof-motor" selected={selectedRegion === "panorama-roof-motor"} onSelect={onSelectRegion}><mesh position={[-.2,1.72,0]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.12,.12,.12,16]}/><meshStandardMaterial color="#8268b8" emissive="#35205e"/></mesh></Selectable>
+        <Selectable region="panorama-roof-switch" selected={selectedRegion === "panorama-roof-switch"} onSelect={onSelectRegion}><mesh position={[.15,1.55,0]}><boxGeometry args={[.12,.06,.18]}/><meshStandardMaterial color="#9a83c7" emissive="#3b2864"/></mesh></Selectable>
+        <Selectable region="hvac-auc-sensor" selected={selectedRegion === "hvac-auc-sensor"} onSelect={onSelectRegion}><mesh position={[2,1.15,.3]}><boxGeometry args={[.1,.12,.1]}/><meshStandardMaterial color="#52b9a4" emissive="#164c42"/></mesh></Selectable>
+        <Selectable region="hvac-microfilter-housing" selected={selectedRegion === "hvac-microfilter-housing"} onSelect={onSelectRegion}><RoundedBox args={[.72,.16,1.12]} radius={.04} smoothness={2} position={[1.6,1.42,0]}><meshStandardMaterial color="#526779" transparent opacity={.78}/></RoundedBox></Selectable>
         <Selectable region="exterior-electrical" selected={selectedRegion === "exterior-electrical"} onSelect={onSelectRegion}>
           <mesh position={[-1.1, 0.55, 0]}><boxGeometry args={[1.6, 0.08, 0.08]} /><meshStandardMaterial color="#e5b843" emissive="#5d3e08" /></mesh>
         </Selectable>

@@ -1,5 +1,6 @@
 import { applySaCompatibility } from "./compatibility";
 import { primaryElectricalParts, primaryHvacParts } from "./seedElectrical";
+import { electricalCompletionParts, hvacCompletionParts } from "./seedElectricalCompletion";
 import type { CatalogueGroup, CatalogueReference, FactoryOption, PartComponent, SourceReference, VehicleProfile } from "./types";
 
 const checkedAt = "2026-08-22";
@@ -1529,6 +1530,8 @@ const vinClutchTransmissionParts: PartComponent[] = [
 const rawSeedParts: PartComponent[] = [
   ...primaryElectricalParts,
   ...primaryHvacParts,
+  ...electricalCompletionParts,
+  ...hvacCompletionParts,
   ...s226SuspensionParts,
   ...vinBrakeParts,
   ...vinSteeringParts,

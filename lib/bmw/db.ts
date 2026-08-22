@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.15-vu31-electrical-s534-hvac-batched";
+const SOURCE_REVISION = "2026-08-22.16-vu31-electrical-completion-hvac-controls";
 let initialized: Promise<void> | null = null;
 
 function db() {

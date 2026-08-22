@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>271<\/strong>/);
+  assert.match(bmwHtml, /<strong>288<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
@@ -63,6 +63,9 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /Power &amp; engine management/);
   assert.match(bmwHtml, /S522 \/ S508 \/ S676 equipment/);
   assert.match(bmwHtml, /S534 automatic climate/);
+  assert.match(bmwHtml, /S522 automatic levelling/);
+  assert.match(bmwHtml, /S313 \/ S494 \/ S402 electrical/);
+  assert.match(bmwHtml, /S534 sensing &amp; air distribution/);
   assert.match(bmwHtml, />Electrical<\/button>/);
   assert.match(bmwHtml, />S534 HVAC<\/button>/);
 
@@ -77,7 +80,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 271);
+  assert.equal(parts.length, 288);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -114,6 +117,19 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "ac-compressor-s534").oem[0].number, "64526987766");
   assert.equal(parts.find((part) => part.id === "ac-condenser-with-drier").catalogue[0].diagramId, "64_1429");
   assert.equal(parts.find((part) => part.id === "ac-pressure-sensor").catalogue[0].position, "11");
+  const frontLevel = parts.find((part) => part.id === "xenon-level-sensor-front-right");
+  assert.equal(frontLevel.oem[0].number, "37146784696");
+  assert.deepEqual(frontLevel.saEvaluation.matched, ["S522"]);
+  assert.equal(frontLevel.catalogue[0].diagramId, "31_0697");
+  assert.equal(parts.find((part) => part.id === "xenon-level-sensor-rear-left").oem.at(-1).number, "37146853753");
+  assert.equal(parts.find((part) => part.id === "folding-mirror-left-s313").oem[0].number, "51167189967");
+  assert.equal(parts.find((part) => part.id === "folding-mirror-right-s313").oem[0].number, "51167189968");
+  assert.equal(parts.find((part) => part.id === "heated-seat-element-selection-s494").compatibility, "VIN / Option Verification Required");
+  assert.equal(parts.find((part) => part.id === "panorama-roof-drive-s402").oem[0].number, "67616922652");
+  assert.equal(parts.find((part) => part.id === "panorama-roof-switch-selection").compatibility, "VIN / Option Verification Required");
+  assert.equal(parts.find((part) => part.id === "auc-air-quality-sensor").oem[0].number, "64119240180");
+  assert.equal(parts.find((part) => part.id === "hvac-solar-sensor").catalogue[0].diagramId, "64_1434");
+  assert.equal(parts.find((part) => part.id === "windscreen-condensation-sensor").mesh.regionId, "hvac-condensation-sensor");
   const evaporator = parts.find((part) => part.id === "ac-evaporator-manufacturer-selection");
   assert.equal(evaporator.compatibility, "VIN / Option Verification Required");
   assert.deepEqual(evaporator.oem.map((number) => number.number), ["64119179802", "64119290888"]);

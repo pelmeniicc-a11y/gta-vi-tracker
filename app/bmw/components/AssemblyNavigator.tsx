@@ -222,6 +222,41 @@ const assemblies = [
       ["Early IHKA control", "ihka-control-unit-early-s534", "64_1443 · 01"],
     ],
   },
+  {
+    title: "S522 automatic levelling",
+    path: "Front/right + rear/left suspension inputs → early xenon aim control",
+    items: [
+      ["Front-right level sensor", "xenon-level-sensor-front-right", "31_0697 · 01"],
+      ["Front regulating rod", "xenon-level-link-front-right", "31_0697 · 04"],
+      ["Rear-left level sensor", "xenon-level-sensor-rear-left", "31_0697 · 06"],
+      ["Early non-AHL control", "early-footwell-module-non-ahl", "61_2094 · 01"],
+      ["Left xenon headlamp", "xenon-headlamp-left", "63_0907 · 01"],
+    ],
+  },
+  {
+    title: "S313 / S494 / S402 electrical",
+    path: "Doors, seats and roof → option-filtered electrical service records",
+    items: [
+      ["Left folding mirror · LHD", "folding-mirror-left-s313", "51_5833 · 01"],
+      ["Right folding mirror · LHD", "folding-mirror-right-s313", "51_5833 · 01"],
+      ["LIN adjustment drives", "mirror-lin-drive", "51_5833 · 05"],
+      ["Leather sport-seat heater", "heated-seat-element-selection-s494", "52_3712 · verify"],
+      ["Panorama roof drive", "panorama-roof-drive-s402", "54_0354 · 13"],
+      ["Roof switch colour", "panorama-roof-switch-selection", "61_1975 · 01 · verify"],
+    ],
+  },
+  {
+    title: "S534 sensing & air distribution",
+    path: "Environmental inputs → IHKA → flap control → filtered cabin air",
+    items: [
+      ["AUC air-quality sensor", "auc-air-quality-sensor", "64_1433 · 01"],
+      ["Solar sensor", "hvac-solar-sensor", "64_1434 · 01"],
+      ["Condensation sensor", "windscreen-condensation-sensor", "64_1438 · 01"],
+      ["Air-flap actuator", "hvac-air-flap-actuator", "64_1454 · 01"],
+      ["Microfilter lower housing", "microfilter-housing-lower", "64_1428 · 02"],
+      ["Microfilter upper housing", "microfilter-housing-upper", "64_1428 · 03"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {
