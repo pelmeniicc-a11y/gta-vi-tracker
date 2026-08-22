@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.14-vu31-electrical-s534-hvac";
+const SOURCE_REVISION = "2026-08-22.15-vu31-electrical-s534-hvac-batched";
 let initialized: Promise<void> | null = null;
 
 function db() {
@@ -51,20 +51,29 @@ async function seedDatabase() {
   await d1.prepare(`INSERT INTO vehicles (id, vin, json_data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET vin=excluded.vin, json_data=excluded.json_data, updated_at=excluded.updated_at`)
     .bind(vehicleProfile.id, vehicleProfile.vin, JSON.stringify(vehicleProfile), now).run();
 
-  for (const part of seedParts) {
-    await d1.prepare(`INSERT INTO components (id, name, system, assembly, compatibility, search_text, json_data, managed_seed, source_revision, updated_at)
+  const storedSeed = await d1.prepare(`SELECT COUNT(*) AS count, MIN(source_revision) AS min_revision, MAX(source_revision) AS max_revision FROM components WHERE managed_seed = 1`).first<{ count: number; min_revision: string | null; max_revision: string | null }>();
+  const seedIsCurrent = storedSeed?.count === seedParts.length && storedSeed.min_revision === SOURCE_REVISION && storedSeed.max_revision === SOURCE_REVISION;
+  if (!seedIsCurrent) {
+    const statements: D1PreparedStatement[] = [];
+    for (const part of seedParts) {
+      statements.push(d1.prepare(`INSERT INTO components (id, name, system, assembly, compatibility, search_text, json_data, managed_seed, source_revision, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
       ON CONFLICT(id) DO UPDATE SET name=excluded.name, system=excluded.system, assembly=excluded.assembly, compatibility=excluded.compatibility, search_text=excluded.search_text, json_data=excluded.json_data, source_revision=excluded.source_revision, updated_at=excluded.updated_at
       WHERE components.managed_seed = 1 AND COALESCE(components.source_revision, '') <> excluded.source_revision`)
-      .bind(part.id, part.name, part.system, part.assembly, part.compatibility, searchText(part), JSON.stringify(part), SOURCE_REVISION, now).run();
-    await d1.prepare(`DELETE FROM part_numbers WHERE component_id = ?`).bind(part.id).run();
-    const numberRows = [
-      ...part.oem.map((item) => ({ value: item.number, display: item.formatted, type: item.role, manufacturer: "BMW" })),
-      ...part.aftermarket.map((item) => ({ value: item.partNumber, display: item.partNumber, type: "aftermarket", manufacturer: item.manufacturer })),
-    ];
-    for (const item of numberRows) {
-      await d1.prepare(`INSERT OR IGNORE INTO part_numbers (component_id, normalized_number, display_number, number_type, manufacturer) VALUES (?, ?, ?, ?, ?)`)
-        .bind(part.id, normalize(item.value), item.display, item.type, item.manufacturer).run();
+        .bind(part.id, part.name, part.system, part.assembly, part.compatibility, searchText(part), JSON.stringify(part), SOURCE_REVISION, now));
+      statements.push(d1.prepare(`DELETE FROM part_numbers WHERE component_id = ? AND EXISTS (SELECT 1 FROM components WHERE id = ? AND managed_seed = 1)`).bind(part.id, part.id));
+      const numberRows = [
+        ...part.oem.map((item) => ({ value: item.number, display: item.formatted, type: item.role, manufacturer: "BMW" })),
+        ...part.aftermarket.map((item) => ({ value: item.partNumber, display: item.partNumber, type: "aftermarket", manufacturer: item.manufacturer })),
+      ];
+      for (const item of numberRows) {
+        statements.push(d1.prepare(`INSERT OR IGNORE INTO part_numbers (component_id, normalized_number, display_number, number_type, manufacturer)
+          SELECT ?, ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM components WHERE id = ? AND managed_seed = 1)`)
+          .bind(part.id, normalize(item.value), item.display, item.type, item.manufacturer, part.id));
+      }
+    }
+    for (let index = 0; index < statements.length; index += 80) {
+      await d1.batch(statements.slice(index, index + 80));
     }
   }
 
