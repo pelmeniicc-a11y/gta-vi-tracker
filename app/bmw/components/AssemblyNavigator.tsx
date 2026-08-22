@@ -142,6 +142,46 @@ const assemblies = [
       ["Fill/drain/breather selection", "differential-plugs-breather-selection", "not separately shown"],
     ],
   },
+  {
+    title: "Clutch & flywheel",
+    path: "M47N2 crankshaft → flywheel → matched clutch set → release module",
+    items: [
+      ["Dual-mass flywheel", "dual-mass-flywheel", "11_3533 · 01"],
+      ["Pilot bearing · 15×24×26", "flywheel-pilot-bearing", "11_3533 · 02"],
+      ["240 mm BMW clutch set", "clutch-kit-240mm", "21_0234 · 01"],
+      ["Friction disc · set constituent", "clutch-disc-integral", "21_0234 · 01 integral"],
+      ["Pressure plate · set constituent", "clutch-pressure-plate-integral", "21_0234 · 01 integral"],
+      ["Release module", "clutch-release-module", "21_0234 · 03"],
+      ["Release ball pin", "clutch-ball-pin", "21_0234 · 05"],
+      ["Release spring clip", "clutch-spring-clip", "21_0234 · 06"],
+    ],
+  },
+  {
+    title: "GS6-37DZ & shift linkage",
+    path: "Cabin gear lever → selector linkage → THES gearbox → propeller shaft",
+    items: [
+      ["Manual gear lever", "manual-shift-lever", "25_0387 · 06"],
+      ["Lever bearing cup", "gearshift-lever-bearing", "25_0387 · 07"],
+      ["Selector rod with joint", "selector-rod-with-joint", "25_0387 · 09"],
+      ["Reinforced carrier arm", "gearshift-carrier-arm", "25_0387 · 01"],
+      ["GS6-37DZ-THES gearbox", "manual-gearbox-gs6-37dz-thes", "23_0918 · 01"],
+      ["Input guide tube", "gearbox-input-guide-tube", "23_1053 · 01"],
+      ["Input seal · 35×64×9", "gearbox-input-shaft-seal", "23_1053 · 03"],
+      ["Reverse-light switch", "gearbox-reversing-light-switch", "23_1053 · 12"],
+    ],
+  },
+  {
+    title: "LHD clutch hydraulics",
+    path: "Clutch pedal → master cylinder → LHD line → slave cylinder",
+    items: [
+      ["LHD master cylinder", "clutch-master-cylinder-lhd", "21_0208 · 01"],
+      ["LHD combined pressure line", "clutch-hydraulic-line-lhd", "21_0208 · 10"],
+      ["Line bracket", "clutch-line-bracket", "21_0208 · 11"],
+      ["Rigid clutch pipe", "clutch-line-pipe", "21_0208 · 14"],
+      ["Slave cylinder · 22.20 mm", "clutch-slave-cylinder", "21_0208 · 15"],
+      ["Connector repair set", "clutch-line-connector-kit", "21_0208 · 19"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {

@@ -292,11 +292,51 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
       </group>}
 
       {visibility.drivetrain && <group position={[0, -driveOffset, 0]}>
-        <Selectable region="clutch" selected={selectedRegion === "clutch"} onSelect={onSelectRegion}>
-          <mesh position={[1.12, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.34, 0.09, 12, 24]} /><meshStandardMaterial color="#9b7351" metalness={0.65} roughness={0.4} /></mesh>
+        <Selectable region="dual-mass-flywheel" selected={selectedRegion === "dual-mass-flywheel"} onSelect={onSelectRegion}>
+          <mesh position={[1.31, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.39, 0.39, 0.13, 28]} /><meshStandardMaterial color="#707a83" metalness={0.82} roughness={0.26} /></mesh>
+          <mesh position={[1.31, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.33, 0.035, 10, 28]} /><meshStandardMaterial color="#b89558" metalness={0.74} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-disc" selected={selectedRegion === "clutch-disc" || selectedRegion === "clutch-assembly" || selectedRegion === "clutch"} onSelect={onSelectRegion}>
+          <mesh position={[1.18, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.31, 0.31, 0.055, 24]} /><meshStandardMaterial color="#4b5661" metalness={0.38} roughness={0.72} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-pressure-plate" selected={selectedRegion === "clutch-pressure-plate" || selectedRegion === "clutch-assembly"} onSelect={onSelectRegion}>
+          <mesh position={[1.09, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.36, 0.34, 0.13, 24]} /><meshStandardMaterial color="#9b7351" metalness={0.65} roughness={0.4} /></mesh>
+          <mesh position={[1.01, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.19, 0.055, 10, 24]} /><meshStandardMaterial color="#c5a05f" metalness={0.72} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-release-bearing" selected={selectedRegion === "clutch-release-bearing"} onSelect={onSelectRegion}>
+          <mesh position={[0.96, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.13, 0.045, 10, 24]} /><meshStandardMaterial color="#d4d9de" metalness={0.9} roughness={0.2} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-release-fork" selected={selectedRegion === "clutch-release-fork"} onSelect={onSelectRegion}>
+          <mesh position={[0.98, 0.48, 0.1]} rotation={[0, 0, -0.2]}><boxGeometry args={[0.28, 0.055, 0.065]} /><meshStandardMaterial color="#b7bec5" metalness={0.82} /></mesh>
+        </Selectable>
+        <Selectable region="bellhousing" selected={selectedRegion === "bellhousing"} onSelect={onSelectRegion}>
+          <mesh position={[0.88, 0.42, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.49, 0.58, 20, 1, true]} /><meshStandardMaterial color="#7d858e" metalness={0.7} roughness={0.38} transparent opacity={0.38} side={2} /></mesh>
         </Selectable>
         <Selectable region="manual-gearbox" selected={selectedRegion === "manual-gearbox" || selectedRegion === "transmission"} onSelect={onSelectRegion}>
-          <mesh position={[0.55, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><coneGeometry args={[0.52, 1.35, 12]} /><meshStandardMaterial color="#727985" metalness={0.72} roughness={0.35} /></mesh>
+          <mesh position={[0.46, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><coneGeometry args={[0.43, 0.92, 16]} /><meshStandardMaterial color="#727985" metalness={0.72} roughness={0.35} /></mesh>
+          <mesh position={[0.08, 0.35, 0]}><boxGeometry args={[0.5, 0.46, 0.5]} /><meshStandardMaterial color="#69727e" metalness={0.7} roughness={0.38} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-slave-cylinder" selected={selectedRegion === "clutch-slave-cylinder"} onSelect={onSelectRegion}>
+          <mesh position={[0.84, 0.52, 0.35]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.07, 0.08, 0.32, 14]} /><meshStandardMaterial color="#aeb7bf" metalness={0.76} /></mesh>
+        </Selectable>
+        <Selectable region="clutch-hydraulic-line" selected={selectedRegion === "clutch-hydraulic-line"} onSelect={onSelectRegion}>
+          <mesh position={[0.75, 0.69, 0.37]} rotation={[0, 0, 0.7]}><cylinderGeometry args={[0.018, 0.018, 0.65, 10]} /><meshStandardMaterial color="#688ca8" metalness={0.55} /></mesh>
+        </Selectable>
+        <Selectable region="gearbox-mounts" selected={selectedRegion === "gearbox-mounts"} onSelect={onSelectRegion}>
+          {[-0.27, 0.27].map((z) => <mesh key={z} position={[0.02, 0.13, z]}><cylinderGeometry args={[0.09, 0.1, 0.18, 14]} /><meshStandardMaterial color="#4d4037" roughness={0.75} /></mesh>)}
+        </Selectable>
+        <Selectable region="gearbox-crossmember" selected={selectedRegion === "gearbox-crossmember"} onSelect={onSelectRegion}>
+          <mesh position={[0.02, 0.03, 0]}><boxGeometry args={[0.19, 0.1, 0.95]} /><meshStandardMaterial color="#596775" metalness={0.68} /></mesh>
+        </Selectable>
+        <Selectable region="shift-linkage" selected={selectedRegion === "shift-linkage"} onSelect={onSelectRegion}>
+          <mesh position={[0.28, 0.78, 0]} rotation={[0, 0, 0.15]}><boxGeometry args={[0.86, 0.055, 0.12]} /><meshStandardMaterial color="#af9161" metalness={0.62} /></mesh>
+        </Selectable>
+        <Selectable region="selector-rod" selected={selectedRegion === "selector-rod"} onSelect={onSelectRegion}>
+          <mesh position={[0.29, 0.66, 0.09]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.025, 0.025, 0.72, 10]} /><meshStandardMaterial color="#d0b06f" metalness={0.72} /></mesh>
+        </Selectable>
+        <Selectable region="gear-lever" selected={selectedRegion === "gear-lever"} onSelect={onSelectRegion}>
+          <mesh position={[0.05, 1.09, 0]} rotation={[0, 0, -0.08]}><cylinderGeometry args={[0.035, 0.045, 0.56, 12]} /><meshStandardMaterial color="#c6cbd0" metalness={0.8} /></mesh>
+          <mesh position={[0.025, 1.39, 0]}><sphereGeometry args={[0.1, 16, 12]} /><meshStandardMaterial color="#202a34" roughness={0.48} /></mesh>
         </Selectable>
         <Selectable region="gearbox-output-flange" selected={selectedRegion === "gearbox-output-flange"} onSelect={onSelectRegion}>
           <mesh position={[-0.08, 0.27, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.24, 0.24, 0.12, 18]} /><meshStandardMaterial color="#89929c" metalness={0.78} roughness={0.28} /></mesh>

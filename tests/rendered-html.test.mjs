@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>198<\/strong>/);
+  assert.match(bmwHtml, /<strong>230<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
@@ -49,12 +49,17 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /Hub &amp; bearing/);
   assert.match(bmwHtml, /Front steering/);
   assert.match(bmwHtml, /Drivetrain path/);
+  assert.match(bmwHtml, /Clutch &amp; gearbox/);
+  assert.match(bmwHtml, /VU31 · clutch, GS6-37DZ and gearshift linkage/);
   assert.match(bmwHtml, /Technical views/);
   assert.match(bmwHtml, /EGR \+ vacuum control/);
   assert.match(bmwHtml, /Turbo exhaust side/);
   assert.match(bmwHtml, /S200 DPF \+ sensors/);
   assert.match(bmwHtml, /Manual propeller shaft/);
   assert.match(bmwHtml, /Rear final drive/);
+  assert.match(bmwHtml, /Clutch &amp; flywheel/);
+  assert.match(bmwHtml, /GS6-37DZ &amp; shift linkage/);
+  assert.match(bmwHtml, /LHD clutch hydraulics/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -67,7 +72,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 198);
+  assert.equal(parts.length, 230);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -259,6 +264,45 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "differential-output-shaft-seal").technical.Dimensions, "45×75×10 mm");
   assert.equal(parts.find((part) => part.id === "differential-input-flange-selection").oem.length, 0);
   assert.match(parts.find((part) => part.id === "differential-plugs-breather-selection").technical["Supplier matching"], /Disabled/);
+
+  const clutchKit = parts.find((part) => part.id === "clutch-kit-240mm");
+  assert.equal(clutchKit.compatibility, "Confirmed");
+  assert.equal(clutchKit.oem[0].number, "21207626561");
+  assert.equal(clutchKit.technical.Diameter, "240 mm");
+  assert.equal(clutchKit.catalogue[0].diagramId, "21_0234");
+  assert.equal(clutchKit.catalogue[0].position, "1");
+  assert.equal(clutchKit.mesh.regionId, "clutch-assembly");
+  assert.equal(parts.find((part) => part.id === "clutch-disc-integral").oem.length, 0);
+  assert.match(parts.find((part) => part.id === "clutch-disc-integral").technical["Supplier matching"], /set number/);
+  const dmf = parts.find((part) => part.id === "dual-mass-flywheel");
+  assert.equal(dmf.oem[0].number, "21207565745");
+  assert.equal(dmf.catalogue[0].diagramId, "11_3533");
+  assert.equal(dmf.catalogue[0].position, "1");
+  assert.equal(parts.find((part) => part.id === "flywheel-pilot-bearing").technical.Dimensions, "15×24×26 mm");
+  const clutchMaster = parts.find((part) => part.id === "clutch-master-cylinder-lhd");
+  assert.deepEqual(clutchMaster.oem.map((number) => number.number), ["21526773670", "21526879477"]);
+  assert.equal(clutchMaster.catalogue[0].position, "1");
+  const clutchLine = parts.find((part) => part.id === "clutch-hydraulic-line-lhd");
+  assert.equal(clutchLine.oem[0].number, "21526864475");
+  assert.doesNotMatch(JSON.stringify(clutchLine.oem), /21526864476/);
+  assert.equal(clutchLine.catalogue[0].position, "10");
+  assert.equal(parts.find((part) => part.id === "clutch-slave-cylinder").technical.Bore, "22.20 mm");
+  const gearbox = parts.find((part) => part.id === "manual-gearbox-gs6-37dz-thes");
+  assert.equal(gearbox.oem[0].number, "23007562730");
+  assert.equal(gearbox.technical.Family, "GS6-37DZ");
+  assert.equal(gearbox.technical.Variant, "THES");
+  assert.equal(gearbox.catalogue[0].diagramId, "23_0918");
+  assert.equal(gearbox.catalogue[0].position, "1");
+  assert.doesNotMatch(JSON.stringify(gearbox.oem), /23007565194/);
+  assert.equal(parts.find((part) => part.id === "gearbox-input-shaft-seal").technical.Dimensions, "35×64×9 mm");
+  assert.equal(parts.find((part) => part.id === "gearbox-reversing-light-switch").technical.Thread, "M12×1.5");
+  assert.equal(parts.find((part) => part.id === "gearbox-mount-rubber").oem[0].number, "22316799331");
+  const shiftLever = parts.find((part) => part.id === "manual-shift-lever");
+  assert.deepEqual(shiftLever.oem.map((number) => number.number), ["25117542200", "25117551645", "25117560914"]);
+  assert.equal(shiftLever.catalogue[0].diagramId, "25_0387");
+  assert.equal(shiftLever.catalogue[0].position, "6");
+  assert.equal(parts.find((part) => part.id === "selector-rod-with-joint").catalogue[0].position, "9");
+  assert.equal(parts.find((part) => part.id === "gearshift-rubber-boot").compatibility, "VIN / Option Verification Required");
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);

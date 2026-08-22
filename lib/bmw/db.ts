@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.12-vu31-manual-propeller-shaft-differential";
+const SOURCE_REVISION = "2026-08-22.13-vu31-clutch-gs6-37dz-transmission";
 let initialized: Promise<void> | null = null;
 
 function db() {
