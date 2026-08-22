@@ -114,6 +114,34 @@ const assemblies = [
       ["Rear axle nut", "rear-axle-collar-nut", "33_1231 · 04"],
     ],
   },
+  {
+    title: "Manual propeller shaft",
+    path: "Manual gearbox → front coupling → centre support → rear coupling",
+    items: [
+      ["Manual shaft · 1516 mm", "manual-propeller-shaft-1516", "26_0216 · 01"],
+      ["Front flex-disc selection", "front-flex-disc-selection", "26_0218 · 01 · verify"],
+      ["Front centering selection", "front-centering-sleeve-selection", "26_0218 · 02 · verify"],
+      ["Damper ring · 34/30", "propeller-shaft-damper-ring", "26_0218 · 05"],
+      ["Aluminium centre mount", "propeller-shaft-center-mount", "26_0218 · 07"],
+      ["Centre bearing · 55×30", "propeller-shaft-center-bearing", "26_0218 · 08"],
+      ["Rear flex disc · 96/M10", "rear-differential-flex-disc", "26_0218 · 10"],
+      ["Rear hard centering sleeve", "rear-flex-disc-centering-sleeve", "26_0218 · 11"],
+    ],
+  },
+  {
+    title: "Rear final drive",
+    path: "Rear coupling → differential candidate → outputs → rear hubs",
+    items: [
+      ["I=3.15 differential candidate", "differential-assembly-i315-selection", "33_1294 · 01 · verify"],
+      ["Damper bracket", "differential-mount-bracket", "33_1294 · 04"],
+      ["M14 threaded bush", "differential-threaded-bush", "33_1294 · 05"],
+      ["M14 collar screw", "differential-collar-screw", "33_1294 · 06"],
+      ["Tuned absorber selection", "differential-vibration-absorber-selection", "33_1294 · 07 · verify"],
+      ["Output shaft seal", "differential-output-shaft-seal", "33_1294 · 11"],
+      ["Output drive flange · pair", "differential-output-flange", "33_1294 · 12"],
+      ["Fill/drain/breather selection", "differential-plugs-breather-selection", "not separately shown"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {

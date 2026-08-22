@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.11-vu31-lhd-steering-wheel-hubs-bearings";
+const SOURCE_REVISION = "2026-08-22.12-vu31-manual-propeller-shaft-differential";
 let initialized: Promise<void> | null = null;
 
 function db() {

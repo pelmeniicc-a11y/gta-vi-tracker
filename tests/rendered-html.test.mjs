@@ -39,18 +39,22 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>169<\/strong>/);
+  assert.match(bmwHtml, /<strong>198<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
   assert.match(bmwHtml, /VU31 · LHD hydraulic steering/);
   assert.match(bmwHtml, /VU31 · wheel hubs and bearings/);
+  assert.match(bmwHtml, /VU31 · manual propeller shaft and rear final drive/);
   assert.match(bmwHtml, /Hub &amp; bearing/);
   assert.match(bmwHtml, /Front steering/);
+  assert.match(bmwHtml, /Drivetrain path/);
   assert.match(bmwHtml, /Technical views/);
   assert.match(bmwHtml, /EGR \+ vacuum control/);
   assert.match(bmwHtml, /Turbo exhaust side/);
   assert.match(bmwHtml, /S200 DPF \+ sensors/);
+  assert.match(bmwHtml, /Manual propeller shaft/);
+  assert.match(bmwHtml, /Rear final drive/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -63,7 +67,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 169);
+  assert.equal(parts.length, 198);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -222,6 +226,39 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(parts.find((part) => part.id === "rear-drive-flange-hub").oem[0].number, "33416760058");
   assert.equal(parts.find((part) => part.id === "rear-wheel-bearing-lock-ring").catalogue[0].position, "3");
   assert.equal(parts.find((part) => part.id === "rear-axle-collar-nut").technical.Thread, "M27×1.5");
+  const manualPropellerShaft = parts.find((part) => part.id === "manual-propeller-shaft-1516");
+  assert.equal(manualPropellerShaft.compatibility, "Confirmed");
+  assert.equal(manualPropellerShaft.oem[0].number, "26107527342");
+  assert.equal(manualPropellerShaft.technical.Length, "1516 mm");
+  assert.equal(manualPropellerShaft.catalogue[0].diagramId, "26_0216");
+  assert.equal(manualPropellerShaft.catalogue[0].position, "1");
+  assert.equal(manualPropellerShaft.mesh.regionId, "propeller-shaft");
+  const automaticPropellerShaft = parts.find((part) => part.id === "automatic-propeller-shaft-excluded");
+  assert.equal(automaticPropellerShaft.compatibility, "Not Compatible");
+  assert.equal(automaticPropellerShaft.oem[0].number, "26107527339");
+  assert.equal(automaticPropellerShaft.technical.Length, "1481 mm");
+  const centreBearing = parts.find((part) => part.id === "propeller-shaft-center-bearing");
+  assert.equal(centreBearing.oem[0].number, "26121225071");
+  assert.equal(centreBearing.catalogue[0].position, "8");
+  assert.equal(centreBearing.technical["Outer diameter"], "55 mm");
+  const rearFlexDisc = parts.find((part) => part.id === "rear-differential-flex-disc");
+  assert.equal(rearFlexDisc.oem[0].number, "26117527392");
+  assert.equal(rearFlexDisc.catalogue[0].position, "10");
+  assert.equal(rearFlexDisc.mesh.regionId, "differential-input-coupling");
+  const differentialCandidate = parts.find((part) => part.id === "differential-assembly-i315-selection");
+  assert.equal(differentialCandidate.compatibility, "VIN / Option Verification Required");
+  assert.equal(differentialCandidate.oem[0].role, "alternative");
+  assert.equal(differentialCandidate.oem[0].number, "33107591022");
+  assert.equal(differentialCandidate.technical["Catalogue ratio candidate"], "3.15");
+  assert.equal(differentialCandidate.catalogue[0].diagramId, "33_1294");
+  assert.equal(differentialCandidate.catalogue[0].position, "1");
+  const differentialOutput = parts.find((part) => part.id === "differential-output-flange");
+  assert.equal(differentialOutput.oem[0].number, "33131428124");
+  assert.equal(differentialOutput.quantity, 2);
+  assert.equal(differentialOutput.catalogue[0].position, "12");
+  assert.equal(parts.find((part) => part.id === "differential-output-shaft-seal").technical.Dimensions, "45×75×10 mm");
+  assert.equal(parts.find((part) => part.id === "differential-input-flange-selection").oem.length, 0);
+  assert.match(parts.find((part) => part.id === "differential-plugs-breather-selection").technical["Supplier matching"], /Disabled/);
 
   const catalogueSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=34_2249&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(catalogueSearch.status, 200);
@@ -237,6 +274,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(rackSupersessionSearch.status, 200);
   const rackSupersessionParts = (await rackSupersessionSearch.json()).parts;
   assert.ok(rackSupersessionParts.some((part) => part.id === "steering-rack-zf-lhd"));
+
+  const manualShaftSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=26107527342&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(manualShaftSearch.status, 200);
+  assert.ok((await manualShaftSearch.json()).parts.some((part) => part.id === "manual-propeller-shaft-1516"));
+
+  const hardSleeveSupersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=26117526806&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(hardSleeveSupersessionSearch.status, 200);
+  assert.ok((await hardSleeveSupersessionSearch.json()).parts.some((part) => part.id === "rear-flex-disc-centering-sleeve"));
 
   const supersessionSearch = await worker.fetch(new Request("http://localhost/api/bmw/parts?q=11517789014&limit=20"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(supersessionSearch.status, 200);

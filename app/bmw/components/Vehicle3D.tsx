@@ -14,7 +14,7 @@ export const vehicleRegions = [
   "front-strut-left", "front-strut-right", "front-steering-knuckle-left", "front-steering-knuckle-right", "front-control-arms-left", "front-control-arms-right", "front-stabilizer-left", "front-stabilizer-right", "front-stabilizer", "front-subframe",
   "rear-shocks", "rear-springs", "rear-control-arms", "rear-wheel-carrier-left", "rear-wheel-carrier-right", "rear-stabilizer", "rear-subframe",
   "cooling-system", "radiator", "cooling-fan", "thermostat-housing", "water-pump", "expansion-tank", "coolant-hoses", "intake-system", "turbocharger", "turbo-actuator", "turbo-mount", "turbo-heat-shield", "charge-air-system", "egr-system", "egr-cooler", "egr-cooler-pipe", "egr-valve", "vacuum-components", "egr-vacuum-control", "exhaust-manifold", "turbo-outlet", "dpf-system", "dpf-filter", "dpf-pressure-sensor", "dpf-pressure-lines", "exhaust-temperature-sensor", "dpf-temperature-sensor-110", "dpf-sensor-heat-shield", "dpf-mounting", "oxygen-sensor", "dpf-clamps", "fuel-system", "engine-sensors",
-  "front-brakes", "rear-brakes", "front-brake-disc", "rear-brake-disc", "front-brake-pads", "rear-brake-pads", "front-brake-caliper-left", "front-brake-caliper-right", "rear-brake-caliper-left", "rear-brake-caliper-right", "front-brake-carrier", "rear-brake-carrier", "front-brake-hose", "rear-brake-hose", "front-brake-wear-sensor", "rear-brake-wear-sensor", "parking-brake", "parking-brake-cables", "front-hub-left", "front-hub-right", "rear-hub-left", "rear-hub-right", "front-wheel-bearing-left", "front-wheel-bearing-right", "rear-wheel-bearing-left", "rear-wheel-bearing-right", "wheels", "exhaust", "underbody", "transmission", "differential", "driveshaft", "fuel-tank",
+  "front-brakes", "rear-brakes", "front-brake-disc", "rear-brake-disc", "front-brake-pads", "rear-brake-pads", "front-brake-caliper-left", "front-brake-caliper-right", "rear-brake-caliper-left", "rear-brake-caliper-right", "front-brake-carrier", "rear-brake-carrier", "front-brake-hose", "rear-brake-hose", "front-brake-wear-sensor", "rear-brake-wear-sensor", "parking-brake", "parking-brake-cables", "front-hub-left", "front-hub-right", "rear-hub-left", "rear-hub-right", "front-wheel-bearing-left", "front-wheel-bearing-right", "rear-wheel-bearing-left", "rear-wheel-bearing-right", "wheels", "exhaust", "underbody", "transmission", "manual-gearbox", "gearbox-output-flange", "gearbox-flex-disc", "gearbox-output-centering", "differential", "differential-housing", "differential-input-coupling", "differential-input-flange", "differential-output-left", "differential-output-right", "differential-rear-mounts", "driveshaft", "propeller-shaft", "propeller-shaft-front", "propeller-shaft-rear", "propeller-shaft-joints", "center-support-bearing", "center-support-bracket", "rear-axle-shaft-left", "rear-axle-shaft-right", "fuel-tank",
   "front-axle", "rear-axle", "steering-rack", "steering-rack-housing", "steering-rack-mounts", "steering-rack-bellows", "tie-rod-left", "tie-rod-right", "outer-tie-rod-left", "outer-tie-rod-right", "steering-column", "steering-lower-shaft", "steering-column-joints", "power-steering-pump", "power-steering-reservoir", "power-steering-pressure-hose", "power-steering-return-line", "power-steering-cooler", "clutch",
   "front-bumper", "rear-bumper", "left-side-body", "right-side-body", "tailgate", "interior", "dashboard", "engine-electrical", "exterior-electrical",
   "headlights", "headlight-washers", "panorama-roof", "pdc", "mirrors", "hvac", "ac-compressor", "blower-motor", "audio", "battery", "alternator", "starter", "dde", "frm-jbe-cas", "xenon-modules", "pdc-module",
@@ -295,14 +295,61 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         <Selectable region="clutch" selected={selectedRegion === "clutch"} onSelect={onSelectRegion}>
           <mesh position={[1.12, 0.42, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.34, 0.09, 12, 24]} /><meshStandardMaterial color="#9b7351" metalness={0.65} roughness={0.4} /></mesh>
         </Selectable>
-        <Selectable region="transmission" selected={selectedRegion === "transmission"} onSelect={onSelectRegion}>
+        <Selectable region="manual-gearbox" selected={selectedRegion === "manual-gearbox" || selectedRegion === "transmission"} onSelect={onSelectRegion}>
           <mesh position={[0.55, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><coneGeometry args={[0.52, 1.35, 12]} /><meshStandardMaterial color="#727985" metalness={0.72} roughness={0.35} /></mesh>
         </Selectable>
-        <Selectable region="driveshaft" selected={selectedRegion === "driveshaft"} onSelect={onSelectRegion}>
-          <mesh position={[-0.65, 0.21, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 2.1, 16]} /><meshStandardMaterial color="#9aa1aa" metalness={0.75} roughness={0.28} /></mesh>
+        <Selectable region="gearbox-output-flange" selected={selectedRegion === "gearbox-output-flange"} onSelect={onSelectRegion}>
+          <mesh position={[-0.08, 0.27, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.24, 0.24, 0.12, 18]} /><meshStandardMaterial color="#89929c" metalness={0.78} roughness={0.28} /></mesh>
         </Selectable>
-        <Selectable region="differential" selected={selectedRegion === "differential"} onSelect={onSelectRegion}>
+        <Selectable region="gearbox-flex-disc" selected={selectedRegion === "gearbox-flex-disc"} onSelect={onSelectRegion}>
+          <mesh position={[-0.18, 0.27, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.19, 0.07, 10, 22]} /><meshStandardMaterial color="#b16e43" roughness={0.55} /></mesh>
+        </Selectable>
+        <Selectable region="gearbox-output-centering" selected={selectedRegion === "gearbox-output-centering"} onSelect={onSelectRegion}>
+          <mesh position={[-0.18, 0.27, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.055, 0.055, 0.17, 14]} /><meshStandardMaterial color="#d5b978" metalness={0.72} /></mesh>
+        </Selectable>
+        <Selectable region="propeller-shaft-front" selected={selectedRegion === "propeller-shaft-front" || selectedRegion === "propeller-shaft" || selectedRegion === "driveshaft"} onSelect={onSelectRegion}>
+          <mesh position={[-0.48, 0.25, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.105, 0.105, 0.58, 16]} /><meshStandardMaterial color="#9aa1aa" metalness={0.75} roughness={0.28} /></mesh>
+        </Selectable>
+        <Selectable region="propeller-shaft-joints" selected={selectedRegion === "propeller-shaft-joints"} onSelect={onSelectRegion}>
+          <mesh position={[-0.78, 0.24, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.13, 0.035, 8, 18]} /><meshStandardMaterial color="#d4a35e" metalness={0.66} /></mesh>
+          <mesh position={[-1.42, 0.22, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.13, 0.035, 8, 18]} /><meshStandardMaterial color="#d4a35e" metalness={0.66} /></mesh>
+        </Selectable>
+        <Selectable region="center-support-bearing" selected={selectedRegion === "center-support-bearing"} onSelect={onSelectRegion}>
+          <mesh position={[-0.78, 0.24, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.18, 0.038, 10, 24]} /><meshStandardMaterial color="#d8dde2" metalness={0.85} roughness={0.2} /></mesh>
+        </Selectable>
+        <Selectable region="center-support-bracket" selected={selectedRegion === "center-support-bracket"} onSelect={onSelectRegion}>
+          <mesh position={[-0.78, 0.35, 0]}><boxGeometry args={[0.24, 0.08, 0.58]} /><meshStandardMaterial color="#7c8d9b" metalness={0.7} roughness={0.36} /></mesh>
+          {[-0.25, 0.25].map((z) => <mesh key={z} position={[-0.78, 0.4, z]}><cylinderGeometry args={[0.035, 0.035, 0.1, 10]} /><meshStandardMaterial color="#b8c2cb" metalness={0.75} /></mesh>)}
+        </Selectable>
+        <Selectable region="propeller-shaft-rear" selected={selectedRegion === "propeller-shaft-rear" || selectedRegion === "propeller-shaft" || selectedRegion === "driveshaft"} onSelect={onSelectRegion}>
+          <mesh position={[-1.14, 0.22, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.105, 0.105, 0.68, 16]} /><meshStandardMaterial color="#9aa1aa" metalness={0.75} roughness={0.28} /></mesh>
+        </Selectable>
+        <Selectable region="differential-input-coupling" selected={selectedRegion === "differential-input-coupling"} onSelect={onSelectRegion}>
+          <mesh position={[-1.56, 0.22, 0]} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.18, 0.065, 10, 22]} /><meshStandardMaterial color="#b16e43" roughness={0.55} /></mesh>
+        </Selectable>
+        <Selectable region="differential-input-flange" selected={selectedRegion === "differential-input-flange"} onSelect={onSelectRegion}>
+          <mesh position={[-1.69, 0.22, 0]} rotation={[0, Math.PI / 2, 0]}><cylinderGeometry args={[0.23, 0.23, 0.12, 18]} /><meshStandardMaterial color="#8d949c" metalness={0.78} /></mesh>
+        </Selectable>
+        <Selectable region="differential-housing" selected={selectedRegion === "differential-housing" || selectedRegion === "differential"} onSelect={onSelectRegion}>
           <mesh position={[-1.92, 0.22, 0]} castShadow><dodecahedronGeometry args={[0.48, 0]} /><meshStandardMaterial color="#626a75" metalness={0.72} roughness={0.38} /></mesh>
+        </Selectable>
+        <Selectable region="differential-rear-mounts" selected={selectedRegion === "differential-rear-mounts"} onSelect={onSelectRegion}>
+          <mesh position={[-2.15, 0.42, 0]}><boxGeometry args={[0.35, 0.12, 0.68]} /><meshStandardMaterial color="#8b724f" metalness={0.58} /></mesh>
+          {[-0.26, 0.26].map((z) => <mesh key={z} position={[-2.12, 0.34, z]}><cylinderGeometry args={[0.07, 0.07, 0.18, 12]} /><meshStandardMaterial color="#ad9060" metalness={0.62} /></mesh>)}
+        </Selectable>
+        <Selectable region="differential-output-left" selected={selectedRegion === "differential-output-left"} onSelect={onSelectRegion}>
+          <mesh position={[-1.92, 0.22, 0.47]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.17, 0.17, 0.18, 16]} /><meshStandardMaterial color="#9aa5b0" metalness={0.78} /></mesh>
+          <mesh position={[-1.92, 0.22, 0.47]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.18, 0.026, 8, 20]} /><meshStandardMaterial color="#d1d7dd" metalness={0.85} /></mesh>
+        </Selectable>
+        <Selectable region="differential-output-right" selected={selectedRegion === "differential-output-right"} onSelect={onSelectRegion}>
+          <mesh position={[-1.92, 0.22, -0.47]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.17, 0.17, 0.18, 16]} /><meshStandardMaterial color="#9aa5b0" metalness={0.78} /></mesh>
+          <mesh position={[-1.92, 0.22, -0.47]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.18, 0.026, 8, 20]} /><meshStandardMaterial color="#d1d7dd" metalness={0.85} /></mesh>
+        </Selectable>
+        <Selectable region="rear-axle-shaft-left" selected={selectedRegion === "rear-axle-shaft-left"} onSelect={onSelectRegion}>
+          <mesh position={[-1.94, 0.18, 0.78]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.055, 0.055, 0.62, 12]} /><meshStandardMaterial color="#8193a5" metalness={0.72} /></mesh>
+        </Selectable>
+        <Selectable region="rear-axle-shaft-right" selected={selectedRegion === "rear-axle-shaft-right"} onSelect={onSelectRegion}>
+          <mesh position={[-1.94, 0.18, -0.78]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.055, 0.055, 0.62, 12]} /><meshStandardMaterial color="#8193a5" metalness={0.72} /></mesh>
         </Selectable>
       </group>}
 
@@ -540,8 +587,14 @@ export default function Vehicle3D(props: Props) {
           <g className={selected("rear-control-arms")} onClick={() => props.onSelectRegion("rear-control-arms")}><path d="M678 310 L619 330 M678 310 L724 334" fill="none" stroke="#9aaaba" strokeWidth="9" strokeLinecap="round"/></g>
           <circle className={selected("rear-wheel-carrier-left")} onClick={() => props.onSelectRegion("rear-wheel-carrier-left")} cx="678" cy="294" r="24" fill="#74879b" stroke="#ced8e3" strokeWidth="4"/>
           <path className={selected("rear-stabilizer")} onClick={() => props.onSelectRegion("rear-stabilizer")} d="M622 337 Q678 356 733 332" fill="none" stroke="#d09c5c" strokeWidth="7"/>
-          <path className={selected("driveshaft")} onClick={() => props.onSelectRegion("driveshaft")} d="M345 323 L617 323" stroke="#f1b45b" strokeWidth="13" strokeLinecap="round"/>
-          <circle className={selected("differential")} onClick={() => props.onSelectRegion("differential")} cx="632" cy="323" r="27" fill="#d1844e"/>
+          <g className={selected("gearbox-flex-disc")} onClick={() => props.onSelectRegion("gearbox-flex-disc")}><circle cx="345" cy="323" r="17" fill="none" stroke="#c37a4b" strokeWidth="7"/></g>
+          <path className={selected("propeller-shaft-front")} onClick={() => props.onSelectRegion("propeller-shaft-front")} d="M362 323 L472 323" stroke="#f1b45b" strokeWidth="13" strokeLinecap="round"/>
+          <g className={selected("center-support-bearing")} onClick={() => props.onSelectRegion("center-support-bearing")}><circle cx="482" cy="323" r="19" fill="none" stroke="#d8e0e8" strokeWidth="7"/><path d="M458 299 H506" stroke="#8193a5" strokeWidth="7"/></g>
+          <path className={selected("propeller-shaft-rear")} onClick={() => props.onSelectRegion("propeller-shaft-rear")} d="M501 323 L597 323" stroke="#f1b45b" strokeWidth="13" strokeLinecap="round"/>
+          <g className={selected("differential-input-coupling")} onClick={() => props.onSelectRegion("differential-input-coupling")}><circle cx="607" cy="323" r="17" fill="none" stroke="#c37a4b" strokeWidth="7"/></g>
+          <circle className={selected("differential-housing")} onClick={() => props.onSelectRegion("differential-housing")} cx="632" cy="323" r="27" fill="#d1844e"/>
+          <path className={selected("differential-output-left")} onClick={() => props.onSelectRegion("differential-output-left")} d="M632 323 L632 284" stroke="#c4d0db" strokeWidth="10"/>
+          <path className={selected("differential-output-right")} onClick={() => props.onSelectRegion("differential-output-right")} d="M632 323 L632 363" stroke="#c4d0db" strokeWidth="10"/>
           <path className={selected("exhaust")} onClick={() => props.onSelectRegion("exhaust")} d="M196 355 C350 377 573 367 769 348" fill="none" stroke="#a68a70" strokeWidth="12"/>
           <g className={selected("dpf-filter")} onClick={() => props.onSelectRegion("dpf-filter")}><rect x="337" y="344" width="94" height="32" rx="13" fill="#a18467" stroke="#e0bb92" strokeWidth="3"/><text x="384" y="365" textAnchor="middle" fontSize="13">S200 DPF</text></g>
           <g className={selected("turbo-outlet")} onClick={() => props.onSelectRegion("turbo-outlet")}><circle cx="332" cy="360" r="12" fill="none" stroke="#e3c5a0" strokeWidth="5"/></g>
