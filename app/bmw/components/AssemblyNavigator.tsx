@@ -257,6 +257,37 @@ const assemblies = [
       ["Microfilter upper housing", "microfilter-housing-upper", "64_1428 · 03"],
     ],
   },
+  {
+    title: "E91 Touring rear doors",
+    path: "Transparent door → regulator → motor → exact side-specific service part",
+    items: [
+      ["Left rear regulator", "rear-window-lifter-left", "51_5731 · 01"],
+      ["Left rear motor", "rear-window-motor-left", "51_5731 · 02"],
+      ["Right rear regulator", "rear-window-lifter-right", "51_5731 · 01"],
+      ["Right rear motor", "rear-window-motor-right", "51_5731 · 02"],
+    ],
+  },
+  {
+    title: "Touring tailgate closing",
+    path: "Rear cutaway → exterior release → lock striker → emergency release",
+    items: [
+      ["Exterior pushbutton", "tailgate-pushbutton", "41_1689 · 01"],
+      ["Lock striker", "tailgate-striker", "41_1689 · 03"],
+      ["Emergency cable", "tailgate-emergency-bowden-cable", "41_1689 · 07"],
+    ],
+  },
+  {
+    title: "S402 panorama roof mechanical",
+    path: "Roof cutaway → glass/seals → wind control → frame drainage",
+    items: [
+      ["Front glass cover", "panorama-roof-front-glass-s402", "54_0355 · 01"],
+      ["Rear cover gasket", "panorama-roof-rear-cover-gasket", "54_0355 · 03"],
+      ["Wind deflector", "panorama-roof-wind-deflector", "54_0355 · 05"],
+      ["Frame seal · 4300 mm", "panorama-roof-frame-seal", "54_0354 · 01"],
+      ["Drain valve", "panorama-roof-drain-valve", "54_0354 · 04"],
+      ["Drain rubber boot", "panorama-roof-drain-rubber-boot", "54_0354 · 04"],
+    ],
+  },
 ] as const;
 
 export function AssemblyNavigator({ onPart }: { onPart: (id: string) => void }) {

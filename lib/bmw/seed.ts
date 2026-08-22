@@ -1,6 +1,7 @@
 import { applySaCompatibility } from "./compatibility";
 import { primaryElectricalParts, primaryHvacParts } from "./seedElectrical";
 import { electricalCompletionParts, hvacCompletionParts } from "./seedElectricalCompletion";
+import { bodySystemParts } from "./seedBody";
 import type { CatalogueGroup, CatalogueReference, FactoryOption, PartComponent, SourceReference, VehicleProfile } from "./types";
 
 const checkedAt = "2026-08-22";
@@ -104,6 +105,11 @@ export const vehicleProfile: VehicleProfile = {
   body: "Touring / estate, left-hand drive",
   production: "2005-10-06",
   typeCode: "VU31",
+  currentMileage: 470000,
+  mileageStatus: "Owner-reported approximate mileage; update when the current odometer reading is recorded",
+  purchaseDate: "2024-04-03",
+  purchaseMileage: 410000,
+  purchasePriceEur: 3000,
   engine: "M47/T2 / M47N2 / M47TU2D20",
   engineVariant: "2.0-litre four-cylinder diesel · 120 kW / 163 hp",
   powerKw: 120,
@@ -1532,6 +1538,7 @@ const rawSeedParts: PartComponent[] = [
   ...primaryHvacParts,
   ...electricalCompletionParts,
   ...hvacCompletionParts,
+  ...bodySystemParts,
   ...s226SuspensionParts,
   ...vinBrakeParts,
   ...vinSteeringParts,

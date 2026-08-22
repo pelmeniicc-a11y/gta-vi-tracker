@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { seedParts, vehicleProfile } from "./seed";
 import type { PartComponent, ProviderOffer } from "./types";
 
-const SOURCE_REVISION = "2026-08-22.16-vu31-electrical-completion-hvac-controls";
+const SOURCE_REVISION = "2026-08-22.17-vu31-body-workshop-ownership";
 let initialized: Promise<void> | null = null;
 
 function db() {
@@ -105,6 +105,27 @@ async function seedDatabase() {
         .bind(id, vehicleProfile.id, fault, system, symptoms, severity, "Not confirmed", suspected, status, now).run();
     }
   }
+
+  // Ownership imports are idempotent and are applied even when an older production
+  // database already contains records. Approximate dates/mileage remain explicit.
+  await d1.prepare(`INSERT OR IGNORE INTO maintenance_records (id, vehicle_id, date, mileage, component_id, manufacturer, manufacturer_part_number, installation_notes, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind("owner-positive-load-wire-445k", vehicleProfile.id, "2025-01-01", 445000, "starter-alternator-bplus-cable", "Unknown", null, "Positive load wire replaced at approximately 445,000 km; exact date, supplier and part identity were not recorded. The ABS/DSC warning resolved afterwards.", "Owner history import · approximate date", now).run();
+  await d1.prepare(`INSERT OR IGNORE INTO maintenance_records (id, vehicle_id, date, mileage, component_id, manufacturer, manufacturer_part_number, installation_notes, reason, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind("owner-current-battery-amega", vehicleProfile.id, "2025-12-01", null, "factory-battery-80ah", "A-mega", "Premium 12V 78Ah 760A", "Current installed battery recorded as A-mega Premium 12 V 78 Ah 760 A. Date is approximate (winter 2025/26); battery registration is not recorded as completed. This does not alter the SB080 factory 80 Ah specification.", "Installed-component ownership record · approximate date", now).run();
+
+  const additionalFaults: Array<[string, string, string, string, string, string, string]> = [
+    ["fault-starter-cutoff", "Rare abrupt starter cut-off during cranking", "Engine Electrical", "High", "Starter occasionally stops abruptly mid-crank. CAS A0B2 was recorded historically and CAS D904 was recorded in March 2026; a later CAS scan was clean while the symptom remained.", "Intermittent · root cause not confirmed", "Open"],
+    ["fault-high-rpm-surge", "Engine surging above 3,000 rpm", "Engine / Fuel / Charge Air", "High", "High-load or high-RPM surging above approximately 3,000 rpm; exact live-data baseline and trigger conditions are not yet recorded.", "Requires DDE live-data diagnosis", "Diagnosis needed"],
+    ["fault-battery-registration", "Replacement battery registration not recorded", "Electrical", "Medium", "Current A-mega 78 Ah battery is installed; registration completion is unknown. Observed charging voltage has been approximately 13.4–13.7 V.", "Verify IBS fitment and registration history", "Verification needed"],
+  ];
+  for (const [id, fault, system, severity, symptoms, diagnosis, status] of additionalFaults) {
+    await d1.prepare(`INSERT OR IGNORE INTO faults (id, vehicle_id, fault, system, symptoms, severity, diagnosis_status, repair_status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, vehicleProfile.id, fault, system, symptoms, severity, diagnosis, status, now).run();
+  }
+  await d1.prepare(`UPDATE faults SET symptoms = ?, diagnosis_status = ?, notes = ? WHERE id = ?`)
+    .bind("No PDC operation from the factory S508 front-and-rear system.", "Module communication and eight-sensor circuit require BMW-capable diagnosis", "Do not replace sensors from acoustic behavior alone; read PDC faults and test the exact sensor circuits.", "fault-pdc").run();
+  await d1.prepare(`UPDATE faults SET symptoms = ?, diagnosis_status = ?, notes = ? WHERE id = ?`)
+    .bind("S534 automatic air conditioning produces no cooling.", "Refrigerant pressure, compressor command and leak state not yet recorded", "Compressor failure is not confirmed; record static/running pressures and IHKA/DDE request before selecting parts.", "fault-ac").run();
 }
 
 export async function ensureBmwDatabase() {

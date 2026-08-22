@@ -39,7 +39,7 @@ test("renders the retained wiki shell and production metadata", async () => {
   const bmwHtml = await bmwPageResponse.text();
   assert.match(bmwHtml, /BMW catalogue groups/);
   assert.match(bmwHtml, /Technical assembly navigator/);
-  assert.match(bmwHtml, /<strong>288<\/strong>/);
+  assert.match(bmwHtml, /<strong>306<\/strong>/);
   assert.match(bmwHtml, /real component records/);
   assert.match(bmwHtml, /VU31 · S226 front and rear chassis/);
   assert.match(bmwHtml, /VU31 · front, rear and parking brakes/);
@@ -68,6 +68,13 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /S534 sensing &amp; air distribution/);
   assert.match(bmwHtml, />Electrical<\/button>/);
   assert.match(bmwHtml, />S534 HVAC<\/button>/);
+  assert.match(bmwHtml, />Door internals<\/button>/);
+  assert.match(bmwHtml, />Touring tailgate<\/button>/);
+  assert.match(bmwHtml, />S402 roof<\/button>/);
+  assert.match(bmwHtml, /Ownership snapshot/);
+  assert.match(bmwHtml, /E91 Touring rear doors/);
+  assert.match(bmwHtml, /Touring tailgate closing/);
+  assert.match(bmwHtml, /S402 panorama roof mechanical/);
 
   const vehicleResponse = await worker.fetch(new Request("http://localhost/api/bmw/vehicle"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(vehicleResponse.status, 200);
@@ -76,11 +83,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(vehicle.exactProductionDate, "2005-10-06");
   assert.ok(vehicle.factoryOptionCodes.includes("S522"));
   assert.ok(vehicle.factoryOptionCodes.includes("S200"));
+  assert.equal(vehicle.currentMileage, 470000);
+  assert.equal(vehicle.purchaseDate, "2024-04-03");
+  assert.equal(vehicle.purchaseMileage, 410000);
 
   const partsResponse = await worker.fetch(new Request("http://localhost/api/bmw/parts?limit=200"), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(partsResponse.status, 200);
   const { parts } = await partsResponse.json();
-  assert.equal(parts.length, 288);
+  assert.equal(parts.length, 306);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
   const componentIds = new Set(parts.map((part) => part.id));
   for (const part of parts) {
@@ -89,7 +99,15 @@ test("renders the retained wiki shell and production metadata", async () => {
   const factoryBattery = parts.find((part) => part.id === "factory-battery-80ah");
   assert.equal(factoryBattery.oem[0].number, "61217604816");
   assert.deepEqual(factoryBattery.saEvaluation.matched, ["SB080"]);
-  assert.equal(factoryBattery.technical["Current installed battery"], "Unknown / not recorded");
+  assert.match(factoryBattery.technical["Current installed battery"], /A-mega Premium/);
+  assert.equal(parts.find((part) => part.id === "rear-window-lifter-left").oem[0].number, "51357140589");
+  assert.equal(parts.find((part) => part.id === "rear-window-lifter-right").oem[0].number, "51357140590");
+  assert.equal(parts.find((part) => part.id === "rear-window-motor-left").catalogue[0].position, "2");
+  assert.equal(parts.find((part) => part.id === "tailgate-pushbutton").oem[0].number, "51247118158");
+  assert.equal(parts.find((part) => part.id === "tailgate-striker").catalogue[0].diagramId, "41_1689");
+  assert.equal(parts.find((part) => part.id === "panorama-roof-front-glass-s402").oem[0].number, "54137176307");
+  assert.deepEqual(parts.find((part) => part.id === "panorama-roof-frame-seal").saEvaluation.matched, ["S402"]);
+  assert.equal(parts.find((part) => part.id === "panorama-roof-drain-valve").catalogue[0].position, "4");
   assert.equal(parts.find((part) => part.id === "battery-negative-cable-selection").compatibility, "VIN / Option Verification Required");
   assert.equal(parts.find((part) => part.id === "alternator-selection-pre-2006-11").compatibility, "VIN / Option Verification Required");
   const dde = parts.find((part) => part.id === "dde-basic-control-unit");

@@ -150,6 +150,11 @@ export interface VehicleProfile {
   interiorCode: string;
   interior: string;
   battery: string;
+  currentMileage: number;
+  mileageStatus: string;
+  purchaseDate: string;
+  purchaseMileage: number;
+  purchasePriceEur: number;
   factoryOptions: FactoryOption[];
   factoryOptionCodes: string[];
   notes: string[];

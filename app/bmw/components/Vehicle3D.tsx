@@ -6,7 +6,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { MeshTarget } from "@/lib/bmw/types";
 
-export type VisibilityState = { body: boolean; transparentBody: boolean; wheels: boolean; engine: boolean; drivetrain: boolean; suspension: boolean; brakes: boolean; exhaust: boolean; electrical: boolean; interior: boolean };
+export type VisibilityState = { body: boolean; transparentBody: boolean; wheels: boolean; engine: boolean; drivetrain: boolean; suspension: boolean; brakes: boolean; exhaust: boolean; electrical: boolean; interior: boolean; doors: boolean; roof: boolean };
 export type CameraPreset = "perspective" | "front" | "rear" | "left" | "right" | "top" | "underside";
 
 export const vehicleRegions = [
@@ -565,6 +565,42 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode }:
         </Selectable>
         <Selectable region="professional-radio" selected={selectedRegion === "professional-radio"} onSelect={onSelectRegion}>
           <RoundedBox args={[0.13, 0.16, 0.42]} radius={0.025} smoothness={2} position={[0.69, 1.39, 0]}><meshStandardMaterial color="#6d91c2" emissive="#203f6d" emissiveIntensity={0.75} /></RoundedBox>
+        </Selectable>
+      </group>}
+
+      {visibility.doors && <group position={[0, bodyOffset + explode * 1.05, 0]}>
+        <Selectable region="door-internals" selected={selectedRegion === "door-internals"} onSelect={onSelectRegion}>
+          {[.72,.98].map((y) => <group key={y}><mesh position={[.82,y,1.06]}><cylinderGeometry args={[.035,.035,.22,10]}/><meshStandardMaterial color="#d3a565" metalness={.7}/></mesh><mesh position={[.82,y,-1.06]}><cylinderGeometry args={[.035,.035,.22,10]}/><meshStandardMaterial color="#d3a565" metalness={.7}/></mesh></group>)}
+        </Selectable>
+        <Selectable region="door-internals-left" selected={selectedRegion === "door-internals-left"} onSelect={onSelectRegion}>
+          <mesh position={[-1.05,1.12,1.08]} rotation={[0,0,.18]}><boxGeometry args={[1.02,.055,.055]}/><meshStandardMaterial color="#68a8c8" metalness={.45}/></mesh>
+          <mesh position={[-1.05,.82,1.08]} rotation={[0,0,-.18]}><boxGeometry args={[1.02,.055,.055]}/><meshStandardMaterial color="#68a8c8" metalness={.45}/></mesh>
+          <mesh position={[-1.02,.94,1.1]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.12,.12,.1,16]}/><meshStandardMaterial color="#6882a8" emissive="#1f385d"/></mesh>
+        </Selectable>
+        <Selectable region="door-internals-right" selected={selectedRegion === "door-internals-right"} onSelect={onSelectRegion}>
+          <mesh position={[-1.05,1.12,-1.08]} rotation={[0,0,.18]}><boxGeometry args={[1.02,.055,.055]}/><meshStandardMaterial color="#68a8c8" metalness={.45}/></mesh>
+          <mesh position={[-1.05,.82,-1.08]} rotation={[0,0,-.18]}><boxGeometry args={[1.02,.055,.055]}/><meshStandardMaterial color="#68a8c8" metalness={.45}/></mesh>
+          <mesh position={[-1.02,.94,-1.1]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.12,.12,.1,16]}/><meshStandardMaterial color="#6882a8" emissive="#1f385d"/></mesh>
+        </Selectable>
+        <Selectable region="tailgate-internals" selected={selectedRegion === "tailgate-internals"} onSelect={onSelectRegion}>
+          <mesh position={[-2.8,1.22,.2]}><boxGeometry args={[.12,.13,.28]}/><meshStandardMaterial color="#6fb1c7" emissive="#184959"/></mesh>
+          <mesh position={[-2.82,.78,0]}><boxGeometry args={[.13,.14,.3]}/><meshStandardMaterial color="#b28e63" metalness={.62}/></mesh>
+          <mesh position={[-2.74,1.02,-.25]} rotation={[0,0,.8]}><cylinderGeometry args={[.018,.018,.58,8]}/><meshStandardMaterial color="#d6b06b"/></mesh>
+        </Selectable>
+      </group>}
+
+      {visibility.roof && <group position={[0, bodyOffset + explode * 1.45, 0]}>
+        <Selectable region="roof-mechanical" selected={selectedRegion === "roof-mechanical"} onSelect={onSelectRegion}>
+          <RoundedBox args={[1.75,.055,1.36]} radius={.05} smoothness={2} position={[.05,2.08,0]}><meshPhysicalMaterial color="#52738d" transparent opacity={.58} transmission={.25}/></RoundedBox>
+          <mesh position={[-1.28,2.11,0]}><torusGeometry args={[.58,.025,8,28]}/><meshStandardMaterial color="#69a89f"/></mesh>
+          <mesh position={[.98,2.13,0]} rotation={[Math.PI/2,0,0]}><boxGeometry args={[.05,.1,1.28]}/><meshStandardMaterial color="#d6a968"/></mesh>
+          <mesh position={[-.55,2.16,0]}><boxGeometry args={[3.05,.035,1.55]}/><meshStandardMaterial color="#60809a" wireframe/></mesh>
+        </Selectable>
+        <Selectable region="roof-drainage" selected={selectedRegion === "roof-drainage"} onSelect={onSelectRegion}>
+          <mesh position={[-1.55,1.93,.77]} rotation={[0,0,-.42]}><cylinderGeometry args={[.022,.022,1.45,8]}/><meshStandardMaterial color="#4bb7aa"/></mesh>
+          <mesh position={[-1.55,1.93,-.77]} rotation={[0,0,-.42]}><cylinderGeometry args={[.022,.022,1.45,8]}/><meshStandardMaterial color="#4bb7aa"/></mesh>
+          <mesh position={[-2.23,1.62,.82]}><sphereGeometry args={[.06,12,8]}/><meshStandardMaterial color="#62d0bd" emissive="#174f47"/></mesh>
+          <mesh position={[-2.23,1.62,-.82]}><sphereGeometry args={[.06,12,8]}/><meshStandardMaterial color="#62d0bd" emissive="#174f47"/></mesh>
         </Selectable>
       </group>}
 
