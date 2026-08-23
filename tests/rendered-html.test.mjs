@@ -52,6 +52,10 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /Clutch &amp; gearbox/);
   assert.match(bmwHtml, /VU31 · clutch, GS6-37DZ and gearshift linkage/);
   assert.match(bmwHtml, /Technical views/);
+  assert.match(bmwHtml, /Vehicle presentation/);
+  assert.match(bmwHtml, /Complete A22 exterior/);
+  assert.match(bmwHtml, /Technical explorer/);
+  assert.match(bmwHtml, /Transparent systems view/);
   assert.match(bmwHtml, /EGR \+ vacuum control/);
   assert.match(bmwHtml, /Turbo exhaust side/);
   assert.match(bmwHtml, /S200 DPF \+ sensors/);
