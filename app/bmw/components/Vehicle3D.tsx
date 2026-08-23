@@ -29,6 +29,7 @@ type Props = {
   preset: CameraPreset;
   focusTarget?: MeshTarget | null;
   maintenanceMode?: boolean;
+  lightingMode?: "daylight" | "studio";
 };
 
 function Selectable({ region, selected, children, onSelect }: { region: string; selected: boolean; children: React.ReactNode; onSelect: (region: string) => void }) {
@@ -135,31 +136,33 @@ const cabinRing = (lower: number, middle: number, roof: number, lowerWidth: numb
 ];
 
 const E91_LOWER_SHELL: LoftSection[] = [
-  {x:3.16,ring:bodyRing(.13,.2,.53,.88,.98,.72,.96,.86,.42)},
-  {x:2.98,ring:bodyRing(.1,.2,.58,.98,1.08,1.02,1.19,1.09,.55)},
-  {x:2.56,ring:bodyRing(.08,.2,.63,1.04,1.17,1.13,1.28,1.2,.7)},
-  {x:2.0,ring:bodyRing(.07,.18,.65,1.06,1.2,1.16,1.3,1.22,.78)},
-  {x:1.38,ring:bodyRing(.07,.18,.65,1.07,1.14,1.16,1.3,1.23,.82)},
-  {x:.45,ring:bodyRing(.07,.18,.66,1.08,1.1,1.16,1.3,1.24,.84)},
-  {x:-.65,ring:bodyRing(.07,.18,.66,1.09,1.11,1.16,1.3,1.25,.85)},
-  {x:-1.45,ring:bodyRing(.07,.18,.68,1.1,1.13,1.17,1.31,1.27,.86)},
-  {x:-1.95,ring:bodyRing(.07,.18,.7,1.12,1.16,1.18,1.32,1.29,.87)},
-  {x:-2.48,ring:bodyRing(.08,.2,.69,1.1,1.14,1.15,1.3,1.27,.84)},
-  {x:-2.95,ring:bodyRing(.1,.21,.62,1.02,1.08,1.04,1.2,1.15,.72)},
-  {x:-3.31,ring:bodyRing(.16,.24,.55,.91,.98,.74,1.02,.98,.56)},
+  {x:3.26,ring:bodyRing(.18,.23,.49,.8,.9,.68,.89,.77,.34)},
+  {x:3.12,ring:bodyRing(.12,.2,.57,.94,1.04,.91,1.09,1.0,.48)},
+  {x:2.84,ring:bodyRing(.08,.19,.63,1.02,1.13,1.08,1.24,1.15,.63)},
+  {x:2.4,ring:bodyRing(.06,.18,.65,1.05,1.18,1.15,1.29,1.21,.74)},
+  {x:2.0,ring:bodyRing(.06,.17,.66,1.06,1.19,1.17,1.3,1.22,.78)},
+  {x:1.42,ring:bodyRing(.06,.17,.66,1.07,1.13,1.17,1.3,1.23,.81)},
+  {x:.48,ring:bodyRing(.06,.17,.66,1.08,1.1,1.17,1.3,1.24,.83)},
+  {x:-.62,ring:bodyRing(.06,.17,.67,1.09,1.11,1.17,1.3,1.25,.84)},
+  {x:-1.42,ring:bodyRing(.06,.17,.69,1.11,1.13,1.18,1.31,1.27,.85)},
+  {x:-1.96,ring:bodyRing(.06,.18,.71,1.14,1.17,1.19,1.33,1.3,.87)},
+  {x:-2.38,ring:bodyRing(.07,.19,.71,1.15,1.18,1.18,1.33,1.3,.86)},
+  {x:-2.76,ring:bodyRing(.08,.2,.68,1.1,1.15,1.13,1.29,1.26,.82)},
+  {x:-3.08,ring:bodyRing(.11,.21,.62,1.01,1.08,1.0,1.18,1.13,.68)},
+  {x:-3.34,ring:bodyRing(.17,.24,.55,.9,.96,.72,1.0,.96,.53)},
 ];
 const E91_CABIN_SHELL: LoftSection[] = [
-  {x:1.3,ring:cabinRing(1.05,1.08,1.11,1.2,1.09,.75)},
-  {x:.86,ring:cabinRing(1.06,1.4,1.56,1.2,1.04,.77)},
-  {x:.42,ring:cabinRing(1.07,1.5,1.63,1.2,1.03,.77)},
-  {x:-.45,ring:cabinRing(1.07,1.52,1.65,1.21,1.04,.78)},
-  {x:-1.45,ring:cabinRing(1.08,1.51,1.63,1.22,1.05,.8)},
-  {x:-2.24,ring:cabinRing(1.09,1.47,1.58,1.22,1.05,.81)},
-  {x:-2.72,ring:cabinRing(1.08,1.38,1.52,1.18,1.0,.77)},
-  {x:-3.12,ring:cabinRing(1.04,1.08,1.12,1.04,.91,.63)},
+  {x:1.22,ring:cabinRing(1.045,1.07,1.1,1.2,1.08,.72)},
+  {x:.9,ring:cabinRing(1.05,1.37,1.48,1.2,1.03,.75)},
+  {x:.55,ring:cabinRing(1.055,1.47,1.58,1.2,1.02,.76)},
+  {x:-.3,ring:cabinRing(1.06,1.49,1.61,1.21,1.03,.77)},
+  {x:-1.35,ring:cabinRing(1.07,1.49,1.6,1.22,1.04,.79)},
+  {x:-2.14,ring:cabinRing(1.08,1.45,1.56,1.22,1.05,.8)},
+  {x:-2.62,ring:cabinRing(1.075,1.36,1.47,1.18,.99,.75)},
+  {x:-3.08,ring:cabinRing(1.03,1.07,1.1,1.03,.9,.61)},
 ];
 
-function buildLoftGeometry(sections: LoftSection[], longitudinalSegments = 56) {
+function buildLoftGeometry(sections: LoftSection[], longitudinalSegments = 80) {
   const ringSize = sections[0].ring.length;
   const curves = Array.from({length:ringSize},(_,ringIndex)=>new THREE.CatmullRomCurve3(sections.map(section=>new THREE.Vector3(section.x,section.ring[ringIndex][0],section.ring[ringIndex][1])),false,"catmullrom",.2));
   const positions:number[]=[]; const indices:number[]=[];
@@ -185,18 +188,23 @@ function ShapeSurface({commands,position,rotation=[0,0,0],color,opacity=1,metaln
   return <mesh geometry={geometry} position={position} rotation={rotation} renderOrder={2}><meshPhysicalMaterial color={color} emissive={emissive} emissiveIntensity={emissive?1.15:0} metalness={metalness} roughness={roughness} clearcoat={.7} transparent={opacity<1} opacity={opacity} depthWrite={opacity>.3} side={THREE.DoubleSide}/></mesh>;
 }
 
+function ExtrudedShapeSurface({commands,position,rotation=[0,0,0],color,depth=.055,opacity=1,metalness=.2,roughness=.12,emissive}: {commands:ShapeCommand[];position:[number,number,number];rotation?:[number,number,number];color:string;depth?:number;opacity?:number;metalness?:number;roughness?:number;emissive?:string}){
+  const geometry=useMemo(()=>{const shape=new THREE.Shape();for(const command of commands){if(command[0]==="M")shape.moveTo(command[1],command[2]);else if(command[0]==="L")shape.lineTo(command[1],command[2]);else shape.quadraticCurveTo(command[1],command[2],command[3],command[4]);}shape.closePath();const result=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:3,curveSegments:24});result.translate(0,0,-depth*.5);result.computeVertexNormals();return result;},[commands,depth]);
+  return <mesh geometry={geometry} position={position} rotation={rotation} castShadow renderOrder={2}><meshPhysicalMaterial color={color} emissive={emissive} emissiveIntensity={emissive?1.05:0} metalness={metalness} roughness={roughness} clearcoat={.74} transparent={opacity<1} opacity={opacity} depthWrite={opacity>.3}/></mesh>;
+}
+
 function QuadSurface({vertices,color,opacity}: {vertices:Array<[number,number,number]>;color:string;opacity:number}){
   const geometry=useMemo(()=>{const result=new THREE.BufferGeometry();result.setAttribute("position",new THREE.Float32BufferAttribute(vertices.flat(),3));result.setIndex([0,1,2,0,2,3]);result.computeVertexNormals();return result;},[vertices]);
   return <mesh geometry={geometry} renderOrder={2}><meshPhysicalMaterial color={color} metalness={.12} roughness={.045} clearcoat={.94} transmission={opacity > .25 ? .12 : 0} transparent opacity={opacity} depthWrite={opacity>.3} side={THREE.DoubleSide}/></mesh>;
 }
 
-const FRONT_GLASS:ShapeCommand[]=[["M",1.24,1.08],["Q",.98,1.43,.7,1.57],["Q",.3,1.63,-.2,1.58],["L",-.12,1.08]];
-const REAR_GLASS:ShapeCommand[]=[["M",-.16,1.08],["Q",-.21,1.35,-.25,1.58],["Q",-.78,1.63,-1.35,1.58],["Q",-1.44,1.35,-1.5,1.17],["L",-1.34,1.07]];
-const CARGO_GLASS:ShapeCommand[]=[["M",-1.42,1.07],["Q",-1.5,1.22,-1.53,1.54],["Q",-2.05,1.59,-2.45,1.5],["Q",-2.73,1.38,-2.88,1.11],["L",-2.48,1.08],["Q",-2.32,1.16,-2.18,1.23],["L",-1.66,1.23]];
+const FRONT_GLASS:ShapeCommand[]=[["M",1.18,1.07],["Q",.98,1.34,.72,1.49],["Q",.3,1.58,-.19,1.54],["L",-.13,1.075]];
+const REAR_GLASS:ShapeCommand[]=[["M",-.17,1.075],["Q",-.21,1.34,-.24,1.55],["Q",-.78,1.59,-1.34,1.56],["Q",-1.43,1.34,-1.49,1.18],["L",-1.33,1.07]];
+const CARGO_GLASS:ShapeCommand[]=[["M",-1.42,1.07],["Q",-1.49,1.23,-1.52,1.53],["Q",-2.03,1.57,-2.42,1.48],["Q",-2.66,1.36,-2.82,1.12],["L",-2.48,1.08],["Q",-2.31,1.16,-2.16,1.25],["L",-1.65,1.25]];
 const BODY_HOTSPOT:ShapeCommand[]=[["M",-3.28,.18],["L",-3.08,1.03],["L",1.34,1.08],["L",2.55,1.16],["L",3.14,.82],["L",3.14,.18]];
-const KIDNEY:ShapeCommand[]=[["M",-.13,.2],["Q",0,.25,.13,.2],["L",.11,-.17],["Q",0,-.24,-.11,-.17]];
-const HEADLAMP:ShapeCommand[]=[["M",-.43,-.11],["Q",-.38,.17,-.05,.2],["Q",.28,.19,.48,.05],["Q",.39,-.14,.08,-.16]];
-const LOWER_INTAKE:ShapeCommand[]=[["M",-.55,.07],["Q",0,.14,.55,.07],["L",.46,-.09],["Q",0,-.14,-.46,-.09]];
+const KIDNEY:ShapeCommand[]=[["M",-.14,.21],["Q",-.02,.26,.13,.21],["Q",.15,.02,.105,-.19],["Q",0,-.245,-.11,-.19],["Q",-.16,.02,-.14,.21]];
+const HEADLAMP:ShapeCommand[]=[["M",-.46,-.105],["Q",-.39,.17,-.08,.2],["Q",.25,.19,.5,.035],["Q",.39,-.14,.06,-.165]];
+const LOWER_INTAKE:ShapeCommand[]=[["M",-.6,.075],["Q",0,.15,.6,.075],["L",.49,-.105],["Q",0,-.15,-.49,-.105]];
 const REAR_LAMP_OUTER:ShapeCommand[]=[["M",-.17,.19],["Q",.02,.24,.24,.15],["L",.2,-.13],["Q",0,-.19,-.2,-.12]];
 const REAR_LAMP_INNER:ShapeCommand[]=[["M",-.22,.12],["Q",.02,.16,.25,.1],["L",.21,-.1],["Q",-.02,-.14,-.24,-.08]];
 
@@ -204,13 +212,14 @@ function InvisibleSideTarget({region,side,selected,onSelect}: {region:string;sid
   return <Selectable region={region} selected={selected} onSelect={onSelect}><ShapeSurface commands={BODY_HOTSPOT} position={[0,0,side*1.315]} color="#ffffff" opacity={.001}/></Selectable>;
 }
 
-function E91Headlamp({side,opacity}: {side:number;opacity:number}){
-  return <group position={[3.145,1.0,side*.68]}>
-    <mesh position={[-.018,0,0]} rotation={[0,side*Math.PI/2,0]} scale={[1.03,1.04,1]}><shapeGeometry args={[(()=>{const shape=new THREE.Shape();shape.moveTo(-.43,-.11);shape.quadraticCurveTo(-.38,.17,-.05,.2);shape.quadraticCurveTo(.28,.19,.48,.05);shape.quadraticCurveTo(.39,-.14,.08,-.16);shape.closePath();return shape;})(),18]}/><meshStandardMaterial color="#11161d" roughness={.3}/></mesh>
-    <ShapeSurface commands={HEADLAMP} position={[0,0,0]} rotation={[0,side*Math.PI/2,0]} color="#dce8ef" opacity={opacity} roughness={.028} emissive="#a9c9e1"/>
+function E91Headlamp({side,opacity,paint}: {side:number;opacity:number;paint:string}){
+  return <group position={[3.18,.995,side*.69]}>
+    <ExtrudedShapeSurface commands={HEADLAMP} position={[-.01,0,0]} rotation={[0,side*Math.PI/2,0]} color="#10151b" depth={.075} roughness={.26}/>
+    <ShapeSurface commands={HEADLAMP} position={[.03,0,0]} rotation={[0,side*Math.PI/2,0]} color="#dce8ef" opacity={opacity} roughness={.024} emissive="#a9c9e1"/>
     {[-.13,.13].map(offset=><group key={offset}><mesh position={[.016,.015,side*offset]} rotation={[0,Math.PI/2,0]}><torusGeometry args={[.105,.014,10,34]}/><meshPhysicalMaterial color="#f4f9ff" emissive="#c1e1f5" emissiveIntensity={2.25} roughness={.08} clearcoat={.8}/></mesh><mesh position={[.007,.015,side*offset]} rotation={[0,Math.PI/2,0]}><circleGeometry args={[.072,28]}/><meshStandardMaterial color="#2e3944" metalness={.66} roughness={.12}/></mesh></group>)}
     <mesh position={[.02,.01,side*.36]} rotation={[0,Math.PI/2,0]} scale={[1,.72,1]}><circleGeometry args={[.075,24]}/><meshStandardMaterial color="#d98b35" emissive="#8b420c" emissiveIntensity={.7}/></mesh>
-    <Line points={[[.022,.16,side*-.38],[.022,.2,side*-.05],[.022,.14,side*.36],[.022,-.1,side*.4],[.022,-.15,side*.04],[.022,-.11,side*-.38]]} color="#eef4f8" lineWidth={1.05}/>
+    <Line points={[[.022,.16,side*-.41],[.022,.2,side*-.08],[.022,.14,side*.39],[.022,-.1,side*.42],[.022,-.155,side*.04],[.022,-.105,side*-.41]]} color="#eef4f8" lineWidth={1.05}/>
+    <Line points={[[.03,.225,side*-.43],[-.01,.255,side*-.08],[-.05,.205,side*.43]]} color={paint} lineWidth={3.1}/>
   </group>;
 }
 
@@ -226,13 +235,13 @@ function E91Mirror({ side, paint, opacity }: { side: number; paint: string; opac
 function E91RearLamp({ side, transparent }: { side: number; transparent: boolean }) {
   const opacity=transparent?.14:.96;
   return <group>
-    <group position={[-3.325,.88,side*.91]}>
-      <ShapeSurface commands={REAR_LAMP_OUTER} position={[0,0,0]} rotation={[0,-side*Math.PI/2,0]} color="#a20b17" opacity={opacity} roughness={.035} emissive="#69030b"/>
+    <group position={[-3.34,.9,side*.91]}>
+      <ExtrudedShapeSurface commands={REAR_LAMP_OUTER} position={[0,0,0]} rotation={[0,-side*Math.PI/2,0]} color="#a20b17" depth={.055} opacity={opacity} roughness={.035} emissive="#69030b"/>
       <Line points={[[.008,.18,side*-.16],[.008,.22,side*.03],[.008,.13,side*.23],[.008,-.12,side*.2],[.008,-.17,side*-.02],[.008,-.11,side*-.19]]} color="#e34952" lineWidth={1}/>
       <mesh position={[-.012,.015,side*.055]} rotation={[0,Math.PI/2,0]} scale={[1,.38,1]}><circleGeometry args={[.13,26]}/><meshStandardMaterial color="#ecedf0" emissive="#b5bec8" emissiveIntensity={.26}/></mesh>
     </group>
-    <group position={[-3.31,.89,side*.58]}>
-      <ShapeSurface commands={REAR_LAMP_INNER} position={[0,0,0]} rotation={[0,-side*Math.PI/2,0]} color="#910912" opacity={opacity} roughness={.04} emissive="#570207"/>
+    <group position={[-3.325,.9,side*.58]}>
+      <ExtrudedShapeSurface commands={REAR_LAMP_INNER} position={[0,0,0]} rotation={[0,-side*Math.PI/2,0]} color="#910912" depth={.05} opacity={opacity} roughness={.04} emissive="#570207"/>
       <mesh position={[-.012,.01,side*.025]} rotation={[0,Math.PI/2,0]} scale={[1,.32,1]}><circleGeometry args={[.12,24]}/><meshStandardMaterial color="#d9dde0" emissive="#919ca6" emissiveIntensity={.22}/></mesh>
     </group>
   </group>;
@@ -250,47 +259,51 @@ function E91Exterior({ selectedRegion, onSelectRegion, transparent }: { selected
       <ShapeSurface commands={FRONT_GLASS} position={[0,0,0]} color="#101820" opacity={glassOpacity}/>
       <ShapeSurface commands={REAR_GLASS} position={[0,0,0]} color="#101820" opacity={glassOpacity}/>
       <ShapeSurface commands={CARGO_GLASS} position={[0,0,0]} color="#101820" opacity={glassOpacity}/>
-      <Line points={[[2.94,.91,0],[1.36,1.07,0],[.48,1.075,0],[-.48,1.08,0],[-1.44,1.085,0],[-2.48,1.09,0],[-2.96,1.04,0]]} color={transparent?"#70757b":"#7d8186"} lineWidth={1.65}/>
-      <Line points={[[1.36,1.075,0],[1.02,1.47,0],[.68,1.6,0],[-1.46,1.6,0],[-2.18,1.54,0],[-2.84,1.12,0],[-2.49,1.075,0],[-2.18,1.23,0],[-1.66,1.23,0]]} color={transparent?"#80858a":"#b7bcc0"} lineWidth={1.2}/>
+      <Line points={[[2.98,.9,0],[1.25,1.065,0],[.46,1.07,0],[-.48,1.075,0],[-1.45,1.08,0],[-2.5,1.085,0],[-3.02,1.02,0]]} color={transparent?"#70757b":"#7d8186"} lineWidth={1.65}/>
+      <Line points={[[1.2,1.07,0],[.98,1.36,0],[.69,1.51,0],[.28,1.575,0],[-1.37,1.575,0],[-2.13,1.54,0],[-2.78,1.13,0],[-2.49,1.075,0],[-2.16,1.25,0],[-1.65,1.25,0]]} color={transparent?"#80858a":"#b7bcc0"} lineWidth={1.2}/>
       <Line points={[[1.34,.24,0],[-2.83,.24,0]]} color={transparent?"#62666a":trim} lineWidth={1.8}/>
       {[.11,-1.39].map(x=><Line key={x} points={[[x,.25,0],[x,1.08,0]]} color={transparent?"#656a70":"#252a2f"} lineWidth={1.25}/>)}
       {[.1,-1.42].map(x=><mesh key={`pillar-${x}`} position={[x,1.36,.008]}><boxGeometry args={[.065,.55,.035]}/><meshStandardMaterial color={trim} roughness={.25} transparent opacity={opacity}/></mesh>)}
       {[.25,-1.12].map(x=><RoundedBox key={x} args={[.3,.035,.032]} radius={.016} smoothness={2} position={[x,.96,.025]}><meshStandardMaterial color="#a8adb1" metalness={.92} roughness={.14} transparent opacity={opacity}/></RoundedBox>)}
       {[2,-1.95].map(x=><mesh key={x} position={[x,.08,.035]}><torusGeometry args={[.555,.025,10,56,Math.PI]}/><meshStandardMaterial color={paint} metalness={.67} roughness={.2} transparent opacity={opacity}/></mesh>)}
       <RoundedBox args={[4.42,.12,.1]} radius={.045} smoothness={3} position={[-.57,.16,.015]}><meshPhysicalMaterial color={paintDark} metalness={.42} roughness={.24} clearcoat={.46} transparent opacity={opacity}/></RoundedBox>
-      <Line points={[[2.73,.72,.01],[1.28,.82,.01],[-.1,.82,.01],[-1.48,.83,.01],[-2.73,.76,.01]]} color={transparent?"#757a80":"#34383d"} lineWidth={1.05}/>
+      <Line points={[[2.76,.74,.01],[1.3,.83,.01],[-.08,.84,.01],[-1.47,.86,.01],[-2.15,.89,.01],[-2.78,.81,.01]]} color={transparent?"#757a80":"#34383d"} lineWidth={1.05}/>
+      <Line points={[[2.64,.62,.012],[1.38,.69,.012],[.12,.7,.012],[-1.39,.72,.012],[-2.54,.74,.012]]} color={transparent?"#656b70":"#666a70"} lineWidth={.55}/>
     </group>)}
 
-    <QuadSurface vertices={[[1.31,1.08,-1.03],[1.31,1.08,1.03],[.7,1.58,.78],[.7,1.58,-.78]]} color="#101a22" opacity={glassOpacity}/>
+    <QuadSurface vertices={[[1.22,1.07,-1.02],[1.22,1.07,1.02],[.69,1.51,.76],[.69,1.51,-.76]]} color="#101a22" opacity={glassOpacity}/>
     <Selectable region="tailgate" selected={selectedRegion==="tailgate"} onSelect={onSelectRegion}>
-      <QuadSurface vertices={[[-3.13,1.08,1.0],[-3.13,1.08,-1.0],[-2.72,1.51,-.76],[-2.72,1.51,.76]]} color="#0d161e" opacity={glassOpacity}/>
-      <mesh position={[-3.21,.91,0]}><boxGeometry args={[.035,.2,.69]}/><meshStandardMaterial color={paintDark} metalness={.62} roughness={.2} transparent opacity={opacity}/></mesh>
-      <mesh position={[-3.225,1.0,0]}><boxGeometry args={[.02,.025,.25]}/><meshStandardMaterial color="#b8bdc2" metalness={.92}/></mesh>
-      <mesh position={[-3.238,1.33,.03]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.018,.018,.62,10]}/><meshStandardMaterial color="#20252b" metalness={.5}/></mesh>
-      <mesh position={[-3.245,1.05,0]} rotation={[0,Math.PI/2,0]}><torusGeometry args={[.065,.014,10,28]}/><meshStandardMaterial color="#d5d8db" metalness={.9} roughness={.14}/></mesh>
+      <QuadSurface vertices={[[-3.19,1.05,1.0],[-3.19,1.05,-1.0],[-2.63,1.47,-.75],[-2.63,1.47,.75]]} color="#0d161e" opacity={glassOpacity}/>
+      <mesh position={[-3.25,.89,0]}><boxGeometry args={[.045,.23,.72]}/><meshStandardMaterial color={paintDark} metalness={.62} roughness={.2} transparent opacity={opacity}/></mesh>
+      <mesh position={[-3.265,.99,0]}><boxGeometry args={[.02,.025,.25]}/><meshStandardMaterial color="#b8bdc2" metalness={.92}/></mesh>
+      <mesh position={[-3.258,1.3,.03]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.018,.018,.64,10]}/><meshStandardMaterial color="#20252b" metalness={.5}/></mesh>
+      <mesh position={[-3.272,1.03,0]} rotation={[0,Math.PI/2,0]}><torusGeometry args={[.065,.014,10,28]}/><meshStandardMaterial color="#d5d8db" metalness={.9} roughness={.14}/></mesh>
+      <Line points={[[-3.352,.28,-1.02],[-3.35,1.04,-1.02],[-3.14,1.44,-.76],[-2.72,1.55,-.64]]} color={transparent?"#71767b":"#30343a"} lineWidth={.9}/>
+      <Line points={[[-3.352,.28,1.02],[-3.35,1.04,1.02],[-3.14,1.44,.76],[-2.72,1.55,.64]]} color={transparent?"#71767b":"#30343a"} lineWidth={.9}/>
+      <Line points={[[-3.352,.28,-1.02],[-3.37,.25,0],[-3.352,.28,1.02]]} color={transparent?"#71767b":"#30343a"} lineWidth={.9}/>
     </Selectable>
 
-    <Line points={[[3.14,1.02,-.06],[2.92,1.13,-.09],[1.55,1.2,-.43]]} color={transparent?"#7a7f84":"#303338"} lineWidth={1.15}/>
-    <Line points={[[3.14,1.02,.06],[2.92,1.13,.09],[1.55,1.2,.43]]} color={transparent?"#7a7f84":"#303338"} lineWidth={1.15}/>
-    <Line points={[[3.14,.98,-.48],[2.83,1.1,-.58],[1.55,1.18,-.78]]} color={transparent?"#777c82":"#62666b"} lineWidth={.8}/>
-    <Line points={[[3.14,.98,.48],[2.83,1.1,.58],[1.55,1.18,.78]]} color={transparent?"#777c82":"#62666b"} lineWidth={.8}/>
+    <Line points={[[3.22,1.0,-.055],[3.02,1.11,-.08],[2.56,1.17,-.18],[1.48,1.19,-.42]]} color={transparent?"#7a7f84":"#303338"} lineWidth={1.15}/>
+    <Line points={[[3.22,1.0,.055],[3.02,1.11,.08],[2.56,1.17,.18],[1.48,1.19,.42]]} color={transparent?"#7a7f84":"#303338"} lineWidth={1.15}/>
+    <Line points={[[3.19,.96,-.44],[2.88,1.08,-.57],[2.38,1.15,-.68],[1.5,1.17,-.78]]} color={transparent?"#777c82":"#62666b"} lineWidth={.8}/>
+    <Line points={[[3.19,.96,.44],[2.88,1.08,.57],[2.38,1.15,.68],[1.5,1.17,.78]]} color={transparent?"#777c82":"#62666b"} lineWidth={.8}/>
 
     <Selectable region="front-bumper" selected={selectedRegion==="front-bumper"} onSelect={onSelectRegion}>
-      {[-.155,.155].map(z=><group key={z} position={[3.184,.82,z]}><ShapeSurface commands={KIDNEY} position={[0,0,0]} rotation={[0,Math.PI/2,0]} color="#080a0c" metalness={.35} roughness={.28}/><Line points={[[.006,.2,-.13],[.006,.23,0],[.006,.2,.13],[.006,-.17,.11],[.006,-.215,0],[.006,-.17,-.11],[.006,.2,-.13]]} color="#d6dade" lineWidth={1.75}/>{[-.075,-.037,0,.037,.075].map(slat=><mesh key={slat} position={[.008,0,slat]}><boxGeometry args={[.026,.34,.012]}/><meshPhysicalMaterial color="#15181c" metalness={.65} roughness={.19} clearcoat={.35}/></mesh>)}</group>)}
-      <ShapeSurface commands={LOWER_INTAKE} position={[3.175,.4,0]} rotation={[0,Math.PI/2,0]} color="#080a0d" roughness={.42}/>
-      {[-.4,-.2,0,.2,.4].map(z=><mesh key={`intake-slat-${z}`} position={[3.184,.4,z]}><boxGeometry args={[.024,.17,.014]}/><meshStandardMaterial color="#292e34" metalness={.35} roughness={.32}/></mesh>)}
-      {[-1,1].map(side=><RoundedBox key={`corner-${side}`} args={[.14,.32,.42]} radius={.085} smoothness={5} position={[3.11,.49,side*.86]} rotation={[0,0,side*.05]}><meshPhysicalMaterial color={paint} metalness={.68} roughness={.18} clearcoat={.8} transparent opacity={opacity}/></RoundedBox>)}
-      {[-.79,.79].map(z=><group key={z} position={[3.184,.43,z]}><mesh rotation={[0,Math.PI/2,0]}><torusGeometry args={[.125,.036,12,36]}/><meshStandardMaterial color="#111419" roughness={.4}/></mesh><mesh position={[.01,0,0]} rotation={[0,Math.PI/2,0]}><circleGeometry args={[.077,28]}/><meshPhysicalMaterial color="#d9e5ed" emissive="#abc9dc" emissiveIntensity={.5} roughness={.035} clearcoat={.82}/></mesh></group>)}
+      {[-.155,.155].map((z,index)=><group key={z} position={[3.205,.82,z]} rotation={[0,0,index===0?-.035:.035]}><ExtrudedShapeSurface commands={KIDNEY} position={[0,0,0]} rotation={[0,Math.PI/2,0]} color="#080a0c" depth={.065} metalness={.35} roughness={.22}/><Line points={[[.035,.2,-.14],[.04,.25,0],[.035,.2,.13],[.035,-.19,.105],[.04,-.245,0],[.035,-.19,-.11],[.035,.2,-.14]]} color="#d6dade" lineWidth={1.75}/>{[-.075,-.037,0,.037,.075].map(slat=><mesh key={slat} position={[.043,0,slat]}><boxGeometry args={[.034,.36,.012]}/><meshPhysicalMaterial color="#15181c" metalness={.65} roughness={.19} clearcoat={.35}/></mesh>)}</group>)}
+      <ExtrudedShapeSurface commands={LOWER_INTAKE} position={[3.205,.4,0]} rotation={[0,Math.PI/2,0]} color="#080a0d" depth={.075} roughness={.38}/>
+      {[-.44,-.22,0,.22,.44].map(z=><mesh key={`intake-slat-${z}`} position={[3.247,.4,z]}><boxGeometry args={[.022,.18,.014]}/><meshStandardMaterial color="#292e34" metalness={.35} roughness={.32}/></mesh>)}
+      {[-.8,.8].map(z=><group key={z} position={[3.21,.43,z]}><mesh rotation={[0,Math.PI/2,0]}><torusGeometry args={[.13,.04,12,40]}/><meshStandardMaterial color="#111419" roughness={.4}/></mesh><mesh position={[.025,0,0]} rotation={[0,Math.PI/2,0]}><circleGeometry args={[.077,32]}/><meshPhysicalMaterial color="#d9e5ed" emissive="#abc9dc" emissiveIntensity={.5} roughness={.035} clearcoat={.82}/></mesh><Line points={[[.03,.14,-.14],[.03,.17,0],[.03,.14,.14],[.03,-.14,.14],[.03,-.17,0],[.03,-.14,-.14],[.03,.14,-.14]]} color={paintDark} lineWidth={2.1}/></group>)}
+      <Line points={[[3.24,.67,-1.03],[3.26,.61,-.68],[3.27,.58,0],[3.26,.61,.68],[3.24,.67,1.03]]} color={transparent?"#73787d":"#32363b"} lineWidth={.75}/>
     </Selectable>
-    <Selectable region="headlights" selected={selectedRegion==="headlights"} onSelect={onSelectRegion}>{[-1,1].map(side=><E91Headlamp key={side} side={side} opacity={transparent?.12:.91}/>)}</Selectable>
-    <Selectable region="headlight-washers" selected={selectedRegion==="headlight-washers"} onSelect={onSelectRegion}>{[-.58,.58].map(z=><mesh key={z} position={[3.16,.7,z]}><boxGeometry args={[.022,.05,.2]}/><meshStandardMaterial color={paintDark} metalness={.62}/></mesh>)}</Selectable>
-    <Selectable region="rear-bumper" selected={selectedRegion==="rear-bumper"} onSelect={onSelectRegion}><RoundedBox args={[.18,.4,2.08]} radius={.11} smoothness={5} position={[-3.28,.43,0]}><meshPhysicalMaterial color={paint} metalness={.66} roughness={.2} clearcoat={.78} transparent opacity={opacity}/></RoundedBox><mesh position={[-3.38,.31,0]}><boxGeometry args={[.025,.09,.92]}/><meshStandardMaterial color="#202328"/></mesh><RoundedBox args={[.035,.23,.82]} radius={.035} smoothness={4} position={[-3.386,.66,0]}><meshStandardMaterial color="#30343a" roughness={.32}/></RoundedBox><mesh position={[-3.408,.66,0]} rotation={[0,Math.PI/2,0]}><planeGeometry args={[.52,.12]}/><meshPhysicalMaterial color="#e7e9eb" roughness={.25} clearcoat={.32}/></mesh></Selectable>
+    <Selectable region="headlights" selected={selectedRegion==="headlights"} onSelect={onSelectRegion}>{[-1,1].map(side=><E91Headlamp key={side} side={side} opacity={transparent?.12:.91} paint={paint}/>)}</Selectable>
+    <Selectable region="headlight-washers" selected={selectedRegion==="headlight-washers"} onSelect={onSelectRegion}>{[-.58,.58].map(z=><mesh key={z} position={[3.225,.7,z]}><boxGeometry args={[.022,.05,.2]}/><meshStandardMaterial color={paintDark} metalness={.62}/></mesh>)}</Selectable>
+    <Selectable region="rear-bumper" selected={selectedRegion==="rear-bumper"} onSelect={onSelectRegion}><RoundedBox args={[.26,.46,2.14]} radius={.15} smoothness={8} position={[-3.3,.44,0]}><meshPhysicalMaterial color={paint} metalness={.66} roughness={.19} clearcoat={.82} transparent opacity={opacity}/></RoundedBox><mesh position={[-3.445,.3,0]}><boxGeometry args={[.025,.075,.96]}/><meshStandardMaterial color="#202328"/></mesh><RoundedBox args={[.045,.25,.84]} radius={.045} smoothness={6} position={[-3.443,.68,0]}><meshStandardMaterial color="#30343a" roughness={.32}/></RoundedBox><mesh position={[-3.468,.68,0]} rotation={[0,Math.PI/2,0]}><planeGeometry args={[.53,.13]}/><meshPhysicalMaterial color="#e7e9eb" roughness={.25} clearcoat={.32}/></mesh></Selectable>
     <Selectable region="rear-lights" selected={selectedRegion==="rear-lights"} onSelect={onSelectRegion}>{[-1,1].map(side=><E91RearLamp key={side} side={side} transparent={transparent}/>)}</Selectable>
 
-    <Selectable region="pdc" selected={selectedRegion==="pdc"} onSelect={onSelectRegion}>{[-.74,-.25,.25,.74].map(z=><mesh key={`fpdc-${z}`} position={[3.175,.53,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.032,.032,.018,18]}/><meshStandardMaterial color={paintDark}/></mesh>)}{[-.74,-.25,.25,.74].map(z=><mesh key={`rpdc-${z}`} position={[-3.34,.48,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.032,.032,.018,18]}/><meshStandardMaterial color={paintDark}/></mesh>)}</Selectable>
+    <Selectable region="pdc" selected={selectedRegion==="pdc"} onSelect={onSelectRegion}>{[-.74,-.25,.25,.74].map(z=><mesh key={`fpdc-${z}`} position={[3.235,.53,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.032,.032,.018,18]}/><meshStandardMaterial color={paintDark}/></mesh>)}{[-.74,-.25,.25,.74].map(z=><mesh key={`rpdc-${z}`} position={[-3.45,.49,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.032,.032,.018,18]}/><meshStandardMaterial color={paintDark}/></mesh>)}</Selectable>
     <Selectable region="mirrors" selected={selectedRegion==="mirrors"} onSelect={onSelectRegion}>{[-1,1].map(side=><E91Mirror key={side} side={side} paint={paint} opacity={opacity}/>)}</Selectable>
-    <Selectable region="panorama-roof" selected={selectedRegion==="panorama-roof"} onSelect={onSelectRegion}><RoundedBox args={[2.05,.035,1.28]} radius={.055} smoothness={4} position={[-.62,1.66,0]} rotation={[0,0,.01]}><meshPhysicalMaterial color="#05080c" roughness={.045} clearcoat={.9} transparent opacity={transparent?.06:.87}/></RoundedBox><mesh position={[-.52,1.682,0]}><boxGeometry args={[.035,.012,1.29]}/><meshStandardMaterial color="#50565c" metalness={.78}/></mesh></Selectable>
-    <Selectable region="roof-rails" selected={selectedRegion==="roof-rails"} onSelect={onSelectRegion}>{[-.77,.77].map(z=><group key={z}><mesh position={[-.75,1.735,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.022,.022,3.02,12]}/><meshStandardMaterial color="#92979c" metalness={.92} roughness={.15}/></mesh>{[-2.15,.57].map(x=><mesh key={x} position={[x,1.69,z]}><boxGeometry args={[.06,.12,.055]}/><meshStandardMaterial color="#656a70" metalness={.8}/></mesh>)}</group>)}</Selectable>
+    <Selectable region="panorama-roof" selected={selectedRegion==="panorama-roof"} onSelect={onSelectRegion}><RoundedBox args={[2.05,.035,1.25]} radius={.055} smoothness={5} position={[-.62,1.615,0]} rotation={[0,0,.005]}><meshPhysicalMaterial color="#05080c" roughness={.04} clearcoat={.94} transparent opacity={transparent?.06:.87}/></RoundedBox><mesh position={[-.52,1.636,0]}><boxGeometry args={[.035,.012,1.26]}/><meshStandardMaterial color="#50565c" metalness={.78}/></mesh></Selectable>
+    <Selectable region="roof-rails" selected={selectedRegion==="roof-rails"} onSelect={onSelectRegion}>{[-.77,.77].map(z=><group key={z}><mesh position={[-.76,1.675,z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.022,.022,2.96,14]}/><meshStandardMaterial color="#92979c" metalness={.92} roughness={.15}/></mesh>{[-2.14,.55].map(x=><mesh key={x} position={[x,1.64,z]}><boxGeometry args={[.06,.1,.055]}/><meshStandardMaterial color="#656a70" metalness={.8}/></mesh>)}</group>)}</Selectable>
     <mesh position={[-3.18,.26,-.46]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.06,.055,.62,14]}/><meshStandardMaterial color="#878a8d" metalness={.78}/></mesh>
   </group>;
 }
@@ -840,6 +853,7 @@ function TechnicalWagon({ selectedRegion, onSelectRegion, visibility, explode, m
 export default function Vehicle3D(props: Props) {
   const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
   const presentationMode = props.visibility.body && !props.visibility.transparentBody && props.visibility.wheels && !props.visibility.engine && !props.visibility.drivetrain && !props.visibility.suspension && !props.visibility.brakes && !props.visibility.exhaust && !props.visibility.electrical && !props.visibility.interior && !props.visibility.doors && !props.visibility.roof && props.explode === 0;
+  const studioMode = presentationMode && props.lightingMode === "studio";
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
@@ -915,23 +929,27 @@ export default function Vehicle3D(props: Props) {
 
   return (
     <div className="vehicle-canvas" aria-label="Interactive reference-proportioned BMW E91 Touring technical model">
-      <Canvas shadows dpr={[1, 1.65]} camera={{ position: [7.2, 4.4, 8.5], fov: 40 }} gl={{ antialias: true, powerPreference: "high-performance" }} onCreated={({gl})=>{gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=presentationMode?1.12:1.02;gl.outputColorSpace=THREE.SRGBColorSpace;}}>
-        <color attach="background" args={[presentationMode ? "#b9c4cf" : "#090d14"]} />
-        <fog attach="fog" args={[presentationMode ? "#b9c4cf" : "#090d14", 12, 24]} />
-        <hemisphereLight args={[presentationMode ? "#eaf4ff" : "#6d88aa", presentationMode ? "#5d6268" : "#141820", presentationMode ? 1.55 : .68]} />
-        <ambientLight intensity={presentationMode ? .42 : .58} />
-        <directionalLight position={[5, 9, 6]} intensity={presentationMode ? 3.4 : 2.7} color={presentationMode ? "#fff8eb" : "#ffffff"} castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-.0004} />
-        <directionalLight position={[-5, 4, -4]} intensity={presentationMode ? 1.75 : 1.3} color={presentationMode ? "#c7dcff" : "#6c8dff"} />
-        <directionalLight position={[-3, 2, 7]} intensity={presentationMode ? 1.1 : .45} color="#ffffff" />
+      <Canvas shadows dpr={[1, 1.8]} camera={{ position: [7.2, 4.4, 8.5], fov: 40 }} gl={{ antialias: true, powerPreference: "high-performance" }} onCreated={({gl})=>{gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.12;gl.outputColorSpace=THREE.SRGBColorSpace;}}>
+        <color attach="background" args={[studioMode ? "#edf0f3" : presentationMode ? "#b9c4cf" : "#090d14"]} />
+        <fog attach="fog" args={[studioMode ? "#edf0f3" : presentationMode ? "#b9c4cf" : "#090d14", 12, 24]} />
+        <hemisphereLight args={[studioMode ? "#ffffff" : presentationMode ? "#eaf4ff" : "#6d88aa", studioMode ? "#a8adb2" : presentationMode ? "#5d6268" : "#141820", studioMode ? 1.9 : presentationMode ? 1.55 : .68]} />
+        <ambientLight intensity={studioMode ? .55 : presentationMode ? .42 : .58} />
+        <directionalLight position={[5, 9, 6]} intensity={studioMode ? 4.15 : presentationMode ? 3.4 : 2.7} color={studioMode ? "#ffffff" : presentationMode ? "#fff8eb" : "#ffffff"} castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-.0004} />
+        <directionalLight position={[-5, 4, -4]} intensity={studioMode ? 2.25 : presentationMode ? 1.75 : 1.3} color={studioMode ? "#f5f8ff" : presentationMode ? "#c7dcff" : "#6c8dff"} />
+        <directionalLight position={[-3, 2, 7]} intensity={studioMode ? 1.7 : presentationMode ? 1.1 : .45} color="#ffffff" />
+        {studioMode && <>
+          <rectAreaLight position={[1.8,5.5,5.8]} rotation={[-.62,.25,0]} width={5.8} height={2.8} intensity={7.5} color="#ffffff" />
+          <rectAreaLight position={[-3.8,3.4,-4.8]} rotation={[-.35,-2.25,0]} width={4.4} height={2.4} intensity={5.2} color="#f4f7fb" />
+        </>}
         <Suspense fallback={null}>
           <TechnicalWagon selectedRegion={props.selectedRegion} onSelectRegion={props.onSelectRegion} visibility={props.visibility} explode={props.explode} maintenanceMode={props.maintenanceMode} />
         </Suspense>
-        {presentationMode && <mesh position={[0,-.405,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[28,28]}/><meshStandardMaterial color="#7b8188" roughness={.88} metalness={.04}/></mesh>}
-        <ContactShadows position={[0, -0.398, 0]} opacity={presentationMode ? .58 : .48} scale={11} blur={presentationMode ? 2.7 : 2.3} far={3} />
+        {presentationMode && <mesh position={[0,-.405,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[28,28]}/><meshStandardMaterial color={studioMode ? "#dadddf" : "#7b8188"} roughness={studioMode ? .72 : .88} metalness={.04}/></mesh>}
+        <ContactShadows position={[0, -0.398, 0]} opacity={studioMode ? .42 : presentationMode ? .58 : .48} scale={11} blur={studioMode ? 3.2 : presentationMode ? 2.7 : 2.3} far={3} />
         {!presentationMode && <gridHelper args={[20, 20, "#253650", "#182231"]} position={[0, -0.395, 0]} />}
         <CameraRig preset={props.preset} focusTarget={props.focusTarget} />
       </Canvas>
-      <div className={`model-spec-badge ${presentationMode ? "presentation" : "technical"}`}><strong>{presentationMode ? "Vehicle presentation · E91 Touring pre-LCI" : "Technical explorer · body and systems separated"}</strong><span>A22 Sparkling Graphite · S2HB 17-inch radial-spoke 160 · S386 rails · S402 roof · S522 xenon</span></div>
+      <div className={`model-spec-badge ${presentationMode ? "presentation" : "technical"}`}><strong>{studioMode ? "Studio inspection · E91 Touring pre-LCI" : presentationMode ? "Vehicle presentation · E91 Touring pre-LCI" : "Technical explorer · body and systems separated"}</strong><span>A22 Sparkling Graphite · S2HB 17-inch radial-spoke 160 · S386 rails · S402 roof · S522 xenon</span></div>
       <div className="model-legal-note">Original reference-driven E91 Touring technical model · no commercial 3D asset distributed</div>
     </div>
   );

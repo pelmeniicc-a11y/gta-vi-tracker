@@ -56,6 +56,8 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(bmwHtml, /Complete A22 exterior/);
   assert.match(bmwHtml, /Technical explorer/);
   assert.match(bmwHtml, /Transparent systems view/);
+  assert.match(bmwHtml, /Presentation lighting/);
+  assert.match(bmwHtml, /Studio lighting/);
   assert.match(bmwHtml, /EGR \+ vacuum control/);
   assert.match(bmwHtml, /Turbo exhaust side/);
   assert.match(bmwHtml, /S200 DPF \+ sensors/);
