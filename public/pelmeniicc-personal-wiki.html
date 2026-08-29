@@ -1295,15 +1295,20 @@
         related: ["upgreat-opening", "upgreat-sales", "upgreat-values"]
       },
       {
-        id: "upgreat-device-kits", title: "Ierīču komplektācija", category: "work", type: "Ātrā atsauce", updated: "2026-08-22",
+        id: "upgreat-device-kits", title: "Ierīču komplektācija", category: "work", type: "Ātrā atsauce", updated: "2026-08-29",
         summary: "Kas obligāti jāpievieno MacBook, Apple Watch, iPhone un iPad komplektiem.",
-        tags: ["UPGREAT", "MacBook", "Apple Watch", "iPhone", "iPad", "kabelis", "adapteris"],
+        tags: ["UPGREAT", "MacBook", "MagSafe", "Apple Watch", "iPhone", "iPad", "kabelis", "adapteris"],
         sections: [
           { kind: "table", title: "Komplektācija", headers: ["Ierīce", "Jāpievieno", "Izvēles noteikums"], rows: [
             ["MacBook", "100 W kabelis + strāvas adapteris", "Līdz 2020. gadam → 67 W; 2020–2023 → 90 W; pēc 2023. gada → 140 W"],
             ["Apple Watch", "Siksniņa(-as) + lādētājs", "Pārbaudi, ka abi ir komplektā."],
             ["iPhone", "Nekas", "Papildu piederumi nav iekļauti."],
             ["iPad", "Adapteris + kabelis", "Izmanto jau sakomplektētu kastē esošu komplektu; ja ir izvēle, ņem tādu tipu/komplektu, kura plauktā ir vairāk."]
+          ] },
+          { kind: "table", title: "MacBook MagSafe standarti un lādētāju jauda", headers: ["Standarts", "Lādētāja jauda"], rows: [
+            ["MagSafe 1", "45 W, 60 W vai 85 W"],
+            ["MagSafe 2", "45 W, 60 W vai 85 W"],
+            ["MagSafe 3", "Līdz 140 W (USB Power Delivery 3.1)"]
           ] },
           { kind: "callout", title: "MacBook kabelis", text: "MacBook komplektā vienmēr pievieno <strong>100 W kabeli</strong>; adaptera jaudu izvēlies pēc izlaiduma gada." },
           { kind: "checklist", title: "Pirms ierīces nodošanas", items: ["Ierīces modelis un gads pārbaudīts.", "Pievienoti visi tabulā norādītie piederumi.", "MacBook kabelis ir 100 W.", "iPad gadījumā izmantots jau sakomplektēts komplekts un izvēlēts plauktā vairāk pieejamais tips.", "Piederumi fiziski ielikti vienā iepakojumā ar pareizo ierīci."] }
@@ -1362,6 +1367,15 @@
           ] }
         ],
         related: ["upgreat-sales", "upgreat-buyback", "upgreat-stock-sn", "upgreat-closing"]
+      },
+      {
+        id: "upgreat-customer-messages", title: "Klientu ziņas", category: "work", type: "Ātrā atsauce", updated: "2026-08-29",
+        summary: "Apstiprinātais teksts klientam, ja sūtījums vēl tiek apstrādāts.",
+        tags: ["UPGREAT", "klients", "ziņa", "sūtījums"],
+        sections: [
+          { kind: "callout", title: "Ja sūtījums vēl tiek apstrādāts", text: "Sveiki!<br>Redzam, ka sūtījums vēl ir apstrādes procesā, tādēļ lūdzam Jūsu pacietību!" }
+        ],
+        related: ["upgreat-shipping", "upgreat-warranty-service"]
       },
       {
         id: "owned-tech", title: "Owned Technology Inventory", category: "purchases", type: "Reference", updated: "2026-07-31",
