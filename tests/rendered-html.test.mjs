@@ -43,6 +43,13 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Closest unlooted structures/);
   assert.match(minecraftHtml, /Nether-roof portal calculator/);
   assert.match(minecraftHtml, /SeedLander coordinates loaded/);
+  assert.match(minecraftHtml, /Open Seeds\.gg layers/);
+  assert.match(minecraftHtml, /Slime Chunks/);
+  assert.match(minecraftHtml, /3-source checked/);
+  assert.match(minecraftHtml, /World spawn/i);
+  assert.match(minecraftHtml, /Spawn verification/);
+  assert.match(minecraftHtml, /block −512, −160/);
+  assert.match(minecraftHtml, /block −480, −128/);
   assert.match(minecraftHtml, /Export progress/);
 
   const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });

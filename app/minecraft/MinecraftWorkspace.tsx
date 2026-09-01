@@ -15,6 +15,7 @@ import {
   type Dimension,
   type Marker,
   NETHER_SPAWN_EQUIVALENT,
+  SEEDSGG_URL,
   SEEDLANDER_URL,
   unavailableCategories,
   VERIFIED_ON,
@@ -46,6 +47,36 @@ const defaultCentre: Record<Dimension, Point> = {
   end: { x: 0, z: 0 },
 };
 const defaultScale: Record<Dimension, number> = { overworld: 10, nether: 3, end: 5 };
+const JAVA_RANDOM_MULTIPLIER = 0x5deece66dn;
+const JAVA_RANDOM_ADDEND = 0xbn;
+const JAVA_RANDOM_MASK = (1n << 48n) - 1n;
+const WORLD_SEED_BIGINT = BigInt(WORLD_SEED);
+
+function javaInt(value: number) {
+  return BigInt(value | 0);
+}
+
+function isSlimeChunk(chunkX: number, chunkZ: number) {
+  const mixedSeed = (
+    WORLD_SEED_BIGINT
+    + javaInt(Math.imul(Math.imul(chunkX, chunkX), 4_987_142))
+    + javaInt(Math.imul(chunkX, 5_947_611))
+    + javaInt(Math.imul(chunkZ, chunkZ)) * 4_392_871n
+    + javaInt(Math.imul(chunkZ, 389_711))
+  ) ^ 987_234_911n;
+  let randomState = (mixedSeed ^ JAVA_RANDOM_MULTIPLIER) & JAVA_RANDOM_MASK;
+  const next = (bits: number) => {
+    randomState = (randomState * JAVA_RANDOM_MULTIPLIER + JAVA_RANDOM_ADDEND) & JAVA_RANDOM_MASK;
+    return Number(randomState >> BigInt(48 - bits));
+  };
+  let bits = 0;
+  let value = 0;
+  do {
+    bits = next(31);
+    value = bits % 10;
+  } while (bits - value + 9 >= 2_147_483_648);
+  return value === 0;
+}
 
 function loadLootedProgress() {
   try {
@@ -114,6 +145,8 @@ export default function MinecraftWorkspace() {
   const [goZ, setGoZ] = useState(String(WORLD_SPAWN.z));
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [spawnSelected, setSpawnSelected] = useState(false);
+  const [showSlimeChunks, setShowSlimeChunks] = useState(false);
   const [looted, setLooted] = useState<Set<string>>(new Set());
   const [lootFilter, setLootFilter] = useState<LootFilter>("all");
   const [activeTypes, setActiveTypes] = useState<Set<string>>(
@@ -256,6 +289,37 @@ export default function MinecraftWorkspace() {
     return { vertical, horizontal, step };
   }, [blocksPerPixel, centre, mapSize]);
 
+  const slimeLayer = useMemo(() => {
+    if (!showSlimeChunks || dimension !== "overworld") {
+      return { chunks: [] as Array<{ chunkX: number; chunkZ: number; left: number; top: number; size: number }>, tooDense: false };
+    }
+    const minX = centre.x - (mapSize.width / 2) * blocksPerPixel;
+    const maxX = centre.x + (mapSize.width / 2) * blocksPerPixel;
+    const minZ = centre.z - (mapSize.height / 2) * blocksPerPixel;
+    const maxZ = centre.z + (mapSize.height / 2) * blocksPerPixel;
+    const minChunkX = Math.floor(minX / 16) - 1;
+    const maxChunkX = Math.floor(maxX / 16) + 1;
+    const minChunkZ = Math.floor(minZ / 16) - 1;
+    const maxChunkZ = Math.floor(maxZ / 16) + 1;
+    const candidateCount = (maxChunkX - minChunkX + 1) * (maxChunkZ - minChunkZ + 1);
+    if (candidateCount > 12_000) return { chunks: [], tooDense: true };
+    const chunks: Array<{ chunkX: number; chunkZ: number; left: number; top: number; size: number }> = [];
+    const size = 16 / blocksPerPixel;
+    for (let chunkZ = minChunkZ; chunkZ <= maxChunkZ; chunkZ += 1) {
+      for (let chunkX = minChunkX; chunkX <= maxChunkX; chunkX += 1) {
+        if (!isSlimeChunk(chunkX, chunkZ)) continue;
+        chunks.push({
+          chunkX,
+          chunkZ,
+          left: mapSize.width / 2 + (chunkX * 16 - centre.x) / blocksPerPixel,
+          top: mapSize.height / 2 + (chunkZ * 16 - centre.z) / blocksPerPixel,
+          size,
+        });
+      }
+    }
+    return { chunks, tooDense: false };
+  }, [blocksPerPixel, centre, dimension, mapSize, showSlimeChunks]);
+
   const parsedPortal = useMemo(() => {
     const x = validNumber(portalX);
     const z = validNumber(portalZ);
@@ -297,6 +361,7 @@ export default function MinecraftWorkspace() {
     setDimension(next);
     setTypeFilter("all");
     setSelectedId(null);
+    setSpawnSelected(false);
     setHighlightedId(null);
     setGoX(String(Math.round(centres[next].x)));
     setGoZ(String(Math.round(centres[next].z)));
@@ -381,6 +446,7 @@ export default function MinecraftWorkspace() {
     setCentres((current) => ({ ...current, [marker.dimension]: { x: marker.x, z: marker.z } }));
     setScales((current) => ({ ...current, [marker.dimension]: Math.min(current[marker.dimension], 2.2) }));
     setSelectedId(marker.id);
+    setSpawnSelected(false);
     setHighlightedId(marker.id);
     setTimeout(() => setHighlightedId(null), 1800);
   }
@@ -391,6 +457,24 @@ export default function MinecraftWorkspace() {
     setPortalX(String(marker.x));
     setPortalZ(String(marker.z));
     setPortalLabel(marker.name);
+    document.getElementById("portal-calculator")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function showSpawn() {
+    if (dimension !== "overworld") changeDimension("overworld");
+    setCentres((current) => ({ ...current, overworld: WORLD_SPAWN }));
+    setScales((current) => ({ ...current, overworld: Math.min(current.overworld, 2.2) }));
+    setGoX(String(WORLD_SPAWN.x));
+    setGoZ(String(WORLD_SPAWN.z));
+    setSelectedId(null);
+    setSpawnSelected(true);
+  }
+
+  function sendSpawnToCalculator() {
+    setPortalMode("overworld-nether");
+    setPortalX(String(WORLD_SPAWN.x));
+    setPortalZ(String(WORLD_SPAWN.z));
+    setPortalLabel("World spawn");
     document.getElementById("portal-calculator")?.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -488,12 +572,13 @@ export default function MinecraftWorkspace() {
           <strong>{markers.length}</strong>
           <span>SeedLander coordinates loaded</span>
           <a href={SEEDLANDER_URL} target="_blank" rel="noreferrer">Open primary source ↗</a>
+          <a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Open Seeds.gg layers ↗</a>
         </div>
       </section>
 
       <section className="accuracy-banner">
         <span>Accuracy boundary</span>
-        This is a useful verified catalogue of the nearest results displayed by SeedLander, not an exhaustive copy of an infinite world. Terrain, biome raster data and unverified feature types stay disabled instead of being simulated.
+        Verified structure markers still use SeedLander. Seeds.gg now supplies direct terrain, biome and provisional-feature references; its approximate or potential locations are not mixed into the verified nearest list. Slime chunks are calculated locally from the exact 64-bit seed and cross-checked against two independent viewers.
       </section>
 
       <div className="dimension-tabs" role="tablist" aria-label="Dimension selector">
@@ -519,10 +604,14 @@ export default function MinecraftWorkspace() {
           {filtersOpen && (
             <div className="panel-content">
               <div className="layer-statuses">
-                <button disabled><span>▧</span>Terrain<small>unavailable</small></button>
-                <button disabled><span>◒</span>Biomes<small>unavailable</small></button>
-                <button className="active"><span>⌖</span>Spawn Point<small>SeedLander</small></button>
-                <button disabled><span>◌</span>Slime Chunks<small>no discrete data</small></button>
+                <a href={SEEDSGG_URL} target="_blank" rel="noreferrer"><span>▧</span>Terrain<small>Seeds.gg ↗</small></a>
+                <a href={SEEDSGG_URL} target="_blank" rel="noreferrer"><span>◒</span>Biomes<small>Seeds.gg ↗</small></a>
+                <button className="active" onClick={showSpawn}><span>⌖</span>Spawn Point<small>SeedLander</small></button>
+                <button
+                  className={showSlimeChunks && dimension === "overworld" ? "active" : ""}
+                  disabled={dimension !== "overworld"}
+                  onClick={() => setShowSlimeChunks((value) => !value)}
+                ><span>◌</span>Slime Chunks<small>{dimension === "overworld" ? "3-source checked" : "Overworld only"}</small></button>
               </div>
               <label className="field-label" htmlFor="loot-filter">Marker status</label>
               <select id="loot-filter" value={lootFilter} onChange={(event) => setLootFilter(event.target.value as LootFilter)}>
@@ -539,24 +628,30 @@ export default function MinecraftWorkspace() {
                 })}>None</button>
               </div>
               <div className="structure-filters">
-                {dimensionCategories.map((category) => (
-                  <button
-                    key={category.id}
-                    disabled={!category.available}
-                    className={activeTypes.has(category.id) && category.available ? "active" : ""}
-                    onClick={() => toggleType(category.id)}
-                    title={category.limitation || category.hint}
-                  >
+                {dimensionCategories.map((category) => category.available ? (
+                  <button key={category.id} className={activeTypes.has(category.id) ? "active" : ""} onClick={() => toggleType(category.id)} title={category.hint}>
                     <i style={{ background: category.color }}>{category.icon}</i>
                     <span>{category.name}</span>
-                    <small>{category.available ? dimensionMarkers.filter((marker) => marker.type === category.id).length : "—"}</small>
+                    <small>{dimensionMarkers.filter((marker) => marker.type === category.id).length}</small>
+                  </button>
+                ) : category.referenceUrl ? (
+                  <a key={category.id} href={category.referenceUrl} target="_blank" rel="noreferrer" title={category.limitation}>
+                    <i style={{ background: category.color }}>{category.icon}</i>
+                    <span>{category.name}</span>
+                    <small>Seeds.gg ↗</small>
+                  </a>
+                ) : (
+                  <button key={category.id} disabled title={category.limitation}>
+                    <i style={{ background: category.color }}>{category.icon}</i>
+                    <span>{category.name}</span>
+                    <small>—</small>
                   </button>
                 ))}
               </div>
               <details className="limitations">
                 <summary>Unavailable layers and why</summary>
                 {dimensionCategories.filter((category) => !category.available).map((category) => (
-                  <p key={category.id}><strong>{category.name}:</strong> {category.limitation}</p>
+                  <p key={category.id}><strong>{category.name}:</strong> {category.limitation} {category.referenceUrl && <a href={category.referenceUrl} target="_blank" rel="noreferrer">Open finder ↗</a>}</p>
                 ))}
               </details>
               <div className="progress-tools">
@@ -577,7 +672,7 @@ export default function MinecraftWorkspace() {
               <label>Z<input inputMode="numeric" value={goZ} onChange={(event) => setGoZ(event.target.value)} /></label>
               <button onClick={submitGoTo}>Go to X/Z</button>
             </div>
-            <button onClick={() => goTo(defaultCentre[dimension].x, defaultCentre[dimension].z)}>⌖ {dimension === "end" ? "Origin" : "Spawn"}</button>
+            <button onClick={() => dimension === "overworld" ? showSpawn() : goTo(defaultCentre[dimension].x, defaultCentre[dimension].z)}>⌖ {dimension === "end" ? "Origin" : "Spawn"}</button>
             <div className="zoom-controls">
               <button aria-label="Zoom in" onClick={() => updateScale(blocksPerPixel * 0.72)}>+</button>
               <button aria-label="Zoom out" onClick={() => updateScale(blocksPerPixel * 1.38)}>−</button>
@@ -610,16 +705,32 @@ export default function MinecraftWorkspace() {
               ))}
             </svg>
 
+            {showSlimeChunks && dimension === "overworld" && (
+              <div className="slime-layer" aria-hidden="true">
+                {slimeLayer.chunks.map((chunk) => (
+                  <span
+                    key={`${chunk.chunkX}:${chunk.chunkZ}`}
+                    style={{ left: chunk.left, top: chunk.top, width: chunk.size, height: chunk.size }}
+                  />
+                ))}
+              </div>
+            )}
+
+            {showSlimeChunks && slimeLayer.tooDense && (
+              <div className="layer-notice">Zoom in to display individual 16 × 16 slime chunks.</div>
+            )}
+
             {dimension === "overworld" && (
               <button
-                className="spawn-marker"
+                className={`spawn-marker ${spawnSelected ? "highlighted" : ""}`}
                 style={{
                   left: mapSize.width / 2 + (WORLD_SPAWN.x - centre.x) / blocksPerPixel,
                   top: mapSize.height / 2 + (WORLD_SPAWN.z - centre.z) / blocksPerPixel,
                 }}
-                onClick={() => goTo(WORLD_SPAWN.x, WORLD_SPAWN.z)}
+                onClick={() => { setSelectedId(null); setSpawnSelected(true); }}
+                aria-label={`World spawn at X ${WORLD_SPAWN.x}, Z ${WORLD_SPAWN.z}`}
                 title={`Predicted world spawn: ${WORLD_SPAWN.x}, ${WORLD_SPAWN.z}`}
-              >⌖</button>
+              ><span>⌖</span><small>Spawn</small></button>
             )}
 
             {projectedClusters.map((cluster) => {
@@ -643,7 +754,7 @@ export default function MinecraftWorkspace() {
                   key={marker.id}
                   className={`map-marker ${isLooted ? "looted" : ""} ${highlightedId === marker.id ? "highlighted" : ""}`}
                   style={{ left: cluster.sx, top: cluster.sy, background: marker.color }}
-                  onClick={() => setSelectedId(marker.id)}
+                  onClick={() => { setSpawnSelected(false); setSelectedId(marker.id); }}
                   title={`${marker.name}: X ${marker.x}, Z ${marker.z}`}
                   aria-label={`${marker.name} at X ${marker.x}, Z ${marker.z}${isLooted ? ", looted" : ""}`}
                 >{marker.icon}</button>
@@ -674,6 +785,26 @@ export default function MinecraftWorkspace() {
               </article>
             )}
 
+            {spawnSelected && dimension === "overworld" && (
+              <article className="marker-popup spawn-popup">
+                <button className="popup-close" aria-label="Close spawn details" onClick={() => setSpawnSelected(false)}>×</button>
+                <div className="popup-title"><i className="spawn-popup-icon">⌖</i><span><strong>World Spawn</strong><small>Overworld · Predicted and cross-checked</small></span></div>
+                <div className="coordinate-pair"><code>X {WORLD_SPAWN.x}</code><code>Z {WORLD_SPAWN.z}</code></div>
+                <dl>
+                  <div><dt>Status</dt><dd>Distance origin</dd></div>
+                  <div><dt>Coordinate source</dt><dd><a href={SEEDLANDER_URL} target="_blank" rel="noreferrer">SeedLander ↗</a></dd></div>
+                  <div><dt>Cross-check</dt><dd><a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Seeds.gg ↗</a></dd></div>
+                  <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
+                </dl>
+                <p className="survival-hint">This is the default origin used by the closest-unlooted list. A compass points toward world spawn, but the exact safe standing block can vary slightly with nearby terrain.</p>
+                <div className="popup-actions">
+                  <button onClick={() => copyText(`${WORLD_SPAWN.x} ${WORLD_SPAWN.z}`)}>Copy coordinates</button>
+                  <button onClick={sendSpawnToCalculator}>Nether route</button>
+                </div>
+                <details><summary>Verification record</summary><p>SeedLander supplied X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} for the exact seed, Java Edition and version 26.2. Seeds.gg independently reports the same predicted spawn. The SeedLander coordinates remain final.</p></details>
+              </article>
+            )}
+
             <div className="map-readout">
               <span>{cursor ? `X ${cursor.x} · Z ${cursor.z}` : "Move cursor over map"}</span>
               <span>{formatNumber(blocksPerPixel, 2)} blocks/px · grid {formatNumber(grid.step)}</span>
@@ -682,6 +813,7 @@ export default function MinecraftWorkspace() {
               <span><i className="legend-dot unlooted-dot" />Unlooted</span>
               <span><i className="legend-dot looted-dot" />Looted</span>
               <span><i className="legend-dot source-dot" />SeedLander predicted</span>
+              {showSlimeChunks && dimension === "overworld" && <span><i className="legend-dot slime-dot" />Slime chunk</span>}
             </div>
           </div>
         </div>
@@ -781,7 +913,10 @@ export default function MinecraftWorkspace() {
         <div className="section-heading"><p className="minecraft-eyebrow">Verification record</p><h2>Coordinate coverage and limitations</h2></div>
         <div className="verification-grid">
           <article><strong>Primary source</strong><p>Every enabled marker was copied directly from SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. SeedLander coordinates were not replaced with another generator.</p></article>
-          <article><strong>Alternative-source markers</strong><p>None. No coordinate was published under “Verified with three sources,” because no missing type completed the required three independent Java 26.2 checks.</p></article>
+          <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. <a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Seeds.gg</a> independently reports the same predicted spawn for the exact seed and version.</p></article>
+          <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against <a href="https://www.seeds.gg/slime-chunk-finder" target="_blank" rel="noreferrer">Seeds.gg</a>, <a href="https://mcseedview.com/tools/slime-chunk-finder" target="_blank" rel="noreferrer">MC Seed View</a> and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
+          <article><strong>Seeds.gg reference layers</strong><p><a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Terrain and biomes</a> open the exact seeded Seeds.gg map. Ravine, geode, dungeon and fossil links open their specialist finders; their approximate or potential points are intentionally excluded from verified markers.</p></article>
+          <article><strong>Alternative-source structure markers</strong><p>None. No missing structure type completed three independent Java 26.2 coordinate checks, so Seeds.gg-only structure predictions are not shown in the closest-unlooted list.</p></article>
           <article><strong>Unresolved types</strong><ul>{unavailableCategories.map((category) => <li key={category.id}><b>{category.name}</b> — {category.limitation}</li>)}</ul></article>
           <article><strong>Stored verification data</strong><p>Each marker retains the source URL, verification date, SeedLander-reported X/Z pair, unchanged final X/Z pair and direct-source method.</p></article>
         </div>
