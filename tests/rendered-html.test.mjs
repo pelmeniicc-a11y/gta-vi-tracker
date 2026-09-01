@@ -52,6 +52,13 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.doesNotMatch(minecraftHtml, /href=["'][^"']*seeds\.gg/i);
   assert.match(minecraftHtml, /Slime Chunks/);
   assert.match(minecraftHtml, /3-source checked/);
+  assert.match(minecraftHtml, /Abandoned Desert Villages/);
+  assert.match(minecraftHtml, /rare zombie\/abandoned village state/);
+  assert.match(minecraftHtml, /Ravines/);
+  assert.doesNotMatch(minecraftHtml, /Desert Wells/);
+  assert.doesNotMatch(minecraftHtml, />Fossils</);
+  assert.doesNotMatch(minecraftHtml, /Nether Fossils/);
+  assert.doesNotMatch(minecraftHtml, /End Gateways/);
   assert.match(minecraftHtml, /World spawn/i);
   assert.match(minecraftHtml, /Spawn verification/);
   assert.match(minecraftHtml, /block −512, −160/);
