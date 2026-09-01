@@ -26,25 +26,42 @@ import {
 } from "./data";
 
 type Point = { x: number; z: number };
-type LootFilter = "all" | "unlooted" | "looted";
-type OriginMode = "spawn" | "custom" | "centre";
+type MarkerStatusFilter = "all" | "unlooted" | "looted" | "not-found";
+type OriginMode = "spawn" | "custom" | "centre" | "current";
 type PortalMode = "overworld-nether" | "nether-overworld";
 type SavedPortal = {
   id: string;
   label: string;
   overworld: Point;
   nether: Point;
+  netherY?: number;
   createdAt: string;
 };
+type ClosestResult =
+  | { kind: "structure"; marker: Marker; distance: number }
+  | { kind: "portal"; portal: SavedPortal; point: Point; distance: number };
 
 const PROGRESS_KEY = `minecraft-progress:${WORLD_SEED}:${WORLD_EDITION}:${WORLD_VERSION}`;
 const PORTALS_KEY = `minecraft-portals:${WORLD_SEED}:${WORLD_EDITION}:${WORLD_VERSION}`;
+const CURRENT_LOCATION_KEY = `minecraft-current-location:${WORLD_SEED}:${WORLD_EDITION}:${WORLD_VERSION}`;
 const defaultCentre: Record<Dimension, Point> = {
   overworld: WORLD_SPAWN,
   nether: NETHER_SPAWN_EQUIVALENT,
   end: { x: 0, z: 0 },
 };
 const defaultScale: Record<Dimension, number> = { overworld: 10, nether: 3, end: 5 };
+const mapLayerCoverage: Record<Dimension, {
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+  biomes: string;
+  terrain?: string;
+}> = {
+  overworld: { minX: -12288, minZ: -12288, maxX: 12288, maxZ: 12288, biomes: "/minecraft-layers/overworld-biomes.webp", terrain: "/minecraft-layers/overworld-terrain.webp" },
+  nether: { minX: -4096, minZ: -4096, maxX: 4096, maxZ: 4096, biomes: "/minecraft-layers/nether-biomes.webp" },
+  end: { minX: -8192, minZ: -8192, maxX: 8192, maxZ: 8192, biomes: "/minecraft-layers/end-biomes.webp", terrain: "/minecraft-layers/end-terrain.webp" },
+};
 const JAVA_RANDOM_MULTIPLIER = 0x5deece66dn;
 const JAVA_RANDOM_ADDEND = 0xbn;
 const JAVA_RANDOM_MASK = (1n << 48n) - 1n;
@@ -76,16 +93,19 @@ function isSlimeChunk(chunkX: number, chunkZ: number) {
   return value === 0;
 }
 
-function loadLootedProgress() {
+function loadProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
     if (saved?.seed === WORLD_SEED && Array.isArray(saved.lootedIds)) {
-      return new Set<string>(saved.lootedIds.filter((id: unknown) => typeof id === "string"));
+      return {
+        looted: new Set<string>(saved.lootedIds.filter((id: unknown) => typeof id === "string")),
+        notFound: new Set<string>((Array.isArray(saved.notFoundIds) ? saved.notFoundIds : []).filter((id: unknown) => typeof id === "string")),
+      };
     }
   } catch {
     // Invalid local data is ignored; importing a valid export can restore it.
   }
-  return new Set<string>();
+  return { looted: new Set<string>(), notFound: new Set<string>() };
 }
 
 function loadSavedPortals() {
@@ -95,6 +115,22 @@ function loadSavedPortals() {
   } catch {
     return [];
   }
+}
+
+function loadCurrentLocations() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CURRENT_LOCATION_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      return (Object.keys(defaultCentre) as Dimension[]).reduce((result, item) => {
+        const point = saved[item];
+        result[item] = point && Number.isFinite(point.x) && Number.isFinite(point.z) ? point : defaultCentre[item];
+        return result;
+      }, {} as Record<Dimension, Point>);
+    }
+  } catch {
+    // Invalid current-location data falls back to the dimension defaults.
+  }
+  return defaultCentre;
 }
 
 function formatNumber(value: number, decimals = 0) {
@@ -145,15 +181,21 @@ export default function MinecraftWorkspace() {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [spawnSelected, setSpawnSelected] = useState(false);
   const [showSlimeChunks, setShowSlimeChunks] = useState(false);
+  const [showTerrain, setShowTerrain] = useState(true);
+  const [showBiomes, setShowBiomes] = useState(true);
   const [layerMessage, setLayerMessage] = useState<{ title: string; body: string } | null>(null);
   const [looted, setLooted] = useState<Set<string>>(new Set());
-  const [lootFilter, setLootFilter] = useState<LootFilter>("all");
+  const [notFound, setNotFound] = useState<Set<string>>(new Set());
+  const [lootFilter, setLootFilter] = useState<MarkerStatusFilter>("all");
   const [activeTypes, setActiveTypes] = useState<Set<string>>(
     new Set(categories.filter((category) => category.available).map((category) => category.id)),
   );
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [closestOpen, setClosestOpen] = useState(true);
   const [originMode, setOriginMode] = useState<OriginMode>("spawn");
+  const [currentLocations, setCurrentLocations] = useState<Record<Dimension, Point>>(defaultCentre);
+  const [currentX, setCurrentX] = useState(String(WORLD_SPAWN.x));
+  const [currentZ, setCurrentZ] = useState(String(WORLD_SPAWN.z));
   const [customOrigins, setCustomOrigins] = useState<Record<Dimension, Point>>({
     overworld: WORLD_SPAWN,
     nether: NETHER_SPAWN_EQUIVALENT,
@@ -176,8 +218,14 @@ export default function MinecraftWorkspace() {
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setLooted(loadLootedProgress());
+      const progress = loadProgress();
+      setLooted(progress.looted);
+      setNotFound(progress.notFound);
       setSavedPortals(loadSavedPortals());
+      const locations = loadCurrentLocations();
+      setCurrentLocations(locations);
+      setCurrentX(String(locations.overworld.x));
+      setCurrentZ(String(locations.overworld.z));
       storageReadyRef.current = true;
     });
     return () => cancelAnimationFrame(frame);
@@ -188,20 +236,26 @@ export default function MinecraftWorkspace() {
     localStorage.setItem(
       PROGRESS_KEY,
       JSON.stringify({
-        schemaVersion: 1,
+        schemaVersion: 2,
         seed: WORLD_SEED,
         edition: WORLD_EDITION,
         version: WORLD_VERSION,
         lootedIds: [...looted],
+        notFoundIds: [...notFound],
         updatedAt: new Date().toISOString(),
       }),
     );
-  }, [looted]);
+  }, [looted, notFound]);
 
   useEffect(() => {
     if (!storageReadyRef.current) return;
     localStorage.setItem(PORTALS_KEY, JSON.stringify(savedPortals));
   }, [savedPortals]);
+
+  useEffect(() => {
+    if (!storageReadyRef.current) return;
+    localStorage.setItem(CURRENT_LOCATION_KEY, JSON.stringify(currentLocations));
+  }, [currentLocations]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -227,32 +281,49 @@ export default function MinecraftWorkspace() {
       dimensionMarkers.filter((marker) => {
         if (!activeTypes.has(marker.type)) return false;
         if (lootFilter === "looted" && !looted.has(marker.id)) return false;
-        if (lootFilter === "unlooted" && looted.has(marker.id)) return false;
+        if (lootFilter === "not-found" && !notFound.has(marker.id)) return false;
+        if (lootFilter === "unlooted" && (looted.has(marker.id) || notFound.has(marker.id))) return false;
+        if (lootFilter === "looted" && notFound.has(marker.id)) return false;
         return true;
       }),
-    [activeTypes, dimensionMarkers, lootFilter, looted],
+    [activeTypes, dimensionMarkers, lootFilter, looted, notFound],
   );
 
   const selectedMarker = useMemo(
     () => markers.find((marker) => marker.id === selectedId) || null,
     [selectedId],
   );
+  const selectedPortal = useMemo(
+    () => savedPortals.find((portal) => portal.id === selectedId) || null,
+    [savedPortals, selectedId],
+  );
 
   const listOrigin = useMemo(() => {
     if (originMode === "centre") return centre;
     if (originMode === "custom") return customOrigins[dimension];
+    if (originMode === "current") return currentLocations[dimension];
     return defaultCentre[dimension];
-  }, [centre, customOrigins, dimension, originMode]);
+  }, [centre, currentLocations, customOrigins, dimension, originMode]);
 
-  const closestMarkers = useMemo(
-    () =>
-      dimensionMarkers
-        .filter((marker) => !looted.has(marker.id) && (typeFilter === "all" || marker.type === typeFilter))
-        .map((marker) => ({ marker, distance: distance(marker, listOrigin) }))
-        .sort((a, b) => a.distance - b.distance)
-        .slice(0, resultCount),
-    [dimensionMarkers, listOrigin, looted, resultCount, typeFilter],
-  );
+  const closestResults = useMemo(() => {
+    const structureResults: ClosestResult[] = dimensionMarkers
+      .filter((marker) => !looted.has(marker.id) && !notFound.has(marker.id) && (typeFilter === "all" || marker.type === typeFilter))
+      .map((marker) => ({ kind: "structure", marker, distance: distance(marker, listOrigin) }));
+    const portalResults: ClosestResult[] = dimension === "end" || (typeFilter !== "all" && typeFilter !== "portal")
+      ? []
+      : savedPortals.map((portal) => {
+          const point = dimension === "nether" ? portal.nether : portal.overworld;
+          return { kind: "portal", portal, point, distance: distance(point, listOrigin) };
+        });
+    return [...structureResults, ...portalResults]
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, resultCount);
+  }, [dimension, dimensionMarkers, listOrigin, looted, notFound, resultCount, savedPortals, typeFilter]);
+
+  const visiblePortalMarkers = useMemo(() => {
+    if (dimension === "end") return [];
+    return savedPortals.map((portal) => ({ portal, point: dimension === "nether" ? portal.nether : portal.overworld }));
+  }, [dimension, savedPortals]);
 
   const projectedClusters = useMemo(() => {
     const cells = new Map<string, { markers: Marker[]; sx: number; sy: number }>();
@@ -364,6 +435,8 @@ export default function MinecraftWorkspace() {
     setHighlightedId(null);
     setGoX(String(Math.round(centres[next].x)));
     setGoZ(String(Math.round(centres[next].z)));
+    setCurrentX(String(Math.round(currentLocations[next].x)));
+    setCurrentZ(String(Math.round(currentLocations[next].z)));
   }
 
   function goTo(x: number, z: number) {
@@ -432,12 +505,48 @@ export default function MinecraftWorkspace() {
   }
 
   function toggleLooted(marker: Marker) {
+    setNotFound((current) => {
+      if (!current.has(marker.id)) return current;
+      const next = new Set(current);
+      next.delete(marker.id);
+      return next;
+    });
     setLooted((current) => {
       const next = new Set(current);
       if (next.has(marker.id)) next.delete(marker.id);
       else next.add(marker.id);
       return next;
     });
+  }
+
+  function toggleNotFound(marker: Marker) {
+    setLooted((current) => {
+      if (!current.has(marker.id)) return current;
+      const next = new Set(current);
+      next.delete(marker.id);
+      return next;
+    });
+    setNotFound((current) => {
+      const next = new Set(current);
+      if (next.has(marker.id)) next.delete(marker.id);
+      else next.add(marker.id);
+      return next;
+    });
+  }
+
+  function setCurrentLocation(point?: Point) {
+    const x = point?.x ?? validNumber(currentX);
+    const z = point?.z ?? validNumber(currentZ);
+    if (x === null || z === null) {
+      setProgressMessage("Enter valid current-location X and Z coordinates.");
+      return;
+    }
+    const next = { x, z };
+    setCurrentLocations((current) => ({ ...current, [dimension]: next }));
+    setCurrentX(String(x));
+    setCurrentZ(String(z));
+    setOriginMode("current");
+    setProgressMessage(`Current ${DIMENSION_LABELS[dimension]} location updated.`);
   }
 
   function showMarker(marker: Marker) {
@@ -447,6 +556,17 @@ export default function MinecraftWorkspace() {
     setSelectedId(marker.id);
     setSpawnSelected(false);
     setHighlightedId(marker.id);
+    setTimeout(() => setHighlightedId(null), 1800);
+  }
+
+  function showPortal(portal: SavedPortal, targetDimension: Dimension = dimension === "nether" ? "nether" : "overworld") {
+    if (targetDimension !== dimension) changeDimension(targetDimension);
+    const point = targetDimension === "nether" ? portal.nether : portal.overworld;
+    setCentres((current) => ({ ...current, [targetDimension]: point }));
+    setScales((current) => ({ ...current, [targetDimension]: Math.min(current[targetDimension], 1.4) }));
+    setSelectedId(portal.id);
+    setSpawnSelected(false);
+    setHighlightedId(portal.id);
     setTimeout(() => setHighlightedId(null), 1800);
   }
 
@@ -478,14 +598,16 @@ export default function MinecraftWorkspace() {
   }
 
   function exportProgress() {
-    downloadJson("minecraft-looted-progress.json", {
-      schemaVersion: 1,
+    downloadJson("minecraft-world-progress.json", {
+      schemaVersion: 2,
       seed: WORLD_SEED,
       edition: WORLD_EDITION,
       version: WORLD_VERSION,
       exportedAt: new Date().toISOString(),
       lootedIds: [...looted],
+      notFoundIds: [...notFound],
       portals: savedPortals,
+      currentLocations,
     });
     setProgressMessage("Progress JSON exported.");
   }
@@ -502,7 +624,11 @@ export default function MinecraftWorkspace() {
       if (!Array.isArray(parsed.lootedIds)) throw new Error("The file has no valid lootedIds list.");
       const knownIds = new Set(markers.map((marker) => marker.id));
       setLooted(new Set(parsed.lootedIds.filter((id: unknown) => typeof id === "string" && knownIds.has(id))));
+      setNotFound(new Set((Array.isArray(parsed.notFoundIds) ? parsed.notFoundIds : []).filter((id: unknown) => typeof id === "string" && knownIds.has(id))));
       if (Array.isArray(parsed.portals)) setSavedPortals(parsed.portals);
+      if (parsed.currentLocations && typeof parsed.currentLocations === "object") {
+        setCurrentLocations((current) => ({ ...current, ...parsed.currentLocations }));
+      }
       setProgressMessage("Progress imported and synchronised.");
     } catch (error) {
       setProgressMessage(error instanceof Error ? error.message : "Progress import failed.");
@@ -510,24 +636,38 @@ export default function MinecraftWorkspace() {
   }
 
   function resetProgress() {
-    if (!window.confirm("Reset all looted markers for this seed? Saved portals will remain.")) return;
+    if (!window.confirm("Reset all looted and could-not-be-found structure statuses for this seed? Saved portals will remain.")) return;
     setLooted(new Set());
-    setProgressMessage("Looted progress reset.");
+    setNotFound(new Set());
+    setProgressMessage("Structure progress reset.");
   }
 
-  function savePortalPair() {
+  function savePortalPair(markOnMap = false) {
     if (!parsedPortal) return;
     const overworld = portalMode === "overworld-nether" ? parsedPortal.input : parsedPortal.exact;
     const nether = portalMode === "overworld-nether" ? parsedPortal.rounded : parsedPortal.input;
     const saved: SavedPortal = {
-      id: `${Date.now()}-${overworld.x}-${overworld.z}`,
+      id: [WORLD_SEED, WORLD_EDITION, WORLD_VERSION, "nether", "portal", nether.x, nether.z].join("|"),
       label: portalLabel.trim() || `Portal ${savedPortals.length + 1}`,
       overworld,
       nether,
+      netherY: validNumber(portalBaseY) ?? 128,
       createdAt: new Date().toISOString(),
     };
-    setSavedPortals((current) => [...current, saved]);
+    setSavedPortals((current) => [...current.filter((portal) => portal.id !== saved.id), saved]);
     setPortalLabel("");
+    if (markOnMap) {
+      setDimension("nether");
+      setCentres((current) => ({ ...current, nether }));
+      setScales((current) => ({ ...current, nether: Math.min(current.nether, 1.4) }));
+      setGoX(String(nether.x));
+      setGoZ(String(nether.z));
+      setCurrentX(String(currentLocations.nether.x));
+      setCurrentZ(String(currentLocations.nether.z));
+      setSelectedId(saved.id);
+      setProgressMessage("Nether-roof portal marked on the Nether map.");
+      document.querySelector(".map-workspace")?.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   const originLabel =
@@ -539,6 +679,8 @@ export default function MinecraftWorkspace() {
           : "End default origin"
       : originMode === "centre"
         ? "Current map centre"
+        : originMode === "current"
+          ? "Current location"
         : "Custom coordinates";
 
   return (
@@ -564,7 +706,7 @@ export default function MinecraftWorkspace() {
           <p className="minecraft-eyebrow">Personal survival map · verified {VERIFIED_ON}</p>
           <h1>Minecraft world control room</h1>
           <p>
-            Pan and zoom the verified marker map, track looted structures, find the nearest unlooted destination and calculate Nether-roof portal coordinates. The seed is retained as text and BigInt-safe data; it is never converted to a JavaScript Number.
+            Pan and zoom the world map, track looted or missing structures, find the nearest structure or saved portal from your current position and calculate Nether-roof portal coordinates. The seed is retained as text and BigInt-safe data; it is never converted to a JavaScript Number.
           </p>
         </div>
         <div className="source-summary">
@@ -576,7 +718,7 @@ export default function MinecraftWorkspace() {
 
       <section className="accuracy-banner">
         <span>Accuracy boundary</span>
-        Verified structure markers use SeedLander. Seeds.gg was checked for missing layers, but approximate or potential locations are not published as verified markers. Nothing in the layer panel redirects away from this page. Slime chunks are calculated locally from the exact 64-bit seed.
+        Verified structure markers use SeedLander. Biome and terrain rasters are locally bundled predictions; they are useful for navigation but are not block-level world exports, and later Java 26.2 world-generation additions remain an accuracy limitation. Nothing in the layer panel redirects away from this page. Slime chunks are calculated locally from the exact 64-bit seed.
       </section>
 
       <div className="dimension-tabs" role="tablist" aria-label="Dimension selector">
@@ -602,8 +744,8 @@ export default function MinecraftWorkspace() {
           {filtersOpen && (
             <div className="panel-content">
               <div className="layer-statuses">
-                <button className="unavailable" onClick={() => setLayerMessage({ title: "Terrain", body: "An exact Java 26.2 terrain raster is not bundled yet. This control stays on the Minecraft page and does not substitute an estimated texture or open another website." })}><span>▧</span>Terrain<small>Not loaded</small></button>
-                <button className="unavailable" onClick={() => setLayerMessage({ title: "Biomes", body: "An exact Java 26.2 biome raster is not bundled yet. The map will not invent biome regions or send you to an external viewer." })}><span>◒</span>Biomes<small>Not loaded</small></button>
+                <button className={showTerrain && Boolean(mapLayerCoverage[dimension].terrain) ? "active" : ""} disabled={!mapLayerCoverage[dimension].terrain} onClick={() => setShowTerrain((value) => !value)}><span>▧</span>Terrain<small>{mapLayerCoverage[dimension].terrain ? (showTerrain ? "Visible" : "Hidden") : "No Nether surface"}</small></button>
+                <button className={showBiomes ? "active" : ""} onClick={() => setShowBiomes((value) => !value)}><span>◒</span>Biomes<small>{showBiomes ? "Visible" : "Hidden"}</small></button>
                 <button className="active" onClick={showSpawn}><span>⌖</span>Spawn Point<small>SeedLander</small></button>
                 <button
                   className={showSlimeChunks && dimension === "overworld" ? "active" : ""}
@@ -612,9 +754,10 @@ export default function MinecraftWorkspace() {
                 ><span>◌</span>Slime Chunks<small>{dimension === "overworld" ? "3-source checked" : "Overworld only"}</small></button>
               </div>
               <label className="field-label" htmlFor="loot-filter">Marker status</label>
-              <select id="loot-filter" value={lootFilter} onChange={(event) => setLootFilter(event.target.value as LootFilter)}>
+              <select id="loot-filter" value={lootFilter} onChange={(event) => setLootFilter(event.target.value as MarkerStatusFilter)}>
                 <option value="unlooted">Unlooted only</option>
                 <option value="looted">Looted only</option>
+                <option value="not-found">Could not be found</option>
                 <option value="all">Show all</option>
               </select>
               <div className="filter-actions">
@@ -649,7 +792,7 @@ export default function MinecraftWorkspace() {
               <div className="progress-tools">
                 <button onClick={exportProgress}>Export progress</button>
                 <button onClick={() => fileRef.current?.click()}>Import progress</button>
-                <button className="danger" onClick={resetProgress}>Reset looted progress</button>
+                <button className="danger" onClick={resetProgress}>Reset structure progress</button>
                 <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={importProgress} />
               </div>
               {progressMessage && <p className="tool-message">{progressMessage}</p>}
@@ -663,6 +806,13 @@ export default function MinecraftWorkspace() {
               <label>X<input inputMode="numeric" value={goX} onChange={(event) => setGoX(event.target.value)} /></label>
               <label>Z<input inputMode="numeric" value={goZ} onChange={(event) => setGoZ(event.target.value)} /></label>
               <button onClick={submitGoTo}>Go to X/Z</button>
+            </div>
+            <div className="current-location-control">
+              <strong>Current location at</strong>
+              <label>X<input inputMode="numeric" value={currentX} onChange={(event) => setCurrentX(event.target.value)} /></label>
+              <label>Z<input inputMode="numeric" value={currentZ} onChange={(event) => setCurrentZ(event.target.value)} /></label>
+              <button onClick={() => setCurrentLocation()}>Set</button>
+              <button onClick={() => setCurrentLocation({ x: Math.round(centre.x), z: Math.round(centre.z) })}>Use centre</button>
             </div>
             <button onClick={() => dimension === "overworld" ? showSpawn() : goTo(defaultCentre[dimension].x, defaultCentre[dimension].z)}>⌖ {dimension === "end" ? "Origin" : "Spawn"}</button>
             <div className="zoom-controls">
@@ -682,6 +832,38 @@ export default function MinecraftWorkspace() {
             onWheel={wheelZoom}
             aria-label={`${DIMENSION_LABELS[dimension]} interactive coordinate map`}
           >
+            {showBiomes && (
+              // The raster must retain its exact X/Z pixel grid; responsive image rewriting would break alignment.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="world-raster biome-raster"
+                src={mapLayerCoverage[dimension].biomes}
+                alt=""
+                draggable={false}
+                style={{
+                  left: mapSize.width / 2 + (mapLayerCoverage[dimension].minX - centre.x) / blocksPerPixel,
+                  top: mapSize.height / 2 + (mapLayerCoverage[dimension].minZ - centre.z) / blocksPerPixel,
+                  width: (mapLayerCoverage[dimension].maxX - mapLayerCoverage[dimension].minX) / blocksPerPixel,
+                  height: (mapLayerCoverage[dimension].maxZ - mapLayerCoverage[dimension].minZ) / blocksPerPixel,
+                }}
+              />
+            )}
+            {showTerrain && mapLayerCoverage[dimension].terrain && (
+              // The raster must retain its exact X/Z pixel grid; responsive image rewriting would break alignment.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className="world-raster terrain-raster"
+                src={mapLayerCoverage[dimension].terrain}
+                alt=""
+                draggable={false}
+                style={{
+                  left: mapSize.width / 2 + (mapLayerCoverage[dimension].minX - centre.x) / blocksPerPixel,
+                  top: mapSize.height / 2 + (mapLayerCoverage[dimension].minZ - centre.z) / blocksPerPixel,
+                  width: (mapLayerCoverage[dimension].maxX - mapLayerCoverage[dimension].minX) / blocksPerPixel,
+                  height: (mapLayerCoverage[dimension].maxZ - mapLayerCoverage[dimension].minZ) / blocksPerPixel,
+                }}
+              />
+            )}
             <svg className="map-grid" width={mapSize.width} height={mapSize.height} aria-hidden="true">
               {grid.vertical.map((line) => (
                 <g key={`x-${line.value}`}>
@@ -733,6 +915,31 @@ export default function MinecraftWorkspace() {
               ><span>⌖</span><small>Spawn</small></button>
             )}
 
+            <button
+              className="current-location-marker"
+              style={{
+                left: mapSize.width / 2 + (currentLocations[dimension].x - centre.x) / blocksPerPixel,
+                top: mapSize.height / 2 + (currentLocations[dimension].z - centre.z) / blocksPerPixel,
+              }}
+              onClick={() => setOriginMode("current")}
+              aria-label={`Current location at X ${currentLocations[dimension].x}, Z ${currentLocations[dimension].z}`}
+              title={`Current location: ${currentLocations[dimension].x}, ${currentLocations[dimension].z}`}
+            ><span>◎</span><small>Current</small></button>
+
+            {visiblePortalMarkers.map(({ portal, point }) => (
+              <button
+                key={portal.id}
+                className={`portal-map-marker ${highlightedId === portal.id ? "highlighted" : ""}`}
+                style={{
+                  left: mapSize.width / 2 + (point.x - centre.x) / blocksPerPixel,
+                  top: mapSize.height / 2 + (point.z - centre.z) / blocksPerPixel,
+                }}
+                onClick={() => { setSelectedId(portal.id); setSpawnSelected(false); }}
+                aria-label={`${portal.label} portal at X ${point.x}, Z ${point.z}`}
+                title={`${portal.label}: X ${point.x}, Z ${point.z}`}
+              >⌁</button>
+            ))}
+
             {projectedClusters.map((cluster) => {
               if (cluster.markers.length > 1) {
                 const x = cluster.markers.reduce((sum, marker) => sum + marker.x, 0) / cluster.markers.length;
@@ -749,14 +956,15 @@ export default function MinecraftWorkspace() {
               }
               const marker = cluster.markers[0];
               const isLooted = looted.has(marker.id);
+              const isNotFound = notFound.has(marker.id);
               return (
                 <button
                   key={marker.id}
-                  className={`map-marker ${isLooted ? "looted" : ""} ${highlightedId === marker.id ? "highlighted" : ""}`}
+                  className={`map-marker ${isLooted ? "looted" : ""} ${isNotFound ? "not-found" : ""} ${highlightedId === marker.id ? "highlighted" : ""}`}
                   style={{ left: cluster.sx, top: cluster.sy, background: marker.color }}
                   onClick={() => { setSpawnSelected(false); setSelectedId(marker.id); }}
                   title={`${marker.name}: X ${marker.x}, Z ${marker.z}`}
-                  aria-label={`${marker.name} at X ${marker.x}, Z ${marker.z}${isLooted ? ", looted" : ""}`}
+                  aria-label={`${marker.name} at X ${marker.x}, Z ${marker.z}${isLooted ? ", looted" : isNotFound ? ", could not be found" : ""}`}
                 >{marker.icon}</button>
               );
             })}
@@ -767,7 +975,7 @@ export default function MinecraftWorkspace() {
                 <div className="popup-title"><i style={{ background: selectedMarker.color }}>{selectedMarker.icon}</i><span><strong>{selectedMarker.name}</strong><small>{DIMENSION_LABELS[selectedMarker.dimension]} · Predicted</small></span></div>
                 <div className="coordinate-pair"><code>X {selectedMarker.x}</code><code>Z {selectedMarker.z}</code></div>
                 <dl>
-                  <div><dt>Status</dt><dd>{looted.has(selectedMarker.id) ? "Looted" : "Unlooted"}</dd></div>
+                  <div><dt>Status</dt><dd>{notFound.has(selectedMarker.id) ? "Could not be found" : looted.has(selectedMarker.id) ? "Looted" : "Unlooted"}</dd></div>
                   <div><dt>Distance</dt><dd>{formatNumber(distance(selectedMarker, listOrigin))} blocks</dd></div>
                   <div><dt>Coordinate source</dt><dd>SeedLander</dd></div>
                   <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
@@ -775,6 +983,7 @@ export default function MinecraftWorkspace() {
                 <p className="survival-hint">{selectedMarker.hint}</p>
                 <div className="popup-actions">
                   <button className={looted.has(selectedMarker.id) ? "secondary" : "primary"} onClick={() => toggleLooted(selectedMarker)}>{looted.has(selectedMarker.id) ? "Undo looted" : "Mark as looted"}</button>
+                  <button className={notFound.has(selectedMarker.id) ? "secondary not-found-action" : "not-found-action"} onClick={() => toggleNotFound(selectedMarker)}>{notFound.has(selectedMarker.id) ? "Undo not found" : "Could not be found"}</button>
                   <button onClick={() => copyText(`${selectedMarker.x} ${selectedMarker.z}`)}>Copy coordinates</button>
                   {selectedMarker.dimension === "overworld" && <button onClick={() => sendToCalculator(selectedMarker)}>Nether route</button>}
                 </div>
@@ -782,6 +991,25 @@ export default function MinecraftWorkspace() {
                   <summary>Internal verification record</summary>
                   <p>Verified {selectedMarker.source.verifiedOn}. SeedLander reported X {selectedMarker.x}, Z {selectedMarker.z}; final coordinates are unchanged. Method: direct from the exact seed, Java Edition and 26.2 map.</p>
                 </details>
+              </article>
+            )}
+
+            {selectedPortal && dimension !== "end" && (
+              <article className="marker-popup portal-popup">
+                <button className="popup-close" aria-label="Close portal details" onClick={() => setSelectedId(null)}>×</button>
+                <div className="popup-title"><i className="portal-popup-icon">⌁</i><span><strong>{selectedPortal.label}</strong><small>{DIMENSION_LABELS[dimension]} · Saved portal</small></span></div>
+                <div className="coordinate-pair"><code>X {dimension === "nether" ? selectedPortal.nether.x : selectedPortal.overworld.x}</code><code>Z {dimension === "nether" ? selectedPortal.nether.z : selectedPortal.overworld.z}</code></div>
+                <dl>
+                  <div><dt>Status</dt><dd>Saved portal</dd></div>
+                  <div><dt>Distance</dt><dd>{formatNumber(distance(dimension === "nether" ? selectedPortal.nether : selectedPortal.overworld, listOrigin))} blocks</dd></div>
+                  <div><dt>Coordinate source</dt><dd>Portal calculator</dd></div>
+                  <div><dt>Frame base Y</dt><dd>{selectedPortal.netherY ?? "Unknown"}</dd></div>
+                </dl>
+                <p className="survival-hint">Ideal linked coordinates saved from the Nether-roof calculator. Nearby existing portals can still affect the link selected by the game.</p>
+                <div className="popup-actions">
+                  <button onClick={() => copyText(`${dimension === "nether" ? selectedPortal.nether.x : selectedPortal.overworld.x} ${dimension === "nether" ? selectedPortal.netherY ?? 128 : ""} ${dimension === "nether" ? selectedPortal.nether.z : selectedPortal.overworld.z}`.replace(/  +/g, " "))}>Copy coordinates</button>
+                  <button className="danger" onClick={() => { setSavedPortals((current) => current.filter((portal) => portal.id !== selectedPortal.id)); setSelectedId(null); }}>Remove marker</button>
+                </div>
               </article>
             )}
 
@@ -812,6 +1040,8 @@ export default function MinecraftWorkspace() {
             <div className="map-legend">
               <span><i className="legend-dot unlooted-dot" />Unlooted</span>
               <span><i className="legend-dot looted-dot" />Looted</span>
+              <span><i className="legend-dot not-found-dot" />Could not be found</span>
+              <span><i className="legend-dot portal-dot" />Saved portal</span>
               <span><i className="legend-dot source-dot" />SeedLander predicted</span>
               {showSlimeChunks && dimension === "overworld" && <span><i className="legend-dot slime-dot" />Slime chunk</span>}
             </div>
@@ -820,12 +1050,13 @@ export default function MinecraftWorkspace() {
 
         <aside className={`map-panel closest-panel ${closestOpen ? "open" : "collapsed"}`}>
           <button className="panel-title" onClick={() => setClosestOpen((value) => !value)} aria-expanded={closestOpen}>
-            <span>Closest unlooted structures</span><b>{closestOpen ? "−" : "+"}</b>
+            <span>Closest structures & portals</span><b>{closestOpen ? "−" : "+"}</b>
           </button>
           {closestOpen && (
             <div className="panel-content">
               <div className="origin-switch">
                 <label><input type="radio" checked={originMode === "spawn"} onChange={() => setOriginMode("spawn")} />World spawn</label>
+                <label><input type="radio" checked={originMode === "current"} onChange={() => setOriginMode("current")} />Current location</label>
                 <label><input type="radio" checked={originMode === "custom"} onChange={() => setOriginMode("custom")} />Custom</label>
                 <label><input type="radio" checked={originMode === "centre"} onChange={() => setOriginMode("centre")} />Map centre</label>
               </div>
@@ -838,20 +1069,31 @@ export default function MinecraftWorkspace() {
               <p className="origin-readout"><strong>{originLabel}</strong><span>X {Math.round(listOrigin.x)}, Z {Math.round(listOrigin.z)}</span></p>
               <div className="list-filters">
                 <label>Dimension<select value={dimension} onChange={(event) => changeDimension(event.target.value as Dimension)}>{(Object.keys(DIMENSION_LABELS) as Dimension[]).map((item) => <option key={item} value={item}>{DIMENSION_LABELS[item]}</option>)}</select></label>
-                <label>Type<select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}><option value="all">All structures</option>{dimensionCategories.filter((category) => category.available && dimensionMarkers.some((marker) => marker.type === category.id)).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+                <label>Type<select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)}><option value="all">Structures & portals</option>{dimension !== "end" && <option value="portal">Saved portals</option>}{dimensionCategories.filter((category) => category.available && dimensionMarkers.some((marker) => marker.type === category.id)).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
                 <label>Results<select value={resultCount} onChange={(event) => setResultCount(Number(event.target.value))}><option>5</option><option>10</option><option>20</option><option>50</option></select></label>
               </div>
               <ol className="closest-list">
-                {closestMarkers.map(({ marker, distance: markerDistance }) => (
-                  <li key={marker.id} className={selectedId === marker.id ? "selected" : ""}>
-                    <button className="closest-main" onClick={() => showMarker(marker)}>
-                      <i style={{ background: marker.color }}>{marker.icon}</i>
-                      <span><strong>{marker.name}</strong><small>{DIMENSION_LABELS[marker.dimension]} · X {marker.x}, Z {marker.z}</small><em>{formatNumber(markerDistance)} blocks · SeedLander</em></span>
+                {closestResults.map((result) => result.kind === "structure" ? (
+                  <li key={result.marker.id} className={selectedId === result.marker.id ? "selected" : ""}>
+                    <button className="closest-main" onClick={() => showMarker(result.marker)}>
+                      <i style={{ background: result.marker.color }}>{result.marker.icon}</i>
+                      <span><strong>{result.marker.name}</strong><small>{DIMENSION_LABELS[result.marker.dimension]} · X {result.marker.x}, Z {result.marker.z}</small><em>{formatNumber(result.distance)} blocks · SeedLander</em></span>
                     </button>
                     <div className="closest-actions">
-                      <button onClick={() => showMarker(marker)}>Show on map</button>
-                      <button onClick={() => copyText(`${marker.x} ${marker.z}`)}>Copy</button>
-                      {marker.dimension === "overworld" && <button onClick={() => sendToCalculator(marker)}>Nether route</button>}
+                      <button onClick={() => showMarker(result.marker)}>Show on map</button>
+                      <button onClick={() => copyText(`${result.marker.x} ${result.marker.z}`)}>Copy</button>
+                      {result.marker.dimension === "overworld" && <button onClick={() => sendToCalculator(result.marker)}>Nether route</button>}
+                    </div>
+                  </li>
+                ) : (
+                  <li key={result.portal.id} className={selectedId === result.portal.id ? "selected" : ""}>
+                    <button className="closest-main" onClick={() => showPortal(result.portal)}>
+                      <i className="portal-list-icon">⌁</i>
+                      <span><strong>{result.portal.label}</strong><small>{DIMENSION_LABELS[dimension]} portal · X {result.point.x}, Z {result.point.z}</small><em>{formatNumber(result.distance)} blocks · Portal calculator</em></span>
+                    </button>
+                    <div className="closest-actions">
+                      <button onClick={() => showPortal(result.portal)}>Show on map</button>
+                      <button onClick={() => copyText(`${result.point.x} ${result.point.z}`)}>Copy</button>
                     </div>
                   </li>
                 ))}
@@ -890,7 +1132,8 @@ export default function MinecraftWorkspace() {
             ) : <p className="tool-message">Enter valid X and Z coordinates.</p>}
             <div className="portal-save">
               <input placeholder="Portal label" value={portalLabel} onChange={(event) => setPortalLabel(event.target.value)} />
-              <button onClick={savePortalPair} disabled={!parsedPortal}>Save portal pair</button>
+              <button onClick={() => savePortalPair()} disabled={!parsedPortal}>Save portal pair</button>
+              {portalMode === "overworld-nether" && <button className="mark-portal-button" onClick={() => savePortalPair(true)} disabled={!parsedPortal}>Mark Nether roof portal on map</button>}
             </div>
             {portalConflicts.length > 0 && (
               <div className="conflict-warning"><strong>Possible linking conflict</strong>{portalConflicts.map((portal) => <span key={portal.id}>{portal.label} is already near the calculated target.</span>)}</div>
@@ -902,7 +1145,7 @@ export default function MinecraftWorkspace() {
             <h3>Saved portal pairs</h3>
             {savedPortals.length ? (
               <ul>{savedPortals.map((portal) => (
-                <li key={portal.id}><span><strong>{portal.label}</strong><small>OW {portal.overworld.x}, {portal.overworld.z} · Nether {portal.nether.x}, {portal.nether.z}</small></span><button onClick={() => setSavedPortals((current) => current.filter((item) => item.id !== portal.id))}>Remove</button></li>
+                <li key={portal.id}><span><strong>{portal.label}</strong><small>OW {portal.overworld.x}, {portal.overworld.z} · Nether {portal.nether.x}, {portal.netherY ?? 128}, {portal.nether.z}</small></span><div><button onClick={() => { showPortal(portal, "nether"); document.querySelector(".map-workspace")?.scrollIntoView({ behavior: "smooth" }); }}>Map</button><button onClick={() => setSavedPortals((current) => current.filter((item) => item.id !== portal.id))}>Remove</button></div></li>
               ))}</ul>
             ) : <p>No portal pairs saved yet. Saving them enables nearby-link conflict warnings.</p>}
           </div>
@@ -915,7 +1158,8 @@ export default function MinecraftWorkspace() {
           <article><strong>Primary source</strong><p>Every enabled marker was copied directly from SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. SeedLander coordinates were not replaced with another generator.</p></article>
           <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. Seeds.gg independently reports the same predicted spawn for the exact seed and version; the page does not link away to show it.</p></article>
           <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against Seeds.gg, MC Seed View and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
-          <article><strong>Missing data policy</strong><p>Terrain, biomes, ravines, geodes, dungeons and fossils now stay inside this interface. Where exact Java 26.2 data has not passed the required verification, the control explains the limitation on the map instead of redirecting or fabricating coordinates.</p></article>
+          <article><strong>Terrain and biome layers</strong><p>Locally bundled biome predictions cover the loaded marker areas in the Overworld, Nether and End. Predicted surface relief is available for the Overworld and End; the Nether has no single roof-to-floor surface view. The layer baseline comes from Cubiomes and is not an exact block-level Java 26.2 world export, so later-version differences remain possible.</p></article>
+          <article><strong>Missing data policy</strong><p>Ravines, geodes, dungeons and fossils stay inside this interface. Where exact Java 26.2 coordinates have not passed the required verification, the control explains the limitation on the map instead of redirecting or fabricating markers.</p></article>
           <article><strong>Alternative-source structure markers</strong><p>None. No missing structure type completed three independent Java 26.2 coordinate checks, so Seeds.gg-only structure predictions are not shown in the closest-unlooted list.</p></article>
           <article><strong>Unresolved types</strong><ul>{unavailableCategories.map((category) => <li key={category.id}><b>{category.name}</b> — {category.limitation}</li>)}</ul></article>
           <article><strong>Stored verification data</strong><p>Each marker retains the source URL, verification date, SeedLander-reported X/Z pair, unchanged final X/Z pair and direct-source method.</p></article>

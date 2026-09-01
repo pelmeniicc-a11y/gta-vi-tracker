@@ -40,12 +40,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Minecraft world control room/);
   assert.match(minecraftHtml, /-764520313751052375/);
   assert.doesNotMatch(minecraftHtml, /-764520313751052400/);
-  assert.match(minecraftHtml, /Closest unlooted structures/);
+  assert.match(minecraftHtml, /Closest structures &amp; portals/);
   assert.match(minecraftHtml, /Nether-roof portal calculator/);
   assert.match(minecraftHtml, /SeedLander coordinates loaded/);
   assert.match(minecraftHtml, /All map controls stay on this page/);
-  assert.match(minecraftHtml, />Terrain<small>Not loaded<\/small>/);
-  assert.match(minecraftHtml, />Biomes<small>Not loaded<\/small>/);
+  assert.match(minecraftHtml, />Terrain<small>Visible<\/small>/);
+  assert.match(minecraftHtml, />Biomes<small>Visible<\/small>/);
+  assert.doesNotMatch(minecraftHtml, /Terrain<small>Not loaded/);
+  assert.doesNotMatch(minecraftHtml, /Biomes<small>Not loaded/);
   assert.match(minecraftHtml, /Nothing in the layer panel redirects away from this page/);
   assert.doesNotMatch(minecraftHtml, /href=["'][^"']*seeds\.gg/i);
   assert.match(minecraftHtml, /Slime Chunks/);
@@ -55,6 +57,10 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /block −512, −160/);
   assert.match(minecraftHtml, /block −480, −128/);
   assert.match(minecraftHtml, /Export progress/);
+  assert.match(minecraftHtml, /Could not be found/);
+  assert.match(minecraftHtml, /Current location at/);
+  assert.match(minecraftHtml, /Mark Nether roof portal on map/);
+  assert.match(minecraftHtml, /minecraft-layers\/overworld-biomes\.webp/);
 
   const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(bmwPageResponse.status, 200);
