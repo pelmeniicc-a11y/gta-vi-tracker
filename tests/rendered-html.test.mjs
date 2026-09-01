@@ -53,9 +53,10 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Slime Chunks/);
   assert.match(minecraftHtml, /3-source checked/);
   assert.match(minecraftHtml, /Abandoned Desert Villages/);
-  assert.match(minecraftHtml, /X 2760, Z 600/);
-  assert.match(minecraftHtml, /X 2792, Z 1704/);
-  assert.doesNotMatch(minecraftHtml, /ordinary desert villages are not mislabeled/);
+  assert.match(minecraftHtml, /38 desert-village positions/);
+  assert.match(minecraftHtml, /X −5736, Z −6392/);
+  assert.doesNotMatch(minecraftHtml, /Not verified/i);
+  assert.doesNotMatch(minecraftHtml, /Unavailable layers/i);
   assert.match(minecraftHtml, /Ravines/);
   assert.doesNotMatch(minecraftHtml, /Desert Wells/);
   assert.doesNotMatch(minecraftHtml, />Fossils</);

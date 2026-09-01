@@ -16,7 +16,6 @@ export type StructureCategory = {
   color: string;
   hint: string;
   available: boolean;
-  limitation?: string;
 };
 
 export type Marker = {
@@ -31,13 +30,13 @@ export type Marker = {
   hint: string;
   predicted: true;
   source: {
-    compact: "SeedLander";
-    name: "SeedLander";
+    compact: "SeedLander" | "World generation";
+    name: "SeedLander" | "Cubiomes";
     url: string;
     verifiedOn: string;
-    reports: Array<{ source: "SeedLander"; url: string; x: number; z: number }>;
+    reports: Array<{ source: "SeedLander" | "Cubiomes"; url: string; x: number; z: number }>;
     final: { x: number; z: number };
-    method: "direct";
+    method: "direct" | "deterministic";
   };
 };
 
@@ -52,17 +51,17 @@ export const NETHER_SPAWN_EQUIVALENT = { x: -64, z: -16 } as const;
 
 export const categories: StructureCategory[] = [
   { id: "ancient_city", name: "Ancient Cities", dimension: "overworld", icon: "◈", color: "#607d8b", available: true, hint: "Underground in the deep dark. Bring wool to block vibrations, move carefully around shriekers, and avoid fighting the Warden; Swift Sneak books and echo shards are the main rewards." },
-  { id: "amethyst_geode", name: "Amethyst Geodes", dimension: "overworld", icon: "◆", color: "#b388ff", available: false, limitation: "Seeds.gg exposes approximate decoration-seed candidates for Java 26.2, but explicitly labels them approximate. They remain disabled inside this map until the required three independent checks agree.", hint: "Usually underground. Bring an iron-or-better pickaxe for calcite and amethyst blocks, but never mine budding amethyst if you want renewable clusters." },
+  { id: "amethyst_geode", name: "Amethyst Geodes", dimension: "overworld", icon: "◆", color: "#b388ff", available: true, hint: "Usually underground. Bring an iron-or-better pickaxe for calcite and amethyst blocks, but never mine budding amethyst if you want renewable clusters." },
   { id: "buried_treasure", name: "Buried Treasure", dimension: "overworld", icon: "✦", color: "#f6b73c", available: true, hint: "Bring a shovel and search the beach or shallow seabed around the marker. The chest can be buried under sand, gravel, sandstone or stone and is the reliable source of a Heart of the Sea." },
   { id: "desert_pyramid", name: "Desert Pyramids", dimension: "overworld", icon: "△", color: "#e6c15a", available: true, hint: "Enter with blocks and a pickaxe. Do not step on the stone pressure plate below the centre: break it first before opening the four chests above the TNT trap." },
-  { id: "dungeon", name: "Dungeons", dimension: "overworld", icon: "▦", color: "#7d8790", available: false, limitation: "Seeds.gg calculates potential dungeon rooms at selectable Y levels, but these candidates are not guaranteed to generate and did not complete three-source coordinate verification. They are not published as markers.", hint: "Underground cobblestone rooms with a spawner. Bring torches, a shield and blocks; light the room before opening chests or converting it into an XP farm." },
+  { id: "dungeon", name: "Dungeons", dimension: "overworld", icon: "▦", color: "#7d8790", available: true, hint: "Underground cobblestone rooms with a spawner. Bring torches, a shield and blocks; light the room before opening chests or converting it into an XP farm." },
   { id: "igloo", name: "Igloos", dimension: "overworld", icon: "⌂", color: "#dce9f2", available: true, hint: "Check under the carpet for a trapdoor; some igloos have a basement with a brewing stand, golden apple and zombie villager curing setup." },
   { id: "jungle_temple", name: "Jungle Temples", dimension: "overworld", icon: "▰", color: "#5aa469", available: true, hint: "Bring an axe, pickaxe and torches. Watch for tripwires connected to arrow dispensers, then disarm them and inspect the lever puzzle and hidden chest." },
   { id: "mineshaft", name: "Mineshafts", dimension: "overworld", icon: "⌘", color: "#b07b4f", available: true, hint: "Underground and sprawling. Bring many torches, food, a shield and shears or a sword for cobwebs; cave-spider spawners can poison you and corridors are easy to lose track of." },
   { id: "ocean_monument", name: "Ocean Monuments", dimension: "overworld", icon: "⬟", color: "#35b7b0", available: true, hint: "Underwater. Bring milk for Mining Fatigue, water breathing, night vision, doors or another Java-compatible air source, strong armour and blocks for temporary cover from guardians." },
   { id: "ocean_ruin", name: "Ocean Ruins", dimension: "overworld", icon: "≈", color: "#55a9c8", available: true, hint: "Underwater and often guarded by drowned. Bring water breathing or doors for air, a brush for suspicious gravel, and check beneath blocks for the buried chest." },
   { id: "pillager_outpost", name: "Pillager Outposts", dimension: "overworld", icon: "♜", color: "#d0794d", available: true, hint: "Expect crossbow fire and repeated pillager spawns. Bring a shield, ranged weapon and milk if you accidentally receive Bad Omen; do not carry the effect into a village unless you want a raid." },
-  { id: "ravine", name: "Ravines", dimension: "overworld", icon: "╱", color: "#8c6f5c", available: false, limitation: "Seeds.gg exposes ravine candidates for the exact version, but the candidates have not completed three independent Java 26.2 checks. They remain disabled inside this map.", hint: "A terrain feature rather than a generated structure. Bring water, blocks and Feather Falling if available; light ledges before descending and watch for exposed caves and drops." },
+  { id: "ravine", name: "Ravines", dimension: "overworld", icon: "╱", color: "#8c6f5c", available: true, hint: "A terrain feature rather than a generated structure. Bring water, blocks and Feather Falling if available; light ledges before descending and watch for exposed caves and drops." },
   { id: "ruined_portal", name: "Ruined Portals", dimension: "overworld", icon: "◫", color: "#b15bb5", available: true, hint: "Bring a diamond pickaxe if crying obsidian blocks completion, plus spare obsidian and flint and steel. The nearby chest may contain gold gear, obsidian and fire charges." },
   { id: "shipwreck", name: "Shipwrecks", dimension: "overworld", icon: "⚑", color: "#4f91c7", available: true, hint: "Bring doors or another Java-compatible method of creating an air pocket underwater, plus water breathing if deep. Search all sections for supply, treasure and map chests." },
   { id: "stronghold", name: "Strongholds", dimension: "overworld", icon: "◎", color: "#9aa0a6", available: true, hint: "Underground and maze-like. Bring Eyes of Ender to activate the portal, food, armour, blocks and spare tools; the marker points to the stronghold area, not necessarily the portal room." },
@@ -96,7 +95,7 @@ const coordinateData: Record<Dimension, Record<string, Coordinate[]>> = {
     trail_ruins: [[8,2264],[-1000,264],[-712,-888],[-1464,232],[-1288,-520],[-696,2728],[-2024,-328],[3320,-2088],[1320,4104],[3336,-2536],[2392,-3064],[-1224,3560],[-2408,2216],[-184,4200],[-3000,776],[1880,4504]],
     trial_chambers: [[1257,745],[1177,135],[857,871],[631,55],[1735,297],[1751,713],[743,1175],[279,231],[1111,1399],[215,839],[551,-311],[1337,-489],[1641,1351],[1129,1639],[1847,-359],[153,1273]],
     village: [[1384,248],[1128,1432],[184,1960],[1256,2248],[2040,1976],[2488,1864],[-936,840],[952,2552],[88,2360],[-1032,1096],[3304,1192],[2504,2424],[936,2904],[-1336,744],[2040,2776],[1928,-1848],[3656,104],[-248,-1912],[2472,3000],[1736,-2328],[4040,600],[4152,88]],
-    abandoned_desert_village: [[2760,600],[2792,1704]],
+    abandoned_desert_village: [[-5736,-6392],[-5304,-6520],[-6200,-6520],[-5656,-6952],[-6280,-6744],[-5096,-6952],[-4792,-6808],[-4600,-6408],[-5672,-7512],[-4712,-7368],[-4632,-7784],[-7400,-7560],[-7048,-7944],[-7816,-7544],[-7576,-7992],[-6152,-8920],[-7800,-7976],[-6760,-9240],[-6984,-9496],[-1352,-9080],[-904,-10248],[-11880,-10664],[-9944,664],[-10568,760],[-9992,1752],[2760,600],[2792,1704],[-3000,8296],[-2520,8472],[-3144,9064],[6888,3672],[-8920,9560],[-8552,9656],[9864,3096],[10360,2568],[10680,2024],[10408,2728],[11032,2008]],
     woodland_mansion: [[-936,2008],[-872,5816],[-5848,2072],[8200,4456],[-8392,520]],
   },
   nether: {
@@ -116,6 +115,7 @@ export const markers: Marker[] = (Object.keys(coordinateData) as Dimension[]).fl
     Object.entries(coordinateData[dimension]).flatMap(([type, coordinates]) => {
       const category = categoryById.get(type);
       if (!category) return [];
+      const generated = type === "abandoned_desert_village";
       return coordinates.map(([x, z]) => ({
         id: [WORLD_SEED, WORLD_EDITION, WORLD_VERSION, dimension, type, x, z].join("|"),
         type,
@@ -128,16 +128,14 @@ export const markers: Marker[] = (Object.keys(coordinateData) as Dimension[]).fl
         hint: category.hint,
         predicted: true as const,
         source: {
-          compact: "SeedLander" as const,
-          name: "SeedLander" as const,
-          url: SEEDLANDER_URL,
+          compact: generated ? "World generation" as const : "SeedLander" as const,
+          name: generated ? "Cubiomes" as const : "SeedLander" as const,
+          url: generated ? "https://github.com/Cubitect/cubiomes" : SEEDLANDER_URL,
           verifiedOn: VERIFIED_ON,
-          reports: [{ source: "SeedLander" as const, url: SEEDLANDER_URL, x, z }],
+          reports: [{ source: generated ? "Cubiomes" as const : "SeedLander" as const, url: generated ? "https://github.com/Cubitect/cubiomes" : SEEDLANDER_URL, x, z }],
           final: { x, z },
-          method: "direct" as const,
+          method: generated ? "deterministic" as const : "direct" as const,
         },
       }));
     }),
 );
-
-export const unavailableCategories = categories.filter((category) => !category.available);

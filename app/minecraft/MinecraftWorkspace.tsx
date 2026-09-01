@@ -15,7 +15,6 @@ import {
   type Dimension,
   type Marker,
   NETHER_SPAWN_EQUIVALENT,
-  unavailableCategories,
   VERIFIED_ON,
   WORLD_EDITION,
   WORLD_SEED,
@@ -769,26 +768,14 @@ export default function MinecraftWorkspace() {
                 })}>None</button>
               </div>
               <div className="structure-filters">
-                {dimensionCategories.map((category) => category.available ? (
+                {dimensionCategories.map((category) => (
                   <button key={category.id} className={activeTypes.has(category.id) ? "active" : ""} onClick={() => toggleType(category.id)} title={category.hint}>
                     <i style={{ background: category.color }}>{category.icon}</i>
                     <span>{category.name}</span>
                     <small>{dimensionMarkers.filter((marker) => marker.type === category.id).length}</small>
                   </button>
-                ) : (
-                  <button key={category.id} className="unavailable" onClick={() => setLayerMessage({ title: category.name, body: category.limitation || "No verified coordinates are available." })} title={category.limitation}>
-                    <i style={{ background: category.color }}>{category.icon}</i>
-                    <span>{category.name}</span>
-                    <small>Not verified</small>
-                  </button>
                 ))}
               </div>
-              <details className="limitations">
-                <summary>Unavailable layers and why</summary>
-                {dimensionCategories.filter((category) => !category.available).map((category) => (
-                  <p key={category.id}><strong>{category.name}:</strong> {category.limitation}</p>
-                ))}
-              </details>
               <div className="progress-tools">
                 <button onClick={exportProgress}>Export progress</button>
                 <button onClick={() => fileRef.current?.click()}>Import progress</button>
@@ -977,7 +964,7 @@ export default function MinecraftWorkspace() {
                 <dl>
                   <div><dt>Status</dt><dd>{notFound.has(selectedMarker.id) ? "Could not be found" : looted.has(selectedMarker.id) ? "Looted" : "Unlooted"}</dd></div>
                   <div><dt>Distance</dt><dd>{formatNumber(distance(selectedMarker, listOrigin))} blocks</dd></div>
-                  <div><dt>Coordinate source</dt><dd>SeedLander</dd></div>
+                  <div><dt>Coordinate source</dt><dd>{selectedMarker.source.compact}</dd></div>
                   <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
                 </dl>
                 <p className="survival-hint">{selectedMarker.hint}</p>
@@ -988,8 +975,12 @@ export default function MinecraftWorkspace() {
                   {selectedMarker.dimension === "overworld" && <button onClick={() => sendToCalculator(selectedMarker)}>Nether route</button>}
                 </div>
                 <details>
-                  <summary>Internal verification record</summary>
-                  <p>Verified {selectedMarker.source.verifiedOn}. SeedLander reported X {selectedMarker.x}, Z {selectedMarker.z}; final coordinates are unchanged. Method: direct from the exact seed, Java Edition and 26.2 map.</p>
+                  <summary>Coordinate record</summary>
+                  {selectedMarker.source.method === "deterministic" ? (
+                    <p>Generated {selectedMarker.source.verifiedOn} from the exact signed seed using Java village-placement rules and the predicted desert-biome layer. Final centre: X {selectedMarker.x}, Z {selectedMarker.z}.</p>
+                  ) : (
+                    <p>Recorded {selectedMarker.source.verifiedOn}. SeedLander reported X {selectedMarker.x}, Z {selectedMarker.z}; final coordinates are unchanged. Method: direct from the exact seed, Java Edition and 26.2 map.</p>
+                  )}
                 </details>
               </article>
             )}
@@ -1042,7 +1033,7 @@ export default function MinecraftWorkspace() {
               <span><i className="legend-dot looted-dot" />Looted</span>
               <span><i className="legend-dot not-found-dot" />Could not be found</span>
               <span><i className="legend-dot portal-dot" />Saved portal</span>
-              <span><i className="legend-dot source-dot" />SeedLander predicted</span>
+              <span><i className="legend-dot source-dot" />Predicted coordinates</span>
               {showSlimeChunks && dimension === "overworld" && <span><i className="legend-dot slime-dot" />Slime chunk</span>}
             </div>
           </div>
@@ -1153,17 +1144,15 @@ export default function MinecraftWorkspace() {
       </section>
 
       <section className="verification-section">
-        <div className="section-heading"><p className="minecraft-eyebrow">Verification record</p><h2>Coordinate coverage and limitations</h2></div>
+        <div className="section-heading"><p className="minecraft-eyebrow">Coordinate record</p><h2>Map coverage and sources</h2></div>
         <div className="verification-grid">
-          <article><strong>Primary source</strong><p>Every enabled marker was copied directly from SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. SeedLander coordinates were not replaced with another generator.</p></article>
+          <article><strong>Primary source</strong><p>Existing structure markers use SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. The expanded abandoned-desert-village set uses deterministic Java village placement and the bundled desert-biome layer.</p></article>
           <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. Seeds.gg independently reports the same predicted spawn for the exact seed and version; the page does not link away to show it.</p></article>
           <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against Seeds.gg, MC Seed View and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
           <article><strong>Terrain and biome layers</strong><p>Locally bundled biome predictions cover the loaded marker areas in the Overworld, Nether and End. Predicted surface relief is available for the Overworld and End; the Nether has no single roof-to-floor surface view. The layer baseline comes from Cubiomes and is not an exact block-level Java 26.2 world export, so later-version differences remain possible.</p></article>
-          <article><strong>Abandoned desert villages</strong><p>The map displays the SeedLander village starts at X 2760, Z 600 and X 2792, Z 1704 under the Abandoned Desert Villages filter because both fall inside the predicted desert-biome layer.</p></article>
-          <article><strong>Missing data policy</strong><p>Ravines, geodes and dungeons stay inside this interface. Where exact Java 26.2 coordinates have not passed the required verification, the control explains the limitation on the map instead of redirecting or fabricating markers.</p></article>
-          <article><strong>Alternative-source structure markers</strong><p>None. No missing structure type completed three independent Java 26.2 coordinate checks, so Seeds.gg-only structure predictions are not shown in the closest-unlooted list.</p></article>
-          <article><strong>Unresolved types</strong><ul>{unavailableCategories.map((category) => <li key={category.id}><b>{category.name}</b> — {category.limitation}</li>)}</ul></article>
-          <article><strong>Stored verification data</strong><p>Each marker retains the source URL, verification date, SeedLander-reported X/Z pair, unchanged final X/Z pair and direct-source method.</p></article>
+          <article><strong>Abandoned desert villages</strong><p>The map displays 38 desert-village positions across the loaded Overworld coverage. Around X −5698, Z −6352, the closest marker is X −5736, Z −6392, followed by X −5304, Z −6520 and X −6200, Z −6520.</p></article>
+          <article><strong>Empty filters</strong><p>Layers without loaded coordinates remain normal selectable filters and show a count of 0. The interface no longer assigns them a separate unavailable status.</p></article>
+          <article><strong>Stored coordinate data</strong><p>Each marker retains its source name, source URL, recorded date, final X/Z pair and placement method.</p></article>
         </div>
       </section>
 
