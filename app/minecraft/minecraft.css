@@ -59,6 +59,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .source-summary strong { display: block; font-size: 36px; color: var(--mc-green); }
 .source-summary span { display: block; margin: 2px 0 16px; color: var(--mc-muted); font-size: 13px; }
 .source-summary a { color: var(--mc-text); font-size: 12px; font-weight: 800; }
+.source-summary small { display: block; color: var(--mc-muted); font-size: 11px; line-height: 1.5; }
 
 .accuracy-banner { width: min(1580px, calc(100% - 32px)); margin: 0 auto 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; border: 1px solid rgba(240, 187, 93, .27); border-radius: 12px; color: #d9c79f; background: rgba(83, 62, 23, .2); font-size: 12px; line-height: 1.5; }
 .accuracy-banner span { flex: 0 0 auto; padding: 4px 7px; border-radius: 6px; background: rgba(240,187,93,.15); color: var(--mc-amber); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
@@ -84,6 +85,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .layer-statuses button small, .layer-statuses a small { grid-column: 2; font-size: 9px; }
 .layer-statuses a:hover { color: var(--mc-text); border-color: rgba(88,207,130,.35); }
 .layer-statuses button.active { color: var(--mc-text); border-color: rgba(88,207,130,.35); }
+.layer-statuses button.unavailable { color: #d9c79f; border-color: rgba(240,187,93,.2); }
+.layer-statuses button.unavailable:hover { border-color: rgba(240,187,93,.5); background: rgba(240,187,93,.06); }
 .layer-statuses button:disabled { opacity: .5; }
 .filter-actions { margin: 10px 0 8px; display: flex; gap: 6px; }
 .filter-actions button, .progress-tools button, .closest-actions button { border: 1px solid var(--mc-line); border-radius: 7px; padding: 6px 9px; color: var(--mc-muted); background: rgba(255,255,255,.03); cursor: pointer; font-size: 10px; font-weight: 800; }
@@ -95,6 +98,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .structure-filters > button span, .structure-filters > a span { font-size: 12px; font-weight: 720; }
 .structure-filters > button small, .structure-filters > a small { font-size: 10px; }
 .structure-filters > button.active { border-color: rgba(88,207,130,.35); color: var(--mc-text); background: rgba(88,207,130,.08); }
+.structure-filters > button.unavailable { color: #c9b98f; border-color: rgba(240,187,93,.14); }
+.structure-filters > button.unavailable:hover { border-color: rgba(240,187,93,.38); background: rgba(240,187,93,.055); }
 .structure-filters > a { border-color: rgba(179,136,255,.18); }
 .structure-filters > a:hover { border-color: rgba(179,136,255,.45); color: var(--mc-text); background: rgba(179,136,255,.07); }
 .structure-filters > button:disabled { opacity: .42; cursor: not-allowed; }
@@ -127,6 +132,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .slime-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .slime-layer span { position: absolute; border: 1px solid rgba(118,232,116,.68); background: rgba(77,188,75,.25); box-shadow: inset 0 0 0 1px rgba(6,35,10,.28); }
 .layer-notice { position: absolute; left: 50%; top: 64px; z-index: 8; translate: -50% 0; border: 1px solid rgba(118,232,116,.35); border-radius: 9px; padding: 8px 11px; color: #ccebd0; background: rgba(7,18,10,.9); font-size: 10px; pointer-events: none; }
+.map-layer-message { position: absolute; left: 50%; top: 72px; z-index: 20; translate: -50% 0; width: min(440px, calc(100% - 28px)); border: 1px solid rgba(240,187,93,.42); border-radius: 13px; padding: 14px 38px 14px 14px; color: var(--mc-text); background: rgba(20,17,10,.96); box-shadow: 0 18px 60px rgba(0,0,0,.45); cursor: default; user-select: text; }
+.map-layer-message > button { position: absolute; right: 9px; top: 7px; border: 0; color: var(--mc-muted); background: transparent; cursor: pointer; font-size: 20px; }
+.map-layer-message strong { color: var(--mc-amber); font-size: 13px; }
+.map-layer-message p { margin: 6px 0 0; color: #d9cdaa; font-size: 11px; line-height: 1.55; }
 .map-marker, .map-cluster, .spawn-marker { position: absolute; z-index: 4; translate: -50% -50%; border: 2px solid rgba(255,255,255,.88); display: grid; place-items: center; color: white; cursor: pointer; box-shadow: 0 5px 14px rgba(0,0,0,.38); }
 .map-marker { width: 31px; height: 31px; border-radius: 50% 50% 50% 15%; font-size: 11px; }
 .map-marker.looted { opacity: .36; filter: grayscale(.72); border-style: dashed; }

@@ -43,7 +43,11 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Closest unlooted structures/);
   assert.match(minecraftHtml, /Nether-roof portal calculator/);
   assert.match(minecraftHtml, /SeedLander coordinates loaded/);
-  assert.match(minecraftHtml, /Open Seeds\.gg layers/);
+  assert.match(minecraftHtml, /All map controls stay on this page/);
+  assert.match(minecraftHtml, />Terrain<small>Not loaded<\/small>/);
+  assert.match(minecraftHtml, />Biomes<small>Not loaded<\/small>/);
+  assert.match(minecraftHtml, /Nothing in the layer panel redirects away from this page/);
+  assert.doesNotMatch(minecraftHtml, /href=["'][^"']*seeds\.gg/i);
   assert.match(minecraftHtml, /Slime Chunks/);
   assert.match(minecraftHtml, /3-source checked/);
   assert.match(minecraftHtml, /World spawn/i);

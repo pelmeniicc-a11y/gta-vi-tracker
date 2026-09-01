@@ -15,8 +15,6 @@ import {
   type Dimension,
   type Marker,
   NETHER_SPAWN_EQUIVALENT,
-  SEEDSGG_URL,
-  SEEDLANDER_URL,
   unavailableCategories,
   VERIFIED_ON,
   WORLD_EDITION,
@@ -147,6 +145,7 @@ export default function MinecraftWorkspace() {
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [spawnSelected, setSpawnSelected] = useState(false);
   const [showSlimeChunks, setShowSlimeChunks] = useState(false);
+  const [layerMessage, setLayerMessage] = useState<{ title: string; body: string } | null>(null);
   const [looted, setLooted] = useState<Set<string>>(new Set());
   const [lootFilter, setLootFilter] = useState<LootFilter>("all");
   const [activeTypes, setActiveTypes] = useState<Set<string>>(
@@ -571,14 +570,13 @@ export default function MinecraftWorkspace() {
         <div className="source-summary">
           <strong>{markers.length}</strong>
           <span>SeedLander coordinates loaded</span>
-          <a href={SEEDLANDER_URL} target="_blank" rel="noreferrer">Open primary source ↗</a>
-          <a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Open Seeds.gg layers ↗</a>
+          <small>All map controls stay on this page.</small>
         </div>
       </section>
 
       <section className="accuracy-banner">
         <span>Accuracy boundary</span>
-        Verified structure markers still use SeedLander. Seeds.gg now supplies direct terrain, biome and provisional-feature references; its approximate or potential locations are not mixed into the verified nearest list. Slime chunks are calculated locally from the exact 64-bit seed and cross-checked against two independent viewers.
+        Verified structure markers use SeedLander. Seeds.gg was checked for missing layers, but approximate or potential locations are not published as verified markers. Nothing in the layer panel redirects away from this page. Slime chunks are calculated locally from the exact 64-bit seed.
       </section>
 
       <div className="dimension-tabs" role="tablist" aria-label="Dimension selector">
@@ -604,8 +602,8 @@ export default function MinecraftWorkspace() {
           {filtersOpen && (
             <div className="panel-content">
               <div className="layer-statuses">
-                <a href={SEEDSGG_URL} target="_blank" rel="noreferrer"><span>▧</span>Terrain<small>Seeds.gg ↗</small></a>
-                <a href={SEEDSGG_URL} target="_blank" rel="noreferrer"><span>◒</span>Biomes<small>Seeds.gg ↗</small></a>
+                <button className="unavailable" onClick={() => setLayerMessage({ title: "Terrain", body: "An exact Java 26.2 terrain raster is not bundled yet. This control stays on the Minecraft page and does not substitute an estimated texture or open another website." })}><span>▧</span>Terrain<small>Not loaded</small></button>
+                <button className="unavailable" onClick={() => setLayerMessage({ title: "Biomes", body: "An exact Java 26.2 biome raster is not bundled yet. The map will not invent biome regions or send you to an external viewer." })}><span>◒</span>Biomes<small>Not loaded</small></button>
                 <button className="active" onClick={showSpawn}><span>⌖</span>Spawn Point<small>SeedLander</small></button>
                 <button
                   className={showSlimeChunks && dimension === "overworld" ? "active" : ""}
@@ -634,24 +632,18 @@ export default function MinecraftWorkspace() {
                     <span>{category.name}</span>
                     <small>{dimensionMarkers.filter((marker) => marker.type === category.id).length}</small>
                   </button>
-                ) : category.referenceUrl ? (
-                  <a key={category.id} href={category.referenceUrl} target="_blank" rel="noreferrer" title={category.limitation}>
-                    <i style={{ background: category.color }}>{category.icon}</i>
-                    <span>{category.name}</span>
-                    <small>Seeds.gg ↗</small>
-                  </a>
                 ) : (
-                  <button key={category.id} disabled title={category.limitation}>
+                  <button key={category.id} className="unavailable" onClick={() => setLayerMessage({ title: category.name, body: category.limitation || "No verified coordinates are available." })} title={category.limitation}>
                     <i style={{ background: category.color }}>{category.icon}</i>
                     <span>{category.name}</span>
-                    <small>—</small>
+                    <small>Not verified</small>
                   </button>
                 ))}
               </div>
               <details className="limitations">
                 <summary>Unavailable layers and why</summary>
                 {dimensionCategories.filter((category) => !category.available).map((category) => (
-                  <p key={category.id}><strong>{category.name}:</strong> {category.limitation} {category.referenceUrl && <a href={category.referenceUrl} target="_blank" rel="noreferrer">Open finder ↗</a>}</p>
+                  <p key={category.id}><strong>{category.name}:</strong> {category.limitation}</p>
                 ))}
               </details>
               <div className="progress-tools">
@@ -720,6 +712,14 @@ export default function MinecraftWorkspace() {
               <div className="layer-notice">Zoom in to display individual 16 × 16 slime chunks.</div>
             )}
 
+            {layerMessage && (
+              <aside className="map-layer-message" role="status">
+                <button aria-label="Close layer information" onClick={() => setLayerMessage(null)}>×</button>
+                <strong>{layerMessage.title}</strong>
+                <p>{layerMessage.body}</p>
+              </aside>
+            )}
+
             {dimension === "overworld" && (
               <button
                 className={`spawn-marker ${spawnSelected ? "highlighted" : ""}`}
@@ -769,7 +769,7 @@ export default function MinecraftWorkspace() {
                 <dl>
                   <div><dt>Status</dt><dd>{looted.has(selectedMarker.id) ? "Looted" : "Unlooted"}</dd></div>
                   <div><dt>Distance</dt><dd>{formatNumber(distance(selectedMarker, listOrigin))} blocks</dd></div>
-                  <div><dt>Coordinate source</dt><dd><a href={selectedMarker.source.url} target="_blank" rel="noreferrer">SeedLander ↗</a></dd></div>
+                  <div><dt>Coordinate source</dt><dd>SeedLander</dd></div>
                   <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
                 </dl>
                 <p className="survival-hint">{selectedMarker.hint}</p>
@@ -792,8 +792,8 @@ export default function MinecraftWorkspace() {
                 <div className="coordinate-pair"><code>X {WORLD_SPAWN.x}</code><code>Z {WORLD_SPAWN.z}</code></div>
                 <dl>
                   <div><dt>Status</dt><dd>Distance origin</dd></div>
-                  <div><dt>Coordinate source</dt><dd><a href={SEEDLANDER_URL} target="_blank" rel="noreferrer">SeedLander ↗</a></dd></div>
-                  <div><dt>Cross-check</dt><dd><a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Seeds.gg ↗</a></dd></div>
+                  <div><dt>Coordinate source</dt><dd>SeedLander</dd></div>
+                  <div><dt>Cross-check</dt><dd>Seeds.gg</dd></div>
                   <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
                 </dl>
                 <p className="survival-hint">This is the default origin used by the closest-unlooted list. A compass points toward world spawn, but the exact safe standing block can vary slightly with nearby terrain.</p>
@@ -913,9 +913,9 @@ export default function MinecraftWorkspace() {
         <div className="section-heading"><p className="minecraft-eyebrow">Verification record</p><h2>Coordinate coverage and limitations</h2></div>
         <div className="verification-grid">
           <article><strong>Primary source</strong><p>Every enabled marker was copied directly from SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. SeedLander coordinates were not replaced with another generator.</p></article>
-          <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. <a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Seeds.gg</a> independently reports the same predicted spawn for the exact seed and version.</p></article>
-          <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against <a href="https://www.seeds.gg/slime-chunk-finder" target="_blank" rel="noreferrer">Seeds.gg</a>, <a href="https://mcseedview.com/tools/slime-chunk-finder" target="_blank" rel="noreferrer">MC Seed View</a> and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
-          <article><strong>Seeds.gg reference layers</strong><p><a href={SEEDSGG_URL} target="_blank" rel="noreferrer">Terrain and biomes</a> open the exact seeded Seeds.gg map. Ravine, geode, dungeon and fossil links open their specialist finders; their approximate or potential points are intentionally excluded from verified markers.</p></article>
+          <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. Seeds.gg independently reports the same predicted spawn for the exact seed and version; the page does not link away to show it.</p></article>
+          <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against Seeds.gg, MC Seed View and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
+          <article><strong>Missing data policy</strong><p>Terrain, biomes, ravines, geodes, dungeons and fossils now stay inside this interface. Where exact Java 26.2 data has not passed the required verification, the control explains the limitation on the map instead of redirecting or fabricating coordinates.</p></article>
           <article><strong>Alternative-source structure markers</strong><p>None. No missing structure type completed three independent Java 26.2 coordinate checks, so Seeds.gg-only structure predictions are not shown in the closest-unlooted list.</p></article>
           <article><strong>Unresolved types</strong><ul>{unavailableCategories.map((category) => <li key={category.id}><b>{category.name}</b> — {category.limitation}</li>)}</ul></article>
           <article><strong>Stored verification data</strong><p>Each marker retains the source URL, verification date, SeedLander-reported X/Z pair, unchanged final X/Z pair and direct-source method.</p></article>
