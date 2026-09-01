@@ -34,6 +34,17 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(html, siteDescription);
   assert.match(html, /pelmeniicc-personal-wiki\.html/);
 
+  const minecraftPageResponse = await worker.fetch(new Request("http://localhost/minecraft", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(minecraftPageResponse.status, 200);
+  const minecraftHtml = await minecraftPageResponse.text();
+  assert.match(minecraftHtml, /Minecraft world control room/);
+  assert.match(minecraftHtml, /-764520313751052375/);
+  assert.doesNotMatch(minecraftHtml, /-764520313751052400/);
+  assert.match(minecraftHtml, /Closest unlooted structures/);
+  assert.match(minecraftHtml, /Nether-roof portal calculator/);
+  assert.match(minecraftHtml, /SeedLander coordinates loaded/);
+  assert.match(minecraftHtml, /Export progress/);
+
   const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(bmwPageResponse.status, 200);
   const bmwHtml = await bmwPageResponse.text();

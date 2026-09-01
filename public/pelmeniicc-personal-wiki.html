@@ -5339,7 +5339,8 @@
       const workCount = pages.filter(function(page){ return page.category === "work"; }).length;
       primaryNav.innerHTML = navButton("dashboard", "⌁", "Sākums", pages.length, !state.activeCategory && !state.activePage) +
         navButton("category:work", "▤", "UPGREAT SOP", workCount, state.activeCategory === "work") +
-        "<a class=\"nav-button\" href=\"/bmw\" target=\"_top\"><span class=\"nav-icon\">◆</span><span class=\"nav-name\">BMW E91 Lab</span><span class=\"nav-count\">3D</span></a>";
+        "<a class=\"nav-button\" href=\"/bmw\" target=\"_top\"><span class=\"nav-icon\">◆</span><span class=\"nav-name\">BMW E91 Lab</span><span class=\"nav-count\">3D</span></a>" +
+        "<a class=\"nav-button\" href=\"/minecraft\" target=\"_top\"><span class=\"nav-icon\">▦</span><span class=\"nav-name\">Minecraft</span><span class=\"nav-count\">Map</span></a>";
       categoryNav.innerHTML = Object.keys(categories).filter(function(id){ return id !== "work"; }).map(function(id) {
         const category = categories[id];
         const count = pages.filter(function(page){ return page.category === id; }).length;
@@ -5383,6 +5384,8 @@
         "<section class=\"card-grid\">" + activeProjects.map(function(item){ return dashboardCard(item, "project-card"); }).join("") + "</section>" +
         sectionHeading("Quick recall", "Core systems at a glance") +
         "<section class=\"recall-grid\">" + recalls.map(function(item){ return dashboardCard(item, "recall-card"); }).join("") + "</section>" +
+        sectionHeading("Interactive tools", "Purpose-built workspaces for active projects") +
+        "<section class=\"card-grid\"><a class=\"card project-card\" href=\"/minecraft\" target=\"_top\" style=\"text-decoration:none\"><div class=\"card-icon\">▦</div><h3>Minecraft world map</h3><p>Verified structure markers, looted tracking, closest destinations and Nether-roof portal routes for Java 26.2.</p><div class=\"card-meta\"><span class=\"mini-label\">Interactive map</span><span class=\"mini-label\">SeedLander coordinates</span></div></a></section>" +
         sectionHeading("Browse by category", "Each area has its own visual theme") +
         "<section class=\"card-grid\">" + Object.keys(categories).filter(function(id){return pages.some(function(p){return p.category === id;});}).map(categoryCard).join("") + "</section>" +
         "<div class=\"footer\">Pelmeniicc Wiki · Read-only personal reference · Last assembled 31 July 2026</div>";
