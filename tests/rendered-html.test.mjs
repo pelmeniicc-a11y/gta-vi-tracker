@@ -42,7 +42,8 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.doesNotMatch(minecraftHtml, /-764520313751052400/);
   assert.match(minecraftHtml, /Closest structures &amp; portals/);
   assert.match(minecraftHtml, /Nether-roof portal calculator/);
-  assert.match(minecraftHtml, /SeedLander coordinates loaded/);
+  assert.match(minecraftHtml, /structure coordinates loaded/);
+  assert.match(minecraftHtml, /<strong>3607<\/strong>/);
   assert.match(minecraftHtml, /All map controls stay on this page/);
   assert.match(minecraftHtml, />Terrain<small>Visible<\/small>/);
   assert.match(minecraftHtml, />Biomes<small>Visible<\/small>/);
@@ -53,7 +54,8 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Slime Chunks/);
   assert.match(minecraftHtml, /3-source checked/);
   assert.match(minecraftHtml, /Abandoned Desert Villages/);
-  assert.match(minecraftHtml, /38 desert-village positions/);
+  assert.match(minecraftHtml, /3,454 regular structure positions/);
+  assert.match(minecraftHtml, /1,764 mineshafts/);
   assert.match(minecraftHtml, /X −5736, Z −6392/);
   assert.doesNotMatch(minecraftHtml, /Not verified/i);
   assert.doesNotMatch(minecraftHtml, /Unavailable layers/i);

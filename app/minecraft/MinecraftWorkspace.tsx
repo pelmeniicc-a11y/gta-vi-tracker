@@ -710,7 +710,7 @@ export default function MinecraftWorkspace() {
         </div>
         <div className="source-summary">
           <strong>{markers.length}</strong>
-          <span>SeedLander coordinates loaded</span>
+          <span>structure coordinates loaded</span>
           <small>All map controls stay on this page.</small>
         </div>
       </section>
@@ -1068,7 +1068,7 @@ export default function MinecraftWorkspace() {
                   <li key={result.marker.id} className={selectedId === result.marker.id ? "selected" : ""}>
                     <button className="closest-main" onClick={() => showMarker(result.marker)}>
                       <i style={{ background: result.marker.color }}>{result.marker.icon}</i>
-                      <span><strong>{result.marker.name}</strong><small>{DIMENSION_LABELS[result.marker.dimension]} · X {result.marker.x}, Z {result.marker.z}</small><em>{formatNumber(result.distance)} blocks · SeedLander</em></span>
+                      <span><strong>{result.marker.name}</strong><small>{DIMENSION_LABELS[result.marker.dimension]} · X {result.marker.x}, Z {result.marker.z}</small><em>{formatNumber(result.distance)} blocks · {result.marker.source.compact}</em></span>
                     </button>
                     <div className="closest-actions">
                       <button onClick={() => showMarker(result.marker)}>Show on map</button>
@@ -1146,11 +1146,12 @@ export default function MinecraftWorkspace() {
       <section className="verification-section">
         <div className="section-heading"><p className="minecraft-eyebrow">Coordinate record</p><h2>Map coverage and sources</h2></div>
         <div className="verification-grid">
-          <article><strong>Primary source</strong><p>Existing structure markers use SeedLander for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. The expanded abandoned-desert-village set uses deterministic Java village placement and the bundled desert-biome layer.</p></article>
+          <article><strong>Coordinate sources</strong><p>Existing structure markers retain their SeedLander coordinates for seed <code>{WORLD_SEED}</code>, Java Edition and version {WORLD_VERSION}. Missing positions inside 6,000 blocks of world spawn are supplemented with deterministic Java structure placement and labelled World generation in marker details.</p></article>
           <article><strong>Spawn verification</strong><p>World spawn remains X {WORLD_SPAWN.x}, Z {WORLD_SPAWN.z} from SeedLander. Seeds.gg independently reports the same predicted spawn for the exact seed and version; the page does not link away to show it.</p></article>
           <article><strong>Slime chunks</strong><p>The interactive overlay reproduces Java&apos;s seeded slime-chunk RNG without converting the world seed to a Number. Nearby results were cross-checked against Seeds.gg, MC Seed View and an independent Java-RNG calculation. The nearest checked chunks begin at chunk −32, −10 (block −512, −160) and chunk −30, −8 (block −480, −128).</p></article>
           <article><strong>Terrain and biome layers</strong><p>Locally bundled biome predictions cover the loaded marker areas in the Overworld, Nether and End. Predicted surface relief is available for the Overworld and End; the Nether has no single roof-to-floor surface view. The layer baseline comes from Cubiomes and is not an exact block-level Java 26.2 world export, so later-version differences remain possible.</p></article>
-          <article><strong>Abandoned desert villages</strong><p>The map displays 38 desert-village positions across the loaded Overworld coverage. Around X −5698, Z −6352, the closest marker is X −5736, Z −6392, followed by X −5304, Z −6520 and X −6200, Z −6520.</p></article>
+          <article><strong>6,000-block spawn audit</strong><p>The complete supported placement scan found 3,454 regular structure positions inside a 6,000-block radius of world spawn, including 96 villages, 350 ocean ruins, 286 shipwrecks, 280 ruined portals, 373 trial chambers and 1,764 mineshafts. Existing SeedLander matches are deduplicated.</p></article>
+          <article><strong>Abandoned desert village</strong><p>The village variant check identifies X −5736, Z −6392 near X −5698, Z −6352 as an abandoned desert village. Ordinary desert villages remain in the general Villages filter.</p></article>
           <article><strong>Empty filters</strong><p>Layers without loaded coordinates remain normal selectable filters and show a count of 0. The interface no longer assigns them a separate unavailable status.</p></article>
           <article><strong>Stored coordinate data</strong><p>Each marker retains its source name, source URL, recorded date, final X/Z pair and placement method.</p></article>
         </div>

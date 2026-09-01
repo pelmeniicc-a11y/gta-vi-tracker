@@ -1,3 +1,5 @@
+import { generatedOverworldCoordinates } from "./generated-overworld";
+
 export const WORLD_SEED = "-764520313751052375" as const;
 export const WORLD_EDITION = "Java" as const;
 export const WORLD_VERSION = "26.2" as const;
@@ -95,7 +97,6 @@ const coordinateData: Record<Dimension, Record<string, Coordinate[]>> = {
     trail_ruins: [[8,2264],[-1000,264],[-712,-888],[-1464,232],[-1288,-520],[-696,2728],[-2024,-328],[3320,-2088],[1320,4104],[3336,-2536],[2392,-3064],[-1224,3560],[-2408,2216],[-184,4200],[-3000,776],[1880,4504]],
     trial_chambers: [[1257,745],[1177,135],[857,871],[631,55],[1735,297],[1751,713],[743,1175],[279,231],[1111,1399],[215,839],[551,-311],[1337,-489],[1641,1351],[1129,1639],[1847,-359],[153,1273]],
     village: [[1384,248],[1128,1432],[184,1960],[1256,2248],[2040,1976],[2488,1864],[-936,840],[952,2552],[88,2360],[-1032,1096],[3304,1192],[2504,2424],[936,2904],[-1336,744],[2040,2776],[1928,-1848],[3656,104],[-248,-1912],[2472,3000],[1736,-2328],[4040,600],[4152,88]],
-    abandoned_desert_village: [[-5736,-6392],[-5304,-6520],[-6200,-6520],[-5656,-6952],[-6280,-6744],[-5096,-6952],[-4792,-6808],[-4600,-6408],[-5672,-7512],[-4712,-7368],[-4632,-7784],[-7400,-7560],[-7048,-7944],[-7816,-7544],[-7576,-7992],[-6152,-8920],[-7800,-7976],[-6760,-9240],[-6984,-9496],[-1352,-9080],[-904,-10248],[-11880,-10664],[-9944,664],[-10568,760],[-9992,1752],[2760,600],[2792,1704],[-3000,8296],[-2520,8472],[-3144,9064],[6888,3672],[-8920,9560],[-8552,9656],[9864,3096],[10360,2568],[10680,2024],[10408,2728],[11032,2008]],
     woodland_mansion: [[-936,2008],[-872,5816],[-5848,2072],[8200,4456],[-8392,520]],
   },
   nether: {
@@ -110,12 +111,11 @@ const coordinateData: Record<Dimension, Record<string, Coordinate[]>> = {
 
 const categoryById = new Map(categories.map((category) => [category.id, category]));
 
-export const markers: Marker[] = (Object.keys(coordinateData) as Dimension[]).flatMap(
+const seedLanderMarkers: Marker[] = (Object.keys(coordinateData) as Dimension[]).flatMap(
   (dimension) =>
     Object.entries(coordinateData[dimension]).flatMap(([type, coordinates]) => {
       const category = categoryById.get(type);
       if (!category) return [];
-      const generated = type === "abandoned_desert_village";
       return coordinates.map(([x, z]) => ({
         id: [WORLD_SEED, WORLD_EDITION, WORLD_VERSION, dimension, type, x, z].join("|"),
         type,
@@ -128,14 +128,48 @@ export const markers: Marker[] = (Object.keys(coordinateData) as Dimension[]).fl
         hint: category.hint,
         predicted: true as const,
         source: {
-          compact: generated ? "World generation" as const : "SeedLander" as const,
-          name: generated ? "Cubiomes" as const : "SeedLander" as const,
-          url: generated ? "https://github.com/Cubitect/cubiomes" : SEEDLANDER_URL,
+          compact: "SeedLander" as const,
+          name: "SeedLander" as const,
+          url: SEEDLANDER_URL,
           verifiedOn: VERIFIED_ON,
-          reports: [{ source: generated ? "Cubiomes" as const : "SeedLander" as const, url: generated ? "https://github.com/Cubitect/cubiomes" : SEEDLANDER_URL, x, z }],
+          reports: [{ source: "SeedLander" as const, url: SEEDLANDER_URL, x, z }],
           final: { x, z },
-          method: generated ? "deterministic" as const : "direct" as const,
+          method: "direct" as const,
         },
       }));
     }),
 );
+
+const seedLanderMarkerIds = new Set(seedLanderMarkers.map((marker) => marker.id));
+
+const generatedMarkers: Marker[] = Object.entries(generatedOverworldCoordinates).flatMap(([type, coordinates]) => {
+  const category = categoryById.get(type);
+  if (!category) return [];
+  return coordinates.flatMap(([x, z]) => {
+    const id = [WORLD_SEED, WORLD_EDITION, WORLD_VERSION, "overworld", type, x, z].join("|");
+    if (seedLanderMarkerIds.has(id)) return [];
+    return [{
+      id,
+      type,
+      name: category.name,
+      dimension: "overworld" as const,
+      x,
+      z,
+      icon: category.icon,
+      color: category.color,
+      hint: category.hint,
+      predicted: true as const,
+      source: {
+        compact: "World generation" as const,
+        name: "Cubiomes" as const,
+        url: "https://github.com/Cubitect/cubiomes",
+        verifiedOn: VERIFIED_ON,
+        reports: [{ source: "Cubiomes" as const, url: "https://github.com/Cubitect/cubiomes", x, z }],
+        final: { x, z },
+        method: "deterministic" as const,
+      },
+    }];
+  });
+});
+
+export const markers: Marker[] = [...seedLanderMarkers, ...generatedMarkers];
