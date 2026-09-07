@@ -81,8 +81,8 @@ static unsigned char clamp_byte(double v)
 
 int main(int argc, char **argv)
 {
-    if (argc != 11) {
-        fprintf(stderr, "usage: %s seed dim minX minZ step width height biomes.ppm terrain.ppm mc\n", argv[0]);
+    if (argc != 11 && argc != 12) {
+        fprintf(stderr, "usage: %s seed dim minX minZ step width height biomes.ppm terrain.ppm mc [biome-ids.bin]\n", argv[0]);
         return 2;
     }
     char *end = NULL;
@@ -94,11 +94,12 @@ int main(int argc, char **argv)
     int step = atoi(argv[5]);
     int width = atoi(argv[6]);
     int height = atoi(argv[7]);
-    int mc = atoi(argv[10]);
+    int mc = strcmp(argv[10], "latest") == 0 ? MC_NEWEST : atoi(argv[10]);
 
     FILE *biomes_out = fopen(argv[8], "wb");
     FILE *terrain_out = strcmp(argv[9], "-") == 0 ? NULL : fopen(argv[9], "wb");
-    if (!biomes_out || (strcmp(argv[9], "-") != 0 && !terrain_out)) return 4;
+    FILE *ids_out = argc == 12 ? fopen(argv[11], "wb") : NULL;
+    if (!biomes_out || (strcmp(argv[9], "-") != 0 && !terrain_out) || (argc == 12 && !ids_out)) return 4;
     fprintf(biomes_out, "P6\n%d %d\n255\n", width, height);
     if (terrain_out) fprintf(terrain_out, "P6\n%d %d\n255\n", width, height);
 
@@ -125,6 +126,11 @@ int main(int argc, char **argv)
                     id = getBiomeAt(&generator, 1, block_x, 64, block_z);
             }
             Color c = biome_color(id);
+            if (ids_out) {
+                if (id < 0 || id > 255) return 5;
+                unsigned char biome_id = (unsigned char)id;
+                fwrite(&biome_id, 1, 1, ids_out);
+            }
             unsigned char biome_pixel[3] = { c.r, c.g, c.b };
             fwrite(biome_pixel, 1, 3, biomes_out);
 
@@ -141,5 +147,6 @@ int main(int argc, char **argv)
     }
     fclose(biomes_out);
     if (terrain_out) fclose(terrain_out);
+    if (ids_out) fclose(ids_out);
     return 0;
 }

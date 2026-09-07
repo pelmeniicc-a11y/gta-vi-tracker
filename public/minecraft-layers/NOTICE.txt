@@ -25,3 +25,13 @@ SOFTWARE.
 Accuracy boundary: these are predicted overview layers, not block-level world
 exports. The generation baseline predates Java 26.2, so later world-generation
 changes can differ even when the broad biome layout remains compatible.
+
+Biome search index added 2026-09-07:
+The *-biome-index.bin files retain the raw biome IDs before colour mapping.
+Each file includes the exact seed string and dimension in its checked header.
+The row-run encoding searches the nearest sampled point, not an exact biome
+boundary. Full generation provenance, grid spacing, bounds and SHA-256 checksums
+are recorded in biome-index-source.json. The pinned generator baseline is
+MC_1_21_WD at Cubiomes commit e61f90580cbdd883214a8054670dacae655e59c0.
+The Overworld colour layer was regenerated to distinguish Pale Garden from
+Dark Forest consistently with those IDs. Nether and End images are unchanged.

@@ -184,7 +184,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .marker-popup summary { cursor: pointer; color: var(--mc-muted); font-weight: 800; }
 
 .map-readout { position: absolute; left: 10px; right: 10px; bottom: 9px; z-index: 5; display: flex; justify-content: space-between; gap: 10px; border: 1px solid var(--mc-line); border-radius: 8px; padding: 7px 9px; color: #b7c7bd; background: rgba(7,12,9,.82); font: 10px var(--font-geist-mono), monospace; backdrop-filter: blur(8px); }
-.map-legend { position: absolute; right: 10px; top: 10px; z-index: 5; display: flex; gap: 9px; border: 1px solid var(--mc-line); border-radius: 8px; padding: 6px 8px; color: var(--mc-muted); background: rgba(7,12,9,.78); font-size: 9px; backdrop-filter: blur(8px); }
+.map-legend { position: absolute; right: 10px; top: 10px; z-index: 5; display: flex; flex-wrap: wrap; max-width: calc(100% - 20px); gap: 9px; border: 1px solid var(--mc-line); border-radius: 8px; padding: 6px 8px; color: var(--mc-muted); background: rgba(7,12,9,.78); font-size: 9px; backdrop-filter: blur(8px); }
 .map-legend span { display: flex; align-items: center; gap: 4px; }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: block; }
 .unlooted-dot { background: var(--mc-green); }
@@ -211,6 +211,48 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .closest-main small { color: var(--mc-muted); font-size: 9px; }
 .closest-main em { color: var(--mc-green); font-size: 9px; font-style: normal; font-weight: 800; }
 .closest-actions { margin-top: 7px; display: flex; gap: 4px; padding-left: 38px; }
+
+/* Nearest-biome finder shares the map's palette, origin and responsive panel. */
+.nearby-switch { display: grid; grid-template-columns: 1.4fr 1fr; gap: 5px; padding: 7px; border-bottom: 1px solid var(--mc-line); }
+.nearby-switch button { min-height: 38px; border: 1px solid transparent; border-radius: 8px; color: var(--mc-muted); background: transparent; font-size: 11px; font-weight: 850; cursor: pointer; }
+.nearby-switch button[aria-pressed="true"] { color: var(--mc-green); border-color: rgba(88,207,130,.3); background: rgba(88,207,130,.1); }
+.nearby-pane[hidden] { display: none; }
+.biome-intro { margin: 0 0 12px; color: var(--mc-text); font-size: 12px; line-height: 1.5; }
+.biome-note { margin: 8px 0; color: var(--mc-muted); font-size: 10px; line-height: 1.55; }
+.biome-location { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 7px; }
+.biome-location label { display: grid; gap: 5px; color: var(--mc-muted); font-size: 10px; font-weight: 800; }
+.biome-location button, .biome-error button { min-height: 38px; border: 1px solid var(--mc-line); border-radius: 8px; color: var(--mc-text); background: rgba(255,255,255,.04); font-size: 10px; font-weight: 850; cursor: pointer; }
+.biome-location button[type="submit"] { color: var(--mc-green); border-color: rgba(88,207,130,.35); }
+.biome-location button:disabled { opacity: .45; cursor: not-allowed; }
+.biome-origin { flex-wrap: wrap; }
+.biome-selection-summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 8px 0 4px; color: var(--mc-muted); font-size: 10px; }
+.biome-selection-summary button { border: 0; padding: 6px; color: var(--mc-green); background: transparent; cursor: pointer; font-size: 10px; }
+.biome-options { max-height: 188px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--mc-line); border-radius: 9px; padding: 4px; scrollbar-color: rgba(88,207,130,.45) transparent; }
+.biome-options label { min-height: 36px; display: flex; align-items: center; gap: 8px; border-radius: 6px; padding: 6px; color: var(--mc-muted); font-size: 11px; cursor: pointer; }
+.biome-options label.chosen { background: rgba(88,207,130,.1); color: var(--mc-text); }
+.biome-options input[type="checkbox"] { flex: 0 0 auto; width: 15px; height: 15px; padding: 0; accent-color: var(--mc-green); }
+.biome-options label span { min-width: 0; }
+.biome-options small { display: block; margin-top: 3px; color: var(--mc-muted); font-size: 9px; }
+.biome-swatch { flex: 0 0 auto; width: 13px; height: 13px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; }
+.biome-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.biome-chips button { border: 1px solid rgba(88,207,130,.3); border-radius: 6px; padding: 5px 7px; color: var(--mc-green); background: rgba(88,207,130,.06); font-size: 9px; cursor: pointer; }
+.biome-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 0; font-size: 13px; }
+.biome-results-heading small { border-radius: 5px; padding: 4px 6px; color: var(--mc-amber); background: rgba(240,187,93,.1); font-size: 9px; font-weight: 600; }
+.biome-results .closest-main i { display: grid; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 7px; font-size: 18px; font-style: normal; }
+.biome-results .closest-actions { flex-wrap: wrap; padding-left: 0; }
+.biome-results .closest-actions button { min-height: 34px; }
+.biome-warning, .biome-error { border: 1px solid rgba(240,187,93,.25); border-radius: 8px; padding: 9px; color: #d9c79f; background: rgba(83,62,23,.15); font-size: 10px; line-height: 1.55; }
+.biome-error button { padding: 7px 10px; }
+.biome-copy-message { min-height: 12px; color: var(--mc-green); font-size: 10px; }
+.biome-coverage { border-top: 1px solid var(--mc-line); padding-top: 10px; color: var(--mc-muted); font-size: 10px; line-height: 1.55; }
+.biome-coverage summary { cursor: pointer; font-weight: 800; }
+.biome-map-marker { position: absolute; z-index: 8; translate: -50% -50%; width: 38px; height: 38px; display: grid; place-items: center; border: 3px solid #baffd4; border-radius: 50%; color: white; font-size: 23px; box-shadow: 0 0 0 9px rgba(88,207,130,.25), 0 6px 16px rgba(0,0,0,.45); cursor: pointer; }
+.biome-map-marker small { position: absolute; top: 47px; left: 50%; translate: -50% 0; border: 1px solid rgba(88,207,130,.5); border-radius: 5px; padding: 4px 6px; color: #ecfff2; background: #0a2113; font-size: 10px; white-space: nowrap; }
+.biome-route-line { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.biome-route-line line { stroke: #baffd4; stroke-width: 2; stroke-dasharray: 7 6; opacity: .85; }
+.biome-dot { border: 1px solid #baffd4; background: #2f5534; }
+.map-toolbar .find-biome-button { color: var(--mc-green); border-color: rgba(88,207,130,.35); }
+.biome-finder button:focus-visible, .nearby-switch button:focus-visible { outline: 2px solid var(--mc-green); outline-offset: 2px; }
 
 .portal-section, .verification-section { width: min(1320px, calc(100% - 32px)); margin: 70px auto 0; }
 .section-heading { max-width: 820px; margin-bottom: 22px; }

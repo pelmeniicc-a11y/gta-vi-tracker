@@ -73,6 +73,14 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Current location at/);
   assert.match(minecraftHtml, /Mark Nether roof portal on map/);
   assert.match(minecraftHtml, /minecraft-layers\/overworld-biomes\.webp/);
+  assert.match(minecraftHtml, /Find biome/);
+  assert.match(minecraftHtml, /Closest biomes/);
+  assert.match(minecraftHtml, /Pick biomes/);
+  assert.match(minecraftHtml, /Set current location/);
+  assert.match(minecraftHtml, /Search coverage &amp; accuracy/);
+  assert.match(minecraftHtml, /Dark Forest/);
+  assert.match(minecraftHtml, /Pale Garden/);
+  assert.match(minecraftHtml, /Nearest sampled X\/Z/);
 
   const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(bmwPageResponse.status, 200);

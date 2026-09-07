@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import BiomeFinder, { type BiomeResult, useBiomeSearch } from "./BiomeFinder";
 import {
   DIMENSION_LABELS,
   type Dimension,
@@ -191,10 +192,14 @@ export default function MinecraftWorkspace() {
   );
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [closestOpen, setClosestOpen] = useState(true);
+  const [nearbyTab, setNearbyTab] = useState<"structures" | "biomes">("structures");
+  const [activeBiomeId, setActiveBiomeId] = useState<number | null>(null);
   const [originMode, setOriginMode] = useState<OriginMode>("spawn");
   const [currentLocations, setCurrentLocations] = useState<Record<Dimension, Point>>(defaultCentre);
   const [currentX, setCurrentX] = useState(String(WORLD_SPAWN.x));
   const [currentZ, setCurrentZ] = useState(String(WORLD_SPAWN.z));
+  const biomeSearch = useBiomeSearch(dimension, currentLocations[dimension]);
+  const selectedBiome = biomeSearch.results.find((result) => result.biome.id === activeBiomeId);
   const [customOrigins, setCustomOrigins] = useState<Record<Dimension, Point>>({
     overworld: WORLD_SPAWN,
     nether: NETHER_SPAWN_EQUIVALENT,
@@ -428,6 +433,7 @@ export default function MinecraftWorkspace() {
 
   function changeDimension(next: Dimension) {
     setDimension(next);
+    setActiveBiomeId(null);
     setTypeFilter("all");
     setSelectedId(null);
     setSpawnSelected(false);
@@ -536,7 +542,7 @@ export default function MinecraftWorkspace() {
   function setCurrentLocation(point?: Point) {
     const x = point?.x ?? validNumber(currentX);
     const z = point?.z ?? validNumber(currentZ);
-    if (x === null || z === null) {
+    if (x === null || z === null || (!point && (!currentX.trim() || !currentZ.trim()))) {
       setProgressMessage("Enter valid current-location X and Z coordinates.");
       return;
     }
@@ -549,6 +555,7 @@ export default function MinecraftWorkspace() {
   }
 
   function showMarker(marker: Marker) {
+    setActiveBiomeId(null);
     if (marker.dimension !== dimension) changeDimension(marker.dimension);
     setCentres((current) => ({ ...current, [marker.dimension]: { x: marker.x, z: marker.z } }));
     setScales((current) => ({ ...current, [marker.dimension]: Math.min(current[marker.dimension], 2.2) }));
@@ -559,6 +566,7 @@ export default function MinecraftWorkspace() {
   }
 
   function showPortal(portal: SavedPortal, targetDimension: Dimension = dimension === "nether" ? "nether" : "overworld") {
+    setActiveBiomeId(null);
     if (targetDimension !== dimension) changeDimension(targetDimension);
     const point = targetDimension === "nether" ? portal.nether : portal.overworld;
     setCentres((current) => ({ ...current, [targetDimension]: point }));
@@ -579,6 +587,7 @@ export default function MinecraftWorkspace() {
   }
 
   function showSpawn() {
+    setActiveBiomeId(null);
     if (dimension !== "overworld") changeDimension("overworld");
     setCentres((current) => ({ ...current, overworld: WORLD_SPAWN }));
     setScales((current) => ({ ...current, overworld: Math.min(current.overworld, 2.2) }));
@@ -594,6 +603,35 @@ export default function MinecraftWorkspace() {
     setPortalZ(String(WORLD_SPAWN.z));
     setPortalLabel("World spawn");
     document.getElementById("portal-calculator")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function showBiome(result: BiomeResult) {
+    // Finder results always belong to the active dimension and current origin.
+    if (result.dimension !== dimension) return;
+    setActiveBiomeId(result.biome.id);
+    setSelectedId(null);
+    setSpawnSelected(false);
+    setShowBiomes(true);
+    goTo(result.x, result.z);
+    updateScale(Math.min(blocksPerPixel, 2.2));
+    mapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    mapRef.current?.focus({ preventScroll: true });
+  }
+
+  function sendBiomeToCalculator(result: BiomeResult) {
+    if (result.dimension !== "overworld") return;
+    setPortalMode("overworld-nether");
+    setPortalX(String(result.x));
+    setPortalZ(String(result.z));
+    setPortalY("");
+    setPortalLabel(result.biome.name);
+    document.getElementById("portal-calculator")?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function openBiomeFinder() {
+    setNearbyTab("biomes");
+    setClosestOpen(true);
+    requestAnimationFrame(() => document.getElementById("minecraft-nearby")?.scrollIntoView({ behavior: "smooth", block: "center" }));
   }
 
   function exportProgress() {
@@ -802,6 +840,7 @@ export default function MinecraftWorkspace() {
               <button onClick={() => setCurrentLocation({ x: Math.round(centre.x), z: Math.round(centre.z) })}>Use centre</button>
             </div>
             <button onClick={() => dimension === "overworld" ? showSpawn() : goTo(defaultCentre[dimension].x, defaultCentre[dimension].z)}>⌖ {dimension === "end" ? "Origin" : "Spawn"}</button>
+            <button className="find-biome-button" onClick={openBiomeFinder}>♧ Find biome</button>
             <div className="zoom-controls">
               <button aria-label="Zoom in" onClick={() => updateScale(blocksPerPixel * 0.72)}>+</button>
               <button aria-label="Zoom out" onClick={() => updateScale(blocksPerPixel * 1.38)}>−</button>
@@ -818,6 +857,7 @@ export default function MinecraftWorkspace() {
             onPointerLeave={() => setCursor(null)}
             onWheel={wheelZoom}
             aria-label={`${DIMENSION_LABELS[dimension]} interactive coordinate map`}
+            tabIndex={-1}
           >
             {showBiomes && (
               // The raster must retain its exact X/Z pixel grid; responsive image rewriting would break alignment.
@@ -896,7 +936,7 @@ export default function MinecraftWorkspace() {
                   left: mapSize.width / 2 + (WORLD_SPAWN.x - centre.x) / blocksPerPixel,
                   top: mapSize.height / 2 + (WORLD_SPAWN.z - centre.z) / blocksPerPixel,
                 }}
-                onClick={() => { setSelectedId(null); setSpawnSelected(true); }}
+                onClick={() => { setActiveBiomeId(null); setSelectedId(null); setSpawnSelected(true); }}
                 aria-label={`World spawn at X ${WORLD_SPAWN.x}, Z ${WORLD_SPAWN.z}`}
                 title={`Predicted world spawn: ${WORLD_SPAWN.x}, ${WORLD_SPAWN.z}`}
               ><span>⌖</span><small>Spawn</small></button>
@@ -921,7 +961,7 @@ export default function MinecraftWorkspace() {
                   left: mapSize.width / 2 + (point.x - centre.x) / blocksPerPixel,
                   top: mapSize.height / 2 + (point.z - centre.z) / blocksPerPixel,
                 }}
-                onClick={() => { setSelectedId(portal.id); setSpawnSelected(false); }}
+                onClick={() => { setActiveBiomeId(null); setSelectedId(portal.id); setSpawnSelected(false); }}
                 aria-label={`${portal.label} portal at X ${point.x}, Z ${point.z}`}
                 title={`${portal.label}: X ${point.x}, Z ${point.z}`}
               >⌁</button>
@@ -949,12 +989,50 @@ export default function MinecraftWorkspace() {
                   key={marker.id}
                   className={`map-marker ${isLooted ? "looted" : ""} ${isNotFound ? "not-found" : ""} ${highlightedId === marker.id ? "highlighted" : ""}`}
                   style={{ left: cluster.sx, top: cluster.sy, background: marker.color }}
-                  onClick={() => { setSpawnSelected(false); setSelectedId(marker.id); }}
+                  onClick={() => { setActiveBiomeId(null); setSpawnSelected(false); setSelectedId(marker.id); }}
                   title={`${marker.name}: X ${marker.x}, Z ${marker.z}`}
                   aria-label={`${marker.name} at X ${marker.x}, Z ${marker.z}${isLooted ? ", looted" : isNotFound ? ", could not be found" : ""}`}
                 >{marker.icon}</button>
               );
             })}
+
+            {selectedBiome && (
+              <>
+                <svg className="biome-route-line" width={mapSize.width} height={mapSize.height} aria-hidden="true">
+                  <line
+                    x1={mapSize.width / 2 + (currentLocations[dimension].x - centre.x) / blocksPerPixel}
+                    y1={mapSize.height / 2 + (currentLocations[dimension].z - centre.z) / blocksPerPixel}
+                    x2={mapSize.width / 2 + (selectedBiome.x - centre.x) / blocksPerPixel}
+                    y2={mapSize.height / 2 + (selectedBiome.z - centre.z) / blocksPerPixel}
+                  />
+                </svg>
+                <button
+                  className="biome-map-marker"
+                  style={{ left: mapSize.width / 2 + (selectedBiome.x - centre.x) / blocksPerPixel, top: mapSize.height / 2 + (selectedBiome.z - centre.z) / blocksPerPixel, background: selectedBiome.biome.color }}
+                  onClick={() => { setSelectedId(null); setSpawnSelected(false); }}
+                  aria-label={`${selectedBiome.biome.name} biome at X ${selectedBiome.x}, Z ${selectedBiome.z}`}
+                >♧<small>{selectedBiome.biome.name}</small></button>
+                {!selectedId && !spawnSelected && (
+                  <article className="marker-popup biome-popup">
+                    <button className="popup-close" aria-label="Close biome details" onClick={() => setActiveBiomeId(null)}>×</button>
+                    <div className="popup-title"><i style={{ background: selectedBiome.biome.color }}>♧</i><span><strong>{selectedBiome.biome.name}</strong><small>{DIMENSION_LABELS[dimension]} biome · Predicted</small></span></div>
+                    <div className="coordinate-pair"><code>X {selectedBiome.x}</code><code>Z {selectedBiome.z}</code></div>
+                    <dl>
+                      <div><dt>From your current position</dt><dd>{formatNumber(selectedBiome.distance)} blocks</dd></div>
+                      <div><dt>Destination Y</dt><dd>Unknown</dd></div>
+                      <div><dt>Coordinate source</dt><dd>Site biome index · Cubiomes</dd></div>
+                      <div><dt>Sample spacing</dt><dd>{biomeSearch.coverage.step} blocks</dd></div>
+                    </dl>
+                    <p className="survival-hint">Nearest mapped sample, not an exact biome boundary. {selectedBiome.biome.cave ? "Underground coverage is incomplete; the cave’s height is unknown. " : ""}The generation baseline predates Java 26.2.</p>
+                    <div className="popup-actions">
+                      <button onClick={() => copyText(`${selectedBiome.x} ${selectedBiome.z}`)}>Copy coordinates</button>
+                      {dimension === "overworld" && <button onClick={() => sendBiomeToCalculator(selectedBiome)}>Nether route</button>}
+                      <button onClick={openBiomeFinder}>Pick another biome</button>
+                    </div>
+                  </article>
+                )}
+              </>
+            )}
 
             {selectedMarker && selectedMarker.dimension === dimension && (
               <article className="marker-popup">
@@ -1034,17 +1112,39 @@ export default function MinecraftWorkspace() {
               <span><i className="legend-dot not-found-dot" />Could not be found</span>
               <span><i className="legend-dot portal-dot" />Saved portal</span>
               <span><i className="legend-dot source-dot" />Predicted coordinates</span>
+              {selectedBiome && <span><i className="legend-dot biome-dot" />Selected biome</span>}
               {showSlimeChunks && dimension === "overworld" && <span><i className="legend-dot slime-dot" />Slime chunk</span>}
             </div>
           </div>
         </div>
 
-        <aside className={`map-panel closest-panel ${closestOpen ? "open" : "collapsed"}`}>
+        <aside id="minecraft-nearby" className={`map-panel closest-panel ${closestOpen ? "open" : "collapsed"}`}>
+          <div className="nearby-switch" role="group" aria-label="Nearby search category">
+            <button aria-pressed={nearbyTab === "structures"} onClick={() => { setNearbyTab("structures"); setClosestOpen(true); }}>Structures & portals</button>
+            <button aria-pressed={nearbyTab === "biomes"} onClick={() => { setNearbyTab("biomes"); setClosestOpen(true); }}>♧ Biomes</button>
+          </div>
           <button className="panel-title" onClick={() => setClosestOpen((value) => !value)} aria-expanded={closestOpen}>
-            <span>Closest structures & portals</span><b>{closestOpen ? "−" : "+"}</b>
+            <span>{nearbyTab === "biomes" ? "Closest biomes" : "Closest structures & portals"}</span><b>{closestOpen ? "−" : "+"}</b>
           </button>
-          {closestOpen && (
-            <div className="panel-content">
+          <div className="nearby-content" hidden={!closestOpen}>
+            <div className="panel-content nearby-pane" hidden={nearbyTab !== "biomes"}>
+              <BiomeFinder
+                dimension={dimension}
+                origin={currentLocations[dimension]}
+                currentX={currentX}
+                currentZ={currentZ}
+                setCurrentX={setCurrentX}
+                setCurrentZ={setCurrentZ}
+                setCurrentLocation={() => setCurrentLocation()}
+                useMapCentre={() => setCurrentLocation({ x: Math.round(centre.x), z: Math.round(centre.z) })}
+                search={biomeSearch}
+                selectedId={activeBiomeId}
+                onShow={showBiome}
+                onClear={() => setActiveBiomeId(null)}
+                onRoute={sendBiomeToCalculator}
+              />
+            </div>
+            <div className="panel-content nearby-pane" hidden={nearbyTab !== "structures"}>
               <div className="origin-switch">
                 <label><input type="radio" checked={originMode === "spawn"} onChange={() => setOriginMode("spawn")} />World spawn</label>
                 <label><input type="radio" checked={originMode === "current"} onChange={() => setOriginMode("current")} />Current location</label>
@@ -1090,7 +1190,7 @@ export default function MinecraftWorkspace() {
                 ))}
               </ol>
             </div>
-          )}
+          </div>
         </aside>
       </section>
 
