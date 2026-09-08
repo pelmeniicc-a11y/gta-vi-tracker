@@ -81,6 +81,21 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Dark Forest/);
   assert.match(minecraftHtml, /Pale Garden/);
   assert.match(minecraftHtml, /Nearest sampled X\/Z/);
+  assert.match(minecraftHtml, /href="\/minecraft\/enchanting"/);
+
+  const enchantingResponse = await worker.fetch(new Request("http://localhost/minecraft/enchanting", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
+  assert.equal(enchantingResponse.status, 200);
+  const enchantingHtml = await enchantingResponse.text();
+  assert.match(enchantingHtml, /Enchanting Guide/);
+  assert.match(enchantingHtml, /43 enchantments/);
+  assert.match(enchantingHtml, /Calculate best order/);
+  assert.match(enchantingHtml, /I already have these books/);
+  assert.match(enchantingHtml, /My item already has enchantments/);
+  assert.match(enchantingHtml, /Unavailable: conflicts with/);
+  assert.match(enchantingHtml, /Armour set/);
+  assert.match(enchantingHtml, /minecraft-items\/diamond_pickaxe.png/);
+  assert.match(enchantingHtml, /href="\/minecraft"/);
+  assert.doesNotMatch(enchantingHtml, /<iframe/i);
 
   const bmwPageResponse = await worker.fetch(new Request("http://localhost/bmw", { headers: { accept: "text/html" } }), {}, { waitUntil() {}, passThroughOnException() {} });
   assert.equal(bmwPageResponse.status, 200);

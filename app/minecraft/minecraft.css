@@ -51,6 +51,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .world-badge span { color: var(--mc-green); font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
 .world-badge code { color: var(--mc-muted); font-size: 12px; }
 
+.minecraft-section-nav { display: flex; align-items: center; gap: 5px; width: min(1580px, calc(100% - 32px)); margin: 18px auto 0; }
+.minecraft-section-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid transparent; border-radius: 9px; color: var(--mc-muted); text-decoration: none; font-size: 14px; font-weight: 650; }
+.minecraft-section-nav a:hover { color: var(--mc-text); background: #ffffff07; }
+.minecraft-section-nav a.active { border-color: #58cf8233; color: var(--mc-green); background: #58cf820b; }
+
 .minecraft-intro { width: min(1580px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 36px; align-items: end; }
 .minecraft-eyebrow { margin: 0 0 10px; color: var(--mc-green); font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
 .minecraft-intro h1 { margin: 0; max-width: 900px; font-size: clamp(38px, 5vw, 72px); line-height: .98; letter-spacing: -.055em; }

@@ -738,6 +738,11 @@ export default function MinecraftWorkspace() {
         </div>
       </header>
 
+      <nav className="minecraft-section-nav" aria-label="Minecraft navigation">
+        <Link className="active" aria-current="page" href="/minecraft">World map</Link>
+        <Link href="/minecraft/enchanting">Enchanting Guide</Link>
+      </nav>
+
       <section className="minecraft-intro">
         <div>
           <p className="minecraft-eyebrow">Personal survival map · verified {VERIFIED_ON}</p>
