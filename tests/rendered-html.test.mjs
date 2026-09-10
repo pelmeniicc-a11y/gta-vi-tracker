@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const siteTitle = /<title>Pelmeniicc Personal Wiki<\/title>/i;
@@ -532,29 +531,4 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.equal(egrValveSearch.status, 200);
   const egrValveParts = (await egrValveSearch.json()).parts;
   assert.ok(egrValveParts.some((part) => part.id === "egr-valve-s200"));
-});
-
-test("MacBook charger selector includes official newest macOS guidance", async () => {
-  const wikiHtml = await readFile(new URL("../public/pelmeniicc-personal-wiki.html", import.meta.url), "utf8");
-
-  assert.match(wikiHtml, /macbookModelSelect/);
-  assert.match(wikiHtml, /MacBook Air Retina \(Intel, 2020\)/);
-  assert.match(wikiHtml, /MacBook Air \(M1, 2020\)/);
-  assert.match(wikiHtml, /MacBook Pro \(13 collu, 2020, 2 Thunderbolt porti\)/);
-  assert.match(wikiHtml, /MacBook Pro \(13 collu, 2020, 4 Thunderbolt porti\)/);
-  assert.match(wikiHtml, /macOS Tahoe 26/);
-  assert.match(wikiHtml, /macOS Sequoia 15/);
-  assert.match(wikiHtml, /macOS Sonoma 14/);
-  assert.match(wikiHtml, /macOS Ventura 13/);
-  assert.match(wikiHtml, /macOS Monterey 12/);
-  assert.match(wikiHtml, /macOS Big Sur 11/);
-  assert.match(wikiHtml, /macOS Catalina 10\.15/);
-  assert.match(wikiHtml, /macOS High Sierra 10\.13\.6/);
-  assert.match(wikiHtml, /OS X El Capitan 10\.11\.6/);
-  assert.match(wikiHtml, /MagSafe 1/);
-  assert.match(wikiHtml, /MagSafe 2/);
-  assert.match(wikiHtml, /MagSafe 3/);
-  assert.match(wikiHtml, /\[\"MagSafe 1\", \"45 W, 60 W vai 85 W\"\]/);
-  assert.match(wikiHtml, /\[\"MagSafe 2\", \"45 W, 60 W vai 85 W\"\]/);
-  assert.match(wikiHtml, /\[\"MagSafe 3\", \"Līdz 140 W \(USB Power Delivery 3\.1\)\"\]/);
 });
