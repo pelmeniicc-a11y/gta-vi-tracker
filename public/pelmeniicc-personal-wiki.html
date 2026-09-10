@@ -429,6 +429,48 @@
     }
     .fact-label { display: block; color: var(--subtle); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .fact-value { display: block; margin-top: 5px; color: var(--text); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+    .macbook-selector {
+      padding: 18px;
+      border: 1px solid rgba(var(--accent-rgb), .24);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), .09), rgba(255,255,255,.018));
+    }
+    .macbook-selector label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .macbook-selector select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 42px 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--panel-solid);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .macbook-selector select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .selector-help { margin-top: 9px !important; color: var(--subtle) !important; font-size: 11px !important; line-height: 1.55 !important; }
+    .selector-results { margin-top: 16px; }
+    .selector-empty {
+      padding: 16px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .selector-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .selector-source { margin-top: 12px !important; font-size: 11px !important; }
+    .selector-source a { color: var(--accent); }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 13px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
     th, td { padding: 12px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
@@ -646,7 +688,7 @@
     }
     @media (max-width: 480px) {
       .top-actions .secondary-action { display: none; }
-      .stats-grid, .recall-grid, .facts-grid { grid-template-columns: 1fr; }
+      .stats-grid, .recall-grid, .facts-grid, .selector-result-grid { grid-template-columns: 1fr; }
       .work-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .title { font-size: 40px; }
       .category-hero { padding: 22px; }
@@ -1303,10 +1345,11 @@
         related: ["upgreat-opening", "upgreat-sales", "upgreat-values"]
       },
       {
-        id: "upgreat-device-kits", title: "Ierīču komplektācija", category: "work", type: "Ātrā atsauce", updated: "2026-08-29",
+        id: "upgreat-device-kits", title: "Ierīču komplektācija", category: "work", type: "Ātrā atsauce", updated: "2026-09-10",
         summary: "Kas obligāti jāpievieno MacBook, Apple Watch, iPhone un iPad komplektiem.",
         tags: ["UPGREAT", "MacBook", "MagSafe", "Apple Watch", "iPhone", "iPad", "kabelis", "adapteris"],
         sections: [
+          { kind: "macbookSelector", title: "MacBook lādētāja un macOS izvēle" },
           { kind: "table", title: "Komplektācija", headers: ["Ierīce", "Jāpievieno", "Izvēles noteikums"], rows: [
             ["MacBook", "100 W kabelis + strāvas adapteris", "Līdz 2020. gadam → 67 W; 2020–2023 → 90 W; pēc 2023. gada → 140 W"],
             ["Apple Watch", "Siksniņa(-as) + lādētājs", "Pārbaudi, ka abi ir komplektā."],
@@ -5250,6 +5293,43 @@
 ]);
         // END CONSOLIDATED LEGACY PAGES
 
+    const macBookSupportOptions = [
+      { id: "air-2009", family: "MacBook Air", name: "MacBook Air (Mid 2009)", identifier: "MacBookAir2,1", year: 2009, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "OS X El Capitan 10.11.6", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-2010-2011", family: "MacBook Air", name: "MacBook Air (Late 2010–Mid 2011)", identifier: "MacBookAir3,1–MacBookAir4,2", year: 2011, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "macOS High Sierra 10.13.6", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-2012", family: "MacBook Air", name: "MacBook Air (Mid 2012)", identifier: "MacBookAir5,1 / MacBookAir5,2", year: 2012, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Catalina 10.15", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-2013-2014", family: "MacBook Air", name: "MacBook Air (Mid 2013–Early 2014)", identifier: "MacBookAir6,1 / MacBookAir6,2", year: 2014, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Big Sur 11", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-2015-2017", family: "MacBook Air", name: "MacBook Air (Early 2015 vai 2017)", identifier: "MacBookAir7,1 / MacBookAir7,2", year: 2017, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Monterey 12", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-2018-2019", family: "MacBook Air", name: "MacBook Air Retina (2018–2019)", identifier: "MacBookAir8,1 / MacBookAir8,2", year: 2019, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Sonoma 14", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-intel-2020", family: "MacBook Air", name: "MacBook Air Retina (Intel, 2020)", identifier: "MacBookAir9,1", year: 2020, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Sequoia 15", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-m1-2020", family: "MacBook Air", name: "MacBook Air (M1, 2020)", identifier: "MacBookAir10,1", year: 2020, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-m2-2022-2023", family: "MacBook Air", name: "MacBook Air (M2, 2022–2023)", identifier: "Mac14,2 / Mac14,15", year: 2023, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-m3-2024", family: "MacBook Air", name: "MacBook Air (M3, 2024)", identifier: "Mac15,12 / Mac15,13", year: 2024, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-m4-2025", family: "MacBook Air", name: "MacBook Air (M4, 2025)", identifier: "Mac16,12 / Mac16,13", year: 2025, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/102869" },
+      { id: "air-m5-2026", family: "MacBook Air", name: "MacBook Air (M5, 2026)", identifier: "Mac17,3 / Mac17,4", year: 2026, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/102869" },
+
+      { id: "pro-2008-2009", family: "MacBook Pro", name: "MacBook Pro (Early 2008–Mid 2009)", identifier: "MacBookPro4,1–MacBookPro5,5", year: 2009, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "OS X El Capitan 10.11.6", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2010-2011", family: "MacBook Pro", name: "MacBook Pro (Mid 2010–Late 2011)", identifier: "MacBookPro6,1–MacBookPro8,3", year: 2011, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "macOS High Sierra 10.13.6", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2012-non-retina", family: "MacBook Pro", name: "MacBook Pro (Mid 2012, bez Retina)", identifier: "MacBookPro9,1 / MacBookPro9,2", year: 2012, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Catalina 10.15", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-retina-2012-early-2013", family: "MacBook Pro", name: "MacBook Pro Retina (Mid 2012–Early 2013)", identifier: "MacBookPro10,1 / MacBookPro10,2", year: 2013, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Catalina 10.15", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-retina-late-2013-2014", family: "MacBook Pro", name: "MacBook Pro Retina (Late 2013–Mid 2014)", identifier: "MacBookPro11,1–MacBookPro11,3", year: 2014, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Big Sur 11", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2015", family: "MacBook Pro", name: "MacBook Pro Retina (2015)", identifier: "MacBookPro11,4 / MacBookPro11,5 / MacBookPro12,1", year: 2015, connection: "MagSafe 2", standardPower: "45 W, 60 W vai 85 W", macos: "macOS Monterey 12", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2016", family: "MacBook Pro", name: "MacBook Pro (2016)", identifier: "MacBookPro13,1–MacBookPro13,3", year: 2016, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Monterey 12", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2017", family: "MacBook Pro", name: "MacBook Pro (2017)", identifier: "MacBookPro14,1–MacBookPro14,3", year: 2017, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Ventura 13", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2018-2019", family: "MacBook Pro", name: "MacBook Pro (2018–2019, izņemot 16 collu)", identifier: "MacBookPro15,1–MacBookPro15,4", year: 2019, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Sequoia 15", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-16-2019", family: "MacBook Pro", name: "MacBook Pro (16 collu, 2019)", identifier: "MacBookPro16,1 / MacBookPro16,4", year: 2019, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2020-two-port", family: "MacBook Pro", name: "MacBook Pro (13 collu, 2020, 2 Thunderbolt porti)", identifier: "MacBookPro16,3", year: 2020, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Sequoia 15", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-2020-four-port", family: "MacBook Pro", name: "MacBook Pro (13 collu, 2020, 4 Thunderbolt porti)", identifier: "MacBookPro16,2", year: 2020, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-m1-2020", family: "MacBook Pro", name: "MacBook Pro (13 collu, M1, 2020)", identifier: "MacBookPro17,1", year: 2020, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-apple-silicon-2021-2023", family: "MacBook Pro", name: "MacBook Pro (Apple silicon, 2021–2023)", identifier: "MacBookPro18,x / Mac14,x / Mac15,x", year: 2023, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/108052" },
+      { id: "pro-apple-silicon-2024-2026", family: "MacBook Pro", name: "MacBook Pro (Apple silicon, 2024–2026)", identifier: "Mac16,x / Mac17,x", year: 2026, connection: "MagSafe 3", standardPower: "Līdz 140 W (USB Power Delivery 3.1)", macos: "macOS Tahoe 26", source: "https://support.apple.com/en-gb/108052" },
+
+      { id: "macbook-early-mid-2009", family: "MacBook", name: "MacBook (Early vai Mid 2009)", identifier: "MacBook5,2", year: 2009, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "OS X El Capitan 10.11.6", source: "https://support.apple.com/en-us/103257" },
+      { id: "macbook-late-2009-2010", family: "MacBook", name: "MacBook (Late 2009 vai Mid 2010)", identifier: "MacBook6,1 / MacBook7,1", year: 2010, connection: "MagSafe 1", standardPower: "45 W, 60 W vai 85 W", macos: "macOS High Sierra 10.13.6", source: "https://support.apple.com/en-us/103257" },
+      { id: "macbook-retina-2015", family: "MacBook", name: "MacBook Retina (12 collu, Early 2015)", identifier: "MacBook8,1", year: 2015, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Big Sur 11", source: "https://support.apple.com/en-us/103257" },
+      { id: "macbook-retina-2016", family: "MacBook", name: "MacBook Retina (12 collu, Early 2016)", identifier: "MacBook9,1", year: 2016, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Monterey 12", source: "https://support.apple.com/en-us/103257" },
+      { id: "macbook-retina-2017", family: "MacBook", name: "MacBook Retina (12 collu, 2017)", identifier: "MacBook10,1", year: 2017, connection: "USB-C", standardPower: "UPGREAT komplekta jauda pēc izlaiduma gada", macos: "macOS Ventura 13", source: "https://support.apple.com/en-us/102861" }
+    ];
+
     const state = {
       activePage: null,
       activeCategory: null,
@@ -5455,7 +5535,52 @@
         page.sections.map(renderSection).join("") +
         renderRelated(page) +
         "<div class=\"footer\">" + (isWork ? "UPGREAT darba procedūra · Atjaunota " + esc(page.updated) + " · Ja process mainās, atjauno procedūru pirms nākamās lietošanas." : "Page ID: " + esc(page.id) + " · Last recorded " + esc(page.updated) + " · Ask ChatGPT to update this page when facts change.") + "</div></article>";
+      if (page.id === "upgreat-device-kits") initMacBookSelector();
       renderToc(page);
+    }
+
+    function kitAdapterForYear(year) {
+      if (year >= 2024) return "140 W";
+      if (year >= 2020) return "90 W";
+      return "67 W";
+    }
+
+    function renderMacBookSelector() {
+      const families = ["MacBook Air", "MacBook Pro", "MacBook"];
+      const options = families.map(function(family) {
+        return "<optgroup label=\"" + esc(family) + "\">" + macBookSupportOptions.filter(function(item) {
+          return item.family === family;
+        }).map(function(item) {
+          return "<option value=\"" + esc(item.id) + "\">" + esc(item.name) + "</option>";
+        }).join("") + "</optgroup>";
+      }).join("");
+      return "<div class=\"macbook-selector\">" +
+        "<label for=\"macbookModelSelect\">Izvēlies precīzu MacBook modeli</label>" +
+        "<select id=\"macbookModelSelect\"><option value=\"\">Izvēlies modeli…</option>" + options + "</select>" +
+        "<p class=\"selector-help\">Modeļa nosaukumu un gadu pārbaudi sadaļā About This Mac. 2020. gada Intel un Apple silicon modeļi ir atdalīti, jo tiem var atšķirties jaunākā atbalstītā macOS.</p>" +
+        "<div class=\"selector-results\" id=\"macbookSelectorResults\" aria-live=\"polite\"><div class=\"selector-empty\">Izvēlies modeli, lai redzētu komplekta adapteri, lādēšanas standartu un jaunāko atbalstīto macOS.</div></div>" +
+      "</div>";
+    }
+
+    function initMacBookSelector() {
+      const select = document.getElementById("macbookModelSelect");
+      const results = document.getElementById("macbookSelectorResults");
+      if (!select || !results) return;
+      select.addEventListener("change", function() {
+        const item = macBookSupportOptions.find(function(option) { return option.id === select.value; });
+        if (!item) {
+          results.innerHTML = "<div class=\"selector-empty\">Izvēlies modeli, lai redzētu komplekta adapteri, lādēšanas standartu un jaunāko atbalstīto macOS.</div>";
+          return;
+        }
+        results.innerHTML =
+          "<div class=\"selector-result-grid\">" +
+            "<div class=\"fact\"><span class=\"fact-label\">Model Identifier</span><span class=\"fact-value\">" + esc(item.identifier) + "</span></div>" +
+            "<div class=\"fact\"><span class=\"fact-label\">UPGREAT komplekta adapteris</span><span class=\"fact-value\">" + esc(kitAdapterForYear(item.year)) + "</span></div>" +
+            "<div class=\"fact\"><span class=\"fact-label\">Lādēšanas standarts</span><span class=\"fact-value\">" + esc(item.connection) + " · " + esc(item.standardPower) + "</span></div>" +
+            "<div class=\"fact\"><span class=\"fact-label\">Jaunākā atbalstītā macOS</span><span class=\"fact-value\">" + esc(item.macos) + "</span></div>" +
+          "</div>" +
+          "<p class=\"selector-source\">Komplektā vienmēr pievieno 100 W kabeli. macOS saderība: <a href=\"" + esc(item.source) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Apple Support</a>.</p>";
+      });
     }
 
     function renderSection(section) {
@@ -5467,6 +5592,8 @@
         body = "<div class=\"facts-grid\">" + section.items.map(function(item){
           return "<div class=\"fact\"><span class=\"fact-label\">" + esc(item[0]) + "</span><span class=\"fact-value\">" + esc(item[1]) + "</span></div>";
         }).join("") + "</div>";
+      } else if (section.kind === "macbookSelector") {
+        body = renderMacBookSelector();
       } else if (section.kind === "bullets") {
         body = "<ul class=\"bullet-list\">" + section.items.map(function(item){return "<li>" + esc(item) + "</li>";}).join("") + "</ul>";
       } else if (section.kind === "steps") {
