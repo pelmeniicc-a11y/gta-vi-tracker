@@ -43,7 +43,8 @@ test("renders the retained wiki shell and production metadata", async () => {
   assert.match(minecraftHtml, /Closest structures &amp; portals/);
   assert.match(minecraftHtml, /Nether-roof portal calculator/);
   assert.match(minecraftHtml, /structure coordinates loaded/);
-  assert.match(minecraftHtml, /<strong>3607<\/strong>/);
+  assert.match(minecraftHtml, /<strong>3626<\/strong>/);
+  assert.match(minecraftHtml, /End<small>43<\/small>/);
   assert.match(minecraftHtml, /All map controls stay on this page/);
   assert.match(minecraftHtml, />Terrain<small>Visible<\/small>/);
   assert.match(minecraftHtml, />Biomes<small>Visible<\/small>/);

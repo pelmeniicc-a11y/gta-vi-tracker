@@ -1,4 +1,5 @@
 import { generatedOverworldCoordinates } from "./generated-overworld";
+import { endShipCoordinates } from "./end-ships";
 
 export const WORLD_SEED = "-764520313751052375" as const;
 export const WORLD_EDITION = "Java" as const;
@@ -77,6 +78,7 @@ export const categories: StructureCategory[] = [
   { id: "nether_fortress", name: "Nether Fortresses", dimension: "nether", icon: "▥", color: "#a33b36", available: true, hint: "Bring Fire Resistance, gold armour, a shield, ranged weapon and marked navigation blocks. Blaze rods and nether wart are essential, while wither skeletons can inflict Wither." },
   { id: "ruined_portal_nether", name: "Ruined Portals in the Nether", dimension: "nether", icon: "◫", color: "#d24d57", available: true, hint: "Wear gold armour and carry Fire Resistance, spare obsidian and flint and steel. Secure the area before using the chest or completing the portal because lava and hostile mobs can surround it." },
   { id: "end_city", name: "End Cities", dimension: "end", icon: "♜", color: "#c18ee8", available: true, hint: "Outer End islands only. Bring Slow Falling potions, ender pearls, blocks, a bow and good armour; shulkers cause levitation, and only some cities include an End Ship with elytra." },
+  { id: "end_ship", name: "End Ships", dimension: "end", icon: "⛵", color: "#e5bc66", available: true, hint: "SeedLander marks this End City as having a ship. The pin is the city approach point, not the ship's exact block position. Look for the floating ship nearby; elytra are in an item frame below deck, guarded by a shulker. Bring Slow Falling, pearls and bridging blocks; the dragon head is on the bow. Nether scaling does not apply." },
 ];
 
 const coordinateData: Record<Dimension, Record<string, Coordinate[]>> = {
@@ -105,6 +107,7 @@ const coordinateData: Record<Dimension, Record<string, Coordinate[]>> = {
     ruined_portal_nether: [[1320,216],[840,824],[824,120],[1592,840],[1032,-296],[344,904],[1544,-264],[184,328],[696,1416],[1400,1544],[2136,168],[1944,1320],[136,-328],[136,1320],[2264,920],[-344,232],[2104,-600],[888,-1048],[1448,-1032],[760,2152],[1576,2152],[-600,968],[-504,-312],[2840,376]],
   },
   end: {
+    end_ship: endShipCoordinates,
     end_city: [[1944,1000],[88,1032],[1688,-552],[72,1672],[2056,-872],[1320,-1192],[2296,-920],[3224,376],[440,2632],[-1224,1384],[2936,-1192],[1944,2968],[-232,-2168],[1352,-2520],[-1192,-1864],[-1848,1992],[664,3864],[344,-2872],[4552,1032],[3912,2936],[-2824,40],[-2808,-312],[-2824,-888],[5224,2040]],
   },
 };
@@ -130,9 +133,9 @@ const seedLanderMarkers: Marker[] = (Object.keys(coordinateData) as Dimension[])
         source: {
           compact: "SeedLander" as const,
           name: "SeedLander" as const,
-          url: SEEDLANDER_URL,
-          verifiedOn: VERIFIED_ON,
-          reports: [{ source: "SeedLander" as const, url: SEEDLANDER_URL, x, z }],
+          url: type === "end_ship" ? `https://www.seedlander.com/map?map_seed=${WORLD_SEED}&edition=java&version=26.2&x=${x}&z=${z}&zoom=17&dim=1` : SEEDLANDER_URL,
+          verifiedOn: type === "end_ship" ? "2026-09-15" : VERIFIED_ON,
+          reports: [{ source: "SeedLander" as const, url: type === "end_ship" ? "https://www.seedlander.com/assets/sl/js/worldgen-worker-inline.js?ver=8" : SEEDLANDER_URL, x, z }],
           final: { x, z },
           method: "direct" as const,
         },

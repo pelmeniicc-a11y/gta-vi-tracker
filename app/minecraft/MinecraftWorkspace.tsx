@@ -332,7 +332,8 @@ export default function MinecraftWorkspace() {
   const projectedClusters = useMemo(() => {
     const cells = new Map<string, { markers: Marker[]; sx: number; sy: number }>();
     for (const marker of displayedMarkers) {
-      const sx = mapSize.width / 2 + (marker.x - centre.x) / blocksPerPixel;
+      // Separate city/ship pins visually without changing their source coordinates.
+      const sx = mapSize.width / 2 + (marker.x - centre.x) / blocksPerPixel + (marker.type === "end_ship" ? 48 : 0);
       const sy = mapSize.height / 2 + (marker.z - centre.z) / blocksPerPixel;
       if (sx < -60 || sy < -60 || sx > mapSize.width + 60 || sy > mapSize.height + 60) continue;
       const key = `${Math.floor(sx / 44)}:${Math.floor(sy / 44)}`;
@@ -1049,6 +1050,7 @@ export default function MinecraftWorkspace() {
                   <div><dt>Distance</dt><dd>{formatNumber(distance(selectedMarker, listOrigin))} blocks</dd></div>
                   <div><dt>Coordinate source</dt><dd>{selectedMarker.source.compact}</dd></div>
                   <div><dt>Y coordinate</dt><dd>Unknown</dd></div>
+                  {selectedMarker.type === "end_ship" && <div><dt>Pin location</dt><dd>City approach · ship nearby</dd></div>}
                 </dl>
                 <p className="survival-hint">{selectedMarker.hint}</p>
                 <div className="popup-actions">
@@ -1173,7 +1175,7 @@ export default function MinecraftWorkspace() {
                   <li key={result.marker.id} className={selectedId === result.marker.id ? "selected" : ""}>
                     <button className="closest-main" onClick={() => showMarker(result.marker)}>
                       <i style={{ background: result.marker.color }}>{result.marker.icon}</i>
-                      <span><strong>{result.marker.name}</strong><small>{DIMENSION_LABELS[result.marker.dimension]} · X {result.marker.x}, Z {result.marker.z}</small><em>{formatNumber(result.distance)} blocks · {result.marker.source.compact}</em></span>
+                      <span><strong>{result.marker.name}</strong><small>{DIMENSION_LABELS[result.marker.dimension]} · X {result.marker.x}, Z {result.marker.z}</small>{result.marker.type === "end_ship" && <small>City approach · ship nearby</small>}<em>{formatNumber(result.distance)} blocks · {result.marker.source.compact}</em></span>
                     </button>
                     <div className="closest-actions">
                       <button onClick={() => showMarker(result.marker)}>Show on map</button>
