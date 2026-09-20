@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { config } from './config.ts';
 import { FlashForgeClient } from './flashforge/client.ts';
+import { encodeVideo } from './shared/video.ts';
 import { CameraReader } from './flashforge/camera.ts';
 import { Relay } from './transport/relay.ts';
 import { JobFiles } from './services/files.ts';
@@ -25,10 +26,19 @@ async function main(){
     let relayRetryAt=0,relayFailures=0,filePending=false,uploadPending=false,modelRetryAt=0,lastJobId:string|null=null;
     let archiveTask:Promise<void>|null=null;
     console.log('Printer bridge started. Press Ctrl+C to stop.');
+    let cameraRelayError='';
     const cameraTask=(async()=>{while(running){if(Date.now()<viewerUntil&&c.camera&&printer.state.camera.state!=='disabled'){
       camera.start(c.ip);
-      if(camera.frame&&Date.now()-camera.frameAt<5000&&camera.frameAt>lastCameraUpload){try{await relay.request('bridge/camera','PUT',camera.frame,{'Content-Type':'image/jpeg'});lastCameraUpload=camera.frameAt;}catch{}}
-    }else camera.stop();await wait(1000);}})();
+      if(camera.frame&&Date.now()-camera.frameAt<5000&&camera.frameAt>lastCameraUpload){
+        const capturedAt=camera.frameAt,frames=camera.recentFrames();
+        const uploads=await Promise.allSettled([
+          relay.request('bridge/camera','PUT',camera.frame,{'Content-Type':'image/jpeg'}),
+          ...(frames.length?[relay.request('bridge/video','PUT',encodeVideo(frames),{'Content-Type':'application/octet-stream'})]:[])
+        ]);
+        const failed=uploads.find(r=>r.status==='rejected');
+        if(failed?.status==='rejected'){const message=String(failed.reason?.message||'Upload failed');if(message!==cameraRelayError){console.log('Camera relay: '+message);cameraRelayError=message;}}else{lastCameraUpload=capturedAt;cameraRelayError='';}
+      }
+    }else camera.stop();await wait(1100);}})();
     while(running){
       const started=Date.now();let state=await printer.poll();
       if(state.job.filename!==lastFile){modelBox.current=null;state.model=null;lastFile=state.job.filename;}

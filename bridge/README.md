@@ -32,6 +32,13 @@ npm start
 
 The website should show **Remote backend**, **Local bridge**, **Printer** and **Printer API** as Online. Camera health is independent. Allow up to 15 seconds for camera startup and up to 30 seconds for history synchronization. Use Ctrl+C to stop the bridge.
 
+## Update an existing installation (Windows)
+
+1. Download `printer-bridge.zip` instead of individual `.mjs` files. The dashboard's **Laptop setup → Download bridge** also downloads the ZIP in your web browser.
+2. Stop the bridge with Ctrl+C (or stop its scheduled task if you installed automatic startup). This does not stop the printer's current print.
+3. Extract the ZIP into the existing `C:\PrinterBridge` folder and replace program files. Do not delete the folder first: retain `.env`, `data` and `gcode`. The ZIP contains none of your private credentials or saved history and does not replace these folders.
+4. Run `npm.cmd start`, or restart the scheduled task, then refresh the dashboard. Pairing is preserved. Version 1.1.0 includes the smoother camera relay and the corrected Orca capture script.
+
 ## Configuration
 
 Open the local file with:
@@ -82,7 +89,7 @@ Supported: plain G-code and sliced single-plate `.3mf` containing one `.gcode` m
 Keep the laptop console open and watch the physical printer during the initial checks.
 
 1. Confirm displayed nozzle and bed temperatures agree with the printer screen. A missing field says Unavailable.
-2. Check the camera image against the printer; it relays original JPEG frames at approximately one frame per second while the dashboard is open. This is not full-frame-rate video.
+2. Check the camera image against the printer; it relays timed batches of original JPEG frames, targeting up to 15 fps while the dashboard is open. The overlay reports the displayed frame rate. There is a few seconds of buffering; camera speed, image size and available upload/download bandwidth can lower the rate. This is buffered playback, not a zero-delay direct LAN stream.
 3. Toggle the light. The command should show **Acknowledged by printer**, followed by the corresponding telemetry state. An acknowledgement is not proof of physical movement or temperature reached.
 4. With an idle, attended printer, test a suitable bed target and set it back to 0 afterwards. Temperature commands are clamped by validation to integer 0–280 °C nozzle and 0–110 °C bed. Use normal material-appropriate values.
 5. Check Internal/Exhaust/Off filtration if the printer advertises it. Those are on/off modes, not independent percentage controls.
@@ -132,7 +139,7 @@ Use your operating system's login/startup service if this is the actual spare la
 ## Data and connection behaviour
 
 - Telemetry: approximately every 2 seconds, with non-overlapping polls. TCP contention may slow a cycle. Values become stale after 8 seconds and the bridge offline after 10 seconds without a heartbeat. Ordinary outages reconnect automatically.
-- Camera: demand-driven original JPEG frames, no transcoding; a stalled/disabled camera does not mark printer telemetry offline. Laptop and upload bandwidth affect frame rate.
+- Camera: demand-driven original JPEG frames, no transcoding, capped at 15 fps. A rolling 2.2-second batch (maximum 32 frames / 8 MB) is uploaded at most once per 1.1 seconds plus request time. The browser deduplicates overlapping batches, preserves frame timing and drops older queued frames when falling behind. This respects the hosting object write limit while delivering smoother motion. A stalled/disabled camera does not mark printer telemetry offline. Older bridges fall back to snapshots with an update notice. The bridge logs camera-reader and upload errors instead of hiding them.
 - Temperatures: rolling 2-hour/3,600-sample maximum; 5 min, 30 min and Full views. Disconnected gaps are not drawn as continuous measurements.
 - Print history: up to 1,000 observed jobs in atomic local JSON, synchronized to private remote storage. Preserve `data` across updates. Starts reconstructed from printer elapsed time are labelled estimates. Missed terminal states are Unknown, not assumed completed. History from before installation is not invented or backfilled.
 - Filament length and weight: whole-job slicer estimates when metadata exists. They are not weighed material consumption for failed/cancelled jobs. History thumbnails are not implemented; history shows the job metadata.
@@ -159,6 +166,7 @@ Use your operating system's login/startup service if this is the actual spare la
 
 Implemented against the FlashForge protocol documented and exercised by the open-source `GhostTypes/ff-5mp-api-ts` project, inspected at commit `385cb19fff17e5c4db519c725378fcc57d4a4ac6`:
 
+- https://developers.cloudflare.com/r2/platform/limits/ (camera batches respect the one-write-per-second limit for each object)
 - https://github.com/GhostTypes/ff-5mp-api-ts/blob/main/docs/protocols.md
 - https://github.com/GhostTypes/ff-5mp-api-ts/blob/main/src/api/controls/Control.ts
 - https://github.com/GhostTypes/ff-5mp-api-ts/blob/main/src/models/MachineInfo.ts

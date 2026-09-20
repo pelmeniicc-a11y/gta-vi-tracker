@@ -1,3 +1,4 @@
+import {decodeVideo,VIDEO_MAX_BYTES} from '../../bridge/src/shared/video.ts';
 import {bridgeZip,setupGuide} from './downloads.generated.ts';
 import { isPrinterOwner,csrf,sha256,tokenHash,type PrinterEnv } from './auth.ts';
 import { validateCommand } from '../../bridge/src/shared/safety.ts';
@@ -66,6 +67,10 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
         const bytes=await limitedBytes(request,1000000);if(bytes[0]!==255||bytes[1]!==216||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw new Error('Invalid JPEG');
         await env.BUCKET.put(prefix+'camera.jpg',bytes,{httpMetadata:{contentType:'image/jpeg'},customMetadata:{frameAt:String(now)}});return json({ok:true});
       }
+      if(path==='bridge/video'&&request.method==='PUT'){
+        const bytes=await limitedBytes(request,VIDEO_MAX_BYTES),frames=decodeVideo(bytes);
+        await env.BUCKET.put(prefix+'video.bin',bytes,{httpMetadata:{contentType:'application/octet-stream'},customMetadata:{frameAt:String(now),id:String(frames[frames.length-1].at)}});return json({ok:true});
+      }
       if(path==='bridge/model'&&request.method==='PUT'){
         const id=request.headers.get('X-Model-ID');if(!id||!/^[a-f0-9]{64}$/.test(id))throw new Error('Invalid model identifier');
         const bytes=await limitedBytes(request,20000000);await env.BUCKET.put(prefix+'model.json',bytes,{httpMetadata:{contentType:'application/json'},customMetadata:{id}});return json({ok:true});
@@ -103,13 +108,14 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
       const r=await env.DB.prepare("INSERT INTO printer_commands(id,kind,payload,status,created_at,expires_at) SELECT ?,?,?,'pending',?,? WHERE NOT EXISTS(SELECT 1 FROM printer_commands WHERE status IN ('pending','claimed') OR created_at>?) AND (SELECT count(*) FROM printer_commands WHERE created_at>?)<15").bind(id,command.kind,JSON.stringify(command),now,now+8000,now-800,now-60000).run();
       if(!r.meta.changes)return json({error:'Wait for the previous command to finish'},429);return json({id,status:'pending'},202);
     }
-    if(['camera','model','archive'].includes(path)&&request.method==='GET'){
+    if(['camera','video','model','archive'].includes(path)&&request.method==='GET'){
       if(!l?.token_hash)return json({error:'Pair the laptop first'},404);
-      const key=`printer/${l.token_hash.slice(0,20)}/${path==='camera'?'camera.jpg':path+'.json'}`,object=await env.BUCKET.get(key);
+      const key=`printer/${l.token_hash.slice(0,20)}/${path==='camera'?'camera.jpg':path==='video'?'video.bin':path+'.json'}`,object=await env.BUCKET.get(key);
       if(!object)return json({error:'Not available yet'},404);
-      if(path==='camera'&&(!l.received_at||now-l.received_at>10000||now-Number(object.customMetadata?.frameAt||0)>8000))return json({error:'Camera frame is stale'},503);
+      if(['camera','video'].includes(path)&&(!l.received_at||now-l.received_at>10000||now-Number(object.customMetadata?.frameAt||0)>8000))return json({error:'Camera frame is stale'},503);
       if(path==='model'&&url.searchParams.get('id')!==object.customMetadata?.id)return json({error:'Waiting for the matching model'},404);
-      return new Response(object.body,{headers:{...secure,'Content-Type':path==='camera'?'image/jpeg':'application/json',...(path==='camera'?{'X-Frame-At':object.customMetadata?.frameAt||''}:{})}});
+      if(path==='video'&&url.searchParams.get('after')===object.customMetadata?.id)return new Response(null,{status:204,headers:secure});
+      return new Response(object.body,{headers:{...secure,'Content-Type':path==='camera'?'image/jpeg':path==='video'?'application/octet-stream':'application/json',...(['camera','video'].includes(path)?{'X-Frame-At':object.customMetadata?.frameAt||'','X-Video-ID':object.customMetadata?.id||''}:{})}});
     }
     return json({error:'Not found'},404);
   }catch(e){const m=e instanceof Error?e.message:'Request failed';if(/D1|R2|SQL|binding/i.test(m)){console.error('Printer storage request failed');return json({error:'Printer storage is temporarily unavailable'},503);}return json({error:m.slice(0,200)},400);}
