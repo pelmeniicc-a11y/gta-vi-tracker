@@ -5340,6 +5340,7 @@
       primaryNav.innerHTML = navButton("dashboard", "⌁", "Sākums", pages.length, !state.activeCategory && !state.activePage) +
         navButton("category:work", "▤", "UPGREAT SOP", workCount, state.activeCategory === "work") +
         "<a class=\"nav-button\" href=\"/bmw\" target=\"_top\"><span class=\"nav-icon\">◆</span><span class=\"nav-name\">BMW E91 Lab</span><span class=\"nav-count\">3D</span></a>" +
+        "<a class=\"nav-button\" href=\"/3d-printer\" target=\"_top\"><span class=\"nav-icon\">▣</span><span class=\"nav-name\">3D printer</span><span class=\"nav-count\">Live</span></a>" +
         "<a class=\"nav-button\" href=\"/minecraft\" target=\"_top\"><span class=\"nav-icon\">▦</span><span class=\"nav-name\">Minecraft</span><span class=\"nav-count\">Map</span></a>";
       categoryNav.innerHTML = Object.keys(categories).filter(function(id){ return id !== "work"; }).map(function(id) {
         const category = categories[id];

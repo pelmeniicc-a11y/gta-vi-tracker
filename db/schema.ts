@@ -79,3 +79,19 @@ export const priceHistory = sqliteTable("price_history", {
 export const providerSessions = sqliteTable("provider_sessions", {
   provider: text("provider").primaryKey(), encryptedData: text("encrypted_data").notNull(), expiresAt: text("expires_at").notNull(), updatedAt: text("updated_at").notNull(),
 });
+
+// Printer relay. Credentials are one-way hashes; printer secrets never leave the laptop.
+export const printerLink = sqliteTable('printer_link', {
+  id: integer('id').primaryKey(), tokenHash: text('token_hash').notNull(), pairedAt: integer('paired_at').notNull(),
+  receivedAt: integer('received_at'), viewerAt: integer('viewer_at').notNull().default(0), telemetry: text('telemetry'),
+});
+export const printerPairing = sqliteTable('printer_pairing', {
+  codeHash: text('code_hash').primaryKey(), tokenHash: text('token_hash').notNull().unique(), expiresAt: integer('expires_at').notNull(),
+});
+export const printerCommands = sqliteTable('printer_commands', {
+  id: text('id').primaryKey(), kind: text('kind').notNull(), payload: text('payload').notNull(), status: text('status').notNull(),
+  createdAt: integer('created_at').notNull(), expiresAt: integer('expires_at').notNull(), message: text('message'),
+}, t=>[index('printer_commands_status_created_idx').on(t.status,t.createdAt)]);
+export const printerLimits = sqliteTable('printer_limits', {
+  key: text('key').primaryKey(), startedAt: integer('started_at').notNull(), count: integer('count').notNull(),
+});
