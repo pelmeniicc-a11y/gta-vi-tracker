@@ -66,10 +66,10 @@ The stock API provides file names and thumbnails, but the researched API has no 
 **Automatic retention:** in OrcaSlicer's process settings, use the **Post-processing scripts** field under **Others** (enable Advanced/Expert visibility if needed). Add:
 
 ```text
-"C:\Program Files\nodejs\node.exe" "C:\PrinterBridge\scripts\capture.mjs"
+"C:\Program Files\nodejs\node.exe" "C:\PrinterBridge\scripts\capture.mjs" --flashforge-3mf
 ```
 
-OrcaSlicer appends its generated G-code path. The script copies the bytes before upload, using `SLIC3R_PP_OUTPUT_NAME` when Orca supplies it. Check the first print: the copied name in `gcode` must equal the dashboard's current filename. If your Orca version does not supply that final name, export the file directly into the watched folder instead. This integration has not been tested against your installed OrcaSlicer version.
+Save this in the process preset you actually use, as the last post-processing script if others are configured. OrcaSlicer appends its generated G-code path. The script copies the bytes before upload, using `SLIC3R_PP_OUTPUT_NAME`. It accepts `.gcode.3mf` output names. With `--flashforge-3mf`, a `.gcode` output also gets a matching `.gcode.3mf` local copy for FlashForge uploads that append the wrapper suffix. This local copy retains the actual processed G-code, not a fabricated model or a new 3MF archive; the bridge recognizes its contents automatically. Keep the upload filename unchanged and use unique names for different slices. Check the first print: the copied name in `gcode` must equal the dashboard's current filename. If your Orca version does not supply that final name, export the file directly into the watched folder instead. This integration has not been tested against your installed OrcaSlicer version.
 
 If OrcaSlicer runs on another PC or Mac, the laptop cannot see that computer's private folders automatically. Use a shared folder mounted on both computers and set `GCODE_DIR` to it, or run this bridge on the same computer as OrcaSlicer. Install Node.js and copy the capture script plus `.env` on the slicer computer for the post-processing method; its `.env` only needs `GCODE_DIR`, never the printer credentials. Do not expose the shared folder to the internet. Avoid sleeping either computer during file copying.
 
