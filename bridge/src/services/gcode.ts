@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { inflateRawSync } from 'node:zlib';
 import type { ModelData } from '../shared/types.ts';
-const MAX_BYTES=150_000_000, MAX_SEGMENTS=150_000;
+const MAX_BYTES=150_000_000, MAX_SEGMENTS=500_000;
 export function extractGcode(buffer:Buffer):string {
   if(buffer.length>MAX_BYTES)throw new Error('G-code is larger than 150 MB');
   if(buffer.readUInt16LE(0)!==0x4b50)return buffer.toString('utf8');
@@ -29,18 +29,43 @@ export function extractGcode(buffer:Buffer):string {
 export function parseGcode(code:string,filename:string):ModelData {
   if(code.length>MAX_BYTES)throw new Error('G-code is larger than 150 MB');
   if(/\0/.test(code.slice(0,2048)))throw new Error('Binary G-code is unsupported; export text .gcode');
-  const model:ModelData={version:1,id:createHash('sha256').update(code).digest('hex'),filename,positions:[],layers:[],layerZ:[],totalLayers:0,segmentCount:0,sampled:false,material:null,nozzleDiameter:null,filamentMetres:null,filamentGrams:null,estimatedSeconds:null,warning:null};
+  const model:ModelData={version:1,id:createHash('sha256').update('toolpath-v2\0').update(code).digest('hex'),filename,positions:[],layers:[],layerZ:[],totalLayers:0,segmentCount:0,sampled:false,material:null,nozzleDiameter:null,filamentMetres:null,filamentGrams:null,estimatedSeconds:null,warning:null};
   let x=0,y=0,z=0,e=0,absolute=true,absE=true,units=1,ox=0,oy=0,oz=0;
-  let positions:number[]=[],zs:number[]=[],stride=1,total=0;
+  const positions:number[]=[],zs:number[]=[],segmentLayers:number[]=[];
+  const explicitLayers=/^;\s*(?:CHANGE_LAYER|LAYER_CHANGE|LAYER:\s*\d+)\s*$/mi.test(code);
+  let layer=0,total=0,chain:number[][]=[],chainLayer=0;
+  const heights=new Map<number,number>();
+  // Simplify only contiguous extrusion paths, never join across travel moves.
+  // Keep endpoints and bends within 0.02 mm instead of dropping every nth line.
+  const flush=()=>{
+    if(chain.length<2){chain=[];return;}
+    const keep=new Set([0,chain.length-1]),stack=[[0,chain.length-1]];
+    while(stack.length){const [lo,hi]=stack.pop()!;const a=chain[lo],b=chain[hi],d=b.map((v,i)=>v-a[i]),len=d.reduce((v,n)=>v+n*n,0);let best=.02*.02,index=-1;
+      for(let j=lo+1;j<hi;j++){const p=chain[j],t=len?Math.max(0,Math.min(1,p.reduce((v,n,i)=>v+(n-a[i])*d[i],0)/len)):0;const dist=p.reduce((v,n,i)=>v+(n-a[i]-t*d[i])**2,0);if(dist>best){best=dist;index=j;}}
+      if(index>=0){keep.add(index);stack.push([lo,index],[index,hi]);}
+    }
+    const indices=[...keep].sort((a,b)=>a-b);
+    for(let i=1;i<indices.length;i++){const a=chain[indices[i-1]],b=chain[indices[i]];positions.push(...a.map(v=>Math.round(v*1000)/1000),...b.map(v=>Math.round(v*1000)/1000));zs.push(Math.round(b[2]*1000)/1000);segmentLayers.push(chainLayer);}
+    chain=[];
+    if(zs.length>MAX_SEGMENTS)throw new Error('Toolpath exceeds the 500,000-segment preview limit after curve simplification');
+  };
   const add=(a:number[],b:number[])=>{
     if(a.some(v=>!Number.isFinite(v))||b.some(v=>!Number.isFinite(v))||[...a,...b].some(v=>Math.abs(v)>10000))throw new Error('Invalid toolpath coordinate');
-    if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<0.001)return;
-    total++;if(total%stride!==0)return;
-    positions.push(...a,...b);zs.push(Math.round(b[2]*1000)/1000);
-    if(zs.length>MAX_SEGMENTS){const p:number[]=[],l:number[]=[];for(let i=0;i<zs.length;i+=2){p.push(...positions.slice(i*6,i*6+6));l.push(zs[i]);}positions=p;zs=l;stride*=2;model.sampled=true;}
+    if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])<0.00000001)return;
+    total++;
+    if(explicitLayers&&layer===0)return; // startup purge is not a model layer
+    if(explicitLayers&&!heights.has(layer))heights.set(layer,Math.round(b[2]*1000)/1000);
+    const last=chain.at(-1);
+    if(last&&(chainLayer!==layer||a.some((v,i)=>Math.abs(v-last[i])>.00001)||Math.abs(b[2]-last[2])>.001||chain.length>=4096))flush();
+    if(!chain.length){chain=[a];chainLayer=layer;}
+    chain.push(b);
   };
   for(const line of code.split(/\r?\n/)){
-    if(line.startsWith(';')){
+    if(line.trimStart().startsWith(';')){
+      if(/^;\s*(?:CHANGE_LAYER|LAYER_CHANGE|LAYER:\s*\d+)\s*$/i.test(line.trim())){flush();layer++;}
+      const bed=line.match(/;\s*(?:printable_area|bed_shape)\s*=\s*(.*)/i);
+      if(bed){const points=[...bed[1].matchAll(/(-?[\d.]+)x(-?[\d.]+)/g)].map(m=>[Number(m[1]),Number(m[2])]);if(points.length>=3&&points.every(p=>p.every(Number.isFinite))){const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);const bounds=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];if(bounds[2]-bounds[0]>10&&bounds[3]-bounds[1]>10&&bounds.every(v=>Math.abs(v)<1000))model.bedBounds=bounds as [number,number,number,number];}}
+
       const match=(pattern:RegExp)=>line.match(pattern);
       let m;
       if((m=match(/;\s*filament_type\s*=\s*([^;\r\n]+)/i)))model.material=m[1].replaceAll('"','').trim().slice(0,80);
@@ -53,6 +78,7 @@ export function parseGcode(code:string,filename:string):ModelData {
     }
     const cmd=line.split(';')[0].trim().replace(/^N\d+\s*/, '');if(!cmd)continue;
     const head=cmd.match(/^([GMT]\d+(?:\.\d+)?)/i)?.[1].toUpperCase();if(!head)continue;
+    if(!['G0','G00','G1','G01','G2','G02','G3','G03'].includes(head))flush();
     if(head==='G20'){units=25.4;continue;}if(head==='G21'){units=1;continue;}
     if(head==='G90'){absolute=true;continue;}if(head==='G91'){absolute=false;continue;}
     if(head==='M82'){absE=true;continue;}if(head==='M83'){absE=false;continue;}
@@ -62,8 +88,10 @@ export function parseGcode(code:string,filename:string):ModelData {
     if(!['G0','G00','G1','G01','G2','G02','G3','G03'].includes(head))continue;
     const nx=v.X===undefined?x:absolute?v.X+ox:x+v.X,ny=v.Y===undefined?y:absolute?v.Y+oy:y+v.Y,nz=v.Z===undefined?z:absolute?v.Z+oz:z+v.Z;
     const ne=v.E===undefined?e:absE?v.E:e+v.E,extrude=ne-e>0.00001;
+    if(!extrude)flush();
     if(extrude){
       if(['G2','G02','G3','G03'].includes(head)){
+        flush();
         if(v.I===undefined&&v.J===undefined)throw new Error('R-format arcs unsupported; disable arc fitting or use I/J arcs');
         const cx=x+(v.I||0),cy=y+(v.J||0),radius=Math.hypot(x-cx,y-cy);
         if(radius<0.001)throw new Error('Invalid arc');
@@ -75,12 +103,15 @@ export function parseGcode(code:string,filename:string):ModelData {
     }
     x=nx;y=ny;z=nz;e=ne;
   }
+  flush();
   if(!zs.length)throw new Error('No printable extrusion moves found');
-  const layerZ=[...new Set(zs)].sort((a,b)=>a-b);if(layerZ.length>20000)throw new Error('Non-planar/spiral G-code has too many heights for reliable layer matching');
+  const layerZ=explicitLayers?Array.from({length:layer},(_,i)=>heights.get(i+1)??0):[...new Set(zs)].sort((a,b)=>a-b);
+  if(layerZ.length>20000)throw new Error('Non-planar/spiral G-code has too many heights for reliable layer matching');
   const layersByZ=new Map(layerZ.map((z,i)=>[z,i+1]));
-  const order=zs.map((_,i)=>i).sort((a,b)=>zs[a]-zs[b]);
-  for(const i of order){model.positions.push(...positions.slice(i*6,i*6+6));model.layers.push(layersByZ.get(zs[i])!);}
+  const assigned=explicitLayers?segmentLayers:zs.map(z=>layersByZ.get(z)!);
+  const order=zs.map((_,i)=>i).sort((a,b)=>assigned[a]-assigned[b]);
+  for(const i of order){model.positions.push(...positions.slice(i*6,i*6+6));model.layers.push(assigned[i]);}
   model.layerZ=layerZ;model.totalLayers=layerZ.length;model.segmentCount=total;
-  if(model.sampled)model.warning='Large toolpath: preview is sampled; small details may be missing.';
+  model.layerSource=explicitLayers?'slicer markers':'extrusion heights';
   return model;
 }

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { config } from './config.ts';
 import { FlashForgeClient } from './flashforge/client.ts';
+import { jobTiming } from './shared/presentation.ts';
 import { encodeVideo } from './shared/video.ts';
 import { CameraReader } from './flashforge/camera.ts';
 import { Relay } from './transport/relay.ts';
@@ -49,8 +50,9 @@ async function main(){
       if(modelBox.current && modelBox.current.filename===state.job.filename){
         if(!state.job.material&&modelBox.current.material){state.job.material=modelBox.current.material;state.job.sources.material='G-code';}
         if(!state.job.layer.total){state.job.layer.total=modelBox.current.totalLayers;state.job.sources.layers='G-code';}
-        if(state.job.remaining===null&&state.job.elapsed!==null&&modelBox.current.estimatedSeconds!==null){state.job.remaining=Math.max(0,modelBox.current.estimatedSeconds-state.job.elapsed);state.job.sources.remaining='local G-code estimate';state.job.eta=state.printer.state==='printing'?Date.now()+state.job.remaining*1000:null;}
+
       }
+      const timing=jobTiming(state,modelBox.current);state.job.remaining=timing.remaining;state.job.eta=timing.eta;state.job.sources.remaining=timing.source;
       await history.update(state,modelBox.current);
       if(state.job.id&&lastJobId&&state.job.id!==lastJobId){modelBox.current=null;state.model=null;modelUploaded='';filesAt=0;}
       if(state.job.id)lastJobId=state.job.id;

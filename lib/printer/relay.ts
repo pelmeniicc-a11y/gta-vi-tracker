@@ -73,7 +73,7 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
       }
       if(path==='bridge/model'&&request.method==='PUT'){
         const id=request.headers.get('X-Model-ID');if(!id||!/^[a-f0-9]{64}$/.test(id))throw new Error('Invalid model identifier');
-        const bytes=await limitedBytes(request,20000000);await env.BUCKET.put(prefix+'model.json',bytes,{httpMetadata:{contentType:'application/json'},customMetadata:{id}});return json({ok:true});
+        const bytes=await limitedBytes(request,40000000);await env.BUCKET.put(prefix+'model.json',bytes,{httpMetadata:{contentType:'application/json'},customMetadata:{id}});return json({ok:true});
       }
       if(path==='bridge/archive'&&request.method==='PUT'){
         const bytes=await limitedBytes(request,1600000);await env.BUCKET.put(prefix+'archive.json',bytes,{httpMetadata:{contentType:'application/json'}});return json({ok:true});

@@ -179,3 +179,11 @@ Run local bridge checks without printer access:
 ```powershell
 npm test
 ```
+
+## Preview update 1.2.0
+
+The preview keeps continuous extrusion paths, simplifies bends within 0.02 mm, and reads Orca layer-change markers so startup purge lines do not shift the displayed layer. The bed follows the sliced file’s printable area; centred coordinates use a centred 220 mm bed when that metadata is absent. Toolpath view shows printed and active layers by default; enable **Future layers** for the rest. Layer-level highlighting does not claim an exact nozzle position within a layer.
+
+A zero remaining-time report during a print is treated as unavailable. When the matched G-code contains a duration, the dashboard uses it minus elapsed time and labels it **local G-code estimate**. An exhausted estimate stays unavailable rather than displaying a false completion time.
+
+To update, stop the bridge with Ctrl+C, extract the new package over the existing folder, preserving `.env`, `data` and `gcode`, then run `npm.cmd start`. No re-pairing or re-slicing is required for existing retained files. Stopping the bridge does not stop the printer.

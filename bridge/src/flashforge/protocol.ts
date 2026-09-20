@@ -12,6 +12,7 @@ export function normalize(d:Record<string,unknown>,p:Record<string,unknown>,now=
   s.job.filename=text(d.printFileName);s.job.progress=prog!==null&&prog>=0&&prog<=1?prog*100:null;
   s.job.layer={current:number(d.printLayer),total:number(d.targetPrintLayer)};
   s.job.elapsed=number(d.printDuration);s.job.remaining=number(d.estimatedTime);
+  if(s.job.remaining!==null&&(s.job.remaining<0||(s.job.remaining===0&&['printing','heating','paused','pausing'].includes(s.printer.state))))s.job.remaining=null;
   s.job.eta=s.printer.state==='printing'&&s.job.remaining!==null?now+s.job.remaining*1000:null;
   s.job.material=text(d.rightFilamentType);
   const nozzle = typeof d.nozzleModel==='string'?parseFloat(d.nozzleModel):number(d.nozzleModel);

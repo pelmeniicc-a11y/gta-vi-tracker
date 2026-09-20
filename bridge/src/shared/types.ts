@@ -4,7 +4,7 @@ export type CommandKind = 'pause' | 'resume' | 'cancel' | 'nozzle' | 'bed' | 'co
 export type Command = { kind: CommandKind; value?: number | boolean | string; axis?: 'x' | 'y' | 'z'; distance?: number; confirmed?: boolean; jobId?: string | null };
 export type Sample = { at: number; nozzle: Nullable; nozzleTarget: Nullable; bed: Nullable; bedTarget: Nullable };
 export type JobRecord = { id: string; filename: string; startedAt: number; endedAt: number; duration: Nullable; result: 'completed' | 'cancelled' | 'failed' | 'unknown'; material: string | null; filamentMetres: Nullable; filamentGrams: Nullable; startEstimated: boolean; note: string | null };
-export type ModelData = { version: 1; id: string; filename: string; positions: number[]; layers: number[]; layerZ: number[]; totalLayers: number; segmentCount: number; sampled: boolean; material: string | null; nozzleDiameter: Nullable; filamentMetres: Nullable; filamentGrams: Nullable; estimatedSeconds: Nullable; warning: string | null };
+export type ModelData = { version: 1; id: string; filename: string; bedBounds?: [number,number,number,number]; layerSource?: 'slicer markers' | 'extrusion heights'; positions: number[]; layers: number[]; layerZ: number[]; totalLayers: number; segmentCount: number; sampled: boolean; material: string | null; nozzleDiameter: Nullable; filamentMetres: Nullable; filamentGrams: Nullable; estimatedSeconds: Nullable; warning: string | null };
 export type Telemetry = {
   version: 1; sampledAt: number | null;
   printer: { state: PrinterStatus; error: string | null; firmware: string | null; tvoc: Nullable; light: boolean | null };
