@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { inflateRawSync } from 'node:zlib';
 import type { ModelData } from '../shared/types.ts';
-const MAX_BYTES=150_000_000, MAX_SEGMENTS=500_000;
+const MAX_BYTES=150_000_000, MAX_SEGMENTS=2_000_000;
 export function extractGcode(buffer:Buffer):string {
   if(buffer.length>MAX_BYTES)throw new Error('G-code is larger than 150 MB');
   if(buffer.readUInt16LE(0)!==0x4b50)return buffer.toString('utf8');
@@ -29,7 +29,7 @@ export function extractGcode(buffer:Buffer):string {
 export function parseGcode(code:string,filename:string):ModelData {
   if(code.length>MAX_BYTES)throw new Error('G-code is larger than 150 MB');
   if(/\0/.test(code.slice(0,2048)))throw new Error('Binary G-code is unsupported; export text .gcode');
-  const model:ModelData={version:1,id:createHash('sha256').update('toolpath-v2\0').update(code).digest('hex'),filename,positions:[],layers:[],layerZ:[],totalLayers:0,segmentCount:0,sampled:false,material:null,nozzleDiameter:null,filamentMetres:null,filamentGrams:null,estimatedSeconds:null,warning:null};
+  const model:ModelData={version:1,id:createHash('sha256').update('toolpath-v3\0').update(code).digest('hex'),filename,positions:[],layers:[],layerZ:[],totalLayers:0,segmentCount:0,sampled:false,material:null,nozzleDiameter:null,filamentMetres:null,filamentGrams:null,estimatedSeconds:null,warning:null};
   let x=0,y=0,z=0,e=0,absolute=true,absE=true,units=1,ox=0,oy=0,oz=0;
   const positions:number[]=[],zs:number[]=[],segmentLayers:number[]=[];
   const explicitLayers=/^;\s*(?:CHANGE_LAYER|LAYER_CHANGE|LAYER:\s*\d+)\s*$/mi.test(code);
@@ -47,7 +47,7 @@ export function parseGcode(code:string,filename:string):ModelData {
     const indices=[...keep].sort((a,b)=>a-b);
     for(let i=1;i<indices.length;i++){const a=chain[indices[i-1]],b=chain[indices[i]];positions.push(...a.map(v=>Math.round(v*1000)/1000),...b.map(v=>Math.round(v*1000)/1000));zs.push(Math.round(b[2]*1000)/1000);segmentLayers.push(chainLayer);}
     chain=[];
-    if(zs.length>MAX_SEGMENTS)throw new Error('Toolpath exceeds the 500,000-segment preview limit after curve simplification');
+    if(zs.length>MAX_SEGMENTS)throw new Error('Toolpath exceeds the 2,000,000-segment preview limit after curve simplification');
   };
   const add=(a:number[],b:number[])=>{
     if(a.some(v=>!Number.isFinite(v))||b.some(v=>!Number.isFinite(v))||[...a,...b].some(v=>Math.abs(v)>10000))throw new Error('Invalid toolpath coordinate');

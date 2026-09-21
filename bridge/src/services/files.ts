@@ -3,7 +3,7 @@ import { join,basename } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import type { ModelData } from '../shared/types.ts';
 export class JobFiles {
-  dir:string;private cached:{key:string;model:ModelData}|null=null;
+  dir:string;private failedKey:string|null=null;private cached:{key:string;model:ModelData}|null=null;
   constructor(dir:string){this.dir=dir;}
   async current(filename:string):Promise<ModelData|null>{
     const name=basename(filename.replaceAll('\\','/'));
@@ -13,7 +13,8 @@ export class JobFiles {
     const path=join(this.dir,entry.name),s=await stat(path);if(s.size>150_000_000)throw new Error('G-code exceeds 150 MB');
     if(Date.now()-s.mtimeMs<1500)return null; // wait for Orca/copy to finish
     const key=`${name}:${s.size}:${s.mtimeMs}`;if(this.cached?.key===key)return this.cached.model;
-    const model=await new Promise<ModelData>((resolve,reject)=>{const worker=new Worker(new URL('./parse-worker.ts',import.meta.url),{workerData:{path,name},resourceLimits:{maxOldGenerationSizeMb:512}});worker.once('message',m=>m.error?reject(new Error(m.error)):resolve(m.model));worker.once('error',()=>reject(new Error('G-code parsing failed or exceeded the memory limit')));worker.once('exit',code=>{if(code!==0)reject(new Error('G-code parsing stopped'));});});
-    this.cached={key,model};return model;
+    if(this.failedKey===key)return null;
+    const model=await new Promise<ModelData>((resolve,reject)=>{const worker=new Worker(new URL('./parse-worker.ts',import.meta.url),{workerData:{path,name},resourceLimits:{maxOldGenerationSizeMb:768}});worker.once('message',m=>m.error?reject(new Error(m.error)):resolve(m.model));worker.once('error',()=>reject(new Error('G-code parsing failed or exceeded the memory limit')));worker.once('exit',code=>{if(code!==0)reject(new Error('G-code parsing stopped'));});}).catch(error=>{this.failedKey=key;throw error;});
+    this.failedKey=null;this.cached={key,model};return model;
   }
 }

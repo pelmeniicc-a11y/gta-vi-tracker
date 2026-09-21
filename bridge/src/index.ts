@@ -1,3 +1,6 @@
+import { gzip } from 'node:zlib';
+import { promisify } from 'node:util';
+const compressModel=promisify(gzip);
 import { mkdir,open,unlink,readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -45,7 +48,7 @@ async function main(){
       if(state.job.filename!==lastFile){modelBox.current=null;state.model=null;lastFile=state.job.filename;}
       if(state.health.api && state.job.filename && !modelBox.current && !filePending && Date.now()-filesAt>15000){
         filesAt=Date.now();filePending=true;const filename=state.job.filename;
-        void files.current(filename).then(result=>{if(lastFile===filename)modelBox.current=result;}).catch(e=>console.log('Model preview: '+(e as Error).message)).finally(()=>{filePending=false;});
+        void files.current(filename).then(result=>{if(lastFile===filename){modelBox.current=result;if(result)console.log('Model preview ready: '+result.totalLayers+' layers, '+result.layers.length+' segments');}}).catch(e=>console.log('Model preview: '+(e as Error).message)).finally(()=>{filePending=false;});
       }
       if(modelBox.current && modelBox.current.filename===state.job.filename){
         if(!state.job.material&&modelBox.current.material){state.job.material=modelBox.current.material;state.job.sources.material='G-code';}
@@ -60,7 +63,7 @@ async function main(){
       state.camera=c.camera?(state.camera.state==='disabled'?state.camera:{state:camera.frameAt&&Date.now()-camera.frameAt<8000?'live':camera.running?'reconnecting':'loading',frameAt:camera.frameAt||null}):{state:'disabled',frameAt:null};
       if(Date.now()>=relayRetryAt){
         try{
-          if(modelBox.current&&modelBox.current.id!==modelUploaded&&!uploadPending&&Date.now()>=modelRetryAt){uploadPending=true;const uploading=modelBox.current;void relay.request('bridge/model','PUT',uploading,{'X-Model-ID':uploading.id}).then(()=>{modelUploaded=uploading.id;}).catch(e=>{console.log('Model upload: '+(e as Error).message);modelRetryAt=Date.now()+30000;}).finally(()=>{uploadPending=false;});}
+          if(modelBox.current&&modelBox.current.id!==modelUploaded&&!uploadPending&&Date.now()>=modelRetryAt){uploadPending=true;const uploading=modelBox.current;void compressModel(JSON.stringify(uploading)).then(bytes=>relay.request('bridge/model','PUT',bytes,{'X-Model-ID':uploading.id,'Content-Type':'application/gzip'})).then(()=>{modelUploaded=uploading.id;console.log('Model uploaded to dashboard.');}).catch(e=>{console.log('Model upload: '+(e as Error).message);modelRetryAt=Date.now()+30000;}).finally(()=>{uploadPending=false;});}
           state.model=modelBox.current&&modelBox.current.id===modelUploaded?{id:modelBox.current.id,filename:modelBox.current.filename,warning:modelBox.current.warning}:null;
           const sendAt=Date.now(),response=await relay.request('bridge/pulse','POST',{sentAt:sendAt,telemetry:state,results});results=[];
           if(connected!==true)console.log('Wiki relay connected.');connected=true;relayFailures=0;

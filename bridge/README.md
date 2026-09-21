@@ -191,3 +191,7 @@ To update, stop the bridge with Ctrl+C, extract the new package over the existin
 ## Connection update 1.2.1
 
 The bridge keeps at least 1.1 seconds between polling cycles even after slow requests, honours HTTP 429 Retry-After delays across relay uploads, and reports model-upload failures in the terminal. Update over the existing folder and restart; keep your configuration, pairing data and G-code files.
+
+## Large-file update 1.2.2
+
+Previews support up to 2,000,000 simplified extrusion segments and use lossless gzip compression during upload. Geometry stays continuous; no layers or individual segments are sampled away. Files that fail parsing are retried only after their size or modification time changes, or the bridge restarts. This avoids repeatedly parsing an unchanged failing file. Large files use more PC and browser memory.

@@ -73,7 +73,7 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
       }
       if(path==='bridge/model'&&request.method==='PUT'){
         const id=request.headers.get('X-Model-ID');if(!id||!/^[a-f0-9]{64}$/.test(id))throw new Error('Invalid model identifier');
-        const bytes=await limitedBytes(request,40000000);await env.BUCKET.put(prefix+'model.json',bytes,{httpMetadata:{contentType:'application/json'},customMetadata:{id}});return json({ok:true});
+        const bytes=await limitedBytes(request,40000000);await env.BUCKET.put(prefix+'model.json',bytes,{httpMetadata:{contentType:'application/json',...(request.headers.get('Content-Type')==='application/gzip'?{contentEncoding:'gzip'}:{})},customMetadata:{id}});return json({ok:true});
       }
       if(path==='bridge/archive'&&request.method==='PUT'){
         const bytes=await limitedBytes(request,1600000);await env.BUCKET.put(prefix+'archive.json',bytes,{httpMetadata:{contentType:'application/json'}});return json({ok:true});
@@ -115,7 +115,7 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
       if(['camera','video'].includes(path)&&(!l.received_at||now-l.received_at>10000||now-Number(object.customMetadata?.frameAt||0)>8000))return json({error:'Camera frame is stale'},503);
       if(path==='model'&&url.searchParams.get('id')!==object.customMetadata?.id)return json({error:'Waiting for the matching model'},404);
       if(path==='video'&&url.searchParams.get('after')===object.customMetadata?.id)return new Response(null,{status:204,headers:secure});
-      return new Response(object.body,{headers:{...secure,'Content-Type':path==='camera'?'image/jpeg':path==='video'?'application/octet-stream':'application/json',...(['camera','video'].includes(path)?{'X-Frame-At':object.customMetadata?.frameAt||'','X-Video-ID':object.customMetadata?.id||''}:{})}});
+      return new Response(object.body,{...(path==='model'&&object.httpMetadata?.contentEncoding==='gzip'?{encodeBody:'manual' as const}:{}),headers:{...secure,'Content-Type':path==='camera'?'image/jpeg':path==='video'?'application/octet-stream':'application/json',...(path==='model'&&object.httpMetadata?.contentEncoding==='gzip'?{'Content-Encoding':'gzip'}:{}),...(['camera','video'].includes(path)?{'X-Frame-At':object.customMetadata?.frameAt||'','X-Video-ID':object.customMetadata?.id||''}:{})}});
     }
     return json({error:'Not found'},404);
   }catch(e){const m=e instanceof Error?e.message:'Request failed';if(/D1|R2|SQL|binding/i.test(m)){console.error('Printer storage request failed');return json({error:'Printer storage is temporarily unavailable'},503);}return json({error:m.slice(0,200)},400);}
