@@ -52,7 +52,7 @@ export async function printerRelay(request:Request,env:PrinterEnv):Promise<Respo
       const hash=await tokenHash(request),l=await link(env);if(!hash||!l||hash!==l.token_hash)return json({error:'Bridge not paired'},401);
       const prefix=`printer/${hash.slice(0,20)}/`;
       if(path==='bridge/pulse'&&request.method==='POST'){
-        if(l.received_at&&now-l.received_at<900)return json({error:'Slow down'},429);
+        if(l.received_at&&now-l.received_at<900)return Response.json({error:'Slow down'},{status:429,headers:{...secure,'Retry-After':'1'}});
         const b=await body(request),s=sanitizeTelemetry(b.telemetry,b.sentAt,now);
         const writes=[env.DB.prepare('UPDATE printer_link SET received_at=?,telemetry=? WHERE id=1 AND token_hash=?').bind(now,JSON.stringify(s),hash)];
         if(Array.isArray(b.results))for(const r of b.results.slice(0,10)){if(typeof r.id==='string'&&['acknowledged','rejected','unknown'].includes(r.status))writes.push(env.DB.prepare("UPDATE printer_commands SET status=?,message=? WHERE id=? AND status='claimed'").bind(r.status,String(r.message||'').slice(0,180),r.id));}

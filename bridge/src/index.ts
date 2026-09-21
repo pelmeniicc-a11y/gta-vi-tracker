@@ -60,7 +60,7 @@ async function main(){
       state.camera=c.camera?(state.camera.state==='disabled'?state.camera:{state:camera.frameAt&&Date.now()-camera.frameAt<8000?'live':camera.running?'reconnecting':'loading',frameAt:camera.frameAt||null}):{state:'disabled',frameAt:null};
       if(Date.now()>=relayRetryAt){
         try{
-          if(modelBox.current&&modelBox.current.id!==modelUploaded&&!uploadPending&&Date.now()>=modelRetryAt){uploadPending=true;const uploading=modelBox.current;void relay.request('bridge/model','PUT',uploading,{'X-Model-ID':uploading.id}).then(()=>{modelUploaded=uploading.id;}).catch(()=>{modelRetryAt=Date.now()+30000;}).finally(()=>{uploadPending=false;});}
+          if(modelBox.current&&modelBox.current.id!==modelUploaded&&!uploadPending&&Date.now()>=modelRetryAt){uploadPending=true;const uploading=modelBox.current;void relay.request('bridge/model','PUT',uploading,{'X-Model-ID':uploading.id}).then(()=>{modelUploaded=uploading.id;}).catch(e=>{console.log('Model upload: '+(e as Error).message);modelRetryAt=Date.now()+30000;}).finally(()=>{uploadPending=false;});}
           state.model=modelBox.current&&modelBox.current.id===modelUploaded?{id:modelBox.current.id,filename:modelBox.current.filename,warning:modelBox.current.warning}:null;
           const sendAt=Date.now(),response=await relay.request('bridge/pulse','POST',{sentAt:sendAt,telemetry:state,results});results=[];
           if(connected!==true)console.log('Wiki relay connected.');connected=true;relayFailures=0;
@@ -75,7 +75,7 @@ async function main(){
           }
         }catch(e){if(connected!==false)console.log((e as Error).message);connected=false;relayFailures++;relayRetryAt=Date.now()+Math.min(30000,2000*2**Math.min(relayFailures-1,4));}
       }
-      await wait(Math.max(100,2000-(Date.now()-started)));
+      await wait(Math.max(1100,2000-(Date.now()-started)));
     }
     camera.stop();await cameraTask;await archiveTask;await history.save();await writeJson(c.dataDir,'temperatures.json',samples);
   }finally{running=false;camera.stop();await unlink(lockPath).catch(()=>{});}

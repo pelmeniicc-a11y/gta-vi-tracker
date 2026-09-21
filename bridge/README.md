@@ -187,3 +187,7 @@ The preview keeps continuous extrusion paths, simplifies bends within 0.02 mm, a
 A zero remaining-time report during a print is treated as unavailable. When the matched G-code contains a duration, the dashboard uses it minus elapsed time and labels it **local G-code estimate**. An exhausted estimate stays unavailable rather than displaying a false completion time.
 
 To update, stop the bridge with Ctrl+C, extract the new package over the existing folder, preserving `.env`, `data` and `gcode`, then run `npm.cmd start`. No re-pairing or re-slicing is required for existing retained files. Stopping the bridge does not stop the printer.
+
+## Connection update 1.2.1
+
+The bridge keeps at least 1.1 seconds between polling cycles even after slow requests, honours HTTP 429 Retry-After delays across relay uploads, and reports model-upload failures in the terminal. Update over the existing folder and restart; keep your configuration, pairing data and G-code files.
