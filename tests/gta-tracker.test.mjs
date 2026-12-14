@@ -1,4 +1,5 @@
 import {updateQuests,weight,searchMatch,quest} from '../app/gta-vi/quest-updates.mjs';
+import {policyKey} from '../app/gta-vi/deferral.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -34,7 +35,7 @@ test('handoff provenance, unlocked rewards, stage deadlines, triggers and deferr
  assert(!plan.done('mission-coming-home'));assert(!plan.done('mission-buck-me'));assert(!plan.done('cal-collect-phoenix'));assert(plan.done('mission-pick-up-groceries-drop-off-groceries'));
  assert(plan.idx.get('mission-steal-the-scooter').unlockedReward);assert(plan.idx.get('mission-tourist-trap').pnr);
  assert(plan.queue.length>0&&plan.queue.every(r=>plan.status(r)==='Available now'));
- const c=rows.find(r=>r.category==='Random encounters'&&!r.chapter);assert.equal(plan.status(c),'Waiting for trigger');assert.equal(createPlan(rows,{...fields,['defer.'+c.id]:true}).status(c),'Deferred');
+ const c=rows.find(r=>r.category==='Random encounters'&&!r.chapter);assert.equal(plan.status(c),'Waiting for trigger');assert.equal(createPlan(rows,{...fields,['defer.'+c.id]:true,['risk.'+c.id]:true}).status(c),'Deferred');
  const stage=createPlan(rows,{...fields,currentMission:'mission-tourist-trap'});const lost=rows.find(r=>r.latestSafeMission==='mission-tourist-trap'&&r.deadlineEvent==='start'&&!plan.done(r.id));assert.equal(stage.status(lost),'Missed');
  const obs=rows.find(r=>r.observation);assert.equal(obs.trackable,false);assert.equal(createPlan(rows,{...fields,['observed.'+obs.id]:true}).status(obs),'Observed');
  const all=rows.filter(r=>r.thresholdGrams);assert.equal(all.length,5);assert(all.every(r=>r.thresholdGrams>0));assert.equal(new Set(all.map(r=>r.id)).size,all.length);
@@ -79,4 +80,17 @@ test('Kenton collections, visits, sales and historical marks have separate ident
  assert(!p.done('deliver-'+sites[0].id.slice(6)));assert(sites.filter(r=>r.batch===3).every(r=>p.status(r)==='Available later'));
  assert.deepEqual([32,96,98,322,337].map(n=>weight(n).metric),['907.2 g','2.722 kg','2.778 kg','9.129 kg','9.554 kg']);
  assert(searchMatch(p.idx.get('mission-island-dreams'),'diving with guys',''));
+});
+
+test('category policy, manual skips, risk acknowledgement and deadline resurfacing',()=>{
+ const mission=(id,n)=>({id,name:id,category:'Main Story',anchorOrder:n,chapter:1,requirementsKnown:true});
+ const normal=(id,extra={})=>({id,name:id,category:'Collectibles',subcategory:'Kenton deliveries',verification:'verified',requirementsKnown:true,...extra});
+ const a=normal('a'),b=normal('b'),pre=normal('pre'),danger=normal('danger',{latestSafeMission:'end',prerequisites:['pre']});
+ const unknown=normal('unknown',{subcategory:'Other'}), cat=policyKey('Collectibles');
+ const catalog=[mission('start',1),mission('mid',2),mission('end',3),a,b,pre,danger,unknown];
+ const fields={lastMission:'start','done.start':true,[cat]:true,'defer.b':true,'defer.danger':true,'risk.danger':true};
+ const make=f=>createPlan(catalog,f);
+ let p=make(fields);assert.equal(p.status(a),'Deferred');assert.equal(p.status(b),'Deferred');assert.equal(p.status(pre),'Available now');assert.equal(p.status(unknown),'Available now');assert(!p.done(a.id));assert.equal(p.status(danger),'Deferred');
+ p=make({...fields,[cat]:false});assert.equal(p.status(a),'Available now');assert.equal(p.status(b),'Deferred');
+ p=make({...fields,lastMission:'mid','done.mid':true,'done.pre':true});assert.equal(p.status(danger),'Available now');assert.equal(p.head.id,'danger');assert(!p.queue.some(r=>p.status(r)==='Deferred'));
 });

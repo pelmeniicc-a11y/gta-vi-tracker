@@ -1,9 +1,10 @@
+import {deferralPolicy} from './deferral.mjs';
 export const fieldGuide='https://vifieldguide.com/guides/100-percent-route/';
 export const digits=n=>Number(n||0).toLocaleString('en-US');
 export const meters=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity;
 export const track=r=>r.trackable!==false;
 export const missable=r=>Boolean(r.latestSafeMission||r.missable);
-export function createPlan(rows,fields) {
+export function createPlan(rows,fields,requirements=[]) {
   const idx=new Map(rows.map(r=>[r.id,r]));
   const story=rows.filter(r=>r.anchorOrder!=null || r.isStoryAnchor);
   if(!story.length)story.push(...rows.filter(r=>r.gameId&&r.category==='Main Story'));
@@ -20,11 +21,14 @@ export function createPlan(rows,fields) {
   const chapter=fields.chapter||1;
   const chapterOf=r=>r?.anchorChapter||r?.chapter;
   const missed=r=>r.latestSafeMission&&(known(r.latestSafeMission)||(r.deadlineEvent==='start'&&current?.id===r.latestSafeMission));
+  const policy=deferralPolicy(rows,fields,order,done,requirements);
+  let activeStage;
   function status(r) {
     if(r.observation&&fields['observed.'+r.id])return 'Observed';
     if(needsReview(r))return 'Needs verification';
     if(done(r.id))return 'Completed';
-    if(missed(r))return 'Missed';
+    if(missed(r)&&r.verification==='verified')return 'Missed';
+    if(policy.state(r,activeStage))return 'Deferred';
     if(r.verification==='unverified')return 'Unverified';
     if(r.unavailableChapters?.includes(chapter))return 'Temporarily unavailable';
     if(chapterOf(r)>chapter)return 'Available later';
@@ -33,7 +37,6 @@ export function createPlan(rows,fields) {
     if(r.edition==='Ultimate' && fields.edition!=='Ultimate')return 'Edition restricted';
     if(r.character && fields.character && ['Jason','Lucia'].includes(r.character) && fields.character!==r.character)return 'Switch character';
     if(r.temporarilyUnavailable)return 'Temporarily unavailable';
-    if(fields['defer.'+r.id])return 'Deferred';
     if(r.availableAfterObserved&&!known(r.availableAfterObserved)&&(order.get(last?.id)??-1)<(order.get(r.availableAfterObserved)??Infinity))return 'Availability unverified';
     if(r.trigger && !fields['trigger.'+r.id] && !(r.parentId?.startsWith('wreck-')&&fields['trigger.'+r.parentId]))return 'Waiting for trigger';
     if(!track(r)&&!order.has(r.id))return 'Map reference';
@@ -50,6 +53,7 @@ export function createPlan(rows,fields) {
   const next=storyCandidates.find(r=>chain.has(r.id)&&['Available now','Waiting for trigger'].includes(status(r)))||
     storyCandidates.find(r=>['Available now','Waiting for trigger'].includes(status(r)));
   const stage=next?.id||'cleanup';
+  activeStage=stage;
   const mandatory=next?rows.filter(r=>r.latestSafeMission===next.id&&!r.inMission&&track(r)&&!done(r.id)&&!missed(r)):[];
   const during=next?rows.filter(r=>r.inMission===next.id&&!done(r.id)):[];
   const budget=({'Story-focused':8,'Balanced':22,'Thorough':40})[fields.pace||'Thorough']||40;
@@ -67,7 +71,10 @@ export function createPlan(rows,fields) {
   if(mode==='Full completionist')sorted=[...candidates].sort((a,b)=>rank(a)-rank(b)||Number(Boolean(a.official))-Number(Boolean(b.official))||meters(pos,a.coordinates)-meters(pos,b.coordinates));
   if(mode==='This region'&&fields.region)sorted=available.filter(r=>r.region===fields.region);
   if(mode==='Official requirements')sorted=[...candidates.filter(r=>r.official),...candidates.filter(r=>!r.official)];
-  const queue=mandatory.filter(eligible);
+  const urgency=r=>r.latestSafeMission===stage?0:policy.protectedBy.has(r.id)?1:missable(r)?2:!policy.safe.has(r.id)?3: r.unlocksContent?4:5;
+  const priority=(a,b)=>urgency(a)-urgency(b)||(urgency(a)===2?(order.get(a.latestSafeMission)??Infinity)-(order.get(b.latestSafeMission)??Infinity):0);
+  sorted.sort(priority);
+  const queue=available.filter(r=>urgency(r)<=2).sort((a,b)=>priority(a,b)||meters(pos,a.coordinates)-meters(pos,b.coordinates));
   const deposit=idx.get('mission-deposit-cash-into-buckme');
   const clearedSites=rows.filter(r=>r.id.startsWith('wreck-')&&done(r.id)).length;
   const checkIn=idx.get('mission-check-in-with-kenton');
@@ -81,9 +88,9 @@ export function createPlan(rows,fields) {
   const firstFish=waiting.find(r=>r.id==='mission-catch-a-bigger-fish'&&stage==='mission-coming-home');
   const head=mandatory.find(eligible)||queue[0]||firstFish||waiting.find(r=>r.id!==next?.id)||next;
   const actionable=head&&['Available now','Waiting for trigger'].includes(status(head))?head:null;
-  return {idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,needsReview,partial,
+  return {policy,urgency,idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,needsReview,partial,
     ready:!!next&&eligible(next)&&queue.length===0&&mandatory.length===0&&!firstFish,
-    reason:r=>r.latestSafeMission===stage?'Its documented window closes at the next mission.':r.trigger&&!fields['trigger.'+r.id]?'Check for the in-game trigger before starting.':r.id===next?.id?'Next story step in this route.':fields['stage.'+r.id]?'Assigned to this stage in your playthrough.':r.recommendationReason||'Scheduled in this stage’s activity batch.'};
+    reason:r=>policy.protectedBy.has(r.id)?'Needed for '+policy.protectedBy.get(r.id).name+'.':missable(r)&&fields['defer.'+r.id]?'Returned for deadline review.':r.latestSafeMission===stage?'Its documented window closes at the next mission.':r.trigger&&!fields['trigger.'+r.id]?'Check for the in-game trigger before starting.':r.id===next?.id?'Next story step in this route.':fields['stage.'+r.id]?'Assigned to this stage in your playthrough.':r.recommendationReason||'Scheduled in this stage’s activity batch.'};
 }
 export function completion(fields,req,done){
   const mapping=req.mapping||{};const ids=new Set(mapping.ids||[]);let count=[...ids].filter(done).length;
