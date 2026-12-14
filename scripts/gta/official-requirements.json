@@ -1,0 +1,387 @@
+[
+  {
+    "id": "official-finish-the-story",
+    "group": "Story & Tasks",
+    "name": "Finish the story",
+    "target": 1,
+    "total": null,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-optional-tasks-completed",
+    "group": "Story & Tasks",
+    "name": "Optional Tasks Completed",
+    "target": 100,
+    "total": null,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-gang-operations-cleared",
+    "group": "Story & Tasks",
+    "name": "Gang Operations Cleared",
+    "target": 39,
+    "total": 39,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-bank-jobs-fully-completed",
+    "group": "Story & Tasks",
+    "name": "Bank Jobs Fully Completed",
+    "target": 22,
+    "total": 22,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-payday-loan-jobs-fully-completed",
+    "group": "Story & Tasks",
+    "name": "Payday Loan Jobs Fully Completed",
+    "target": 7,
+    "total": 7,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-smash-n-grabs-fully-completed",
+    "group": "Story & Tasks",
+    "name": "Smash \u2018N\u2019 Grabs Fully Completed",
+    "target": 34,
+    "total": 35,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-stick-ups-fully-completed",
+    "group": "Story & Tasks",
+    "name": "Stick Ups Fully Completed",
+    "target": 50,
+    "total": 91,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-narcotics-fenced",
+    "group": "Story & Tasks",
+    "name": "Narcotics Fenced",
+    "target": 100000,
+    "total": null,
+    "unit": "dollars",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-jewelry-fenced",
+    "group": "Story & Tasks",
+    "name": "Jewelry Fenced",
+    "target": 100000,
+    "total": null,
+    "unit": "dollars",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-marked-bills-fenced",
+    "group": "Story & Tasks",
+    "name": "Marked Bills Fenced",
+    "target": 250000,
+    "total": null,
+    "unit": "dollars",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-vaults-hit",
+    "group": "Story & Tasks",
+    "name": "Vaults Hit",
+    "target": 8,
+    "total": 8,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-vehicles-fenced",
+    "group": "Story & Tasks",
+    "name": "Vehicles Fenced",
+    "target": 200000,
+    "total": null,
+    "unit": "dollars",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-kenton-sets-completed",
+    "group": "Exploration & Activities",
+    "name": "Kenton Sets Completed",
+    "target": 5,
+    "total": 7,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-collectible-card-sets-found",
+    "group": "Exploration & Activities",
+    "name": "Collectible Card Sets Found",
+    "target": 15,
+    "total": 18,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-waink-locations-scanned",
+    "group": "Exploration & Activities",
+    "name": "WAiNK Locations Scanned",
+    "target": 100,
+    "total": null,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-underwater-discoveries-found",
+    "group": "Exploration & Activities",
+    "name": "Underwater Discoveries Found",
+    "target": 33,
+    "total": 33,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-magazines-books-comics-found",
+    "group": "Exploration & Activities",
+    "name": "Magazines, Books & Comics Found",
+    "target": 30,
+    "total": 34,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-meditation-spots-completed",
+    "group": "Exploration & Activities",
+    "name": "Meditation Spots Completed",
+    "target": 15,
+    "total": 18,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-cocaine-flamingos-destroyed",
+    "group": "Exploration & Activities",
+    "name": "Cocaine Flamingos Destroyed",
+    "target": 100,
+    "total": 125,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-unique-playlists-completed",
+    "group": "Exploration & Activities",
+    "name": "Unique Playlists Completed",
+    "target": 2,
+    "total": 2,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-discovered-styles",
+    "group": "Exploration & Activities",
+    "name": "Discovered Styles",
+    "target": 70,
+    "total": 79,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-unique-races-won",
+    "group": "Exploration & Activities",
+    "name": "Unique Races Won",
+    "target": 30,
+    "total": 40,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-race-challenge-gold-medals",
+    "group": "Exploration & Activities",
+    "name": "Race Challenge Gold Medals",
+    "target": 10,
+    "total": 13,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-shooting-range-gold-medals",
+    "group": "Exploration & Activities",
+    "name": "Shooting Range Gold Medals",
+    "target": 42,
+    "total": 42,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-video-games-played",
+    "group": "Exploration & Activities",
+    "name": "Video Games Played",
+    "target": 4,
+    "total": 4,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-pool-opponents-defeated",
+    "group": "Exploration & Activities",
+    "name": "Pool Opponents Defeated",
+    "target": 5,
+    "total": 7,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-mini-golf-locations-played",
+    "group": "Exploration & Activities",
+    "name": "Mini Golf Locations Played",
+    "target": 2,
+    "total": 3,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-basketball-hoops",
+    "group": "Exploration & Activities",
+    "name": "Basketball Hoops",
+    "target": 90,
+    "total": 100,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-drone-time-trials-completed",
+    "group": "Exploration & Activities",
+    "name": "Drone Time Trials Completed",
+    "target": 42,
+    "total": 42,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-stunts-completed",
+    "group": "Exploration & Activities",
+    "name": "Stunts Completed",
+    "target": 300,
+    "total": 397,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-challenges-completed",
+    "group": "Exploration & Activities",
+    "name": "Challenges Completed",
+    "target": 70,
+    "total": 80,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-bret-s-target-decks",
+    "group": "Exploration & Activities",
+    "name": "Bret\u2019s Target Decks",
+    "target": 15,
+    "total": 15,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-base-model-vehicles-scanned",
+    "group": "Discovery",
+    "name": "Base Model Vehicles scanned",
+    "target": 200,
+    "total": 277,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-standard-issue-weapons-found",
+    "group": "Discovery",
+    "name": "Standard Issue Weapons found",
+    "target": 50,
+    "total": 66,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  },
+  {
+    "id": "official-animals-studied",
+    "group": "Discovery",
+    "name": "Animals studied",
+    "target": 100,
+    "total": 255,
+    "unit": "count",
+    "sources": [
+      "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+    ]
+  }
+]

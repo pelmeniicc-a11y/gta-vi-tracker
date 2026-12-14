@@ -1,0 +1,93 @@
+export const fieldGuide='https://vifieldguide.com/guides/100-percent-route/';
+export const digits=n=>Number(n||0).toLocaleString('en-US');
+export const meters=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity;
+export const track=r=>r.trackable!==false;
+export const missable=r=>Boolean(r.latestSafeMission||r.missable);
+export function createPlan(rows,fields) {
+  const idx=new Map(rows.map(r=>[r.id,r]));
+  const story=rows.filter(r=>r.anchorOrder!=null || r.isStoryAnchor);
+  if(!story.length)story.push(...rows.filter(r=>r.gameId&&r.category==='Main Story'));
+  story.sort((a,b)=>(a.anchorOrder??a.storyOrder)-(b.anchorOrder??b.storyOrder));
+  const order=new Map(story.map((r,i)=>[r.id,i]));
+  const children=new Map();
+  for(const r of rows)if(r.parentId&&track(r)){if(!children.has(r.parentId))children.set(r.parentId,[]);children.get(r.parentId).push(r);}
+  const rawDone=id=>Boolean(fields['done.'+id]);
+  const done=id=>rawDone(id)||(children.has(id)&&!track(idx.get(id)||{})&&children.get(id).every(c=>rawDone(c.id)));
+  const last=idx.get(fields.lastMission), current=idx.get(fields.currentMission);
+  const known=id=>done(id)||last?.id===id;
+  const chapter=fields.chapter||1;
+  const chapterOf=r=>r?.anchorChapter||r?.chapter;
+  const missed=r=>r.latestSafeMission&&(known(r.latestSafeMission)||(r.deadlineEvent==='start'&&current?.id===r.latestSafeMission));
+  function status(r) {
+    if(r.observation&&fields['observed.'+r.id])return 'Observed';
+    if(done(r.id))return 'Completed';
+    if(missed(r))return 'Missed';
+    if(r.verification==='unverified')return 'Unverified';
+    if(r.unavailableChapters?.includes(chapter))return 'Temporarily unavailable';
+    if(chapterOf(r)>chapter)return 'Available later';
+    if((r.prerequisites||[]).some(id=>!known(id)))return 'Locked';
+    if(r.inMission && r.inMission!==current?.id)return 'During mission';
+    if(r.edition==='Ultimate' && fields.edition!=='Ultimate')return 'Edition restricted';
+    if(r.character && fields.character && ['Jason','Lucia'].includes(r.character) && fields.character!==r.character)return 'Switch character';
+    if(r.temporarilyUnavailable)return 'Temporarily unavailable';
+    if(fields['defer.'+r.id])return 'Deferred';
+    if(r.availableAfterObserved&&!known(r.availableAfterObserved)&&(order.get(last?.id)??-1)<(order.get(r.availableAfterObserved)??Infinity))return 'Availability unverified';
+    if(r.trigger && !fields['trigger.'+r.id])return 'Waiting for trigger';
+    if(!track(r)&&!order.has(r.id))return 'Map reference';
+    if(r.id==='mission-prologue'||r.requirementsKnown||r.prerequisites?.length||r.availabilityEvidence||fields['trigger.'+r.id])return 'Available now';
+    return 'Availability unverified';
+  }
+  const eligible=r=>status(r)==='Available now';
+  const after=last?(order.get(last.id)??-1):-1;
+  const target=idx.get(fields.target);
+  const chain=new Set();
+  function trace(id){if(!id||chain.has(id)||known(id))return;chain.add(id);for(const pre of idx.get(id)?.prerequisites||[])trace(pre);}
+  if(target)trace(target.id);
+  const storyCandidates=story.filter(r=>!known(r.id)&&chapterOf(r)<=chapter+1).sort((a,b)=>Number(order.get(a.id)<=after)-Number(order.get(b.id)<=after)||order.get(a.id)-order.get(b.id));
+  const next=storyCandidates.find(r=>chain.has(r.id)&&['Available now','Waiting for trigger'].includes(status(r)))||
+    storyCandidates.find(r=>['Available now','Waiting for trigger'].includes(status(r)));
+  const stage=next?.id||'cleanup';
+  const mandatory=next?rows.filter(r=>r.latestSafeMission===next.id&&!r.inMission&&track(r)&&!done(r.id)&&!missed(r)):[];
+  const during=next?rows.filter(r=>r.inMission===next.id&&!done(r.id)):[];
+  const budget=({'Story-focused':8,'Balanced':22,'Thorough':40})[fields.pace||'Thorough']||40;
+  const scheduledFor=r=>fields['stage.'+r.id]||r.recommendedStage;
+  const available=rows.filter(r=>track(r)&&!r.personal&&!order.has(r.id)&&eligible(r));
+  const candidates=available.filter(r=>!mandatory.includes(r)&&(
+    scheduledFor(r)===stage || (!scheduledFor(r)&&r.chapter===chapter&&r.storyOrder&&(!next||r.storyOrder<=next.storyOrder)) ));
+  const pos=fields.location||last?.coordinates||next?.coordinates;
+  const gear=(fields.equipment||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+  const rank=r=> (r.equipment&&gear.some(g=>String(r.equipment).toLowerCase().includes(g))?-3:0)+ (r.latestSafeMission===stage?-10000:missable(r)?-900:0)+(r.unlocksContent?-100:0)+(r.category==='Unique Items'?-20:r.category==='Side Missions'?-10:0);
+  candidates.sort((a,b)=>rank(a)-rank(b)||meters(pos,a.coordinates)-meters(pos,b.coordinates)||a.id.localeCompare(b.id));
+  const mode=fields.priority||'Recommended';let sorted=candidates;
+  if(mode==='Missables')sorted=[...candidates.filter(missable),...candidates.filter(r=>!missable(r))];
+  if(mode==='Nearest'&&pos)sorted=available.filter(r=>r.coordinates).sort((a,b)=>meters(pos,a.coordinates)-meters(pos,b.coordinates));
+  if(mode==='Full completionist')sorted=[...candidates].sort((a,b)=>rank(a)-rank(b)||Number(Boolean(a.official))-Number(Boolean(b.official))||meters(pos,a.coordinates)-meters(pos,b.coordinates));
+  if(mode==='This region'&&fields.region)sorted=available.filter(r=>r.region===fields.region);
+  if(mode==='Official requirements')sorted=[...candidates.filter(r=>r.official),...candidates.filter(r=>!r.official)];
+  const queue=mandatory.filter(eligible);
+  const deposit=idx.get('mission-deposit-cash-into-buckme');
+  if(fields.target==='mission-buck-me'&&known('mission-buck-me')&&deposit&&eligible(deposit))queue.push(deposit);
+  let minutes=0;
+  // Budget the same assigned batch after edits, so a completed item does not replenish the queue.
+  for(const r of rows)if(fields['done.'+r.id]?.source==='Player'&&scheduledFor(r)===stage)minutes+=r.estimatedMinutes||6;
+  for(const r of sorted){if(minutes>=budget)break;if(!queue.some(x=>x.id===r.id)){queue.push(r);minutes+=r.estimatedMinutes||6;}}
+  const waiting=rows.filter(r=>(last||stage!=='mission-prologue'||r.id===stage)&&status(r)==='Waiting for trigger'&&(scheduledFor(r)===stage||r.id===next?.id||mandatory.includes(r)));
+  const firstFish=waiting.find(r=>r.id==='mission-catch-a-bigger-fish'&&stage==='mission-coming-home');
+  const head=mandatory.find(eligible)||firstFish||queue[0]||waiting.find(r=>r.id!==next?.id)||next;
+  const actionable=head&&['Available now','Waiting for trigger'].includes(status(head))?head:null;
+  return {idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,
+    ready:!!next&&eligible(next)&&queue.length===0&&mandatory.length===0&&!firstFish,
+    reason:r=>r.latestSafeMission===stage?'Its documented window closes at the next mission.':r.trigger&&!fields['trigger.'+r.id]?'Check for the in-game trigger before starting.':r.id===next?.id?'Next story step in this route.':fields['stage.'+r.id]?'Assigned to this stage in your playthrough.':r.recommendationReason||'Scheduled in this stage’s activity batch.'};
+}
+export function completion(fields,req,done){
+  const mapping=req.mapping||{};const ids=new Set(mapping.ids||[]);let count=[...ids].filter(done).length;
+  for(const members of mapping.sets||[])if(members.length&&members.every(done))count++;
+  const reported=fields['count.'+req.id];return typeof reported==='number'?reported:count;
+}
+export function versionNotice(row,version){
+ if(!row.knownBug)return '';
+ if(!version||!row.fixedInVersion)return 'Check after updating. '+row.knownBug;
+ const a=version.split('.').map(Number),b=row.fixedInVersion.split('.').map(Number);
+ for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)<(b[i]||0))return row.knownBug+' Fixed in '+row.fixedInVersion+'.';if((a[i]||0)>(b[i]||0))return '';}
+ return '';
+}

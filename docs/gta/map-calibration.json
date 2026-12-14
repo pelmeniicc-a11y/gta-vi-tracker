@@ -1,0 +1,445 @@
+{
+  "units": "game metres",
+  "formula": "Leaflet [-(16384-y)/32,(x+16384)/32]",
+  "upstreamTile": "https://fbritoferreira.github.io/gta6/tiles/night/3/3,15,17.webp",
+  "tileResponse": "WebP 1024x1024",
+  "sharedIdResiduals": {
+    "n": 393,
+    "medianMetres": 0.0,
+    "p95Metres": 0.0,
+    "maxMetres": 0.566
+  },
+  "sharedIdExtentMetres": [
+    [
+      -9699,
+      2050
+    ],
+    [
+      -7361,
+      8746
+    ]
+  ],
+  "boundaryControls": [
+    {
+      "id": "hidden-package-353",
+      "place": "Ecstasy (Burg Facility 3 vessel)",
+      "x": -9699,
+      "y": 3314,
+      "errorMetres": 0.0
+    },
+    {
+      "id": "vehicle-rental-005",
+      "place": "LomBike in Ocean Beach",
+      "x": 2050,
+      "y": 669,
+      "errorMetres": 0.0
+    },
+    {
+      "id": "hidden-package-336",
+      "place": "Cocaine (underwater pallet)",
+      "x": -4990,
+      "y": -7361,
+      "errorMetres": 0.0
+    },
+    {
+      "id": "yellow-loot-box-364",
+      "place": "Yellow box",
+      "x": -3045,
+      "y": 8746,
+      "errorMetres": 0.0
+    }
+  ],
+  "sameCategoryAndUniqueNameCrossProvider": {
+    "n": 64,
+    "medianMetres": 44.36,
+    "p95Metres": 1964.04,
+    "maxMetres": 5116.96
+  },
+  "crossProviderChecks": [
+    {
+      "id": "race-002",
+      "place": "Animal Crackers: Mountainside",
+      "gameFileKey": "game:races-ad7530ff",
+      "errorMetres": 48.77
+    },
+    {
+      "id": "race-003",
+      "place": "Animal Crackers: Strip Mine",
+      "gameFileKey": "game:races-11fc713b",
+      "errorMetres": 514.77
+    },
+    {
+      "id": "race-004",
+      "place": "Animal Crackers: Red Canyon Run",
+      "gameFileKey": "game:races-56d52242",
+      "errorMetres": 1964.04
+    },
+    {
+      "id": "race-005",
+      "place": "Animal Crackers: Farm Tour",
+      "gameFileKey": "game:races-577fe3fb",
+      "errorMetres": 4205.37
+    },
+    {
+      "id": "race-006",
+      "place": "Animal Crackers: Log Jam",
+      "gameFileKey": "game:races-f8913dbf",
+      "errorMetres": 510.01
+    },
+    {
+      "id": "race-007",
+      "place": "Animal Crackers: Golf Tour",
+      "gameFileKey": "game:races-689dbb7d",
+      "errorMetres": 5116.96
+    },
+    {
+      "id": "race-011",
+      "place": "Thrillbilly Mud Club: Skid Loop",
+      "gameFileKey": "game:races-c5615cab",
+      "errorMetres": 41.18
+    },
+    {
+      "id": "race-012",
+      "place": "Thrillbilly Mud Club: Figure 8 Blitz",
+      "gameFileKey": "game:races-ec2cca37",
+      "errorMetres": 98.25
+    },
+    {
+      "id": "race-018",
+      "place": "Thrillbilly Mud Club: Big Mud",
+      "gameFileKey": "game:races-8e0361e7",
+      "errorMetres": 403.79
+    },
+    {
+      "id": "race-019",
+      "place": "Thrillbilly Mud Club: Hog Hustle",
+      "gameFileKey": "game:races-67caa523",
+      "errorMetres": 228.05
+    },
+    {
+      "id": "race-020",
+      "place": "Thrillbilly Mud Club: Muck Scramble",
+      "gameFileKey": "game:races-8927534c",
+      "errorMetres": 348.13
+    },
+    {
+      "id": "race-023",
+      "place": "Thrillbilly Mud Club: Trash Dash",
+      "gameFileKey": "game:races-18677387",
+      "errorMetres": 334.34
+    },
+    {
+      "id": "race-039",
+      "place": "Hit 'n' Run VC: Little Cuba Run",
+      "gameFileKey": "game:races-f1e372eb",
+      "errorMetres": 1686.7
+    },
+    {
+      "id": "race-040",
+      "place": "Hit 'n' Run VC: Mural Tour",
+      "gameFileKey": "game:races-3960770b",
+      "errorMetres": 1274.02
+    },
+    {
+      "id": "race-041",
+      "place": "Hit 'n' Run VC: Beach Blast",
+      "gameFileKey": "game:races-807f26df",
+      "errorMetres": 994.48
+    },
+    {
+      "id": "race-042",
+      "place": "Hit 'n' Run VC: Rialto Run",
+      "gameFileKey": "game:races-987401f7",
+      "errorMetres": 610.51
+    },
+    {
+      "id": "race-043",
+      "place": "Hit 'n' Run VC: Airport Run",
+      "gameFileKey": "game:races-3c67f69b",
+      "errorMetres": 414.21
+    },
+    {
+      "id": "race-044",
+      "place": "Hit 'n' Run VC: Freeway Run",
+      "gameFileKey": "game:races-53a9de07",
+      "errorMetres": 994.2
+    },
+    {
+      "id": "race-046",
+      "place": "Hit 'n' Run VC: The Tunnel",
+      "gameFileKey": "game:races-3f10e8bc",
+      "errorMetres": 2825.27
+    },
+    {
+      "id": "race-047",
+      "place": "Hit 'n' Run VC: Port Cruise",
+      "gameFileKey": "game:races-d03322af",
+      "errorMetres": 85.76
+    },
+    {
+      "id": "race-048",
+      "place": "Animal Crackers: Wetlands Circuit",
+      "gameFileKey": "game:races-3bc8a979",
+      "errorMetres": 1182.04
+    },
+    {
+      "id": "race-049",
+      "place": "Animal Crackers: Landfill",
+      "gameFileKey": "game:races-de445960",
+      "errorMetres": 4824.07
+    },
+    {
+      "id": "meditation-001",
+      "place": "Swamp Meditation",
+      "gameFileKey": "game:meditations-9c3c224d",
+      "errorMetres": 4.47
+    },
+    {
+      "id": "meditation-003",
+      "place": "Smooth Sand Meditation",
+      "gameFileKey": "game:meditations-b1f317b4",
+      "errorMetres": 15.03
+    },
+    {
+      "id": "meditation-004",
+      "place": "Worn Stone Meditation",
+      "gameFileKey": "game:meditations-1259c203",
+      "errorMetres": 97.64
+    },
+    {
+      "id": "meditation-005",
+      "place": "Red Rocks Meditation",
+      "gameFileKey": "game:meditations-b0d48494",
+      "errorMetres": 22.36
+    },
+    {
+      "id": "meditation-006",
+      "place": "Water Wheel Meditation",
+      "gameFileKey": "game:meditations-a98945c1",
+      "errorMetres": 11.18
+    },
+    {
+      "id": "meditation-007",
+      "place": "Jutting Cliff Meditation",
+      "gameFileKey": "game:meditations-e95f2114",
+      "errorMetres": 6.08
+    },
+    {
+      "id": "meditation-008",
+      "place": "Waterfall Meditation",
+      "gameFileKey": "game:meditations-0eb6cd76",
+      "errorMetres": 24.7
+    },
+    {
+      "id": "meditation-009",
+      "place": "Seaside Meditation",
+      "gameFileKey": "game:meditations-15ad2f7b",
+      "errorMetres": 138.5
+    },
+    {
+      "id": "meditation-010",
+      "place": "Ascent Meditation",
+      "gameFileKey": "game:meditations-bcba828f",
+      "errorMetres": 10.0
+    },
+    {
+      "id": "easter-egg-015",
+      "place": "Burg Facility 2",
+      "gameFileKey": "game:underwater-d6e70adc",
+      "errorMetres": 78.82
+    },
+    {
+      "id": "easter-egg-021",
+      "place": "Burg Facility 5",
+      "gameFileKey": "game:underwater-c1b7c718",
+      "errorMetres": 113.18
+    },
+    {
+      "id": "easter-egg-022",
+      "place": "Burg Facility 1",
+      "gameFileKey": "game:underwater-d948f83e",
+      "errorMetres": 53.82
+    },
+    {
+      "id": "easter-egg-023",
+      "place": "Burg Facility 4",
+      "gameFileKey": "game:underwater-78b066c8",
+      "errorMetres": 78.01
+    },
+    {
+      "id": "easter-egg-024",
+      "place": "Burg Facility 3",
+      "gameFileKey": "game:underwater-b832c2ef",
+      "errorMetres": 108.3
+    },
+    {
+      "id": "easter-egg-058",
+      "place": "Wrecked Submarine",
+      "gameFileKey": "game:underwater-d9077006",
+      "errorMetres": 36.5
+    },
+    {
+      "id": "easter-egg-053",
+      "place": "Freighter Wreck",
+      "gameFileKey": "game:underwater-4585daa1",
+      "errorMetres": 173.08
+    },
+    {
+      "id": "easter-egg-051",
+      "place": "Aquatic Bones",
+      "gameFileKey": "game:underwater-7c8e1952",
+      "errorMetres": 105.57
+    },
+    {
+      "id": "underwater-001",
+      "place": "Sailboat Wreck",
+      "gameFileKey": "game:underwater-f22ce262",
+      "errorMetres": 17.69
+    },
+    {
+      "id": "underwater-002",
+      "place": "Urca de Cinco Torres",
+      "gameFileKey": "game:underwater-9f912d46",
+      "errorMetres": 8.94
+    },
+    {
+      "id": "underwater-003",
+      "place": "Wrecked Galleon",
+      "gameFileKey": "game:underwater-88ad17cf",
+      "errorMetres": 18.87
+    },
+    {
+      "id": "underwater-004",
+      "place": "Nuestra Se\u00f1ora del Ocio",
+      "gameFileKey": "game:underwater-a85b4b58",
+      "errorMetres": 24.74
+    },
+    {
+      "id": "underwater-005",
+      "place": "Submerged Fishing Boat",
+      "gameFileKey": "game:underwater-dd2bcab6",
+      "errorMetres": 47.54
+    },
+    {
+      "id": "underwater-006",
+      "place": "Downed Private Jet",
+      "gameFileKey": "game:underwater-fe354869",
+      "errorMetres": 20.25
+    },
+    {
+      "id": "underwater-007",
+      "place": "Bobcat Key Carcass",
+      "gameFileKey": "game:underwater-0121bdb4",
+      "errorMetres": 9.9
+    },
+    {
+      "id": "underwater-008",
+      "place": "Urca de Santa Sierra",
+      "gameFileKey": "game:underwater-f6a66ba2",
+      "errorMetres": 28.07
+    },
+    {
+      "id": "underwater-009",
+      "place": "Leonida Bay Carcass",
+      "gameFileKey": "game:underwater-e5e5557c",
+      "errorMetres": 5.1
+    },
+    {
+      "id": "underwater-010",
+      "place": "Underwater Hotel",
+      "gameFileKey": "game:underwater-e577e983",
+      "errorMetres": 14.87
+    },
+    {
+      "id": "underwater-011",
+      "place": "Nuestra Se\u00f1ora de la Noche",
+      "gameFileKey": "game:underwater-f0ed9dc4",
+      "errorMetres": 7.0
+    },
+    {
+      "id": "underwater-012",
+      "place": "Kraken Sculpture",
+      "gameFileKey": "game:underwater-135a1295",
+      "errorMetres": 16.28
+    },
+    {
+      "id": "underwater-013",
+      "place": "Trolley Car Reefs",
+      "gameFileKey": "game:underwater-29af9ab4",
+      "errorMetres": 5.0
+    },
+    {
+      "id": "underwater-014",
+      "place": "Wrecked Sailing Ship",
+      "gameFileKey": "game:underwater-1face86a",
+      "errorMetres": 11.4
+    },
+    {
+      "id": "underwater-015",
+      "place": "Nuestra Se\u00f1ora Lujuriosa",
+      "gameFileKey": "game:underwater-2def4787",
+      "errorMetres": 16.12
+    },
+    {
+      "id": "underwater-016",
+      "place": "Capri Sound Carcass",
+      "gameFileKey": "game:underwater-c9bf5999",
+      "errorMetres": 12.08
+    },
+    {
+      "id": "underwater-017",
+      "place": "Sunken Helicopter",
+      "gameFileKey": "game:underwater-5ce2b447",
+      "errorMetres": 12.81
+    },
+    {
+      "id": "underwater-018",
+      "place": "Sunken Fishing Vessel",
+      "gameFileKey": "game:underwater-01a44be5",
+      "errorMetres": 16.03
+    },
+    {
+      "id": "underwater-019",
+      "place": "Selfie Circle",
+      "gameFileKey": "game:underwater-f94b0a70",
+      "errorMetres": 14.32
+    },
+    {
+      "id": "underwater-020",
+      "place": "Sunken Fighter Plane",
+      "gameFileKey": "game:underwater-8ac631ea",
+      "errorMetres": 9.43
+    },
+    {
+      "id": "underwater-021",
+      "place": "Old Shipwreck",
+      "gameFileKey": "game:underwater-9e26dfeb",
+      "errorMetres": 12.17
+    },
+    {
+      "id": "underwater-022",
+      "place": "Coral Farm",
+      "gameFileKey": "game:underwater-5ecbafcb",
+      "errorMetres": 20.62
+    },
+    {
+      "id": "underwater-024",
+      "place": "Sunken Yacht",
+      "gameFileKey": "game:underwater-e653fe54",
+      "errorMetres": 6.71
+    },
+    {
+      "id": "underwater-025",
+      "place": "Sunken Passenger Jet",
+      "gameFileKey": "game:underwater-d95c1ed5",
+      "errorMetres": 17.2
+    },
+    {
+      "id": "race-055",
+      "place": "Gellhorn Raceway: Rallycross Loop",
+      "gameFileKey": "game:races-b449a9a2",
+      "errorMetres": 350.51
+    }
+  ],
+  "interpretation": "Shared-ID residuals check conversion and rounding. Separate map sources sometimes choose different vantage points or share underlying evidence. These comparisons do not establish retail accuracy for all pins."
+}

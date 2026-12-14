@@ -1,3 +1,4 @@
+import { trackerProgress } from "../lib/gta/progress";
 import { printerRelay } from "../lib/printer/relay";
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
@@ -31,6 +32,7 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/gta-vi/progress") return trackerProgress(request, env);
     if (url.pathname.startsWith("/api/printer/")) return printerRelay(request, env);
 
     if (url.pathname === "/_vinext/image") {

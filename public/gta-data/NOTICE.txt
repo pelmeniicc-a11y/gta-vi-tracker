@@ -1,0 +1,18 @@
+Pelmeniicc Wiki | GTA VI Completionist Tracker
+Unofficial fan project. Grand Theft Auto and related game names belong to their owners.
+
+Map geography, roads, coastline, surfaces, rails, locations and sighting leads
+Open GTA 6 Map by fbritoferreira and contributors, https://github.com/fbritoferreira/gta6
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adaptations include styling, tiling, position conversion, selective grouping and linking.
+GTA VI landmarks by GTADB.ORG and contributors where included upstream, https://map.gtadb.org/ (CC BY 4.0).
+Map rendering libraries: Leaflet and Leaflet.markercluster. License texts are in map/vendor/.
+
+Map record keys, categories, regions and reference links: GTA6Help https://gta6help.com/map/data/ (own contributions CC BY 4.0).
+Game-file coordinates and names: GTAVIMap by jeanropke, https://jeanropke.github.io/GTAVIMap/
+The author permits reuse of collected data subject to the game owners' rights. GTA6Help's CC BY license applies only to its own contributions.
+
+Mission anchor: GTA 6 Companion by Shipmind Labs, https://github.com/shipmindlabs/gta6-companion (MIT). This checkout includes the dated mission snapshot and its license.
+Official requirement data adapted from GTA Atlas, https://atlasgta.com/data/ and https://atlasgta.com/data/completion.json (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/). The separately published requirements JSON retains this license. Thresholds checked against PowerPyx.
+Compendium and script facts: LeonidaPedia, https://leonidapedia.wiki/downloads/game-data and https://leonidapedia.wiki/downloads/use-the-data (published developer-use guidance; no blanket open license assumed).
+Walkthrough and discovery references: PowerPyx, VI Field Guide, GTACorner, GTABase, PC Gamer, GTA-6-Map.org, VI Mapper, GTAScoop, linked gameplay videos and Rockstar Support. Individual entries link to their source pages. Article text, screenshots, music, and commercial game map imagery are not distributed under the tracker licenses.

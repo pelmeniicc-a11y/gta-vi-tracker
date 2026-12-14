@@ -1,0 +1,64 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {createPlan,completion,versionNotice} from '../app/gta-vi/planner.mjs';
+import {readBackup,migrateBackup} from '../lib/gta/save.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const json=p=>JSON.parse(read(p));
+const manifest=json('public/gta-data/manifest.json'),rows=json('public/gta-data/'+manifest.catalog),req=json('public/gta-data/'+manifest.requirements);
+const coverage=json('public/gta-data/'+manifest.coverage),backup=json('lib/gta/owner-import.json'),fields=readBackup(backup),plan=createPlan(rows,fields);
+test('catalog identities, prerequisites, stages, coordinates and official thresholds',()=>{
+ const ids=new Map(rows.map(r=>[r.id,r]));
+ assert.equal(ids.size,rows.length);
+ for(const r of rows){
+   for(const id of [...r.prerequisites||[],r.parentId,r.inMission,r.latestSafeMission].filter(Boolean))assert(ids.has(id),r.id+' -> '+id);
+   if(r.recommendedStage&&r.recommendedStage!=='cleanup')assert(plan.order.has(r.recommendedStage));
+   for(const point of [r.coordinates,...r.additionalLocations||[]].filter(Boolean))assert(Number.isFinite(point.x)&&Math.abs(point.x)<=16384&&Number.isFinite(point.y)&&Math.abs(point.y)<=16384);
+ }
+ const visiting=new Set(),visited=new Set();
+ function visit(id){if(visited.has(id))return;assert(!visiting.has(id),'cycle '+id);visiting.add(id);for(const pre of ids.get(id).prerequisites||[])visit(pre);visiting.delete(id);visited.add(id);}
+ for(const r of rows)visit(r.id);
+ for(const r of req){assert(r.target>0);for(const id of [...r.mapping.ids||[],...(r.mapping.sets||[]).flat()])assert(ids.has(id));}
+ for(const [key,num] of Object.entries(manifest.sourceCounts.categoryChecks)){assert.equal(num.expected,num.actual,key);if(['stunt-jumps','base-jumps','under-the-bridge','knife-flights'].includes(key))assert.equal(rows.filter(r=>r.id.startsWith('place-game-'+key+'-')&&r.trackable!==false).length,num.actual);}
+ assert.equal(manifest.sourceCounts.categorySum,manifest.sourceCounts.places);
+ const cards=req.find(r=>r.atlasSlug==='collectible-card-sets');const set=new Set(cards.mapping.sets[0]);
+ assert.equal(completion({},cards,id=>set.has(id)),1);set.delete([...set][0]);assert.equal(completion({},cards,id=>set.has(id)),0);
+ assert.equal(rows.filter(r=>r.anchorOrder).length,coverage.anchorMissions);
+});
+test('handoff provenance, unlocked rewards, stage deadlines, triggers and deferred events',()=>{
+ assert.equal(Object.values(fields).filter(v=>v?.source==='Confirmed import').length,15);
+ assert.equal(Object.values(fields).filter(v=>v?.source==='Historical import').length,14);
+ assert.equal(plan.last.id,'mission-feng-shui');assert.equal(plan.head.id,'mission-catch-a-bigger-fish');assert.equal(plan.next.id,'mission-coming-home');assert(!plan.ready);
+ assert(!plan.done('mission-coming-home'));assert(!plan.done('mission-buck-me'));assert(!plan.done('cal-collect-phoenix'));assert(plan.done('mission-pick-up-groceries-drop-off-groceries'));
+ assert(plan.idx.get('mission-steal-the-scooter').unlockedReward);assert(plan.idx.get('mission-tourist-trap').pnr);
+ assert(plan.queue.length>0&&plan.queue.every(r=>plan.status(r)==='Available now'));
+ const c=rows.find(r=>r.category==='Random encounters'&&!r.chapter);assert.equal(plan.status(c),'Waiting for trigger');assert.equal(createPlan(rows,{...fields,['defer.'+c.id]:true}).status(c),'Deferred');
+ const stage=createPlan(rows,{...fields,currentMission:'mission-tourist-trap'});const lost=rows.find(r=>r.latestSafeMission==='mission-tourist-trap'&&r.deadlineEvent==='start'&&!plan.done(r.id));assert.equal(stage.status(lost),'Missed');
+ const obs=rows.find(r=>r.observation);assert.equal(obs.trackable,false);assert.equal(createPlan(rows,{...fields,['observed.'+obs.id]:true}).status(obs),'Observed');
+ const all=rows.filter(r=>r.thresholdGrams);assert.equal(all.length,5);assert(all.every(r=>r.thresholdGrams>0));assert.equal(new Set(all.map(r=>r.id)).size,all.length);
+ assert(versionNotice({knownBug:'Issue',fixedInVersion:'01.003.001'},'01.003.000'));assert.equal(versionNotice({knownBug:'Issue',fixedInVersion:'01.003.001'},'01.003.001'),'');
+ assert.equal(migrateBackup({'done.old':{},'done.new':null},{old:'new'})['done.new'],null);
+});
+test('Worker persistence and additive migration preserve per-account data and newer decisions',async()=>{
+ const sql=new DatabaseSync(':memory:');
+ try{
+ const migrations=readdirSync(new URL('../drizzle/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort();
+ for(const f of migrations.filter(f=>!f.includes('gta_progress')))sql.exec(read('drizzle/'+f));
+ sql.exec('CREATE TABLE qa_existing(v TEXT); INSERT INTO qa_existing VALUES (\'retained\')');
+ sql.exec(read('drizzle/'+migrations.find(f=>f.includes('gta_progress'))));
+ assert.equal(sql.prepare('SELECT v FROM qa_existing').get().v,'retained');
+ const prepare=(q,args=[])=>({bind:(...v)=>prepare(q,v),first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})});
+ const DB={prepare,batch:async stmts=>{sql.exec('BEGIN');try{const result=stmts.map(s=>s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ const {default:worker}=await import('../dist/server/index.js');const site='https://tracker.test';
+ const send=(user,events,scope,origin=site)=>worker.fetch(new Request(site+'/api/gta-vi/progress',{method:events?'POST':'GET',headers:{...(user?{'oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.test'}:{}),Origin:origin,'X-Tracker-Request':'1','X-Tracker-Scope':scope||''},...(events?{body:JSON.stringify({events})}:{})}),{DB,PRINTER_OWNER_EMAIL:'owner@example.test'},{waitUntil(){}});
+ assert.equal((await send('')).status,401);const owner=await(await send('owner')).json(),other=await(await send('player')).json();
+ assert(owner.initial);assert.equal(other.initial,null);assert.notEqual(owner.scope,other.scope);
+ const event={profile:'chapter-one-import',key:'done.future-stable-id',value:{source:'Player',at:''},revision:crypto.randomUUID(),base:null};
+ assert.equal((await send('owner',[event],other.scope)).status,409);assert.equal((await send('owner',[event],owner.scope,'https://other.test')).status,403);
+ for(let i=0;i<2;i++)assert.deepEqual((await(await send('owner',[event],owner.scope)).json()).conflicts,[]);
+ const edit={...event,value:null,base:event.revision,revision:crypto.randomUUID()};assert.deepEqual((await(await send('owner',[edit],owner.scope)).json()).conflicts,[]);
+ const sync=await(await send('owner',[{...event,revision:crypto.randomUUID()}],owner.scope)).json();assert.equal(sync.conflicts[0].row.value,'null');
+ assert.equal((await(await send('owner')).json()).rows[0].revision,edit.revision);assert.equal((await(await send('player')).json()).rows.length,0);
+ }finally{sql.close();}
+});
