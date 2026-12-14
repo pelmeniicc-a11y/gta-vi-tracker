@@ -1,3 +1,4 @@
+import {updateQuests,weight,searchMatch,quest} from '../app/gta-vi/quest-updates.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {createPlan,completion,versionNotice} from '../app/gta-vi/planner.mjs';
 import {readBackup,migrateBackup} from '../lib/gta/save.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
-const manifest=json('public/gta-data/manifest.json'),rows=json('public/gta-data/'+manifest.catalog),req=json('public/gta-data/'+manifest.requirements);
+const manifest=json('public/gta-data/manifest.json'),rows=updateQuests(json('public/gta-data/'+manifest.catalog)),req=json('public/gta-data/'+manifest.requirements);
 const coverage=json('public/gta-data/'+manifest.coverage),backup=json('lib/gta/owner-import.json'),fields=readBackup(backup),plan=createPlan(rows,fields);
 test('catalog identities, prerequisites, stages, coordinates and official thresholds',()=>{
  const ids=new Map(rows.map(r=>[r.id,r]));
@@ -29,7 +30,7 @@ test('catalog identities, prerequisites, stages, coordinates and official thresh
 test('handoff provenance, unlocked rewards, stage deadlines, triggers and deferred events',()=>{
  assert.equal(Object.values(fields).filter(v=>v?.source==='Confirmed import').length,15);
  assert.equal(Object.values(fields).filter(v=>v?.source==='Historical import').length,14);
- assert.equal(plan.last.id,'mission-feng-shui');assert.equal(plan.head.id,'mission-catch-a-bigger-fish');assert.equal(plan.next.id,'mission-coming-home');assert(!plan.ready);
+ assert.equal(plan.last.id,'mission-feng-shui');assert.equal(plan.status(plan.head),'Available now');assert.equal(plan.next.id,'mission-coming-home');assert(!plan.ready);
  assert(!plan.done('mission-coming-home'));assert(!plan.done('mission-buck-me'));assert(!plan.done('cal-collect-phoenix'));assert(plan.done('mission-pick-up-groceries-drop-off-groceries'));
  assert(plan.idx.get('mission-steal-the-scooter').unlockedReward);assert(plan.idx.get('mission-tourist-trap').pnr);
  assert(plan.queue.length>0&&plan.queue.every(r=>plan.status(r)==='Available now'));
@@ -61,4 +62,21 @@ test('Worker persistence and additive migration preserve per-account data and ne
  const sync=await(await send('owner',[{...event,revision:crypto.randomUUID()}],owner.scope)).json();assert.equal(sync.conflicts[0].row.value,'null');
  assert.equal((await(await send('owner')).json()).rows[0].revision,edit.revision);assert.equal((await(await send('player')).json()).rows.length,0);
  }finally{sql.close();}
+});
+
+test('Kenton collections, visits, sales and historical marks have separate identities',()=>{
+ const sites=rows.filter(r=>r.id.startsWith('wreck-')),treasures=rows.filter(r=>r.parentId?.startsWith('wreck-'));
+ assert.equal(sites.length,7);assert.equal(treasures.length,41);assert([...sites,...treasures].every(r=>r.coordinates));
+ const cnt=sites.map(site=>treasures.filter(r=>r.parentId===site.id).length).sort();assert.deepEqual(cnt,[5,5,6,6,6,6,7]);
+ const save={...fields,['done.'+quest]:{source:'Player',at:''}};
+ const discover=req.find(q=>q.atlasSlug==='underwater-discoveries'),sets=req.find(q=>q.atlasSlug==='kenton-sets');
+ assert.equal(discover.mapping.ids.length,33);const ocio='place-game-underwater-a85b4b58';
+ assert(discover.mapping.ids.includes(ocio));assert(sites.every(site=>!discover.mapping.ids.includes(site.id)));
+ let p=createPlan(rows,save);assert(p.needsReview(p.idx.get(quest)));assert(!p.done(quest));
+ save['done.'+ocio]={source:'Player',at:''};
+ for(const item of treasures.filter(r=>r.parentId===sites[0].id))save['done.'+item.id]={source:'Player',at:''};
+ p=createPlan(rows,save);assert(p.done(sites[0].id));assert.equal(completion(save,sets,p.done),1);assert.equal(completion(save,discover,p.done),1);
+ assert(!p.done('deliver-'+sites[0].id.slice(6)));assert(sites.filter(r=>r.batch===3).every(r=>p.status(r)==='Available later'));
+ assert.deepEqual([32,96,98,322,337].map(n=>weight(n).metric),['907.2 g','2.722 kg','2.778 kg','9.129 kg','9.554 kg']);
+ assert(searchMatch(p.idx.get('mission-island-dreams'),'diving with guys',''));
 });

@@ -1,0 +1,242 @@
+{
+  "collect-collectables-shipwreck1-snuffbox": {
+    "sourceId": "treasure-046",
+    "x": -3250.0,
+    "y": -7494.0
+  },
+  "collect-collectables-shipwreck1-medallion": {
+    "sourceId": "treasure-050",
+    "x": -3241.0,
+    "y": -7524.0
+  },
+  "collect-collectables-shipwreck1-spoon": {
+    "sourceId": "treasure-049",
+    "x": -3225.0,
+    "y": -7510.0
+  },
+  "collect-collectables-shipwreck1-chalice": {
+    "sourceId": "treasure-047",
+    "x": -3248.0,
+    "y": -7495.0
+  },
+  "collect-collectables-shipwreck1-pendant": {
+    "sourceId": "treasure-048",
+    "x": -3244.0,
+    "y": -7502.0
+  },
+  "collect-collectables-shipwreck2-candlestick": {
+    "sourceId": "treasure-045",
+    "x": -2640.0,
+    "y": -7172.0
+  },
+  "collect-collectables-shipwreck2-pipe": {
+    "sourceId": "treasure-044",
+    "x": -2622.0,
+    "y": -7170.0
+  },
+  "collect-collectables-shipwreck2-ivory-figure": {
+    "sourceId": "treasure-040",
+    "x": -2628.0,
+    "y": -7157.0
+  },
+  "collect-collectables-shipwreck2-glove": {
+    "sourceId": "treasure-039",
+    "x": -2639.0,
+    "y": -7157.0
+  },
+  "collect-collectables-shipwreck2-gem": {
+    "sourceId": "treasure-043",
+    "x": -2611.0,
+    "y": -7164.0
+  },
+  "collect-collectables-shipwreck2-gold-figure": {
+    "sourceId": "treasure-042",
+    "x": -2648.0,
+    "y": -7164.0
+  },
+  "collect-collectables-shipwreck2-medallion": {
+    "sourceId": "treasure-041",
+    "x": -2594.0,
+    "y": -7162.0
+  },
+  "collect-collectables-shipwreck3-mask": {
+    "sourceId": "treasure-026",
+    "x": -2572.0,
+    "y": -6824.0
+  },
+  "collect-collectables-shipwreck3-sundisc": {
+    "sourceId": "treasure-021",
+    "x": -2572.0,
+    "y": -6801.0
+  },
+  "collect-collectables-shipwreck3-glove": {
+    "sourceId": "treasure-022",
+    "x": -2560,
+    "y": -6809.0
+  },
+  "collect-collectables-shipwreck3-cup": {
+    "sourceId": "treasure-023",
+    "x": -2585.0,
+    "y": -6811.0
+  },
+  "collect-collectables-shipwreck3-medallion": {
+    "sourceId": "treasure-024",
+    "x": -2574.0,
+    "y": -6815.0
+  },
+  "collect-collectables-shipwreck3-necklace": {
+    "sourceId": "treasure-025",
+    "x": -2561.0,
+    "y": -6820.0
+  },
+  "collect-collectables-shipwreck4-bowl": {
+    "sourceId": "treasure-032",
+    "x": -2762.0,
+    "y": -6924.0
+  },
+  "collect-collectables-shipwreck4-knife": {
+    "sourceId": "treasure-027",
+    "x": -2793.0,
+    "y": -6893.0
+  },
+  "collect-collectables-shipwreck4-llama-figure": {
+    "sourceId": "treasure-031",
+    "x": -2770.0,
+    "y": -6910.0
+  },
+  "collect-collectables-shipwreck4-male-figure": {
+    "sourceId": "treasure-029",
+    "x": -2781.0,
+    "y": -6904.0
+  },
+  "collect-collectables-shipwreck4-vessel": {
+    "sourceId": "treasure-030",
+    "x": -2794.0,
+    "y": -6908.0
+  },
+  "collect-collectables-shipwreck4-medallion": {
+    "sourceId": "treasure-028",
+    "x": -2815.0,
+    "y": -6902.0
+  },
+  "collect-collectables-shipwreck5-spyglass": {
+    "sourceId": "treasure-038",
+    "x": -1872.0,
+    "y": -7039.0
+  },
+  "collect-collectables-shipwreck5-tool": {
+    "sourceId": "treasure-036",
+    "x": -1878.0,
+    "y": -7026.0
+  },
+  "collect-collectables-shipwreck5-compass": {
+    "sourceId": "treasure-034",
+    "x": -1867.0,
+    "y": -7002.0
+  },
+  "collect-collectables-shipwreck5-shipbell": {
+    "sourceId": "treasure-035",
+    "x": -1877.0,
+    "y": -7017.0
+  },
+  "collect-collectables-shipwreck5-caddy": {
+    "sourceId": "treasure-037",
+    "x": -1862.0,
+    "y": -7031.0
+  },
+  "collect-collectables-shipwreck5-medallion": {
+    "sourceId": "treasure-033",
+    "x": -1863.0,
+    "y": -6988.0
+  },
+  "collect-collectables-divespotnorth-bracelet": {
+    "sourceId": "treasure-011",
+    "x": -7662.0,
+    "y": -854.0
+  },
+  "collect-collectables-divespotnorth-bar": {
+    "sourceId": "treasure-013",
+    "x": -7626.0,
+    "y": -866.0
+  },
+  "collect-collectables-divespotnorth-plate": {
+    "sourceId": "treasure-012",
+    "x": -7606.0,
+    "y": -865.0
+  },
+  "collect-collectables-divespotnorth-fish": {
+    "sourceId": "treasure-014",
+    "x": -7624.0,
+    "y": -877.0
+  },
+  "collect-collectables-divespotnorth-cup": {
+    "sourceId": "treasure-010",
+    "x": -7642.0,
+    "y": -846.0
+  },
+  "collect-collectables-divespotwest-chart": {
+    "sourceId": "treasure-016",
+    "x": -7068.0,
+    "y": -2545.0
+  },
+  "collect-collectables-divespotwest-whistle": {
+    "sourceId": "treasure-017",
+    "x": -7051.0,
+    "y": -2569.0
+  },
+  "collect-collectables-divespotwest-character": {
+    "sourceId": "treasure-015",
+    "x": -7094.0,
+    "y": -2542.0
+  },
+  "collect-collectables-divespotwest-sundial": {
+    "sourceId": "treasure-019",
+    "x": -7080.0,
+    "y": -2579.0
+  },
+  "collect-collectables-divespotwest-timer": {
+    "sourceId": "treasure-018",
+    "x": -7104,
+    "y": -2575.0
+  },
+  "collect-collectables-divespotwest-buckle": {
+    "sourceId": "treasure-020",
+    "x": -7060.0,
+    "y": -2582.0
+  },
+  "wreck-nuestra-senora-de-la-etica-laxa": {
+    "sourceId": "shipwreck-001",
+    "x": -3233.0,
+    "y": -7485.0
+  },
+  "wreck-nuestra-senora-de-la-noche": {
+    "sourceId": "shipwreck-002",
+    "x": -2614.0,
+    "y": -7161.0
+  },
+  "wreck-urca-de-cinco-torres": {
+    "sourceId": "shipwreck-004",
+    "x": -2574.0,
+    "y": -6809.0
+  },
+  "wreck-nuestra-senora-lujuriosa": {
+    "sourceId": "shipwreck-005",
+    "x": -2797.0,
+    "y": -6927.0
+  },
+  "wreck-urca-de-santa-sierra": {
+    "sourceId": "shipwreck-006",
+    "x": -1858.0,
+    "y": -7033.0
+  },
+  "wreck-belpoint-strait": {
+    "sourceId": "shipwreck-007",
+    "x": -7664.0,
+    "y": -897.0
+  },
+  "wreck-bobcat-dive-site": {
+    "sourceId": "shipwreck-003",
+    "x": -7148.0,
+    "y": -2563.0
+  }
+}

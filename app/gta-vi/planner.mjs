@@ -10,9 +10,11 @@ export function createPlan(rows,fields) {
   story.sort((a,b)=>(a.anchorOrder??a.storyOrder)-(b.anchorOrder??b.storyOrder));
   const order=new Map(story.map((r,i)=>[r.id,i]));
   const children=new Map();
-  for(const r of rows)if(r.parentId&&track(r)){if(!children.has(r.parentId))children.set(r.parentId,[]);children.get(r.parentId).push(r);}
+  for(const r of rows)if(r.parentId){if(!children.has(r.parentId))children.set(r.parentId,[]);children.get(r.parentId).push(r);}
   const rawDone=id=>Boolean(fields['done.'+id]);
-  const done=id=>rawDone(id)||(children.has(id)&&!track(idx.get(id)||{})&&children.get(id).every(c=>rawDone(c.id)));
+  const done=id=>children.has(id)&&!track(idx.get(id)||{})?children.get(id).every(c=>done(c.id)):rawDone(id);
+  const needsReview=r=>rawDone(r.id)&&(r.legacyGroup?!fields['trigger.'+r.id]:children.has(r.id)&&!track(r)&&!done(r.id));
+  const partial=r=>children.get(r.id)?.some(c=>done(c.id)||partial(c));
   const last=idx.get(fields.lastMission), current=idx.get(fields.currentMission);
   const known=id=>done(id)||last?.id===id;
   const chapter=fields.chapter||1;
@@ -20,6 +22,7 @@ export function createPlan(rows,fields) {
   const missed=r=>r.latestSafeMission&&(known(r.latestSafeMission)||(r.deadlineEvent==='start'&&current?.id===r.latestSafeMission));
   function status(r) {
     if(r.observation&&fields['observed.'+r.id])return 'Observed';
+    if(needsReview(r))return 'Needs verification';
     if(done(r.id))return 'Completed';
     if(missed(r))return 'Missed';
     if(r.verification==='unverified')return 'Unverified';
@@ -32,7 +35,7 @@ export function createPlan(rows,fields) {
     if(r.temporarilyUnavailable)return 'Temporarily unavailable';
     if(fields['defer.'+r.id])return 'Deferred';
     if(r.availableAfterObserved&&!known(r.availableAfterObserved)&&(order.get(last?.id)??-1)<(order.get(r.availableAfterObserved)??Infinity))return 'Availability unverified';
-    if(r.trigger && !fields['trigger.'+r.id])return 'Waiting for trigger';
+    if(r.trigger && !fields['trigger.'+r.id] && !(r.parentId?.startsWith('wreck-')&&fields['trigger.'+r.parentId]))return 'Waiting for trigger';
     if(!track(r)&&!order.has(r.id))return 'Map reference';
     if(r.id==='mission-prologue'||r.requirementsKnown||r.prerequisites?.length||r.availabilityEvidence||fields['trigger.'+r.id])return 'Available now';
     return 'Availability unverified';
@@ -66,6 +69,9 @@ export function createPlan(rows,fields) {
   if(mode==='Official requirements')sorted=[...candidates.filter(r=>r.official),...candidates.filter(r=>!r.official)];
   const queue=mandatory.filter(eligible);
   const deposit=idx.get('mission-deposit-cash-into-buckme');
+  const clearedSites=rows.filter(r=>r.id.startsWith('wreck-')&&done(r.id)).length;
+  const checkIn=idx.get('mission-check-in-with-kenton');
+  if(checkIn&&eligible(checkIn)&&clearedSites>=2)queue.push(checkIn);
   if(fields.target==='mission-buck-me'&&known('mission-buck-me')&&deposit&&eligible(deposit))queue.push(deposit);
   let minutes=0;
   // Budget the same assigned batch after edits, so a completed item does not replenish the queue.
@@ -73,9 +79,9 @@ export function createPlan(rows,fields) {
   for(const r of sorted){if(minutes>=budget)break;if(!queue.some(x=>x.id===r.id)){queue.push(r);minutes+=r.estimatedMinutes||6;}}
   const waiting=rows.filter(r=>(last||stage!=='mission-prologue'||r.id===stage)&&status(r)==='Waiting for trigger'&&(scheduledFor(r)===stage||r.id===next?.id||mandatory.includes(r)));
   const firstFish=waiting.find(r=>r.id==='mission-catch-a-bigger-fish'&&stage==='mission-coming-home');
-  const head=mandatory.find(eligible)||firstFish||queue[0]||waiting.find(r=>r.id!==next?.id)||next;
+  const head=mandatory.find(eligible)||queue[0]||firstFish||waiting.find(r=>r.id!==next?.id)||next;
   const actionable=head&&['Available now','Waiting for trigger'].includes(status(head))?head:null;
-  return {idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,
+  return {idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,needsReview,partial,
     ready:!!next&&eligible(next)&&queue.length===0&&mandatory.length===0&&!firstFish,
     reason:r=>r.latestSafeMission===stage?'Its documented window closes at the next mission.':r.trigger&&!fields['trigger.'+r.id]?'Check for the in-game trigger before starting.':r.id===next?.id?'Next story step in this route.':fields['stage.'+r.id]?'Assigned to this stage in your playthrough.':r.recommendationReason||'Scheduled in this stage’s activity batch.'};
 }

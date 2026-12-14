@@ -5,6 +5,7 @@ export function recognition(row) {
   return cache.get(row);
 }
 function describe(r) {
+  if (r.record) return 'Catch a '+r.species+' that beats Cal’s record at '+r.region+'.';
   if (cues[r.id]) return cues[r.id];
   const where = r.region ? ' near '+r.region.replaceAll(' > ', ', ') : '';
   const group = r.subcategory || '';
