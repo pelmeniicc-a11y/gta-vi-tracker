@@ -20,9 +20,9 @@ export default function Atlas(props){
  useEffect(()=>{let canceled=false,map;
  Promise.all([libraries(),fetch(base+'tile-levels.json').then(r=>r.json()),fetch(base+'labels.json').then(r=>r.json())]).then(([L,levels,labels])=>{
  if(canceled)return;
- map=L.map(el.current,{crs:L.CRS.Simple,minZoom:-1,maxZoom:7,maxBounds:[[-1050,-50],[50,1074]],preferCanvas:true,zoomControl:true,attributionControl:false});
+ map=L.map(el.current,{crs:L.CRS.Simple,minZoom:-1,maxZoom:levels.length-1,maxBounds:[[-1050,-50],[50,1074]],preferCanvas:true,zoomControl:true,attributionControl:false});
  const OceanTiles=L.TileLayer.extend({getTileUrl(c){let [x0,y0,x1,y1]=levels[c.z];if(c.x<x0||c.y<y0||c.x>x1||c.y>y1)return 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';return base+'tiles/'+c.z+'/'+c.x+'/'+c.y+'.webp';}});
- new OceanTiles('',{minNativeZoom:0,maxNativeZoom:levels.length-1,maxZoom:7,noWrap:true}).addTo(map);
+ new OceanTiles('',{minNativeZoom:0,maxNativeZoom:levels.length-1,maxZoom:levels.length-1,noWrap:true}).addTo(map);
  const world=[[-800,235],[-230,610]];map.fitBounds(world,{padding:[6,6]});
  for(const l of labels){let node=document.createElement('span');node.textContent=l.name;L.marker([-l.y,l.x],{interactive:false,keyboard:false,zIndexOffset:-500,icon:L.divIcon({className:'ga-label',html:node,iconSize:[112,20],iconAnchor:[56,10]})}).addTo(map);}
  const clusters=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,removeOutsideVisibleBounds:true,animate:false,iconCreateFunction:c=>L.divIcon({className:'ga-cluster',html:String(c.getChildCount()),iconSize:[35,35]})}).addTo(map);
