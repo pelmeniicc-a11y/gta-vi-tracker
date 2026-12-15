@@ -5,6 +5,7 @@ import {createPlan,completion,digits,track,missable,versionNotice,meters} from '
 import {readBackup,migrateBackup} from '../../lib/gta/save.mjs';
 import {Select,Glyph,Links} from './Controls';
 import Atlas from './Atlas';
+import Companion from './Companion';
 import {categories,policyKey} from './deferral.mjs';
 import {updateQuests,revisedCoverage,searchMatch,quest} from './quest-updates.mjs';
 import {recognition} from './recognition';
@@ -15,7 +16,9 @@ const point=r=>Boolean(r?.coordinates);
 function loadJSON(url){return fetch(url).then(r=>{if(!r.ok)throw Error('Could not load '+url);return r.json();});}
 function Stats({label,value,detail,accent}){return <div className={'g-stat '+(accent||'')}><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>;}
 function FreshInput({label,value,onSave,type='text',...rest}){return <label className="g-field"><span>{label}</span><input key={String(value)} type={type} {...rest} defaultValue={value??''} onBlur={e=>{if(e.target.validity.valid&&String(value??'')!==e.target.value)onSave(e.target.value);}} onKeyDown={e=>{if(e.key==='Enter')e.target.blur();}}/></label>;}
-export default function Tracker(){
+export default function Tracker({companion=false,desktopOnly=false}){
+ const [desktop,setDesktop]=useState(false);
+ useEffect(()=>{if(!desktopOnly)return;const media=window.matchMedia('(min-width: 1280px)');const sync=()=>setDesktop(media.matches);sync();media.addEventListener('change',sync);return()=>media.removeEventListener('change',sync);},[desktopOnly]);
  const [tab,setTab]=useState('Overview'),[assets,setAssets]=useState(null),[save,setSave]=useState(null),[active,setActive]=useState(''),[msg,notice]=useState(''),[error,failure]=useState(''),[focus,setFocus]=useState(0),[selected,select]=useState(''),[guideStage,setGuideStage]=useState(''),[limit,setLimit]=useState(55),[undo,setUndo]=useState(null);
  const [filters,setFilters]=useState({query:'',category:'',status:'',hide:true,chapter:'',character:'',region:'',type:'',edition:'',sort:'Name'});
  const storage=useRef(null),restore=useRef(null),detailEl=useRef(null);
@@ -92,6 +95,7 @@ export default function Tracker(){
  const totals=assets?.reqs.map(r=>completion(fields,r,done))||[];
  const chapterRows=tracked.filter(r=>r.chapter===plan.chapter),completeReq=totals.filter((n,i)=>n>=assets.reqs[i].target).length;
  const hero=head&&visible(head)?head:null;
+ if(companion||(desktopOnly&&desktop))return <Companion {...{rows,plan,fields,save,toggle,write,visible,msg,undo,error,quickSkip}} dismiss={()=>notice('')} revert={()=>{write(undo.before,undo.profile);notice('Edit undone.');}}/>;
  return <main className="gta"><header className="g-header"><a className="g-brand" href="/"><b>PW</b><span>Pelmeniicc Wiki</span></a><span className="g-crumb">/ &nbsp; Game guides</span><div className="g-account">{save?(save.cloud?(save.pending?'Syncing '+save.pending+' edits':'Cloud saved'):<a href="/signin-with-chatgpt?return_to=%2Fgta-vi" target="_top">Sign in to sync</a>):'Opening playthrough…'}</div></header>
  <div className="g-shell"><aside className="g-side"><div className="g-wordmark"><strong>GTA <em>VI</em></strong><span>Completionist tracker</span></div><nav aria-label="Tracker navigation">{NAV.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>go(t)}><Glyph name={t}/>{t==='Map'?'World atlas':t==='Route'?'Recommended route':t}</button>)}</nav><div className="g-sidefoot"><span className="g-dot"/>Unofficial fan tracker</div></aside>
  <div className="g-main"><div className="g-pagehead"><div><div className="g-overline">GTA VI &nbsp;/&nbsp; {tab}</div><h1>{titles[tab]}</h1></div>{save&&<Select label="Playthrough" value={profileId} options={Object.entries(profiles).map(([id,f])=>[id,f.name||'Playthrough'])} onChange={chooseProfile}/>}</div>

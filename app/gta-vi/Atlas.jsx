@@ -35,8 +35,8 @@ export default function Atlas(props){
  },[]);
  useEffect(()=>{if(!loaded)return;
  const {L,clusters}=api.current;const list=[],icons={};
- for(const r of rows){const cls=isDone(r)?'done':r.category==='Main Story'?'story':r.category==='Collectibles'?'collect':'other';
- icons[cls]??=L.divIcon({className:'ga-pin '+cls,iconSize:[12,12]});
+ for(const r of rows){const cls=isDone(r)?'done':props.pinClass?props.pinClass(r):r.category==='Main Story'?'story':r.category==='Collectibles'?'collect':'other';
+ icons[cls]??=L.divIcon({className:'ga-pin '+cls,html:props.pinClass&&cls==='done'?'✓':'',iconSize:[12,12]});
  for(const p of points(r)){const marker=L.marker(project(p),{icon:icons[cls],title:r.name,alt:r.name,keyboard:true});marker.on('click',()=>onSelect(r));list.push(marker);}}
  clusters.clearLayers();clusters.addLayers(list);
  },[rows,loaded]);
@@ -48,6 +48,20 @@ export default function Atlas(props){
  const pos=points(selected)[alt]||selected?.coordinates;if(pos)L.circleMarker(project(pos),{radius:12,color:'#ffd28d',weight:4,fillOpacity:.2}).addTo(overlay);
  },[loaded,selected,alt,stops,location,allRows]);
  useEffect(()=>{setAlt(0);if(loaded&&selected?.coordinates)api.current.map.setView(project(selected.coordinates),Math.max(4,api.current.map.getZoom()),{animate:false});},[loaded,selected?.id,focusToken]);
+ const selectedDone=selected&&isDone(selected);
+ useEffect(()=>{
+   if(!loaded||!props.pinClass||!selected?.coordinates)return;
+   const {L,map}=api.current, node=document.createElement('div');
+   const title=document.createElement('strong');title.textContent=selected.name;node.append(title);
+   const desc=document.createElement('p');desc.textContent=props.describe(selected);node.append(desc);
+   const category=document.createElement('small');category.textContent=selected.category;node.append(category);
+   for(const [label,action] of [[selectedDone?'Undo completion':'Mark complete',()=>live.current.onToggle(selected)],['Open details',()=>live.current.onDetails(selected)]]){
+     if(label!=='Open details'&&selected.trackable===false)continue;
+     const button=document.createElement('button');button.textContent=label;button.onclick=action;node.append(button);
+   }
+   const popup=L.popup().setLatLng(project(points(selected)[alt]||selected.coordinates)).setContent(node).openOn(map);
+   return ()=>popup.remove();
+ },[loaded,selected,alt,focusToken,selectedDone,props.safe]);
  useEffect(()=>{if(!full)return;const close=e=>{if(e.key==='Escape')setFull(false);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[full]);
- return <section ref={wrap} className={'ga-atlas '+(full?'ga-full':'')}><div className="ga-toolbar"><strong>Leonida</strong><button onClick={()=>{pick.current=!pick.current;setPicking(pick.current);}} aria-pressed={picking}>{picking?'Cancel pin placement':'Set my location'}</button><button onClick={()=>setFull(!full)}>{full?'Exit fullscreen':'Fullscreen'}</button></div>{picking&&<div role="status">Tap a point on the map for your current location.</div>}{error&&<p role="alert">{error}</p>}<div ref={el} className="ga-canvas" aria-label="Interactive map of Leonida"/>{selected&&<div className="ga-selection"><div><strong>{recognition(selected)}</strong><br/><small>{selected.name}</small></div>{selected.trackable!==false&&<button onClick={()=>onToggle(selected)}>{isDone(selected)?'Undo completion':'Mark complete'}</button>}{points(selected).length>1&&<label>Location <select value={alt} onChange={e=>{const n=Number(e.target.value);setAlt(n);api.current.map.setView(project(points(selected)[n]),5);}}>{points(selected).map((_,i)=><option key={i} value={i}>{i+1} of {points(selected).length}</option>)}</select></label>}</div>}<div className="ga-attrib"><span>{location?'Your pin · '+location.x+', '+location.y:'Manual location unset'}{distance>0?' · Direct route '+(distance/1000).toFixed(1)+' km':''}</span><span>Geography <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://gta6help.com/map/data/">GTA6Help</a> · <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a> · <a href="https://leafletjs.com/">Leaflet</a></span></div></section>;
+ return <section ref={wrap} className={'ga-atlas '+(full?'ga-full':'')}><div className="ga-toolbar"><strong>Leonida</strong><button onClick={()=>{pick.current=!pick.current;setPicking(pick.current);}} aria-pressed={picking}>{picking?'Cancel pin placement':'Set my location'}</button><button onClick={()=>setFull(!full)}>{full?'Exit fullscreen':'Fullscreen'}</button></div>{picking&&<div role="status">Tap a point on the map for your current location.</div>}{error&&<p role="alert">{error}</p>}<div ref={el} className="ga-canvas" aria-label="Interactive map of Leonida"/>{selected&&<div className="ga-selection"><div><strong>{props.describe?props.describe(selected):recognition(selected)}</strong><br/><small>{selected.name}</small></div>{selected.trackable!==false&&<button onClick={()=>onToggle(selected)}>{isDone(selected)?'Undo completion':'Mark complete'}</button>}{points(selected).length>1&&<label>Location <select value={alt} onChange={e=>{const n=Number(e.target.value);setAlt(n);api.current.map.setView(project(points(selected)[n]),5);}}>{points(selected).map((_,i)=><option key={i} value={i}>{i+1} of {points(selected).length}</option>)}</select></label>}</div>}<div className="ga-attrib"><span>{location?'Your pin · '+location.x+', '+location.y:'Manual location unset'}{distance>0?' · Direct route '+(distance/1000).toFixed(1)+' km':''}</span><span>Geography <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://gta6help.com/map/data/">GTA6Help</a> · <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap</a> · <a href="https://leafletjs.com/">Leaflet</a></span></div></section>;
 }
