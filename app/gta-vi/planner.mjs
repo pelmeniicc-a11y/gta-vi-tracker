@@ -3,7 +3,46 @@ export const fieldGuide='https://vifieldguide.com/guides/100-percent-route/';
 export const digits=n=>Number(n||0).toLocaleString('en-US');
 export const meters=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y):Infinity;
 export const track=r=>r.trackable!==false;
-export const missable=r=>Boolean(r.latestSafeMission||r.missable);
+
+// Verified, permanently missable content in GTA 6 (research-backed).
+// Challenges (Pool Streak, races, stunts, etc.) and the 100% checklist are NOT missable.
+const MISSABLE_PATTERNS=[
+  /donnie.*(revolver|h&l|\.38)/i,
+  /h&l\s*\.38/i,
+  /get shirley'?s rum|shirley'?s rum/i,
+  /steal the scooter|shirley'?s scooter/i,
+  /clock out/i,
+  /tommy'?s necklace|buy lucia a necklace/i,
+  /meditation.*(jason'?s house|key lento)/i,
+  /race against yago/i,
+  /monty'?s 1922|monty.*pistol/i,
+  /gil'?s karinga|karinga\s*\.50/i,
+  /kz-59|pilot pete/i,
+  /bad driver/i,
+  /vanessa'?s growler/i,
+  /vicki'?s.*(dance|performance)/i,
+  /wyman.*(parking|encounter|car)/i,
+  /boobie'?s bricks/i,
+  /crest.*kayak|kayak.*crest/i,
+];
+
+export const missable=r=>{
+  if(r.missable===false)return false;
+  if(r.missable===true&&r.verification==='verified')return true;
+  const label=`${r.id||''} ${r.name||''} ${r.subcategory||''} ${r.description||''}`;
+  return MISSABLE_PATTERNS.some(re=>re.test(label));
+};
+
+const norm=s=>String(s||'').toLowerCase().trim();
+const regionGroup=s=>{
+  const n=norm(s);
+  if(/key|keys|hamlet|watson bay|gloriana|key lento/.test(n)) return 'keys';
+  if(/vice city|vice beach|downtown|south beach|miami/.test(n)) return 'vice';
+  if(/port gellhorn|ambrosia|waning sands|capri|gellhorn|grassrivers|grayson/.test(n)) return 'north';
+  if(/everglades|swamp|buckskin|forest|mountain/.test(n)) return 'wild';
+  return n;
+};
+
 export function createPlan(rows,fields,requirements=[]) {
   const idx=new Map(rows.map(r=>[r.id,r]));
   const story=rows.filter(r=>r.anchorOrder!=null || r.isStoryAnchor);
@@ -20,14 +59,14 @@ export function createPlan(rows,fields,requirements=[]) {
   const known=id=>done(id)||last?.id===id;
   const chapter=fields.chapter||1;
   const chapterOf=r=>r?.anchorChapter||r?.chapter;
-  const missed=r=>r.latestSafeMission&&(known(r.latestSafeMission)||(r.deadlineEvent==='start'&&current?.id===r.latestSafeMission));
+  const missed=r=>missable(r)&&r.latestSafeMission&&(known(r.latestSafeMission)||(r.deadlineEvent==='start'&&current?.id===r.latestSafeMission));
   const policy=deferralPolicy(rows,fields,order,done,requirements);
   let activeStage;
   function status(r) {
     if(r.observation&&fields['observed.'+r.id])return 'Observed';
     if(needsReview(r))return 'Needs verification';
     if(done(r.id))return 'Completed';
-    if(missed(r)&&r.verification==='verified')return 'Missed';
+    if(missed(r))return 'Missed';
     if(policy.state(r,activeStage))return 'Deferred';
     if(r.verification==='unverified')return 'Unverified';
     if(r.unavailableChapters?.includes(chapter))return 'Temporarily unavailable';
@@ -59,36 +98,71 @@ export function createPlan(rows,fields,requirements=[]) {
   const budget=({'Story-focused':8,'Balanced':22,'Thorough':40})[fields.pace||'Thorough']||40;
   const scheduledFor=r=>fields['stage.'+r.id]||r.recommendedStage;
   const available=rows.filter(r=>track(r)&&!r.personal&&!order.has(r.id)&&eligible(r));
+
+  // ── Chapter locality ────────────────────────────────────────────────────
+  const pos=fields.location||last?.coordinates||next?.coordinates||current?.coordinates;
+  const regs=new Set();
+  const addReg=r=>{
+    if(!r)return;
+    if(r.region)regs.add(norm(r.region));
+    if(Array.isArray(r.regions))r.regions.forEach(x=>regs.add(norm(x)));
+  };
+  story.filter(r=>(r.chapter??r.anchorChapter)===chapter).forEach(addReg);
+  [next,current,last].filter(Boolean).forEach(addReg);
+  const chapterGroups=new Set([...regs].map(regionGroup));
+  const isLocal=r=>{
+    if(!r)return false;
+    if(next&&r.id===next.id)return true;
+    if(current&&r.id===current.id)return true;
+    if(mandatory.includes(r)||during.includes(r))return true;
+    const rregs=[r.region,...(Array.isArray(r.regions)?r.regions:[])].filter(Boolean).map(norm);
+    if(rregs.some(x=>regs.has(x)||chapterGroups.has(regionGroup(x))))return true;
+    if(pos&&r.coordinates&&(!rregs.length||!regs.size))return meters(pos,r.coordinates)<=3500;
+    return false;
+  };
+
   const candidates=available.filter(r=>!mandatory.includes(r)&&(
-    scheduledFor(r)===stage || (!scheduledFor(r)&&r.chapter===chapter&&r.storyOrder&&(!next||r.storyOrder<=next.storyOrder)) ));
-  const pos=fields.location||last?.coordinates||next?.coordinates;
+    scheduledFor(r)===stage || (!scheduledFor(r)&&r.chapter===chapter&&r.storyOrder&&(!next||r.storyOrder<=next.storyOrder))
+  )&&(isLocal(r)||missable(r)));
+
   const gear=(fields.equipment||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
-  const rank=r=> (r.equipment&&gear.some(g=>String(r.equipment).toLowerCase().includes(g))?-3:0)+ (r.latestSafeMission===stage?-10000:missable(r)?-900:0)+(r.unlocksContent?-100:0)+(r.category==='Unique Items'?-20:r.category==='Side Missions'?-10:0);
+  const rank=r=>
+    (isLocal(r)?-500:0)+
+    (r.equipment&&gear.some(g=>String(r.equipment).toLowerCase().includes(g))?-3:0)+
+    (r.latestSafeMission===stage?-10000:missable(r)?-900:0)+
+    (r.unlocksContent?-100:0)+
+    (r.category==='Unique Items'?-20:r.category==='Side Missions'?-10:0);
   candidates.sort((a,b)=>rank(a)-rank(b)||meters(pos,a.coordinates)-meters(pos,b.coordinates)||a.id.localeCompare(b.id));
+
   const mode=fields.priority||'Recommended';let sorted=candidates;
   if(mode==='Missables')sorted=[...candidates.filter(missable),...candidates.filter(r=>!missable(r))];
-  if(mode==='Nearest'&&pos)sorted=available.filter(r=>r.coordinates).sort((a,b)=>meters(pos,a.coordinates)-meters(pos,b.coordinates));
+  if(mode==='Nearest'&&pos)sorted=candidates.filter(r=>r.coordinates).sort((a,b)=>meters(pos,a.coordinates)-meters(pos,b.coordinates));
   if(mode==='Full completionist')sorted=[...candidates].sort((a,b)=>rank(a)-rank(b)||Number(Boolean(a.official))-Number(Boolean(b.official))||meters(pos,a.coordinates)-meters(pos,b.coordinates));
-  if(mode==='This region'&&fields.region)sorted=available.filter(r=>r.region===fields.region);
+  if(mode==='This region'&&fields.region)sorted=candidates.filter(r=>r.region===fields.region);
   if(mode==='Official requirements')sorted=[...candidates.filter(r=>r.official),...candidates.filter(r=>!r.official)];
-  const urgency=r=>r.latestSafeMission===stage?0:policy.protectedBy.has(r.id)?1:missable(r)?2:!policy.safe.has(r.id)?3: r.unlocksContent?4:5;
+
+  const urgency=r=>r.latestSafeMission===stage?0:policy.protectedBy.has(r.id)?1:missable(r)?2:!policy.safe.has(r.id)?3:r.unlocksContent?4:5;
   const priority=(a,b)=>urgency(a)-urgency(b)||(urgency(a)===2?(order.get(a.latestSafeMission)??Infinity)-(order.get(b.latestSafeMission)??Infinity):0);
   sorted.sort(priority);
-  const queue=available.filter(r=>urgency(r)<=2).sort((a,b)=>priority(a,b)||meters(pos,a.coordinates)-meters(pos,b.coordinates));
+
+  const queue=candidates.filter(r=>urgency(r)<=2).sort((a,b)=>priority(a,b)||meters(pos,a.coordinates)-meters(pos,b.coordinates));
   const deposit=idx.get('mission-deposit-cash-into-buckme');
   const clearedSites=rows.filter(r=>r.id.startsWith('wreck-')&&done(r.id)).length;
   const checkIn=idx.get('mission-check-in-with-kenton');
   if(checkIn&&eligible(checkIn)&&clearedSites>=2)queue.push(checkIn);
   if(fields.target==='mission-buck-me'&&known('mission-buck-me')&&deposit&&eligible(deposit))queue.push(deposit);
+
   let minutes=0;
   // Budget the same assigned batch after edits, so a completed item does not replenish the queue.
   for(const r of rows)if(fields['done.'+r.id]?.source==='Player'&&scheduledFor(r)===stage)minutes+=r.estimatedMinutes||6;
   for(const r of sorted){if(minutes>=budget)break;if(!queue.some(x=>x.id===r.id)){queue.push(r);minutes+=r.estimatedMinutes||6;}}
+
   const waiting=rows.filter(r=>(last||stage!=='mission-prologue'||r.id===stage)&&status(r)==='Waiting for trigger'&&(scheduledFor(r)===stage||r.id===next?.id||mandatory.includes(r)));
   const firstFish=waiting.find(r=>r.id==='mission-catch-a-bigger-fish'&&stage==='mission-coming-home');
   const head=mandatory.find(eligible)||queue[0]||firstFish||waiting.find(r=>r.id!==next?.id)||next;
   const actionable=head&&['Available now','Waiting for trigger'].includes(status(head))?head:null;
   return {policy,urgency,idx,order,story,done,known,status,next,stage,queue,waiting,mandatory,during,head:actionable,last,current,chapter,scheduledFor,children,available,needsReview,partial,
+    isLocal,localRegions:[...regs],chapterGroups,
     ready:!!next&&eligible(next)&&queue.length===0&&mandatory.length===0&&!firstFish,
     reason:r=>policy.protectedBy.has(r.id)?'Needed for '+policy.protectedBy.get(r.id).name+'.':missable(r)&&fields['defer.'+r.id]?'Returned for deadline review.':r.latestSafeMission===stage?'Its documented window closes at the next mission.':r.trigger&&!fields['trigger.'+r.id]?'Check for the in-game trigger before starting.':r.id===next?.id?'Next story step in this route.':fields['stage.'+r.id]?'Assigned to this stage in your playthrough.':r.recommendationReason||'Scheduled in this stage’s activity batch.'};
 }
