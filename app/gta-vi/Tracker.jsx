@@ -33,7 +33,7 @@ export default function Tracker({companion=false,desktopOnly=false}){
  const plan=useMemo(()=>createPlan(rows,fields,assets?.reqs),[rows,fields,assets]);
  const {idx,done,status,head,next,queue,story}=plan;
  useEffect(()=>{if(!selected)return;const close=e=>{if(e.key==='Escape')select('');};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[selected]);
- const visible=r=>fields.spoilers===false || (!(r.hidden||r.category==='Endings') && (!r.chapter || r.chapter<=plan.chapter))||done(r.id);
+ const visible=()=>true;
  const chosen=idx.get(selected);
  const tracked=rows.filter(track),checked=tracked.filter(r=>done(r.id));
  const recs=new Set([...queue,...plan.waiting,...(next&&['Available now','Waiting for trigger'].includes(status(next))?[next]:[])].map(r=>r.id));

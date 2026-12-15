@@ -1,3 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block');
 @import url('/gta-data/map/vendor/leaflet.css');
 @import url('/gta-data/map/vendor/MarkerCluster.css');
-.ga-atlas{background:#12252f;border:1px solid #495a60;border-radius:12px;overflow:hidden}.ga-canvas{height:clamp(360px,62vh,800px);background:#12252f;z-index:0}.ga-toolbar,.ga-selection,.ga-attrib{padding:9px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#1a292f}.ga-toolbar strong,.ga-selection strong{margin-right:auto}.ga-toolbar button,.ga-selection button{font-size:.875rem}.ga-label{color:#e2ebe5;text-shadow:0 1px 3px #0f1919,0 0 4px #0f1919;font-weight:650;font-size:12px;text-align:center;pointer-events:none}.ga-pin{border:2px solid #122325;border-radius:50%;background:#a7d6bf}.ga-pin.collect{background:#e2a2bf}.ga-pin.story{background:#f2bb79}.ga-pin.done{background:#79929d}.ga-cluster{display:grid;place-items:center;background:#b7dfc9;border:2px solid #314c41;border-radius:50%;font-weight:750;color:#182a24}.ga-attrib{font-size:.79rem;justify-content:space-between;color:#c0cccc}.ga-full{position:fixed;inset:0;z-index:1800;border:0;border-radius:0;display:flex;flex-direction:column}.ga-full .ga-canvas{flex:1;min-height:0}.ga-atlas .leaflet-control-zoom a{color:#17232a}.ga-atlas .leaflet-container a{color:#34494a}
+
+.ga-atlas{background:#12252f;border:1px solid #495a60;border-radius:12px;overflow:hidden}
+.ga-canvas{height:clamp(360px,62vh,800px);background:#12252f;z-index:0}
+.ga-toolbar,.ga-selection,.ga-attrib{padding:9px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#1a292f}
+.ga-toolbar strong,.ga-selection strong{margin-right:auto}
+.ga-toolbar button,.ga-selection button{font-size:.875rem}
+
+.ga-label{
+  color:#fff;font-weight:800;font-size:15px;line-height:1;white-space:nowrap;
+  text-align:center;pointer-events:none;
+  text-shadow:-1px -1px 0 #171717,1px -1px 0 #171717,-1px 1px 0 #171717,1px 1px 0 #171717,0 2px 4px rgba(0,0,0,.45);
+}
+
+.mg-marker{display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;box-shadow:none}
+.mg-shape{
+  position:relative;width:30px;height:30px;box-sizing:border-box;
+  display:grid;place-items:center;border:2.5px solid #171717;
+  background:var(--badge-bg,#e8dccb);color:#171717;
+  box-shadow:0 2px 3px rgba(0,0,0,.35);transition:transform .12s ease;
+  font-size:19px;line-height:1;flex:none;
+}
+.mg-circle{border-radius:50%}
+.mg-square{border-radius:7px}
+.mg-card{width:26px;height:32px;border-radius:5px;box-shadow:4px -3px 0 -1px #fff,4px -3px 0 1.5px #171717,0 2px 3px rgba(0,0,0,.35)}
+.mg-pin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:3px}
+.mg-pin > :not(.mg-dot){transform:rotate(45deg)}
+.mg-diamond{width:25px;height:25px;border-radius:5px;transform:rotate(45deg)}
+.mg-diamond > :not(.mg-dot){transform:rotate(-45deg)}
+
+.mg-shape:hover{transform:scale(1.08)}
+.mg-pin:hover{transform:rotate(-45deg) scale(1.08)}
+.mg-diamond:hover{transform:rotate(45deg) scale(1.08)}
+
+.mg-shape.has-ring{box-shadow:0 0 0 4px rgba(179,136,255,.4),0 2px 3px rgba(0,0,0,.35)}
+
+.mg-svg{width:18px;height:18px;display:block}
+.material-symbols-rounded{
+  font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;
+  font-size:19px;line-height:1;display:inline-block;white-space:nowrap;
+  -webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
+  font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 24;
+  color:currentColor;user-select:none;
+}
+
+.mg-dot{position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:#e53935;border:2px solid #171717;box-sizing:border-box}
+.mg-marker.is-done .mg-shape{opacity:.45;filter:grayscale(.55)}
+
+.ga-cluster{
+  width:30px;height:30px;box-sizing:border-box;border-radius:999px;background:#fff;
+  border:2.5px solid #171717;color:#171717;font-weight:800;font-size:12px;
+  display:grid;place-items:center;box-shadow:0 2px 3px rgba(0,0,0,.35);cursor:pointer;
+}
+.ga-cluster span{display:block;line-height:1}
+
+.ga-attrib{font-size:.79rem;justify-content:space-between;color:#c0cccc}
+.ga-full{position:fixed;inset:0;z-index:1800;border:0;border-radius:0;display:flex;flex-direction:column}
+.ga-full .ga-canvas{flex:1;min-height:0}
+.ga-atlas .leaflet-control-zoom a{color:#17232a;background:#fff;border-color:#ccc}
+.ga-atlas .leaflet-container a{color:#34494a}
+
+/* Dark theme */
+.cp[data-theme="dark"] .ga-atlas{background:#0d1418;border-color:#2d2633}
+.cp[data-theme="dark"] .ga-canvas{background:#0d1418}
+.cp[data-theme="dark"] .ga-toolbar,
+.cp[data-theme="dark"] .ga-selection,
+.cp[data-theme="dark"] .ga-attrib{background:#1a1720;color:#eae4ef;border-color:#2d2633}
+.cp[data-theme="dark"] .ga-atlas .leaflet-control-zoom a{background:#1e1a24;color:#eae4ef;border-color:#382f42}
+.cp[data-theme="dark"] .ga-atlas .leaflet-control-zoom a:hover{background:#282231}
+.cp[data-theme="dark"] .ga-cluster{background:#1e1a24;color:#f2eef5;border-color:#f2eef5}
+
+/* Darken the day tiles into a night map: amber roads, dark teal water, dark land */
+.cp[data-theme="dark"] .ga-canvas .leaflet-tile-pane{
+  filter:invert(1) hue-rotate(180deg) brightness(.88) contrast(.95) saturate(.9);
+}
