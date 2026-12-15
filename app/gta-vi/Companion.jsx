@@ -13,6 +13,27 @@ const color=r=>({'Story':'story','Collectibles':'collect','Missable':'risk','Act
 const required=r=>Boolean(r.official&&r.verification==='verified');
 const percent=(n,d)=>d?(n*100/d).toFixed(2)+'%':'0.00%';
 
+// Random encounters are unmarked flavour scenes: not on the 100% checklist and
+// not in the progress menu. Anchored match on category OR subcategory (the
+// catalog puts "Encounter leads" in category), plus structural id prefixes.
+const isEncounter=r=>{
+  const cat=String(r.category||'').trim();
+  const sub=String(r.subcategory||'').trim();
+  const id=String(r.id||'').trim();
+  const anchored=/^(random[\s_-]*(encounters?|events?)|encounters?(\s*leads?)?|encounter\s*leads?)$/i;
+  return anchored.test(cat)
+    || anchored.test(sub)
+    || /^encounter-/i.test(id)
+    || /^place-game-random-events/i.test(id)
+    || /^game:encounters?-/i.test(id);
+};
+// The one trophy-relevant exception: the UFO abduction unlocks
+// "The Truth Is Out There".
+const isUfoEncounter=r=>/ufo|alien abduction|truth is out there/i.test(
+  `${r.id||''} ${r.name||''} ${r.category||''} ${r.subcategory||''} ${r.description||''}`
+);
+const ignored=r=>isEncounter(r)&&!isUfoEncounter(r);
+
 export default function Companion({rows,plan,fields,save,toggle,write,visible,msg,undo,revert,dismiss,error,quickSkip}){
  const [theme,setTheme]=useState('light');
  const [tab,setTab]=useState('Route'),[filter,setFilter]=useState('All'),[query,search]=useState(''),[disabled,setDisabled]=useState(['Completed']),[limit,more]=useState(40);
@@ -65,7 +86,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  };
 
  const matching=useMemo(()=>rows.filter(r=>unlocked(r)&&(!query||searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))),[rows,plan,query]);
- const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
+ const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
@@ -73,11 +94,11 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const chronological=(a,b)=>(a.chapter??99)-(b.chapter??99)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
 
  const localOnly=r=>tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
- const list=matching.filter(r=>track(r)&&allow(r)&&(tab!=='Route'||plan.status(r)!=='Deferred')&&localOnly(r)).sort(chronological);
+ const list=matching.filter(r=>track(r)&&allow(r)&&(tab!=='Route'||plan.status(r)!=='Deferred')&&(tab!=='Route'||!ignored(r))&&localOnly(r)).sort(chronological);
 
  const candidates=[...plan.queue,plan.head,...list].filter(Boolean);
- const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&localOnly(r))
-   || candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now');
+ const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&!ignored(r)&&localOnly(r))
+   || candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&!ignored(r));
 
  const groups=new Map();
  for(const r of list.filter(r=>tab!=='Route'||r!==hero).slice(0,limit)){
