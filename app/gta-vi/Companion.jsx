@@ -27,8 +27,6 @@ const isEncounter=r=>{
     || /^place-game-random-events/i.test(id)
     || /^game:encounters?-/i.test(id);
 };
-// The one trophy-relevant exception: the UFO abduction unlocks
-// "The Truth Is Out There".
 const isUfoEncounter=r=>/ufo|alien abduction|truth is out there/i.test(
   `${r.id||''} ${r.name||''} ${r.category||''} ${r.subcategory||''} ${r.description||''}`
 );
@@ -85,7 +83,13 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    return r.deadlineEvent==='complete'?`Before finishing ${m}`:`Before starting ${m}`;
  };
 
- const matching=useMemo(()=>rows.filter(r=>unlocked(r)&&(!query||searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))),[rows,plan,query]);
+ // Search bypasses unlocked/locality/encounter/deferred filters so anything in
+ // the catalog — including mission-only or locked-in items like Donnie's
+ // packages — surfaces when typed. Filter pills still apply.
+ const matching=useMemo(()=>rows.filter(r=>query
+   ?searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' '))
+   :unlocked(r)
+ ),[rows,plan,query]);
  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
@@ -94,7 +98,11 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const chronological=(a,b)=>(a.chapter??99)-(b.chapter??99)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
 
  const localOnly=r=>tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
- const list=matching.filter(r=>track(r)&&allow(r)&&(tab!=='Route'||plan.status(r)!=='Deferred')&&(tab!=='Route'||!ignored(r))&&localOnly(r)).sort(chronological);
+ const list=matching.filter(r=>track(r)&&allow(r)&&
+   (query||tab!=='Route'||plan.status(r)!=='Deferred')&&
+   (query||tab!=='Route'||!ignored(r))&&
+   (query||localOnly(r))
+ ).sort(chronological);
 
  const candidates=[...plan.queue,plan.head,...list].filter(Boolean);
  const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&!ignored(r)&&localOnly(r))
@@ -103,7 +111,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const groups=new Map();
  for(const r of list.filter(r=>tab!=='Route'||r!==hero).slice(0,limit)){
    let label;
-   if(tab==='Checklist')label=r.category;
+   if(query||tab==='Checklist')label=r.category;
    else if(tab==='Route'){
      const during=r.inMission&&(r.inMission===plan.next?.id||r.inMission===plan.current?.id);
      const dm=plan.idx.get(r.inMission);
@@ -150,8 +158,8 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  <div className="cp-body"><div className="cp-map"><Atlas rows={pins} allRows={rows} selected={pins.includes(selected)?selected:null} focusToken={focus} onSelect={target} onDetails={inspect} onToggle={toggle} onLocate={location=>write({location})} location={fields.location} stops={fields.stops} isDone={done} pinClass={color} describe={describe} theme={theme}/>
  <div className="cp-rail" aria-label="Map layers">{layers.map(l=><button key={l} aria-pressed={!disabled.includes(l)} onClick={()=>setDisabled(disabled.includes(l)?disabled.filter(x=>x!==l):[...disabled,l])}>{l}</button>)}</div><div className="cp-legend">{layers.map((l,i)=><span key={l} style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{l}</span>)}</div></div>
  <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><h1>Recommended Route</h1><p>Chapter {plan.chapter} · {progress(chapter)} complete</p><nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
- <div className="cp-scroll">{error&&<p role="alert">{error}</p>}{tab==='Overview'?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
- {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
+ <div className="cp-scroll">{error&&<p role="alert">{error}</p>}{(tab==='Overview'&&!query)?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&!query&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
+ {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{query?'No matches for "'+query+'".':save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
  <footer><a href="/gta-vi/classic">Classic tracker · Profiles, route preferences &amp; backups ↗</a></footer></div></aside></div>
  {detail&&<div className="cp-overlay"><section role="dialog" aria-modal="true" aria-label="Objective details"><button autoFocus onClick={()=>inspect(null)}>Close</button><small>{detail.subcategory||detail.category}</small><h2>{detail.name}</h2><p>{describe(detail)}</p>{detail.walkthrough&&<p>{detail.walkthrough}</p>}<p>{[detail.region,detail.character,plan.status(detail)].filter(Boolean).join(' · ')}</p>{detail.coordinates&&<button onClick={()=>{target(detail);inspect(null);}}>Show on map</button>}</section></div>}
  {msg&&<div className="cp-toast" role="status">{msg} {undo&&<button onClick={revert}>Undo</button>}</div>}
