@@ -1,0 +1,425 @@
+{
+  "seed": "-764520313751052375",
+  "edition": "java",
+  "version": "26.2",
+  "verifiedOn": "2026-09-15",
+  "source": "SeedLander",
+  "mapUrl": "https://www.seedlander.com/map?map_seed=-764520313751052375&edition=java&version=26.2&dim=1",
+  "workerUrl": "https://www.seedlander.com/assets/sl/js/worldgen-worker-inline.js?ver=8",
+  "engineUrl": "https://www.seedlander.com/assets/sl/engine/seedlander.wasm?v=6",
+  "method": "SeedLander's own map engine; Java edition 1, version 0x1160, structure 92. hasShip decoded from bit 30 exactly as its map worker does.",
+  "coordinateMeaning": "End City approach coordinates, not the exact ship position. Returned Y=0 is a sentinel and is not published as a height.",
+  "search": {
+    "x": 0,
+    "z": 0,
+    "radius": 6000,
+    "limit": 0
+  },
+  "results": [
+    {
+      "reported": {
+        "x": 88,
+        "z": 1032
+      },
+      "hasShip": true,
+      "final": {
+        "x": 88,
+        "z": 1032
+      }
+    },
+    {
+      "reported": {
+        "x": 72,
+        "z": 1672
+      },
+      "hasShip": true,
+      "final": {
+        "x": 72,
+        "z": 1672
+      }
+    },
+    {
+      "reported": {
+        "x": 1688,
+        "z": -552
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 1320,
+        "z": -1192
+      },
+      "hasShip": true,
+      "final": {
+        "x": 1320,
+        "z": -1192
+      }
+    },
+    {
+      "reported": {
+        "x": -1224,
+        "z": 1384
+      },
+      "hasShip": true,
+      "final": {
+        "x": -1224,
+        "z": 1384
+      }
+    },
+    {
+      "reported": {
+        "x": -232,
+        "z": -2168
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 1944,
+        "z": 1000
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -1192,
+        "z": -1864
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 2056,
+        "z": -872
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 2296,
+        "z": -920
+      },
+      "hasShip": true,
+      "final": {
+        "x": 2296,
+        "z": -920
+      }
+    },
+    {
+      "reported": {
+        "x": 440,
+        "z": 2632
+      },
+      "hasShip": true,
+      "final": {
+        "x": 440,
+        "z": 2632
+      }
+    },
+    {
+      "reported": {
+        "x": -1848,
+        "z": 1992
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -2824,
+        "z": 40
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -2808,
+        "z": -312
+      },
+      "hasShip": true,
+      "final": {
+        "x": -2808,
+        "z": -312
+      }
+    },
+    {
+      "reported": {
+        "x": 1352,
+        "z": -2520
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 344,
+        "z": -2872
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -2824,
+        "z": -888
+      },
+      "hasShip": true,
+      "final": {
+        "x": -2824,
+        "z": -888
+      }
+    },
+    {
+      "reported": {
+        "x": 2936,
+        "z": -1192
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 3224,
+        "z": 376
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 1944,
+        "z": 2968
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -3112,
+        "z": 1976
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -3784,
+        "z": -216
+      },
+      "hasShip": true,
+      "final": {
+        "x": -3784,
+        "z": -216
+      }
+    },
+    {
+      "reported": {
+        "x": 664,
+        "z": 3864
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 8,
+        "z": -4120
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -3800,
+        "z": -1880
+      },
+      "hasShip": true,
+      "final": {
+        "x": -3800,
+        "z": -1880
+      }
+    },
+    {
+      "reported": {
+        "x": -3144,
+        "z": -3400
+      },
+      "hasShip": true,
+      "final": {
+        "x": -3144,
+        "z": -3400
+      }
+    },
+    {
+      "reported": {
+        "x": 4552,
+        "z": 1032
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 56,
+        "z": 4840
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 3912,
+        "z": 2936
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -3752,
+        "z": 3272
+      },
+      "hasShip": true,
+      "final": {
+        "x": -3752,
+        "z": 3272
+      }
+    },
+    {
+      "reported": {
+        "x": -2824,
+        "z": 4248
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 2024,
+        "z": -4776
+      },
+      "hasShip": true,
+      "final": {
+        "x": 2024,
+        "z": -4776
+      }
+    },
+    {
+      "reported": {
+        "x": 3000,
+        "z": -4424
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -5384,
+        "z": -248
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -4408,
+        "z": 3256
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -2152,
+        "z": -5048
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -2472,
+        "z": 4920
+      },
+      "hasShip": true,
+      "final": {
+        "x": -2472,
+        "z": 4920
+      }
+    },
+    {
+      "reported": {
+        "x": 5192,
+        "z": -1896
+      },
+      "hasShip": true,
+      "final": {
+        "x": 5192,
+        "z": -1896
+      }
+    },
+    {
+      "reported": {
+        "x": 5528,
+        "z": 664
+      },
+      "hasShip": true,
+      "final": {
+        "x": 5528,
+        "z": 664
+      }
+    },
+    {
+      "reported": {
+        "x": 5224,
+        "z": 2040
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 696,
+        "z": -5736
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 1640,
+        "z": 5560
+      },
+      "hasShip": true,
+      "final": {
+        "x": 1640,
+        "z": 5560
+      }
+    },
+    {
+      "reported": {
+        "x": 5768,
+        "z": 968
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 120,
+        "z": 5864
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": 3576,
+        "z": -4680
+      },
+      "hasShip": false
+    },
+    {
+      "reported": {
+        "x": -1208,
+        "z": 5784
+      },
+      "hasShip": true,
+      "final": {
+        "x": -1208,
+        "z": 5784
+      }
+    },
+    {
+      "reported": {
+        "x": -1528,
+        "z": -5752
+      },
+      "hasShip": true,
+      "final": {
+        "x": -1528,
+        "z": -5752
+      }
+    }
+  ]
+}

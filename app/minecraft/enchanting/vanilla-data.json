@@ -1,0 +1,4495 @@
+{
+  "version": "26.2",
+  "edition": "Java Edition",
+  "verifiedOn": "2026-09-08",
+  "source": {
+    "name": "Mojang Java 26.2 game data",
+    "manifest": "https://piston-meta.mojang.com/v1/packages/3592ebc61c6b6c33bb8228fe5a9e90221df0be68/26.2.json",
+    "client": "https://piston-data.mojang.com/v1/objects/2dc72797acbc1b63fc16a11c4ac393605f453754/client.jar",
+    "sha1": "2dc72797acbc1b63fc16a11c4ac393605f453754",
+    "anvilClass": "net/minecraft/world/inventory/AnvilMenu.class",
+    "tableClass": "net/minecraft/world/inventory/EnchantmentMenu.class",
+    "notes": "Default vanilla datapack only. Optional trade_rebalance datapack is excluded."
+  },
+  "items": [
+    {
+      "id": "bow",
+      "name": "Bow"
+    },
+    {
+      "id": "brush",
+      "name": "Brush"
+    },
+    {
+      "id": "carrot_on_a_stick",
+      "name": "Carrot on a Stick"
+    },
+    {
+      "id": "carved_pumpkin",
+      "name": "Carved Pumpkin"
+    },
+    {
+      "id": "chainmail_boots",
+      "name": "Chainmail Boots"
+    },
+    {
+      "id": "chainmail_chestplate",
+      "name": "Chainmail Chestplate"
+    },
+    {
+      "id": "chainmail_helmet",
+      "name": "Chainmail Helmet"
+    },
+    {
+      "id": "chainmail_leggings",
+      "name": "Chainmail Leggings"
+    },
+    {
+      "id": "compass",
+      "name": "Compass"
+    },
+    {
+      "id": "copper_axe",
+      "name": "Copper Axe"
+    },
+    {
+      "id": "copper_boots",
+      "name": "Copper Boots"
+    },
+    {
+      "id": "copper_chestplate",
+      "name": "Copper Chestplate"
+    },
+    {
+      "id": "copper_helmet",
+      "name": "Copper Helmet"
+    },
+    {
+      "id": "copper_hoe",
+      "name": "Copper Hoe"
+    },
+    {
+      "id": "copper_leggings",
+      "name": "Copper Leggings"
+    },
+    {
+      "id": "copper_pickaxe",
+      "name": "Copper Pickaxe"
+    },
+    {
+      "id": "copper_shovel",
+      "name": "Copper Shovel"
+    },
+    {
+      "id": "copper_spear",
+      "name": "Copper Spear"
+    },
+    {
+      "id": "copper_sword",
+      "name": "Copper Sword"
+    },
+    {
+      "id": "creeper_head",
+      "name": "Creeper Head"
+    },
+    {
+      "id": "crossbow",
+      "name": "Crossbow"
+    },
+    {
+      "id": "diamond_axe",
+      "name": "Diamond Axe"
+    },
+    {
+      "id": "diamond_boots",
+      "name": "Diamond Boots"
+    },
+    {
+      "id": "diamond_chestplate",
+      "name": "Diamond Chestplate"
+    },
+    {
+      "id": "diamond_helmet",
+      "name": "Diamond Helmet"
+    },
+    {
+      "id": "diamond_hoe",
+      "name": "Diamond Hoe"
+    },
+    {
+      "id": "diamond_leggings",
+      "name": "Diamond Leggings"
+    },
+    {
+      "id": "diamond_pickaxe",
+      "name": "Diamond Pickaxe"
+    },
+    {
+      "id": "diamond_shovel",
+      "name": "Diamond Shovel"
+    },
+    {
+      "id": "diamond_spear",
+      "name": "Diamond Spear"
+    },
+    {
+      "id": "diamond_sword",
+      "name": "Diamond Sword"
+    },
+    {
+      "id": "dragon_head",
+      "name": "Dragon Head"
+    },
+    {
+      "id": "elytra",
+      "name": "Elytra"
+    },
+    {
+      "id": "fishing_rod",
+      "name": "Fishing Rod"
+    },
+    {
+      "id": "flint_and_steel",
+      "name": "Flint and Steel"
+    },
+    {
+      "id": "golden_axe",
+      "name": "Golden Axe"
+    },
+    {
+      "id": "golden_boots",
+      "name": "Golden Boots"
+    },
+    {
+      "id": "golden_chestplate",
+      "name": "Golden Chestplate"
+    },
+    {
+      "id": "golden_helmet",
+      "name": "Golden Helmet"
+    },
+    {
+      "id": "golden_hoe",
+      "name": "Golden Hoe"
+    },
+    {
+      "id": "golden_leggings",
+      "name": "Golden Leggings"
+    },
+    {
+      "id": "golden_pickaxe",
+      "name": "Golden Pickaxe"
+    },
+    {
+      "id": "golden_shovel",
+      "name": "Golden Shovel"
+    },
+    {
+      "id": "golden_spear",
+      "name": "Golden Spear"
+    },
+    {
+      "id": "golden_sword",
+      "name": "Golden Sword"
+    },
+    {
+      "id": "iron_axe",
+      "name": "Iron Axe"
+    },
+    {
+      "id": "iron_boots",
+      "name": "Iron Boots"
+    },
+    {
+      "id": "iron_chestplate",
+      "name": "Iron Chestplate"
+    },
+    {
+      "id": "iron_helmet",
+      "name": "Iron Helmet"
+    },
+    {
+      "id": "iron_hoe",
+      "name": "Iron Hoe"
+    },
+    {
+      "id": "iron_leggings",
+      "name": "Iron Leggings"
+    },
+    {
+      "id": "iron_pickaxe",
+      "name": "Iron Pickaxe"
+    },
+    {
+      "id": "iron_shovel",
+      "name": "Iron Shovel"
+    },
+    {
+      "id": "iron_spear",
+      "name": "Iron Spear"
+    },
+    {
+      "id": "iron_sword",
+      "name": "Iron Sword"
+    },
+    {
+      "id": "leather_boots",
+      "name": "Leather Boots"
+    },
+    {
+      "id": "leather_chestplate",
+      "name": "Leather Tunic"
+    },
+    {
+      "id": "leather_helmet",
+      "name": "Leather Cap"
+    },
+    {
+      "id": "leather_leggings",
+      "name": "Leather Pants"
+    },
+    {
+      "id": "mace",
+      "name": "Mace"
+    },
+    {
+      "id": "netherite_axe",
+      "name": "Netherite Axe"
+    },
+    {
+      "id": "netherite_boots",
+      "name": "Netherite Boots"
+    },
+    {
+      "id": "netherite_chestplate",
+      "name": "Netherite Chestplate"
+    },
+    {
+      "id": "netherite_helmet",
+      "name": "Netherite Helmet"
+    },
+    {
+      "id": "netherite_hoe",
+      "name": "Netherite Hoe"
+    },
+    {
+      "id": "netherite_leggings",
+      "name": "Netherite Leggings"
+    },
+    {
+      "id": "netherite_pickaxe",
+      "name": "Netherite Pickaxe"
+    },
+    {
+      "id": "netherite_shovel",
+      "name": "Netherite Shovel"
+    },
+    {
+      "id": "netherite_spear",
+      "name": "Netherite Spear"
+    },
+    {
+      "id": "netherite_sword",
+      "name": "Netherite Sword"
+    },
+    {
+      "id": "piglin_head",
+      "name": "Piglin Head"
+    },
+    {
+      "id": "player_head",
+      "name": "Player Head"
+    },
+    {
+      "id": "shears",
+      "name": "Shears"
+    },
+    {
+      "id": "shield",
+      "name": "Shield"
+    },
+    {
+      "id": "skeleton_skull",
+      "name": "Skeleton Skull"
+    },
+    {
+      "id": "stone_axe",
+      "name": "Stone Axe"
+    },
+    {
+      "id": "stone_hoe",
+      "name": "Stone Hoe"
+    },
+    {
+      "id": "stone_pickaxe",
+      "name": "Stone Pickaxe"
+    },
+    {
+      "id": "stone_shovel",
+      "name": "Stone Shovel"
+    },
+    {
+      "id": "stone_spear",
+      "name": "Stone Spear"
+    },
+    {
+      "id": "stone_sword",
+      "name": "Stone Sword"
+    },
+    {
+      "id": "trident",
+      "name": "Trident"
+    },
+    {
+      "id": "turtle_helmet",
+      "name": "Turtle Shell"
+    },
+    {
+      "id": "warped_fungus_on_a_stick",
+      "name": "Warped Fungus on a Stick"
+    },
+    {
+      "id": "wither_skeleton_skull",
+      "name": "Wither Skeleton Skull"
+    },
+    {
+      "id": "wooden_axe",
+      "name": "Wooden Axe"
+    },
+    {
+      "id": "wooden_hoe",
+      "name": "Wooden Hoe"
+    },
+    {
+      "id": "wooden_pickaxe",
+      "name": "Wooden Pickaxe"
+    },
+    {
+      "id": "wooden_shovel",
+      "name": "Wooden Shovel"
+    },
+    {
+      "id": "wooden_spear",
+      "name": "Wooden Spear"
+    },
+    {
+      "id": "wooden_sword",
+      "name": "Wooden Sword"
+    },
+    {
+      "id": "zombie_head",
+      "name": "Zombie Head"
+    }
+  ],
+  "enchantments": [
+    {
+      "id": "aqua_affinity",
+      "name": "Aqua Affinity",
+      "maxLevel": 1,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 41,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "head"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 4,
+              "per_level_above_first": 4
+            },
+            "attribute": "minecraft:submerged_mining_speed",
+            "id": "minecraft:enchantment.aqua_affinity",
+            "operation": "add_multiplied_total"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/aqua_affinity.json"
+    },
+    {
+      "id": "bane_of_arthropods",
+      "name": "Bane of Arthropods",
+      "maxLevel": 5,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "mace"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [
+        "sharpness",
+        "smite",
+        "impaling",
+        "density",
+        "breach"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:damage": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2.5,
+                "per_level_above_first": 2.5
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:entity_type": "#minecraft:sensitive_to_bane_of_arthropods"
+              }
+            }
+          }
+        ],
+        "minecraft:post_attack": [
+          {
+            "affected": "victim",
+            "effect": {
+              "type": "minecraft:apply_mob_effect",
+              "max_amplifier": 3,
+              "max_duration": {
+                "type": "minecraft:linear",
+                "base": 1.5,
+                "per_level_above_first": 0.5
+              },
+              "min_amplifier": 3,
+              "min_duration": 1.5,
+              "to_apply": "minecraft:slowness"
+            },
+            "enchanted": "attacker",
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:entity_type": "#minecraft:sensitive_to_bane_of_arthropods"
+                  }
+                },
+                {
+                  "condition": "minecraft:damage_source_properties",
+                  "predicate": {
+                    "is_direct": true
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/bane_of_arthropods.json"
+    },
+    {
+      "id": "binding_curse",
+      "name": "Curse of Binding",
+      "maxLevel": 1,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "player_head",
+        "creeper_head",
+        "zombie_head",
+        "skeleton_skull",
+        "wither_skeleton_skull",
+        "dragon_head",
+        "piglin_head",
+        "carved_pumpkin"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "player_head",
+        "creeper_head",
+        "zombie_head",
+        "skeleton_skull",
+        "wither_skeleton_skull",
+        "dragon_head",
+        "piglin_head",
+        "carved_pumpkin"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": true,
+      "randomLoot": true,
+      "curse": true,
+      "minCost": {
+        "base": 25,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:prevent_armor_change": {}
+      },
+      "sourcePath": "data/minecraft/enchantment/binding_curse.json"
+    },
+    {
+      "id": "blast_protection",
+      "name": "Blast Protection",
+      "maxLevel": 4,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [
+        "protection",
+        "fire_protection",
+        "projectile_protection"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 13,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 0.15,
+              "per_level_above_first": 0.15
+            },
+            "attribute": "minecraft:explosion_knockback_resistance",
+            "id": "minecraft:enchantment.blast_protection",
+            "operation": "add_value"
+          }
+        ],
+        "minecraft:damage_protection": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2,
+                "per_level_above_first": 2
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "minecraft:is_explosion"
+                  },
+                  {
+                    "expected": false,
+                    "id": "minecraft:bypasses_invulnerability"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/blast_protection.json"
+    },
+    {
+      "id": "breach",
+      "name": "Breach",
+      "maxLevel": 4,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "mace"
+      ],
+      "primaryItems": [
+        "mace"
+      ],
+      "conflicts": [
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "impaling",
+        "density"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:armor_effectiveness": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": -0.15,
+                "per_level_above_first": -0.15
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/breach.json"
+    },
+    {
+      "id": "channeling",
+      "name": "Channeling",
+      "maxLevel": 1,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "trident"
+      ],
+      "primaryItems": [
+        "trident"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 25,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:hit_block": [
+          {
+            "effect": {
+              "type": "minecraft:all_of",
+              "effects": [
+                {
+                  "type": "minecraft:summon_entity",
+                  "entity": "minecraft:lightning_bolt"
+                },
+                {
+                  "type": "minecraft:play_sound",
+                  "pitch": 1,
+                  "sound": "minecraft:item.trident.thunder",
+                  "volume": 5
+                }
+              ]
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:weather_check",
+                  "thundering": true
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:entity_type": "minecraft:trident"
+                  }
+                },
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "block": {
+                      "blocks": "#minecraft:lightning_rods"
+                    },
+                    "can_see_sky": true
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "minecraft:post_attack": [
+          {
+            "affected": "victim",
+            "effect": {
+              "type": "minecraft:all_of",
+              "effects": [
+                {
+                  "type": "minecraft:summon_entity",
+                  "entity": "minecraft:lightning_bolt"
+                },
+                {
+                  "type": "minecraft:play_sound",
+                  "pitch": 1,
+                  "sound": "minecraft:item.trident.thunder",
+                  "volume": 5
+                }
+              ]
+            },
+            "enchanted": "attacker",
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:weather_check",
+                  "thundering": true
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:location": {
+                      "can_see_sky": true
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "direct_attacker",
+                  "predicate": {
+                    "minecraft:entity_type": "minecraft:trident"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/channeling.json"
+    },
+    {
+      "id": "density",
+      "name": "Density",
+      "maxLevel": 5,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "mace"
+      ],
+      "primaryItems": [
+        "mace"
+      ],
+      "conflicts": [
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "impaling",
+        "breach"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:smash_damage_per_fallen_block": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 0.5,
+                "per_level_above_first": 0.5
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/density.json"
+    },
+    {
+      "id": "depth_strider",
+      "name": "Depth Strider",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "conflicts": [
+        "frost_walker"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "feet"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 0.33333334,
+              "per_level_above_first": 0.33333334
+            },
+            "attribute": "minecraft:water_movement_efficiency",
+            "id": "minecraft:enchantment.depth_strider",
+            "operation": "add_value"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/depth_strider.json"
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "maxLevel": 5,
+      "weight": 10,
+      "anvilItemMultiplier": 1,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "shears"
+      ],
+      "primaryItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "shears"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 51,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:levels_squared",
+              "added": 1
+            },
+            "attribute": "minecraft:mining_efficiency",
+            "id": "minecraft:enchantment.efficiency",
+            "operation": "add_value"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/efficiency.json"
+    },
+    {
+      "id": "feather_falling",
+      "name": "Feather Falling",
+      "maxLevel": 4,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 6
+      },
+      "maxCost": {
+        "base": 11,
+        "per_level_above_first": 6
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:damage_protection": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 3,
+                "per_level_above_first": 3
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "minecraft:is_fall"
+                  },
+                  {
+                    "expected": false,
+                    "id": "minecraft:bypasses_invulnerability"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/feather_falling.json"
+    },
+    {
+      "id": "fire_aspect",
+      "name": "Fire Aspect",
+      "maxLevel": 2,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "mace"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 20
+      },
+      "maxCost": {
+        "base": 60,
+        "per_level_above_first": 20
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:post_attack": [
+          {
+            "affected": "victim",
+            "effect": {
+              "type": "minecraft:ignite",
+              "duration": {
+                "type": "minecraft:linear",
+                "base": 4,
+                "per_level_above_first": 4
+              }
+            },
+            "enchanted": "attacker",
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "is_direct": true
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/fire_aspect.json"
+    },
+    {
+      "id": "fire_protection",
+      "name": "Fire Protection",
+      "maxLevel": 4,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [
+        "protection",
+        "blast_protection",
+        "projectile_protection"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 18,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": -0.15,
+              "per_level_above_first": -0.15
+            },
+            "attribute": "minecraft:burning_time",
+            "id": "minecraft:enchantment.fire_protection",
+            "operation": "add_multiplied_base"
+          }
+        ],
+        "minecraft:damage_protection": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2,
+                "per_level_above_first": 2
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:damage_source_properties",
+                  "predicate": {
+                    "tags": [
+                      {
+                        "expected": true,
+                        "id": "minecraft:is_fire"
+                      },
+                      {
+                        "expected": false,
+                        "id": "minecraft:bypasses_invulnerability"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/fire_protection.json"
+    },
+    {
+      "id": "flame",
+      "name": "Flame",
+      "maxLevel": 1,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "bow"
+      ],
+      "primaryItems": [
+        "bow"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 20,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:projectile_spawned": [
+          {
+            "effect": {
+              "type": "minecraft:ignite",
+              "duration": 100
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/flame.json"
+    },
+    {
+      "id": "fortune",
+      "name": "Fortune",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe"
+      ],
+      "primaryItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe"
+      ],
+      "conflicts": [
+        "silk_touch"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "sourcePath": "data/minecraft/enchantment/fortune.json"
+    },
+    {
+      "id": "frost_walker",
+      "name": "Frost Walker",
+      "maxLevel": 2,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "conflicts": [
+        "depth_strider"
+      ],
+      "table": false,
+      "treasure": true,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "feet"
+      ],
+      "effects": {
+        "minecraft:damage_immunity": [
+          {
+            "effect": {},
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "minecraft:burn_from_stepping"
+                  },
+                  {
+                    "expected": false,
+                    "id": "minecraft:bypasses_invulnerability"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "minecraft:location_changed": [
+          {
+            "effect": {
+              "type": "minecraft:replace_disk",
+              "block_state": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:frosted_ice",
+                  "Properties": {
+                    "age": "0"
+                  }
+                }
+              },
+              "height": 1,
+              "offset": [
+                0,
+                -1,
+                0
+              ],
+              "predicate": {
+                "type": "minecraft:all_of",
+                "predicates": [
+                  {
+                    "type": "minecraft:matching_block_tag",
+                    "offset": [
+                      0,
+                      1,
+                      0
+                    ],
+                    "tag": "minecraft:air"
+                  },
+                  {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": "minecraft:water"
+                  },
+                  {
+                    "type": "minecraft:matching_fluids",
+                    "fluids": "minecraft:water"
+                  },
+                  {
+                    "type": "minecraft:unobstructed"
+                  }
+                ]
+              },
+              "radius": {
+                "type": "minecraft:clamped",
+                "max": 16,
+                "min": 0,
+                "value": {
+                  "type": "minecraft:linear",
+                  "base": 3,
+                  "per_level_above_first": 1
+                }
+              },
+              "trigger_game_event": "minecraft:block_place"
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:flags": {
+                      "is_on_ground": true
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:vehicle": {}
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/frost_walker.json"
+    },
+    {
+      "id": "impaling",
+      "name": "Impaling",
+      "maxLevel": 5,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "trident"
+      ],
+      "primaryItems": [
+        "trident"
+      ],
+      "conflicts": [
+        "sharpness",
+        "smite",
+        "bane_of_arthropods",
+        "density",
+        "breach"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 21,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:damage": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2.5,
+                "per_level_above_first": 2.5
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:entity_type": "#minecraft:sensitive_to_impaling"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/impaling.json"
+    },
+    {
+      "id": "infinity",
+      "name": "Infinity",
+      "maxLevel": 1,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "bow"
+      ],
+      "primaryItems": [
+        "bow"
+      ],
+      "conflicts": [
+        "mending"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 20,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:ammo_use": [
+          {
+            "effect": {
+              "type": "minecraft:set",
+              "value": 0
+            },
+            "requirements": {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:arrow"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/infinity.json"
+    },
+    {
+      "id": "knockback",
+      "name": "Knockback",
+      "maxLevel": 2,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 20
+      },
+      "maxCost": {
+        "base": 55,
+        "per_level_above_first": 20
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:knockback": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/knockback.json"
+    },
+    {
+      "id": "looting",
+      "name": "Looting",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:equipment_drops": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 0.01,
+                "per_level_above_first": 0.01
+              }
+            },
+            "enchanted": "attacker",
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "attacker",
+              "predicate": {
+                "minecraft:entity_type": "minecraft:player"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/looting.json"
+    },
+    {
+      "id": "loyalty",
+      "name": "Loyalty",
+      "maxLevel": 3,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "trident"
+      ],
+      "primaryItems": [
+        "trident"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 12,
+        "per_level_above_first": 7
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:trident_return_acceleration": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/loyalty.json"
+    },
+    {
+      "id": "luck_of_the_sea",
+      "name": "Luck of the Sea",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "fishing_rod"
+      ],
+      "primaryItems": [
+        "fishing_rod"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:fishing_luck_bonus": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/luck_of_the_sea.json"
+    },
+    {
+      "id": "lunge",
+      "name": "Lunge",
+      "maxLevel": 3,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "primaryItems": [
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "hand"
+      ],
+      "effects": {
+        "minecraft:post_piercing_attack": [
+          {
+            "effect": {
+              "type": "minecraft:all_of",
+              "effects": [
+                {
+                  "type": "minecraft:change_item_damage",
+                  "amount": 1
+                },
+                {
+                  "type": "minecraft:apply_exhaustion",
+                  "amount": {
+                    "type": "minecraft:linear",
+                    "base": 4,
+                    "per_level_above_first": 4
+                  }
+                },
+                {
+                  "type": "minecraft:apply_impulse",
+                  "coordinate_scale": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "direction": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "magnitude": {
+                    "type": "minecraft:linear",
+                    "base": 0.458,
+                    "per_level_above_first": 0.458
+                  }
+                },
+                {
+                  "type": "minecraft:play_sound",
+                  "pitch": 1,
+                  "sound": [
+                    "minecraft:item.spear.lunge_1",
+                    "minecraft:item.spear.lunge_2",
+                    "minecraft:item.spear.lunge_3"
+                  ],
+                  "volume": 1
+                }
+              ]
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:vehicle": {}
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:flags": {
+                      "is_fall_flying": false
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:flags": {
+                      "is_in_water": false
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:inverted",
+                      "term": {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                          "minecraft:type_specific/player": {}
+                        }
+                      }
+                    },
+                    {
+                      "condition": "minecraft:entity_properties",
+                      "entity": "this",
+                      "predicate": {
+                        "minecraft:type_specific/player": {
+                          "gamemode": [
+                            "creative"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "condition": "minecraft:entity_properties",
+                      "entity": "this",
+                      "predicate": {
+                        "minecraft:type_specific/player": {
+                          "food": {
+                            "level": {
+                              "min": 7
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/lunge.json"
+    },
+    {
+      "id": "lure",
+      "name": "Lure",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "fishing_rod"
+      ],
+      "primaryItems": [
+        "fishing_rod"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:fishing_time_reduction": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 5,
+                "per_level_above_first": 5
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/lure.json"
+    },
+    {
+      "id": "mending",
+      "name": "Mending",
+      "maxLevel": 1,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 25,
+        "per_level_above_first": 25
+      },
+      "maxCost": {
+        "base": 75,
+        "per_level_above_first": 25
+      },
+      "slots": [
+        "any"
+      ],
+      "effects": {
+        "minecraft:repair_with_xp": [
+          {
+            "effect": {
+              "type": "minecraft:multiply",
+              "factor": 2
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/mending.json"
+    },
+    {
+      "id": "multishot",
+      "name": "Multishot",
+      "maxLevel": 1,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "crossbow"
+      ],
+      "primaryItems": [
+        "crossbow"
+      ],
+      "conflicts": [
+        "piercing"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 20,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:projectile_count": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2,
+                "per_level_above_first": 2
+              }
+            }
+          }
+        ],
+        "minecraft:projectile_spread": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 10,
+                "per_level_above_first": 10
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/multishot.json"
+    },
+    {
+      "id": "piercing",
+      "name": "Piercing",
+      "maxLevel": 4,
+      "weight": 10,
+      "anvilItemMultiplier": 1,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "crossbow"
+      ],
+      "primaryItems": [
+        "crossbow"
+      ],
+      "conflicts": [
+        "multishot"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:projectile_piercing": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/piercing.json"
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "maxLevel": 5,
+      "weight": 10,
+      "anvilItemMultiplier": 1,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "bow"
+      ],
+      "primaryItems": [
+        "bow"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 16,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:damage": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 0.5
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "direct_attacker",
+              "predicate": {
+                "minecraft:entity_type": "#minecraft:arrows"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/power.json"
+    },
+    {
+      "id": "projectile_protection",
+      "name": "Projectile Protection",
+      "maxLevel": 4,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [
+        "protection",
+        "blast_protection",
+        "fire_protection"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 3,
+        "per_level_above_first": 6
+      },
+      "maxCost": {
+        "base": 9,
+        "per_level_above_first": 6
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:damage_protection": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2,
+                "per_level_above_first": 2
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": true,
+                    "id": "minecraft:is_projectile"
+                  },
+                  {
+                    "expected": false,
+                    "id": "minecraft:bypasses_invulnerability"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/projectile_protection.json"
+    },
+    {
+      "id": "protection",
+      "name": "Protection",
+      "maxLevel": 4,
+      "weight": 10,
+      "anvilItemMultiplier": 1,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [
+        "blast_protection",
+        "fire_protection",
+        "projectile_protection"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 11
+      },
+      "maxCost": {
+        "base": 12,
+        "per_level_above_first": 11
+      },
+      "slots": [
+        "armor"
+      ],
+      "effects": {
+        "minecraft:damage_protection": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:damage_source_properties",
+              "predicate": {
+                "tags": [
+                  {
+                    "expected": false,
+                    "id": "minecraft:bypasses_invulnerability"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/protection.json"
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "maxLevel": 2,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "bow"
+      ],
+      "primaryItems": [
+        "bow"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 12,
+        "per_level_above_first": 20
+      },
+      "maxCost": {
+        "base": 37,
+        "per_level_above_first": 20
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:knockback": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "direct_attacker",
+              "predicate": {
+                "minecraft:entity_type": "#minecraft:arrows"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/punch.json"
+    },
+    {
+      "id": "quick_charge",
+      "name": "Quick Charge",
+      "maxLevel": 3,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "crossbow"
+      ],
+      "primaryItems": [
+        "crossbow"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 12,
+        "per_level_above_first": 20
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand",
+        "offhand"
+      ],
+      "effects": {
+        "minecraft:crossbow_charge_time": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": -0.25,
+            "per_level_above_first": -0.25
+          }
+        },
+        "minecraft:crossbow_charging_sounds": [
+          {
+            "end": "minecraft:item.crossbow.loading_end",
+            "start": "minecraft:item.crossbow.quick_charge_1"
+          },
+          {
+            "end": "minecraft:item.crossbow.loading_end",
+            "start": "minecraft:item.crossbow.quick_charge_2"
+          },
+          {
+            "end": "minecraft:item.crossbow.loading_end",
+            "start": "minecraft:item.crossbow.quick_charge_3"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/quick_charge.json"
+    },
+    {
+      "id": "respiration",
+      "name": "Respiration",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 40,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "head"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 1,
+              "per_level_above_first": 1
+            },
+            "attribute": "minecraft:oxygen_bonus",
+            "id": "minecraft:enchantment.respiration",
+            "operation": "add_value"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/respiration.json"
+    },
+    {
+      "id": "riptide",
+      "name": "Riptide",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "trident"
+      ],
+      "primaryItems": [
+        "trident"
+      ],
+      "conflicts": [
+        "loyalty",
+        "channeling"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 17,
+        "per_level_above_first": 7
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "hand"
+      ],
+      "effects": {
+        "minecraft:trident_sound": [
+          "minecraft:item.trident.riptide_1",
+          "minecraft:item.trident.riptide_2",
+          "minecraft:item.trident.riptide_3"
+        ],
+        "minecraft:trident_spin_attack_strength": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 0.75
+          }
+        }
+      },
+      "sourcePath": "data/minecraft/enchantment/riptide.json"
+    },
+    {
+      "id": "sharpness",
+      "name": "Sharpness",
+      "maxLevel": 5,
+      "weight": 10,
+      "anvilItemMultiplier": 1,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [
+        "smite",
+        "bane_of_arthropods",
+        "impaling",
+        "density",
+        "breach"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 1,
+        "per_level_above_first": 11
+      },
+      "maxCost": {
+        "base": 21,
+        "per_level_above_first": 11
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:damage": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 0.5
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/sharpness.json"
+    },
+    {
+      "id": "silk_touch",
+      "name": "Silk Touch",
+      "maxLevel": 1,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe"
+      ],
+      "primaryItems": [
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe"
+      ],
+      "conflicts": [
+        "fortune"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:block_experience": [
+          {
+            "effect": {
+              "type": "minecraft:set",
+              "value": 0
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/silk_touch.json"
+    },
+    {
+      "id": "smite",
+      "name": "Smite",
+      "maxLevel": 5,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "mace"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [
+        "sharpness",
+        "bane_of_arthropods",
+        "impaling",
+        "density",
+        "breach"
+      ],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:damage": [
+          {
+            "effect": {
+              "type": "minecraft:add",
+              "value": {
+                "type": "minecraft:linear",
+                "base": 2.5,
+                "per_level_above_first": 2.5
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:entity_type": "#minecraft:sensitive_to_smite"
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/smite.json"
+    },
+    {
+      "id": "soul_speed",
+      "name": "Soul Speed",
+      "maxLevel": 3,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": false,
+      "randomLoot": false,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 10
+      },
+      "maxCost": {
+        "base": 25,
+        "per_level_above_first": 10
+      },
+      "slots": [
+        "feet"
+      ],
+      "effects": {
+        "minecraft:location_changed": [
+          {
+            "effect": {
+              "type": "minecraft:all_of",
+              "effects": [
+                {
+                  "type": "minecraft:attribute",
+                  "amount": {
+                    "type": "minecraft:linear",
+                    "base": 0.0405,
+                    "per_level_above_first": 0.0105
+                  },
+                  "attribute": "minecraft:movement_speed",
+                  "id": "minecraft:enchantment.soul_speed",
+                  "operation": "add_value"
+                },
+                {
+                  "type": "minecraft:attribute",
+                  "amount": 1,
+                  "attribute": "minecraft:movement_efficiency",
+                  "id": "minecraft:enchantment.soul_speed",
+                  "operation": "add_value"
+                }
+              ]
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                      "minecraft:vehicle": {}
+                    }
+                  }
+                },
+                {
+                  "condition": "minecraft:any_of",
+                  "terms": [
+                    {
+                      "condition": "minecraft:all_of",
+                      "terms": [
+                        {
+                          "active": true,
+                          "condition": "minecraft:enchantment_active_check"
+                        },
+                        {
+                          "condition": "minecraft:entity_properties",
+                          "entity": "this",
+                          "predicate": {
+                            "minecraft:flags": {
+                              "is_flying": false
+                            }
+                          }
+                        },
+                        {
+                          "condition": "minecraft:any_of",
+                          "terms": [
+                            {
+                              "condition": "minecraft:entity_properties",
+                              "entity": "this",
+                              "predicate": {
+                                "minecraft:movement_affected_by": {
+                                  "block": {
+                                    "blocks": "#minecraft:soul_speed_blocks"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "condition": "minecraft:entity_properties",
+                              "entity": "this",
+                              "predicate": {
+                                "minecraft:flags": {
+                                  "is_on_ground": false
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "condition": "minecraft:all_of",
+                      "terms": [
+                        {
+                          "active": false,
+                          "condition": "minecraft:enchantment_active_check"
+                        },
+                        {
+                          "condition": "minecraft:entity_properties",
+                          "entity": "this",
+                          "predicate": {
+                            "minecraft:flags": {
+                              "is_flying": false
+                            },
+                            "minecraft:movement_affected_by": {
+                              "block": {
+                                "blocks": "#minecraft:soul_speed_blocks"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "effect": {
+              "type": "minecraft:change_item_damage",
+              "amount": 1
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "chance": {
+                    "type": "minecraft:enchantment_level",
+                    "amount": 0.04
+                  },
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:flags": {
+                      "is_on_ground": true
+                    },
+                    "minecraft:movement_affected_by": {
+                      "block": {
+                        "blocks": "#minecraft:soul_speed_blocks"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "minecraft:tick": [
+          {
+            "effect": {
+              "type": "minecraft:spawn_particles",
+              "horizontal_position": {
+                "type": "in_bounding_box"
+              },
+              "horizontal_velocity": {
+                "movement_scale": -0.2
+              },
+              "particle": {
+                "type": "minecraft:soul"
+              },
+              "speed": 1,
+              "vertical_position": {
+                "type": "entity_position",
+                "offset": 0.1
+              },
+              "vertical_velocity": {
+                "base": 0.1
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "this",
+              "predicate": {
+                "minecraft:flags": {
+                  "is_flying": false,
+                  "is_on_ground": true
+                },
+                "minecraft:movement": {
+                  "horizontal_speed": {
+                    "min": 0.000009999999747378752
+                  }
+                },
+                "minecraft:movement_affected_by": {
+                  "block": {
+                    "blocks": "#minecraft:soul_speed_blocks"
+                  }
+                },
+                "minecraft:periodic_tick": 5
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "minecraft:play_sound",
+              "pitch": {
+                "type": "minecraft:uniform",
+                "max_exclusive": 1,
+                "min_inclusive": 0.6
+              },
+              "sound": "minecraft:particle.soul_escape",
+              "volume": 0.6
+            },
+            "requirements": {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "chance": 0.35,
+                  "condition": "minecraft:random_chance"
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "minecraft:flags": {
+                      "is_flying": false,
+                      "is_on_ground": true
+                    },
+                    "minecraft:movement": {
+                      "horizontal_speed": {
+                        "min": 0.000009999999747378752
+                      }
+                    },
+                    "minecraft:movement_affected_by": {
+                      "block": {
+                        "blocks": "#minecraft:soul_speed_blocks"
+                      }
+                    },
+                    "minecraft:periodic_tick": 5
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/soul_speed.json"
+    },
+    {
+      "id": "sweeping_edge",
+      "name": "Sweeping Edge",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword"
+      ],
+      "primaryItems": [
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 20,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:fraction",
+              "denominator": {
+                "type": "minecraft:linear",
+                "base": 2,
+                "per_level_above_first": 1
+              },
+              "numerator": {
+                "type": "minecraft:linear",
+                "base": 1,
+                "per_level_above_first": 1
+              }
+            },
+            "attribute": "minecraft:sweeping_damage_ratio",
+            "id": "minecraft:enchantment.sweeping_edge",
+            "operation": "add_value"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/sweeping_edge.json"
+    },
+    {
+      "id": "swift_sneak",
+      "name": "Swift Sneak",
+      "maxLevel": 3,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings"
+      ],
+      "primaryItems": [
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": false,
+      "randomLoot": false,
+      "curse": false,
+      "minCost": {
+        "base": 25,
+        "per_level_above_first": 25
+      },
+      "maxCost": {
+        "base": 75,
+        "per_level_above_first": 25
+      },
+      "slots": [
+        "legs"
+      ],
+      "effects": {
+        "minecraft:attributes": [
+          {
+            "amount": {
+              "type": "minecraft:linear",
+              "base": 0.15,
+              "per_level_above_first": 0.15
+            },
+            "attribute": "minecraft:sneaking_speed",
+            "id": "minecraft:enchantment.swift_sneak",
+            "operation": "add_value"
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/swift_sneak.json"
+    },
+    {
+      "id": "thorns",
+      "name": "Thorns",
+      "maxLevel": 3,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet"
+      ],
+      "primaryItems": [
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 10,
+        "per_level_above_first": 20
+      },
+      "maxCost": {
+        "base": 60,
+        "per_level_above_first": 20
+      },
+      "slots": [
+        "any"
+      ],
+      "effects": {
+        "minecraft:post_attack": [
+          {
+            "affected": "attacker",
+            "effect": {
+              "type": "minecraft:all_of",
+              "effects": [
+                {
+                  "type": "minecraft:damage_entity",
+                  "damage_type": "minecraft:thorns",
+                  "max_damage": 5,
+                  "min_damage": 1
+                },
+                {
+                  "type": "minecraft:change_item_damage",
+                  "amount": 2
+                }
+              ]
+            },
+            "enchanted": "victim",
+            "requirements": {
+              "chance": {
+                "type": "minecraft:enchantment_level",
+                "amount": {
+                  "type": "minecraft:linear",
+                  "base": 0.15,
+                  "per_level_above_first": 0.15
+                }
+              },
+              "condition": "minecraft:random_chance"
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/thorns.json"
+    },
+    {
+      "id": "unbreaking",
+      "name": "Unbreaking",
+      "maxLevel": 3,
+      "weight": 5,
+      "anvilItemMultiplier": 2,
+      "anvilBookMultiplier": 1,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear"
+      ],
+      "conflicts": [],
+      "table": true,
+      "treasure": false,
+      "villager": true,
+      "randomLoot": true,
+      "curse": false,
+      "minCost": {
+        "base": 5,
+        "per_level_above_first": 8
+      },
+      "maxCost": {
+        "base": 55,
+        "per_level_above_first": 8
+      },
+      "slots": [
+        "any"
+      ],
+      "effects": {
+        "minecraft:item_damage": [
+          {
+            "effect": {
+              "type": "minecraft:remove_binomial",
+              "chance": {
+                "type": "minecraft:fraction",
+                "denominator": {
+                  "type": "minecraft:linear",
+                  "base": 10,
+                  "per_level_above_first": 5
+                },
+                "numerator": {
+                  "type": "minecraft:linear",
+                  "base": 2,
+                  "per_level_above_first": 2
+                }
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:match_tool",
+              "predicate": {
+                "items": "#minecraft:enchantable/armor"
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "minecraft:remove_binomial",
+              "chance": {
+                "type": "minecraft:fraction",
+                "denominator": {
+                  "type": "minecraft:linear",
+                  "base": 2,
+                  "per_level_above_first": 1
+                },
+                "numerator": {
+                  "type": "minecraft:linear",
+                  "base": 1,
+                  "per_level_above_first": 1
+                }
+              }
+            },
+            "requirements": {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "minecraft:match_tool",
+                "predicate": {
+                  "items": "#minecraft:enchantable/armor"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/unbreaking.json"
+    },
+    {
+      "id": "vanishing_curse",
+      "name": "Curse of Vanishing",
+      "maxLevel": 1,
+      "weight": 1,
+      "anvilItemMultiplier": 8,
+      "anvilBookMultiplier": 4,
+      "supportedItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "compass",
+        "carved_pumpkin",
+        "player_head",
+        "creeper_head",
+        "zombie_head",
+        "skeleton_skull",
+        "wither_skeleton_skull",
+        "dragon_head",
+        "piglin_head"
+      ],
+      "primaryItems": [
+        "leather_boots",
+        "copper_boots",
+        "chainmail_boots",
+        "golden_boots",
+        "iron_boots",
+        "diamond_boots",
+        "netherite_boots",
+        "leather_leggings",
+        "copper_leggings",
+        "chainmail_leggings",
+        "golden_leggings",
+        "iron_leggings",
+        "diamond_leggings",
+        "netherite_leggings",
+        "leather_chestplate",
+        "copper_chestplate",
+        "chainmail_chestplate",
+        "golden_chestplate",
+        "iron_chestplate",
+        "diamond_chestplate",
+        "netherite_chestplate",
+        "leather_helmet",
+        "copper_helmet",
+        "chainmail_helmet",
+        "golden_helmet",
+        "iron_helmet",
+        "diamond_helmet",
+        "netherite_helmet",
+        "turtle_helmet",
+        "elytra",
+        "shield",
+        "diamond_sword",
+        "stone_sword",
+        "golden_sword",
+        "netherite_sword",
+        "wooden_sword",
+        "iron_sword",
+        "copper_sword",
+        "diamond_axe",
+        "stone_axe",
+        "golden_axe",
+        "netherite_axe",
+        "wooden_axe",
+        "iron_axe",
+        "copper_axe",
+        "diamond_pickaxe",
+        "stone_pickaxe",
+        "golden_pickaxe",
+        "netherite_pickaxe",
+        "wooden_pickaxe",
+        "iron_pickaxe",
+        "copper_pickaxe",
+        "diamond_shovel",
+        "stone_shovel",
+        "golden_shovel",
+        "netherite_shovel",
+        "wooden_shovel",
+        "iron_shovel",
+        "copper_shovel",
+        "diamond_hoe",
+        "stone_hoe",
+        "golden_hoe",
+        "netherite_hoe",
+        "wooden_hoe",
+        "iron_hoe",
+        "copper_hoe",
+        "bow",
+        "crossbow",
+        "trident",
+        "flint_and_steel",
+        "shears",
+        "brush",
+        "fishing_rod",
+        "carrot_on_a_stick",
+        "warped_fungus_on_a_stick",
+        "mace",
+        "diamond_spear",
+        "stone_spear",
+        "golden_spear",
+        "netherite_spear",
+        "wooden_spear",
+        "iron_spear",
+        "copper_spear",
+        "compass",
+        "carved_pumpkin",
+        "player_head",
+        "creeper_head",
+        "zombie_head",
+        "skeleton_skull",
+        "wither_skeleton_skull",
+        "dragon_head",
+        "piglin_head"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": true,
+      "randomLoot": true,
+      "curse": true,
+      "minCost": {
+        "base": 25,
+        "per_level_above_first": 0
+      },
+      "maxCost": {
+        "base": 50,
+        "per_level_above_first": 0
+      },
+      "slots": [
+        "any"
+      ],
+      "effects": {
+        "minecraft:prevent_equipment_drop": {}
+      },
+      "sourcePath": "data/minecraft/enchantment/vanishing_curse.json"
+    },
+    {
+      "id": "wind_burst",
+      "name": "Wind Burst",
+      "maxLevel": 3,
+      "weight": 2,
+      "anvilItemMultiplier": 4,
+      "anvilBookMultiplier": 2,
+      "supportedItems": [
+        "mace"
+      ],
+      "primaryItems": [
+        "mace"
+      ],
+      "conflicts": [],
+      "table": false,
+      "treasure": true,
+      "villager": false,
+      "randomLoot": false,
+      "curse": false,
+      "minCost": {
+        "base": 15,
+        "per_level_above_first": 9
+      },
+      "maxCost": {
+        "base": 65,
+        "per_level_above_first": 9
+      },
+      "slots": [
+        "mainhand"
+      ],
+      "effects": {
+        "minecraft:post_attack": [
+          {
+            "affected": "attacker",
+            "effect": {
+              "type": "minecraft:explode",
+              "block_interaction": "trigger",
+              "immune_blocks": "#minecraft:blocks_wind_charge_explosions",
+              "knockback_multiplier": {
+                "type": "minecraft:lookup",
+                "fallback": {
+                  "type": "minecraft:linear",
+                  "base": 1.5,
+                  "per_level_above_first": 0.35
+                },
+                "values": [
+                  1.2,
+                  1.75,
+                  2.2
+                ]
+              },
+              "large_particle": {
+                "type": "minecraft:gust_emitter_large"
+              },
+              "radius": 3.5,
+              "small_particle": {
+                "type": "minecraft:gust_emitter_small"
+              },
+              "sound": "minecraft:entity.wind_charge.wind_burst"
+            },
+            "enchanted": "attacker",
+            "requirements": {
+              "condition": "minecraft:entity_properties",
+              "entity": "direct_attacker",
+              "predicate": {
+                "minecraft:flags": {
+                  "is_flying": false
+                },
+                "minecraft:movement": {
+                  "fall_distance": {
+                    "min": 1.5
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "sourcePath": "data/minecraft/enchantment/wind_burst.json"
+    }
+  ]
+}
