@@ -10,7 +10,7 @@ const points=rows.flatMap(r=>r.coordinates?[r.coordinates,...(r.additionalLocati
 const xs=points.map(p=>(p.x+16384)/32),ys=points.map(p=>(16384-p.y)/32);
 const extent=[Math.floor(Math.min(...xs)-30),Math.floor(Math.min(...ys)-30),Math.ceil(Math.max(...xs)+30),Math.ceil(Math.max(...ys)+30)];
 const levels=[];
-for(let z=0;z<=3;z++){
+for(let z=0;z<=5;z++){
  const unit=256/2**z, minX=Math.max(0,Math.floor(extent[0]/unit)),maxX=Math.min(4*2**z-1,Math.floor(extent[2]/unit)),minY=Math.max(0,Math.floor(extent[1]/unit)),maxY=Math.min(4*2**z-1,Math.floor(extent[3]/unit));
  levels.push([minX,minY,maxX,maxY]);
  for(let x=minX;x<=maxX;x+=4)for(let y=minY;y<=maxY;y+=4){
