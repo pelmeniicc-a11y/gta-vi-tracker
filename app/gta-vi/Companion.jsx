@@ -39,6 +39,12 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const [theme,setTheme]=useState('light');
  const [tab,setTab]=useState('Route'),[filter,setFilter]=useState('All'),[query,search]=useState(''),[disabled,setDisabled]=useState(['Completed']),[limit,more]=useState(40);
  const [selected,select]=useState(null),[detail,inspect]=useState(null),[focus,refocus]=useState(0);
+ const [hiddenDone,setHiddenDone]=useState(new Set());
+ function refreshRoute(){
+   setHiddenDone(new Set(rows.filter(done).map(r=>r.id)));
+   if(filter==='Completed')setFilter('All');
+   more(40);
+ }
  const [mapCategory,setMapCategory]=useState('');
  const [mapCharacter,setMapCharacter]=useState('');
  useEffect(()=>{try{const t=localStorage.getItem('gta-theme');if(t==='dark'||t==='light')setTheme(t);}catch{}},[]);
@@ -106,6 +112,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
 
  const localOnly=r=>tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
  const list=matching.filter(r=>track(r)&&allow(r)&&
+   (tab!=='Route'||!done(r)||!hiddenDone.has(r.id))&&
    (query||tab!=='Route'||plan.status(r)!=='Deferred')&&
    (query||tab!=='Route'||!ignored(r))&&
    (query||localOnly(r))
@@ -181,7 +188,10 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    {layers.map(l=><button key={l} aria-pressed={!disabled.includes(l)} onClick={()=>setDisabled(disabled.includes(l)?disabled.filter(x=>x!==l):[...disabled,l])}>{l}</button>)}
   </div>
  </div><div className="cp-legend">{layers.map((l,i)=><span key={l} style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{l}</span>)}</div></div>
- <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><h1>Recommended Route</h1><p>Chapter {plan.chapter} · {progress(chapter)} complete</p><nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
+ <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><div className="cp-route-title">
+   <h1>Recommended Route</h1>
+   {tab==='Route'&&<button onClick={refreshRoute} title="Hide checked items from this route">↻ Refresh</button>}
+ </div><p>Chapter {plan.chapter} · {progress(chapter)} complete</p><nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{if(tab==='Route'&&(f==='All'||f==='Completed'))setHiddenDone(new Set());setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
  <div className="cp-scroll">{error&&<p role="alert">{error}</p>}{(tab==='Overview'&&!query)?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&!query&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
  {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{query?'No matches for "'+query+'".':save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
  <footer><a href="/classic">Classic tracker · Profiles, route preferences &amp; backups ↗</a></footer></div></aside></div>
