@@ -16,3 +16,5 @@ Mission anchor: GTA 6 Companion by Shipmind Labs, https://github.com/shipmindlab
 Official requirement data adapted from GTA Atlas, https://atlasgta.com/data/ and https://atlasgta.com/data/completion.json (CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/). The separately published requirements JSON retains this license. Thresholds checked against PowerPyx.
 Compendium and script facts: LeonidaPedia, https://leonidapedia.wiki/downloads/game-data and https://leonidapedia.wiki/downloads/use-the-data (published developer-use guidance; no blanket open license assumed).
 Walkthrough and discovery references: PowerPyx, VI Field Guide, GTACorner, GTABase, PC Gamer, GTA-6-Map.org, VI Mapper, GTAScoop, linked gameplay videos and Rockstar Support. Individual entries link to their source pages. Article text, screenshots, music, and commercial game map imagery are not distributed under the tracker licenses.
+
+Map pictograms: Google Material Design Icons via @material-design-icons/svg 0.14.15, Apache 2.0. See map/icons/LICENSE.txt.
