@@ -204543,30 +204543,31 @@
     "equipment": "Medium Saltwater Lure",
     "region": "Leonida Straits lighthouse",
     "coordinates": {
-      "x": -7056,
-      "y": -5910
+      "x": 2445,
+      "y": 2819
     },
     "prerequisites": [
       "mission-catch-a-bigger-fish"
     ],
-    "trigger": "Open the fishing area in Cal’s latest text.",
-    "walkthrough": "Catch a Atlantic Spadefish heavier than 6 lb with the Medium Saltwater Lure in the marked water at Leonida Straits lighthouse. Send Cal the photo before releasing the fish.",
-    "thresholdGrams": 2721.552,
-    "recommendedStage": "mission-crosstown-traffic",
+    "trigger": "Open the fishing area in Cal's latest text.",
+    "walkthrough": "Catch an Atlantic Spadefish heavier than 12 lb 4 oz with the Medium Saltwater Lure in the marked water at Leonida Straits. Send Cal the photo before releasing the fish.",
+    "thresholdGrams": 5533.832,
+    "recommendedStage": "mission-safe-word",
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "game-file-derived",
-    "locationConfidence": "unverified",
+    "locationConfidence": "approximate",
     "sourceVersion": "2026-12-16",
     "upstreamId": "cal-atlantic-spadefish",
     "dateAcquired": "2026-12-16",
     "sourceIds": [
       "guide",
       "leonidapedia",
-      "gta-6-map.org"
+      "gta-6-map.org",
+      "open-gta-6-map"
     ],
-    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
+    "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
     "importChecksum": "df607c9d4b4146e50063fcb62ce45320f045671c46b7971e200b38be01643b01"
   },
@@ -204585,13 +204586,13 @@
     "equipment": "Medium Freshwater Lure",
     "region": "Buckskin Swamp ford",
     "coordinates": {
-      "x": -10086,
-      "y": -7605
+      "x": -2086,
+      "y": 4515
     },
     "prerequisites": [
       "cal-atlantic-spadefish"
     ],
-    "trigger": "Open the fishing area in Cal’s latest text.",
+    "trigger": "Open the fishing area in Cal's latest text.",
     "walkthrough": "Catch a Channel Catfish heavier than 6 lb 2 oz with the Medium Freshwater Lure in the marked water at Buckskin Swamp ford. Send Cal the photo before releasing the fish.",
     "thresholdGrams": 2778.251,
     "recommendedStage": "mission-clonin-keys-makin-gs",
@@ -204627,8 +204628,8 @@
     "equipment": "Large Saltwater Lure",
     "region": "Southern Catalan Key",
     "coordinates": {
-      "x": 11368,
-      "y": -11700
+      "x": -8256,
+      "y": -6906
     },
     "prerequisites": [
       "cal-channel-catfish"
@@ -204669,8 +204670,8 @@
     "equipment": "Large Saltwater Lure",
     "region": "Off Ocean Beach",
     "coordinates": {
-      "x": 7648,
-      "y": -12334
+      "x": -3971,
+      "y": 1542
     },
     "prerequisites": [
       "cal-permit"
@@ -204710,8 +204711,8 @@
     ],
     "region": "Coastal Auto Care, Key Lento",
     "coordinates": {
-      "x": -2000,
-      "y": -5500
+      "x": -3080,
+      "y": -6636
     },
     "walkthrough": "Speak to Joey, then collect the car in the yard.",
     "recommendedStage": "mission-bird-in-the-hand",

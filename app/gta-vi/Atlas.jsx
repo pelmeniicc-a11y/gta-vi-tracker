@@ -103,7 +103,6 @@ export default function Atlas(props){
         chunkDelay:30,
         maxClusterRadius:18,
         showCoverageOnHover:false,
-        removeOutsideVisibleBounds:true,
         animate:true,
         spiderfyOnMaxZoom:true,
         zoomToBoundsOnClick:true,
@@ -198,6 +197,10 @@ export default function Atlas(props){
 
     clusters.clearLayers();
     clusters.addLayers(list);
+    if(list.length){
+      const bounds=clusters.getBounds();
+      map.fitBounds(bounds,{padding:[40,40],maxZoom:4});
+    }
   },[rows,loaded]);
 
   useEffect(()=>{
