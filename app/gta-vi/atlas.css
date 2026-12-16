@@ -22,7 +22,7 @@
 .mg-circle{border-radius:50%}
 .mg-svg{display:block;width:17px;height:17px;pointer-events:none}
 .mg-marker img.mg-svg{max-width:none}
-.mg-cutout{border:0;background:var(--badge-bg);color:var(--badge-bg)}
+.mg-cutout{border:0;background:transparent;color:var(--badge-bg)}
 .mg-cutout .mg-svg{width:26px;height:26px;overflow:visible}
 .mg-cutout svg>path:first-child:not([stroke]){stroke:#080808;stroke-width:1.4px}
 .mg-marker:hover .mg-shape,.mg-marker:focus-visible .mg-shape{scale:1.14}

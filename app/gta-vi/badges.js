@@ -58,13 +58,13 @@ const rules = [
   // Magazines / books
   { test: (c, t) => /magazine|book|comic/.test(t), shape: 'card', bg: '#bfe3ff', icon: book, kind: 'book' },
 
-  // Kenton's treasures / doubloons — mapgenie doubloons icon
+  // Kenton's treasures / doubloons
   { test: (c, t) => /doubloon|kenton|treasure|gold bar/.test(t), shape: 'circle', bg: '#ffd65c', icon: coin, kind: 'treasure' },
 
   // Geographies of Trash
   { test: (c, t) => /trash|armchair|bucket|cone|fridge|mattress|pallet|tire|tv\b|wheel|chair|container/.test(t), shape: 'circle', bg: '#d6d6d6', icon: trash, kind: 'trash' },
 
-  // Illegal operations / gangs — mapgenie gang icons
+  // Illegal operations / gangs
   { test: (c, t) => /kingfisher|kolt|m7\b|polilla|san4san|ptt|guardia|crew|gang|illegal|stash/.test(t), shape: 'diamond', bg: '#ffd65c', icon: gang, kind: 'gang' },
 
   // Story / side missions — pink and purple pins
@@ -74,16 +74,16 @@ const rules = [
   // Random encounters
   { test: (c) => /random|encounter/.test(c), shape: 'diamond', bg: '#ffd65c', icon: MS('warning'), kind: 'encounter' },
 
-  // Safehouse / property — teal pin, mapgenie safe_house
+  // Safehouse / property — teal pin
   { test: (c, t) => /safehouse|apartment|house|home|property|residence|garage for sale|owned garage/.test(t), shape: 'pin', bg: '#4fd1c5', icon: MS('home'), kind: 'property' },
 
-  // Stunts — mapgenie stunt_jumps icon
+  // Stunts
   { test: (c, t) => /stunt jump|stunt/.test(t), shape: 'diamond', bg: '#ffb26b', icon: ramp, kind: 'stunt' },
   { test: (c, t) => /base jump|basejump/.test(t), shape: 'diamond', bg: '#9be7a6', icon: parachute, kind: 'basejump' },
   { test: (c, t) => /knife flight|knife-flight/.test(t), shape: 'diamond', bg: '#bfe3ff', icon: plane, kind: 'knife' },
   { test: (c, t) => /under the bridge/.test(t), shape: 'circle', bg: '#bfe3ff', icon: bridge, kind: 'bridge' },
 
-  // Activities — mapgenie activity_racing / mc_* icons
+  // Activities
   { test: (c, t) => /race|racing|circuit|time trial|rally|derby|mudder/.test(t), shape: 'circle', bg: '#ffd65c', icon: MS('flag'), kind: 'race' },
   { test: (c, t) => /shooting range|shooting|range/.test(t), shape: 'circle', bg: '#ffb3b3', icon: MS('track_changes'), kind: 'shooting' },
   { test: (c, t) => /golf/.test(t), shape: 'circle', bg: '#9be7a6', icon: MS('golf_course'), kind: 'golf' },
@@ -98,7 +98,7 @@ const rules = [
   // Exploration
   { test: (c, t) => /exploration|point of interest|optional quest|pawn/.test(t), shape: 'diamond', bg: '#ffd65c', icon: MS('search'), kind: 'explore' },
 
-  // Vehicles — mapgenie mod_shop / garages / pay_n_spray icons
+  // Vehicles
   { test: (c, t) => /electric charger|ev charger|charging station|charger/.test(t), shape: 'square', bg: '#9be7a6', icon: MS('ev_station'), kind: 'charger' },
   { test: (c, t) => /gas station|fuel|petrol|gas\b/.test(t), shape: 'circle', bg: '#ffd65c', icon: MS('local_gas_station'), kind: 'gas' },
   { test: (c, t) => /car wash|carwash/.test(t), shape: 'circle', bg: '#9be7f2', icon: MS('local_car_wash'), kind: 'carwash' },
@@ -111,7 +111,7 @@ const rules = [
   { test: (c, t) => /standout vehicle|wyman|moses|randy|bonus vehicle|edition/.test(t), shape: 'circle', bg: '#c9b3ff', icon: car, kind: 'vehicle' },
   { test: (c, t) => /car\b|vehicle/.test(t), shape: 'circle', bg: '#c9b3ff', icon: car, kind: 'vehicle' },
 
-  // Weapons — pale pink pin, mapgenie ammu_nations icon
+  // Weapons — pale pink pin
   { test: (c, t) => /ammu|gun|weapon|rifle|pistol|smg/.test(t), shape: 'pin', bg: '#ffc6d9', icon: MS('gps_fixed'), kind: 'weapon' },
 
   // Style
@@ -122,11 +122,11 @@ const rules = [
   { test: (c, t) => /electronics|headphone/.test(t), shape: 'circle', bg: '#d6d6d6', icon: MS('headphones'), kind: 'electronics' },
   { test: (c, t) => /watch/.test(t), shape: 'circle', bg: '#d6d6d6', icon: MS('watch'), kind: 'watch' },
 
-  // Robberies / money — mapgenie banks / pawn icons
+  // Robberies / money
   { test: (c, t) => /bank|payday|jewel|pawn|robbery|stick-up|drop-off/.test(t), shape: 'circle', bg: '#9be7a6', icon: MS('account_balance'), kind: 'robbery' },
   { test: (c, t) => /atm|cash machine/.test(t), shape: 'circle', bg: '#bfe3ff', icon: MS('local_atm'), kind: 'atm' },
 
-  // Food & drink — mapgenie fast_food / cafes / bar icons
+  // Food & drink
   { test: (c, t) => /bar\b|cocktail|liquor|nightclub/.test(t), shape: 'circle', bg: '#d9b3ff', icon: MS('local_bar'), kind: 'bar' },
   { test: (c, t) => /cafe|coffee/.test(t), shape: 'circle', bg: '#e9dfcf', icon: MS('local_cafe'), kind: 'cafe' },
   { test: (c, t) => /fast food|burger|pizza|taco|restaurant|street food|food/.test(t), shape: 'circle', bg: '#ffd65c', icon: MS('restaurant'), kind: 'food' },
@@ -142,7 +142,7 @@ const rules = [
   { test: (c, t) => /marina|boat|dock|harbor/.test(t), shape: 'circle', bg: '#9be7f2', icon: MS('sailing'), kind: 'marina' },
   { test: (c, t) => /airport|plane|aircraft|flight/.test(t), shape: 'circle', bg: '#bfe3ff', icon: MS('flight'), kind: 'airport' },
 
-  // Fallback — mapgenie default location marker
+  // Fallback
   { test: () => true, shape: 'pin', bg: '#e8dccb', icon: MS('location_on'), kind: 'default' },
 ];
 
@@ -175,5 +175,4 @@ export function badgeFor(r) {
     ['story','side','encounter','default'].includes(hit.kind) ? 'circle' : 'square';
   return {...hit, shape, bg:colors[hit.kind] || hit.bg,
     missable:Boolean(r.latestSafeMission || r.missable || /missable/i.test(r.subcategory || ''))};
-}
 }
