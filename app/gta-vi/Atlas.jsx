@@ -97,31 +97,7 @@ export default function Atlas(props){
         }).addTo(map);
       }
 
-      const clusters=L.markerClusterGroup({
-        chunkedLoading:true,
-        chunkInterval:150,
-        chunkDelay:30,
-        maxClusterRadius:18,
-        showCoverageOnHover:false,
-        animate:true,
-        spiderfyOnMaxZoom:true,
-        zoomToBoundsOnClick:true,
-        spiderfyDistanceMultiplier:1.8,
-        iconCreateFunction:c=>{
-          const markers=c.getAllChildMarkers();
-          const names=markers.slice(0,4).map(m=>m.options.title).filter(Boolean);
-          const title=names.length
-            ? names.join(', ')+(markers.length>4?`, +${markers.length-4} more`:'')
-            : `${markers.length} objectives`;
-          const safeTitle=title.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-          return L.divIcon({
-            className:'ga-cluster',
-            html:`<span title="${safeTitle}">${c.getChildCount()}</span>`,
-            iconSize:[30,30],
-            iconAnchor:[15,15],
-          });
-        },
-      }).addTo(map);
+      const clusters=L.layerGroup().addTo(map);
 
       const overlay=L.layerGroup().addTo(map);
 
