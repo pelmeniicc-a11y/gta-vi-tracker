@@ -12694,23 +12694,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "051b5326a2f88e83963868b9e76f57ad66c011812e357fa51accb03afc2298d9",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "051b5326a2f88e83963868b9e76f57ad66c011812e357fa51accb03afc2298d9"
   },
   {
     "id": "menu-vehicles-declasse500",
@@ -12728,23 +12723,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "0e2d6ff2785cb50f7f5086868f79a5c93d2b55d0a458e7c71ac7f6a0a22164e5",
-    "coordinates": {
-      "x": -5746,
-      "y": -2979
-    }
+    "importChecksum": "0e2d6ff2785cb50f7f5086868f79a5c93d2b55d0a458e7c71ac7f6a0a22164e5"
   },
   {
     "id": "menu-vehicles-tulip",
@@ -13000,23 +12990,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a0d87f8f68ab32fbd377cf97210ed4c95438a4dc5386baabff56c4621d128948",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "a0d87f8f68ab32fbd377cf97210ed4c95438a4dc5386baabff56c4621d128948"
   },
   {
     "id": "menu-vehicles-ganado",
@@ -13136,23 +13121,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "8bd4cbcd9d9cc35cd6c2156d719be6f61d1efd88355cbd94943df8a4fda4a0cd",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "8bd4cbcd9d9cc35cd6c2156d719be6f61d1efd88355cbd94943df8a4fda4a0cd"
   },
   {
     "id": "menu-vehicles-manana",
@@ -13170,23 +13150,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "adcad0b8e85a1e06709ad60e0986f5d6adbe2ce07b6e670f42efe116644fe680",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "adcad0b8e85a1e06709ad60e0986f5d6adbe2ce07b6e670f42efe116644fe680"
   },
   {
     "id": "menu-vehicles-phoenix",
@@ -13874,23 +13849,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3f69d923a7d7f53fcb87102f572044b25cd08f1e3a4ca50762d51f1fcc09b49b",
-    "coordinates": {
-      "x": -5746,
-      "y": -2979
-    }
+    "importChecksum": "3f69d923a7d7f53fcb87102f572044b25cd08f1e3a4ca50762d51f1fcc09b49b"
   },
   {
     "id": "menu-vehicles-caracara4x4",
@@ -14520,23 +14490,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d49cc4f857d2b020fe1d34e0d4124c9054e7a1bca01b8f2199487f8bbdf60dc5",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "d49cc4f857d2b020fe1d34e0d4124c9054e7a1bca01b8f2199487f8bbdf60dc5"
   },
   {
     "id": "menu-vehicles-feroci",
@@ -14923,23 +14888,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "eb812554e82af468a758f1258b3e354fdb19684d3e63194153e83d4a02fb3b16",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "eb812554e82af468a758f1258b3e354fdb19684d3e63194153e83d4a02fb3b16"
   },
   {
     "id": "menu-vehicles-raiden",
@@ -15224,23 +15184,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "c3ac054fea63f9b46e98857859a1327c23a88213c026e4a6ea406aa41c69c5fb",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "c3ac054fea63f9b46e98857859a1327c23a88213c026e4a6ea406aa41c69c5fb"
   },
   {
     "id": "menu-vehicles-woodland",
@@ -15802,23 +15757,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "e42bb6f384aa3355d382e18a2114588487daa8cbcab808047de3d0fa4ae7b7b9",
-    "coordinates": {
-      "x": -3,
-      "y": -1002
-    }
+    "importChecksum": "e42bb6f384aa3355d382e18a2114588487daa8cbcab808047de3d0fa4ae7b7b9"
   },
   {
     "id": "menu-vehicles-italirsx",
@@ -16176,23 +16126,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b9cd9416aa817fe52fad552a2186fac09146f2c1231e9705c166854d4838c26a",
-    "coordinates": {
-      "x": 2012,
-      "y": 1785
-    }
+    "importChecksum": "b9cd9416aa817fe52fad552a2186fac09146f2c1231e9705c166854d4838c26a"
   },
   {
     "id": "menu-vehicles-crawler",
@@ -16244,23 +16189,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1468883f6c9e5497c01cb033866b0204d533652fcc14dc86f33381271c316504",
-    "coordinates": {
-      "x": -1191,
-      "y": 703
-    }
+    "importChecksum": "1468883f6c9e5497c01cb033866b0204d533652fcc14dc86f33381271c316504"
   },
   {
     "id": "menu-vehicles-dubsta",
@@ -17298,23 +17238,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "024c02d48b6db46967ab7bad6b4ba89efdf8f36e37d90665d0fcc1fd81054e55",
-    "coordinates": {
-      "x": -5948,
-      "y": 4527
-    }
+    "importChecksum": "024c02d48b6db46967ab7bad6b4ba89efdf8f36e37d90665d0fcc1fd81054e55"
   },
   {
     "id": "menu-vehicles-mobility",
@@ -17502,7 +17437,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
@@ -17514,11 +17449,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b200625a1faa0349eb7480e4b5b9c2ba03e0a3d32e4714f5bb9297c97a2ce6b2",
-    "coordinates": {
-      "x": -1174.4,
-      "y": 3740.8
-    }
+    "importChecksum": "b200625a1faa0349eb7480e4b5b9c2ba03e0a3d32e4714f5bb9297c97a2ce6b2"
   },
   {
     "id": "menu-vehicles-cruiser",
@@ -18143,23 +18074,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "ae5d1af4a1f5ea8d51f88c8278c8a6ba9416324b4f2b7d620a4b2c80f1c5848e",
-    "coordinates": {
-      "x": -202,
-      "y": 1933
-    }
+    "importChecksum": "ae5d1af4a1f5ea8d51f88c8278c8a6ba9416324b4f2b7d620a4b2c80f1c5848e"
   },
   {
     "id": "menu-vehicles-verus",
@@ -19726,23 +19652,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2ba394b114815b165257479bddae20e41a31a3bcc8b5fb5958f3702b97dbe982",
-    "coordinates": {
-      "x": -3298,
-      "y": 4243
-    }
+    "importChecksum": "2ba394b114815b165257479bddae20e41a31a3bcc8b5fb5958f3702b97dbe982"
   },
   {
     "id": "menu-vehicles-tiptruck",
@@ -20255,23 +20176,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "aad9976c9b0e83b46b0aa4acb57a77c8c4e039243f5a46b40615a6efb7c93cfc",
-    "coordinates": {
-      "x": 1729,
-      "y": 1052
-    }
+    "importChecksum": "aad9976c9b0e83b46b0aa4acb57a77c8c4e039243f5a46b40615a6efb7c93cfc"
   },
   {
     "id": "menu-vehicles-telehandler",
@@ -20512,23 +20428,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "bc166195440e37bb6cfab0a9011cba8c3b2abf8836e4c0c6821fe6fc54933b5a",
-    "coordinates": {
-      "x": -5639,
-      "y": 6760
-    }
+    "importChecksum": "bc166195440e37bb6cfab0a9011cba8c3b2abf8836e4c0c6821fe6fc54933b5a"
   },
   {
     "id": "menu-vehicles-stockade",
@@ -21007,23 +20918,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "f3eeaa48ed0b03576052f5a9558c3e5801452ebd929a85eb82c7bcfffb00e964",
-    "coordinates": {
-      "x": -677,
-      "y": 1232
-    }
+    "importChecksum": "f3eeaa48ed0b03576052f5a9558c3e5801452ebd929a85eb82c7bcfffb00e964"
   },
   {
     "id": "menu-vehicles-airbus",
@@ -21241,22 +21147,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "75d39415b00bc741a32f6cdc318865aa9477474976efea854862a33c2b4d135a",
-    "coordinates": {
-      "x": 1385,
-      "y": 1369
-    }
+    "importChecksum": "75d39415b00bc741a32f6cdc318865aa9477474976efea854862a33c2b4d135a"
   },
   {
     "id": "menu-vehicles-vehiclepreset-thrax-char-andrewnode-preset1",
@@ -21661,7 +21562,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -21672,11 +21573,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "23760391cc35b234b7d59ac3a0f4448b0cf9c1df3518751d6a7083a517cdf1e9",
-    "coordinates": {
-      "x": -4402,
-      "y": 7360
-    }
+    "importChecksum": "23760391cc35b234b7d59ac3a0f4448b0cf9c1df3518751d6a7083a517cdf1e9"
   },
   {
     "id": "menu-vehicles-vehiclepreset-emerus-cmp-cartheftring-preset1",
@@ -21827,22 +21724,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "136811561660ca8a64a4ad8b4bef49831a31bf1d93d9afcdf6a9cd66fe66fadd",
-    "coordinates": {
-      "x": -4933,
-      "y": 8231
-    }
+    "importChecksum": "136811561660ca8a64a4ad8b4bef49831a31bf1d93d9afcdf6a9cd66fe66fadd"
   },
   {
     "id": "menu-vehicles-vehiclepreset-jugular-excon-rarevehicles-preset1",
@@ -22379,22 +22271,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d3ce5d31f45d176bc323fbee3e09c1357cb0fcc238346676b221bc9e9595ee09",
-    "coordinates": {
-      "x": -7480,
-      "y": -4682
-    }
+    "importChecksum": "d3ce5d31f45d176bc323fbee3e09c1357cb0fcc238346676b221bc9e9595ee09"
   },
   {
     "id": "menu-vehicles-vehiclepreset-cypher-unique-crosstown-statusauto-preset1",
@@ -22413,22 +22300,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "0977ad16ea24f1bd19ea5af38faa951d5c8d27e95ba87599593d36a23755de3c",
-    "coordinates": {
-      "x": -2661,
-      "y": 4166
-    }
+    "importChecksum": "0977ad16ea24f1bd19ea5af38faa951d5c8d27e95ba87599593d36a23755de3c"
   },
   {
     "id": "menu-vehicles-vehiclepreset-dominator7-unique-kellycounty-racecar-preset1",
@@ -22567,7 +22449,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -22578,11 +22460,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a3dcee6a90eb7ad667fc61058083dea178ce37187fa90736410361454eded386",
-    "coordinates": {
-      "x": -7172,
-      "y": -2420
-    }
+    "importChecksum": "a3dcee6a90eb7ad667fc61058083dea178ce37187fa90736410361454eded386"
   },
   {
     "id": "menu-vehicles-vehiclepreset-lectro-amb-gasgarage-preset1",
@@ -22601,22 +22479,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "fdbc6b4b2cca00423e669ffaff483c9f7e5824b3189ae806c4783586f2de689c",
-    "coordinates": {
-      "x": -1098,
-      "y": 731
-    }
+    "importChecksum": "fdbc6b4b2cca00423e669ffaff483c9f7e5824b3189ae806c4783586f2de689c"
   },
   {
     "id": "menu-vehicles-vehiclepreset-sanchez-csc-drt-cnvy-preset1",
@@ -22911,7 +22784,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -22922,11 +22795,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "37d466013906fa1cbaa8f6b0546c49ef08c1080e51a0e4ac1e2cdadc8bc4aca6",
-    "coordinates": {
-      "x": 97,
-      "y": 497
-    }
+    "importChecksum": "37d466013906fa1cbaa8f6b0546c49ef08c1080e51a0e4ac1e2cdadc8bc4aca6"
   },
   {
     "id": "menu-vehicles-vehiclepreset-walton-ambrosiaraces-preset3",
@@ -23129,22 +22998,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "0050269d83eabd7806bd2733876ad673c5e1550435f325255ac32eb7e8c8afc8",
-    "coordinates": {
-      "x": -202,
-      "y": 1933
-    }
+    "importChecksum": "0050269d83eabd7806bd2733876ad673c5e1550435f325255ac32eb7e8c8afc8"
   },
   {
     "id": "menu-vehicles-vehiclepreset-marshall-mudclubraces-preset2",
@@ -23192,22 +23056,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2bdc6e327b61375018a943c88b49e6c9116cca58e3863aab5819bb059ecd48ea",
-    "coordinates": {
-      "x": -7480,
-      "y": -4682
-    }
+    "importChecksum": "2bdc6e327b61375018a943c88b49e6c9116cca58e3863aab5819bb059ecd48ea"
   },
   {
     "id": "menu-vehicles-vehiclepreset-windsor2-cmp-san4san-rec-studio-preset1",
@@ -23611,22 +23470,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "40c6fd477eda59cee8cce06d7f53bb9ca737c2d2e9e5246dc0a3086f0458741d",
-    "coordinates": {
-      "x": -1486,
-      "y": 5373
-    }
+    "importChecksum": "40c6fd477eda59cee8cce06d7f53bb9ca737c2d2e9e5246dc0a3086f0458741d"
   },
   {
     "id": "menu-vehicles-vehiclepreset-picador-excon-abandoned-trainyard-preset1",
@@ -23674,22 +23528,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "be28c5433adbfe9601740bba11e1b88d322654e2b3350dc83ace8af074d2d33f",
-    "coordinates": {
-      "x": -5948,
-      "y": 4527
-    }
+    "importChecksum": "be28c5433adbfe9601740bba11e1b88d322654e2b3350dc83ace8af074d2d33f"
   },
   {
     "id": "menu-vehicles-vehiclepreset-stallion-unique-waningsands-restomod-preset1",
@@ -24221,22 +24070,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "8bfe5fc62a3b6cf6490e4f785447d4a888aa465b9ba9e07ac1ea6dd3dd01d334",
-    "coordinates": {
-      "x": -5746,
-      "y": -2979
-    }
+    "importChecksum": "8bfe5fc62a3b6cf6490e4f785447d4a888aa465b9ba9e07ac1ea6dd3dd01d334"
   },
   {
     "id": "menu-vehicles-vehiclepreset-chino-excon-rarevehicles-preset1",
@@ -24409,22 +24253,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a6d2cfb946ebaed79f35a938a737181d14ddce782f1654e069ac975b69e3d42d",
-    "coordinates": {
-      "x": -6425,
-      "y": 4205
-    }
+    "importChecksum": "a6d2cfb946ebaed79f35a938a737181d14ddce782f1654e069ac975b69e3d42d"
   },
   {
     "id": "menu-vehicles-vehiclepreset-cliffhanger-excon-rarevehicles-preset1",
@@ -24655,22 +24494,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "bdd930fe10192d93a7939901a4f4c9cc7aa4501d1053737a7a1535d225e90e60",
-    "coordinates": {
-      "x": 1605,
-      "y": 114
-    }
+    "importChecksum": "bdd930fe10192d93a7939901a4f4c9cc7aa4501d1053737a7a1535d225e90e60"
   },
   {
     "id": "menu-vehicles-vehiclepreset-coquette2-keylento-houseparty-preset1",
@@ -24759,7 +24593,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -24770,11 +24604,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "4201780c0528b81be95168947b42863068542f5a1df24f1f6905776ba2663ece",
-    "coordinates": {
-      "x": -2921.6,
-      "y": -4969.6
-    }
+    "importChecksum": "4201780c0528b81be95168947b42863068542f5a1df24f1f6905776ba2663ece"
   },
   {
     "id": "menu-vehicles-vehiclepreset-bandito-excon-rarevehicles-preset1",
@@ -24851,22 +24681,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2d72bd9733e83870f4e4f5be0054dcb7db6a0b26eb251cf7e4da3ec0d7845be1",
-    "coordinates": {
-      "x": -202,
-      "y": 1933
-    }
+    "importChecksum": "2d72bd9733e83870f4e4f5be0054dcb7db6a0b26eb251cf7e4da3ec0d7845be1"
   },
   {
     "id": "menu-vehicles-vehiclepreset-sandkingxt-cmp-ind-weed-grow-preset1",
@@ -24921,22 +24746,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "49b6a01a70a466195e5866fd5d586a4b7f165cc797c619f2e1677b78920af355",
-    "coordinates": {
-      "x": -6407,
-      "y": 2784
-    }
+    "importChecksum": "49b6a01a70a466195e5866fd5d586a4b7f165cc797c619f2e1677b78920af355"
   },
   {
     "id": "menu-vehicles-vehiclepreset-enduro-unique-grassrivers-offroadmotorcycle-preset1",
@@ -25239,22 +25059,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "9f440d616fb3f70099eb490fbe763eb9043f4674d922d2c46d5c130c7103fcac",
-    "coordinates": {
-      "x": -2018,
-      "y": 2820
-    }
+    "importChecksum": "9f440d616fb3f70099eb490fbe763eb9043f4674d922d2c46d5c130c7103fcac"
   },
   {
     "id": "menu-vehicles-vehiclepreset-esskey-unique-southside-thicktires-preset1",
@@ -25307,22 +25122,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3d84053fc2d9bdd4e06d7bb787493c9b8dddb94bdfcb35f5bb9ae990cdc3f03d",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "3d84053fc2d9bdd4e06d7bb787493c9b8dddb94bdfcb35f5bb9ae990cdc3f03d"
   },
   {
     "id": "menu-vehicles-vehiclepreset-marshall-unique-portgellhorn-olsonpaperco-preset1",
@@ -25340,22 +25150,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "cf40151b69571502236a27f87ce3f1fd62af08a75644d7b866b7a64c3b82f7cf",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "cf40151b69571502236a27f87ce3f1fd62af08a75644d7b866b7a64c3b82f7cf"
   },
   {
     "id": "menu-vehicles-vehiclepreset-devanity-excon-farmhousegarage-preset1",
@@ -25373,22 +25178,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "399fc109f8b1a5f8a2127638ef55e35608009acc2463d884e719bd713c55da21",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "399fc109f8b1a5f8a2127638ef55e35608009acc2463d884e719bd713c55da21"
   },
   {
     "id": "menu-vehicles-vehiclepreset-banshee-unique-hamlet-liftedracecar-preset1",
@@ -25407,22 +25207,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "9e11b68fe7c5af7e79ffcc8d7276f7b5b4ca3d5ab5e1489e7fa2ed0617b809da",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "9e11b68fe7c5af7e79ffcc8d7276f7b5b4ca3d5ab5e1489e7fa2ed0617b809da"
   },
   {
     "id": "menu-vehicles-vehiclepreset-sovereign107-unique-kellycounty-whiteandturquoise-preset1",
@@ -25440,22 +25235,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1184468169e774a05a7b64c1a7b85be8396f9075b88c61a9a8278cb3a6e98580",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "1184468169e774a05a7b64c1a7b85be8396f9075b88c61a9a8278cb3a6e98580"
   },
   {
     "id": "menu-vehicles-vehiclepreset-yougaxl-unique-millport-strippedcar-preset1",
@@ -25540,22 +25330,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "afd3ae1377902cd696aa67d5918e3d9c5d2e348ce981aea4bd25baafa77bd076",
-    "coordinates": {
-      "x": -7302,
-      "y": 5185
-    }
+    "importChecksum": "afd3ae1377902cd696aa67d5918e3d9c5d2e348ce981aea4bd25baafa77bd076"
   },
   {
     "id": "menu-vehicles-vehiclepreset-avarus-front-bikerbar-preset1",
@@ -25637,22 +25422,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "0c1d3857f8297fd64a9fba7ac27292991bbd2d033655c5e81cb0ec4acd4bd1c3",
-    "coordinates": {
-      "x": -3998,
-      "y": 2124
-    }
+    "importChecksum": "0c1d3857f8297fd64a9fba7ac27292991bbd2d033655c5e81cb0ec4acd4bd1c3"
   },
   {
     "id": "menu-vehicles-vehiclepreset-avarus-ie-final-chapter-biker-procession",
@@ -25670,22 +25450,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "7acf11ab9a82ad786c30398af65d62b6056913fcca9c7eabe9fc8246c25cd893",
-    "coordinates": {
-      "x": -2777,
-      "y": 4068
-    }
+    "importChecksum": "7acf11ab9a82ad786c30398af65d62b6056913fcca9c7eabe9fc8246c25cd893"
   },
   {
     "id": "menu-vehicles-vehiclepreset-avarus-unique-millport-strippedcar-preset1",
@@ -25894,7 +25669,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -25905,11 +25680,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "01f69a104e4f8cd5246c7d3f2d6aa2fd654b96d7882010766057f71a2a6a144d",
-    "coordinates": {
-      "x": -4505,
-      "y": 3794
-    }
+    "importChecksum": "01f69a104e4f8cd5246c7d3f2d6aa2fd654b96d7882010766057f71a2a6a144d"
   },
   {
     "id": "menu-vehicles-vehiclepreset-shifter-unique-keylento-shrimpandsave-preset1",
@@ -25927,22 +25698,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "89c0aa994221b9ff25e85a563ffd8e8011bdf388f556828cddc214530518a3d8",
-    "coordinates": {
-      "x": -2812,
-      "y": -6321
-    }
+    "importChecksum": "89c0aa994221b9ff25e85a563ffd8e8011bdf388f556828cddc214530518a3d8"
   },
   {
     "id": "menu-vehicles-vehiclepreset-ganado-excon-orangecar-preset1",
@@ -26368,22 +26134,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "c9fba4ea510a9cf2bec4e2c39b1bcd20c03347cbe7fc7ed4abc5712c4be47ea0",
-    "coordinates": {
-      "x": -679,
-      "y": 475
-    }
+    "importChecksum": "c9fba4ea510a9cf2bec4e2c39b1bcd20c03347cbe7fc7ed4abc5712c4be47ea0"
   },
   {
     "id": "menu-vehicles-vehiclepreset-paragon-unique-waningsands-blackandgold-preset1",
@@ -26436,22 +26197,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "bd57bd2d87c9b17b1e69df7d5813970f67712017604d8883ba9d7e3468941448",
-    "coordinates": {
-      "x": 775,
-      "y": 3553
-    }
+    "importChecksum": "bd57bd2d87c9b17b1e69df7d5813970f67712017604d8883ba9d7e3468941448"
   },
   {
     "id": "menu-vehicles-vehiclepreset-blazer4-unique-pink-preset1",
@@ -26470,22 +26226,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "87b00033157a64aa1059fe1daae7db66ead05754b57ad41e25b2d6e95e148007",
-    "coordinates": {
-      "x": -202,
-      "y": 1933
-    }
+    "importChecksum": "87b00033157a64aa1059fe1daae7db66ead05754b57ad41e25b2d6e95e148007"
   },
   {
     "id": "menu-vehicles-vehiclepreset-bobcatxl-discoverable-sos-preset1",
@@ -26692,7 +26443,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -26703,11 +26454,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3ccfdc4b681f01c8f57f512de37a4fb10abd16b5a3720f32c34fe730eeb3254e",
-    "coordinates": {
-      "x": 1961.6,
-      "y": 640
-    }
+    "importChecksum": "3ccfdc4b681f01c8f57f512de37a4fb10abd16b5a3720f32c34fe730eeb3254e"
   },
   {
     "id": "menu-vehicles-vehiclepreset-penumbra-unique-capri-pink-preset1",
@@ -26726,7 +26473,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -26737,11 +26484,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "dd2e28cfbcbdb9c6cf9d5a5a6a0b27f5acb2c256a7311541d12ea7a183fc7833",
-    "coordinates": {
-      "x": 1468,
-      "y": 1754
-    }
+    "importChecksum": "dd2e28cfbcbdb9c6cf9d5a5a6a0b27f5acb2c256a7311541d12ea7a183fc7833"
   },
   {
     "id": "menu-vehicles-vehiclepreset-caddy-unique-pink-preset1",
@@ -26759,22 +26502,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "930785187e7e538be9846ce9bb3ea3a7efc31db34f250e927f2c56fbf0131114",
-    "coordinates": {
-      "x": -679,
-      "y": 475
-    }
+    "importChecksum": "930785187e7e538be9846ce9bb3ea3a7efc31db34f250e927f2c56fbf0131114"
   },
   {
     "id": "menu-vehicles-vehiclepreset-astron-amb-pinkypink-preset1",
@@ -26793,22 +26531,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1069bb74da53405d86e40592dcd82122e9985b2e407f65d984ba4e1c8f088241",
-    "coordinates": {
-      "x": -679,
-      "y": 475
-    }
+    "importChecksum": "1069bb74da53405d86e40592dcd82122e9985b2e407f65d984ba4e1c8f088241"
   },
   {
     "id": "menu-vehicles-vehiclepreset-jubilee-amb-pink-preset1",
@@ -26951,22 +26684,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "ae4b734b73fdf260b552f8250208d912ca48b30b6f90c534ea0d07abb3f7100e",
-    "coordinates": {
-      "x": -2311,
-      "y": 5984
-    }
+    "importChecksum": "ae4b734b73fdf260b552f8250208d912ca48b30b6f90c534ea0d07abb3f7100e"
   },
   {
     "id": "menu-vehicles-vehiclepreset-phantom3-unique-ambrosia-election-preset1",
@@ -27014,22 +26742,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "81a6fdfdc4b54b2745facfe2095ff924397d1fb359b122ac7a659987cb2f1531",
-    "coordinates": {
-      "x": -1191,
-      "y": 703
-    }
+    "importChecksum": "81a6fdfdc4b54b2745facfe2095ff924397d1fb359b122ac7a659987cb2f1531"
   },
   {
     "id": "menu-vehicles-vehiclepreset-bandito-unique-gellhorn-patriot-preset1",
@@ -27048,22 +26771,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "c7f0dd2309e2ff905d8a03e8b75049f69faa373dc8c388310a81beb2bfdeb3e6",
-    "coordinates": {
-      "x": -6288,
-      "y": 4504
-    }
+    "importChecksum": "c7f0dd2309e2ff905d8a03e8b75049f69faa373dc8c388310a81beb2bfdeb3e6"
   },
   {
     "id": "menu-vehicles-vehiclepreset-marshall-excon-beercar-preset1",
@@ -27081,22 +26799,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2694eb41cc9b0973f82e26a3d7c667f562fb4b968fb4efb3f3525e5dd1587e03",
-    "coordinates": {
-      "x": -6288,
-      "y": 4504
-    }
+    "importChecksum": "2694eb41cc9b0973f82e26a3d7c667f562fb4b968fb4efb3f3525e5dd1587e03"
   },
   {
     "id": "menu-vehicles-vehiclepreset-rhode-ambrosiaelection-preset1",
@@ -27343,22 +27056,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "510f344bddd8411259720ed549b2a662f5310013d57507ac5063858a4a003172",
-    "coordinates": {
-      "x": -6368,
-      "y": 3880
-    }
+    "importChecksum": "510f344bddd8411259720ed549b2a662f5310013d57507ac5063858a4a003172"
   },
   {
     "id": "menu-vehicles-vehiclepreset-seasparrow-unique-swamp-preset1",
@@ -27501,22 +27209,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2903b61217debc2012d2f2ce1ddb63bc4f82aa0072a1cae217dac61d3b9ae347",
-    "coordinates": {
-      "x": -4116,
-      "y": 897
-    }
+    "importChecksum": "2903b61217debc2012d2f2ce1ddb63bc4f82aa0072a1cae217dac61d3b9ae347"
   },
   {
     "id": "menu-vehicles-vehiclepreset-airgator-excon-gatortrainer-preset1",
@@ -27601,22 +27304,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "bff03aaee027b8963f4cf378dc0e67649a2b97098a140e1c352a1c47d4857007",
-    "coordinates": {
-      "x": -3250,
-      "y": 1490
-    }
+    "importChecksum": "bff03aaee027b8963f4cf378dc0e67649a2b97098a140e1c352a1c47d4857007"
   },
   {
     "id": "menu-vehicles-vehiclepreset-airgator-unique-swampsafari-flames-preset1",
@@ -27767,22 +27465,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "8ad9e7d9870326a1f87cbcd405f0a2229bd7add675c12ed73bf0f70d8c57dc40",
-    "coordinates": {
-      "x": -4933,
-      "y": 8231
-    }
+    "importChecksum": "8ad9e7d9870326a1f87cbcd405f0a2229bd7add675c12ed73bf0f70d8c57dc40"
   },
   {
     "id": "menu-vehicles-vehiclepreset-maverick-stunts-underthebridge-preset2",
@@ -27801,22 +27494,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "56dc68841a0eea1a1e8b2f0064ee0291ccfd90ee8f56b73d9ce4a8341bc3b17c",
-    "coordinates": {
-      "x": -4933,
-      "y": 8231
-    }
+    "importChecksum": "56dc68841a0eea1a1e8b2f0064ee0291ccfd90ee8f56b73d9ce4a8341bc3b17c"
   },
   {
     "id": "menu-vehicles-vehiclepreset-rebel-excon-bustedcheater-preset1",
@@ -28218,22 +27906,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b3c2c4f773c3d56c742c60af6976a459d14edfe279216fa15cfbc1f50f40c0b9",
-    "coordinates": {
-      "x": 550,
-      "y": 3945
-    }
+    "importChecksum": "b3c2c4f773c3d56c742c60af6976a459d14edfe279216fa15cfbc1f50f40c0b9"
   },
   {
     "id": "menu-vehicles-vehiclepreset-futo-unique-monster-preset1",
@@ -28708,22 +28391,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3bc17472498195da60916f1924d137feb489fd958daf017e14f9537ddff6735f",
-    "coordinates": {
-      "x": 775,
-      "y": 3553
-    }
+    "importChecksum": "3bc17472498195da60916f1924d137feb489fd958daf017e14f9537ddff6735f"
   },
   {
     "id": "menu-vehicles-vehiclepreset-yougaxl-amb-fortflaccid-preset1",
@@ -28895,22 +28573,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "5a08fd76ee1e99fc5a7e781899a2645fafb7ba0bb768157ca326ab587690d31d",
-    "coordinates": {
-      "x": -3881,
-      "y": 706
-    }
+    "importChecksum": "5a08fd76ee1e99fc5a7e781899a2645fafb7ba0bb768157ca326ab587690d31d"
   },
   {
     "id": "menu-vehicles-vehiclepreset-cypher-unique-bayside-artistcar-preset1",
@@ -28996,22 +28669,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "5e42908af49b8eb5f0394b43521736b11d648f0643344ea741d880220784199e",
-    "coordinates": {
-      "x": -202,
-      "y": 1933
-    }
+    "importChecksum": "5e42908af49b8eb5f0394b43521736b11d648f0643344ea741d880220784199e"
   },
   {
     "id": "menu-vehicles-vehiclepreset-walton-haitian-taptap-preset1",
@@ -29604,7 +29272,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -29615,11 +29283,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "7aaa2ce4dbc33081ab94d2d7c7c083892651e98fb490592071812b1005cef1ac",
-    "coordinates": {
-      "x": -2783,
-      "y": 7636
-    }
+    "importChecksum": "7aaa2ce4dbc33081ab94d2d7c7c083892651e98fb490592071812b1005cef1ac"
   },
   {
     "id": "menu-vehicles-vehiclepreset-erode-unique-portgellhorn-bluewheels-preset1",
@@ -29782,22 +29446,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b01326bff1c8d9fb2b6b0f23d58e9775e00c747a421ff18ac2b606f0b1938f87",
-    "coordinates": {
-      "x": -2792,
-      "y": 732
-    }
+    "importChecksum": "b01326bff1c8d9fb2b6b0f23d58e9775e00c747a421ff18ac2b606f0b1938f87"
   },
   {
     "id": "menu-vehicles-vehiclepreset-shamal-amb-lovefist-preset1",
@@ -29970,23 +29629,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "f0d97263fe5cb361afab31a8e6a2ec29ed20485370034e142e33385db44645ee",
-    "coordinates": {
-      "x": -2627,
-      "y": 4184
-    }
+    "importChecksum": "f0d97263fe5cb361afab31a8e6a2ec29ed20485370034e142e33385db44645ee"
   },
   {
     "id": "menu-weapons-weaponspec-pistol-military-default",
@@ -30169,7 +29823,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
@@ -30181,11 +29835,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3bde2dcf1e5c2cdaf9e7b2cae7e448a2d50894fb47120b78510fdb1b091397ab",
-    "coordinates": {
-      "x": -1259,
-      "y": 1189
-    }
+    "importChecksum": "3bde2dcf1e5c2cdaf9e7b2cae7e448a2d50894fb47120b78510fdb1b091397ab"
   },
   {
     "id": "menu-weapons-weaponspec-revolver-magnum-default",
@@ -30203,23 +29853,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "21cf4af32ea88fb18d73e19fd5d70afdd0ec9eb9257dfdca6c93482a9a432a21",
-    "coordinates": {
-      "x": -2627,
-      "y": 4184
-    }
+    "importChecksum": "21cf4af32ea88fb18d73e19fd5d70afdd0ec9eb9257dfdca6c93482a9a432a21"
   },
   {
     "id": "menu-weapons-weaponspec-revolver-compact-default",
@@ -30397,23 +30042,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "be53ae30e0c79aed6226a27c4ada73ee4390dd230461d9f9e83f73328339c163",
-    "coordinates": {
-      "x": 1447,
-      "y": 1316
-    }
+    "importChecksum": "be53ae30e0c79aed6226a27c4ada73ee4390dd230461d9f9e83f73328339c163"
   },
   {
     "id": "menu-weapons-weaponspec-smg-compact-short",
@@ -30999,23 +30639,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "4f3ac551a9f3527c1027347a9c0fee4f4efb7134670295221313a4f43a7b1563",
-    "coordinates": {
-      "x": -2627,
-      "y": 4184
-    }
+    "importChecksum": "4f3ac551a9f3527c1027347a9c0fee4f4efb7134670295221313a4f43a7b1563"
   },
   {
     "id": "menu-weapons-weaponspec-autorifle-assault-short",
@@ -31193,7 +30828,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
@@ -31205,11 +30840,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "cf86f84edfd070f28539e687aa61cd31d0c46595f15bcf535f934ebe6e0a064e",
-    "coordinates": {
-      "x": -1259,
-      "y": 1189
-    }
+    "importChecksum": "cf86f84edfd070f28539e687aa61cd31d0c46595f15bcf535f934ebe6e0a064e"
   },
   {
     "id": "menu-weapons-weaponspec-tacrifle-hunting-default",
@@ -31562,23 +31193,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "7843e78b4945321cbff327ba9c76ee6e0554ca64e95ec955a17b4478850e27e6",
-    "coordinates": {
-      "x": 1447,
-      "y": 1316
-    }
+    "importChecksum": "7843e78b4945321cbff327ba9c76ee6e0554ca64e95ec955a17b4478850e27e6"
   },
   {
     "id": "menu-weapons-weaponspec-launched-rpg-default",
@@ -32068,22 +31694,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "046c2550758fba76781ef49f82e51ba5201f86b543e24b5c87d81c57f13456cd",
-    "coordinates": {
-      "x": -8494,
-      "y": 1478
-    }
+    "importChecksum": "046c2550758fba76781ef49f82e51ba5201f86b543e24b5c87d81c57f13456cd"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-civilian-character-lucia-prologue",
@@ -32611,22 +32232,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "44e21b6372dce1e09ce215c99833d8e826895bd44ca2c7118cef4426386ba720",
-    "coordinates": {
-      "x": -398,
-      "y": 1923
-    }
+    "importChecksum": "44e21b6372dce1e09ce215c99833d8e826895bd44ca2c7118cef4426386ba720"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-polymer-character-dwnply-01",
@@ -32645,22 +32261,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1a40fb7d1ef4be526d0a760132e7fd1dac9f643169090a57f60f0477786f74f6",
-    "coordinates": {
-      "x": -464,
-      "y": 1741
-    }
+    "importChecksum": "1a40fb7d1ef4be526d0a760132e7fd1dac9f643169090a57f60f0477786f74f6"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-service-shop-featured-01",
@@ -32679,22 +32290,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "e720b040fa456036cb6a644dbb69268c32d769d77a1d6bfd7ae841491dfd5df0",
-    "coordinates": {
-      "x": 1605,
-      "y": 114
-    }
+    "importChecksum": "e720b040fa456036cb6a644dbb69268c32d769d77a1d6bfd7ae841491dfd5df0"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-service-character-raul-01",
@@ -32901,22 +32507,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "fcfab9003048cfd243af245cdf1ae549901f53bfa578e52d05f997ac1798bd2c",
-    "coordinates": {
-      "x": -3253,
-      "y": -6553
-    }
+    "importChecksum": "fcfab9003048cfd243af245cdf1ae549901f53bfa578e52d05f997ac1798bd2c"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-service-character-monty-01",
@@ -33037,22 +32638,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "6cf4713e8e91801e86147ed1a4017745f485ca43667e14536c86bc9a4822f9c5",
-    "coordinates": {
-      "x": -677,
-      "y": 1232
-    }
+    "importChecksum": "6cf4713e8e91801e86147ed1a4017745f485ca43667e14536c86bc9a4822f9c5"
   },
   {
     "id": "menu-weapons-weaponkit-revolver-civilian-character-donnie-01",
@@ -33146,7 +32742,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -33157,11 +32753,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "767ae25578130ac251330480c220bc675abd4e40691e72616b73dcfe96789ad6",
-    "coordinates": {
-      "x": -1993,
-      "y": 3942
-    }
+    "importChecksum": "767ae25578130ac251330480c220bc675abd4e40691e72616b73dcfe96789ad6"
   },
   {
     "id": "menu-weapons-weaponkit-revolver-civilian-excon-puzzscp1d-01",
@@ -33346,22 +32938,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3ca50c72416e16c77140667ab84f12be039c6cc1231451f88fb79eba77f7f631",
-    "coordinates": {
-      "x": -5494,
-      "y": 6965
-    }
+    "importChecksum": "3ca50c72416e16c77140667ab84f12be039c6cc1231451f88fb79eba77f7f631"
   },
   {
     "id": "menu-weapons-weaponkit-smg-combatpdw-shop-featured-01",
@@ -33613,7 +33200,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -33624,11 +33211,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "02066d9d3f84e81cbabf3df7bf2c11af65b96edcdf266178e903456883a2bc0c",
-    "coordinates": {
-      "x": -7172,
-      "y": -2420
-    }
+    "importChecksum": "02066d9d3f84e81cbabf3df7bf2c11af65b96edcdf266178e903456883a2bc0c"
   },
   {
     "id": "menu-weapons-weaponkit-smg-heavy-cmp-indwg-01",
@@ -33681,22 +33264,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "fcf7e75a5a7f2a82d80c1f1f4b61bcfc405ecc56aa44a6cbae48ea3c0baa6f47",
-    "coordinates": {
-      "x": -5794,
-      "y": 6187
-    }
+    "importChecksum": "fcf7e75a5a7f2a82d80c1f1f4b61bcfc405ecc56aa44a6cbae48ea3c0baa6f47"
   },
   {
     "id": "menu-weapons-weaponkit-smg-machine-shop-featured-01",
@@ -34043,22 +33621,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d25d56ae4c70e7903a26c7f0f64248ccc80b1fab340f629910bcc2e658a57d4c",
-    "coordinates": {
-      "x": -2777,
-      "y": 4068
-    }
+    "importChecksum": "d25d56ae4c70e7903a26c7f0f64248ccc80b1fab340f629910bcc2e658a57d4c"
   },
   {
     "id": "menu-weapons-weaponkit-shotgun-assault-excon-discoklmg-01",
@@ -34177,22 +33750,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "9ae3369b0b4c8e5f3166a4e8195db73150dd105400836355feef4f1720ae3d03",
-    "coordinates": {
-      "x": -2777,
-      "y": 4068
-    }
+    "importChecksum": "9ae3369b0b4c8e5f3166a4e8195db73150dd105400836355feef4f1720ae3d03"
   },
   {
     "id": "menu-weapons-weaponkit-shotgun-pumpaction-shop-featured-01",
@@ -34347,7 +33915,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -34358,11 +33926,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "aae4e9087280a23e0cf729a7c310f49032dd8f1ab93f0e1affae999b49dabbc0",
-    "coordinates": {
-      "x": -3923.2,
-      "y": -5286.4
-    }
+    "importChecksum": "aae4e9087280a23e0cf729a7c310f49032dd8f1ab93f0e1affae999b49dabbc0"
   },
   {
     "id": "menu-weapons-weaponkit-shotgun-pumpaction-short-reward-s4s-01",
@@ -34381,22 +33945,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "73c5390540609bc71002c3123f1ab026c75b667d3ff82e63d79da59cddbaa5f7",
-    "coordinates": {
-      "x": -398,
-      "y": 1923
-    }
+    "importChecksum": "73c5390540609bc71002c3123f1ab026c75b667d3ff82e63d79da59cddbaa5f7"
   },
   {
     "id": "menu-weapons-weaponkit-shotgun-combat-shop-featured-01",
@@ -34823,22 +34382,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "8d6b02af58fcd45c3f674e9dc6f136221bdef03127da9359edce0a880649b693",
-    "coordinates": {
-      "x": -398,
-      "y": 1923
-    }
+    "importChecksum": "8d6b02af58fcd45c3f674e9dc6f136221bdef03127da9359edce0a880649b693"
   },
   {
     "id": "menu-weapons-weaponkit-autorifle-assault-character-pete-01",
@@ -35219,22 +34773,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "83861cfea2e02cc1d64b2167b6cc6057ee3b1b07ec971674068213e86ddffbb3",
-    "coordinates": {
-      "x": -5794,
-      "y": 6187
-    }
+    "importChecksum": "83861cfea2e02cc1d64b2167b6cc6057ee3b1b07ec971674068213e86ddffbb3"
   },
   {
     "id": "menu-weapons-weaponkit-autorifle-carbine-reward-cmp-wpnex-02",
@@ -35721,22 +35270,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b885a5b16ad240f396adcb0221195d9994ade4dbcc269ae3ceb85467c9d5cd88",
-    "coordinates": {
-      "x": -2794,
-      "y": 7373
-    }
+    "importChecksum": "b885a5b16ad240f396adcb0221195d9994ade4dbcc269ae3ceb85467c9d5cd88"
   },
   {
     "id": "menu-weapons-weaponkit-sniper-service-excon-secresdr4-01",
@@ -36079,22 +35623,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "00a301fd905777b9be29b5d4d7c644186cecc6e96b0c56875e092b42b3d4e02c",
-    "coordinates": {
-      "x": -4915,
-      "y": -543
-    }
+    "importChecksum": "00a301fd905777b9be29b5d4d7c644186cecc6e96b0c56875e092b42b3d4e02c"
   },
   {
     "id": "menu-weapons-weaponkit-melee-knife-combat-excon-discohtot-01",
@@ -36113,22 +35652,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1c19d9c8bf3362a405df615aaa149966d388071c36e785b1e1ef0e228821efed",
-    "coordinates": {
-      "x": 1484,
-      "y": 2524
-    }
+    "importChecksum": "1c19d9c8bf3362a405df615aaa149966d388071c36e785b1e1ef0e228821efed"
   },
   {
     "id": "menu-weapons-weaponkit-melee-knife-diver-discoapp2",
@@ -36147,22 +35681,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "2bd14518cd9e375779e516d988ca5fc2e3e90eb15051da7c433bbff7b996037d",
-    "coordinates": {
-      "x": 1484,
-      "y": 2524
-    }
+    "importChecksum": "2bd14518cd9e375779e516d988ca5fc2e3e90eb15051da7c433bbff7b996037d"
   },
   {
     "id": "menu-weapons-weaponkit-melee-knife-diver-excon-discosc-01",
@@ -36181,22 +35710,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "754bc52d86e67a9fa0616de3e35dc78fac1d7e1153bb455658476bf4fff49389",
-    "coordinates": {
-      "x": 1484,
-      "y": 2524
-    }
+    "importChecksum": "754bc52d86e67a9fa0616de3e35dc78fac1d7e1153bb455658476bf4fff49389"
   },
   {
     "id": "menu-weapons-weaponkit-melee-knife-fixed-character-donnie-01",
@@ -36283,22 +35807,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "f1bc04baabc8c3c1f859caf70b40e90625af7f483833b6deb644b441b0cf7dcc",
-    "coordinates": {
-      "x": -1747,
-      "y": 7166
-    }
+    "importChecksum": "f1bc04baabc8c3c1f859caf70b40e90625af7f483833b6deb644b441b0cf7dcc"
   },
   {
     "id": "menu-animals-discoverable-name-alligator-rare-albino",
@@ -209063,22 +208582,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "2026-12-14",
     "upstreamId": "merch-white-rusty-anchor-t-shirt",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
-      "guide",
-      "gta6help-game-files"
+      "guide"
     ],
     "sourceUrl": "https://vifieldguide.com/walkthrough/chapter-1/",
     "gameVersion": null,
-    "importChecksum": "a1ddb07408461ee0cce127a90be99e46455a35973f19d28b246376791475b77e",
-    "coordinates": {
-      "x": -1165,
-      "y": 1109
-    }
+    "importChecksum": "a1ddb07408461ee0cce127a90be99e46455a35973f19d28b246376791475b77e"
   },
   {
     "id": "merch-rusty-anchor-cap",
@@ -209102,7 +208616,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "corroborated",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "2026-12-14",
     "upstreamId": "merch-rusty-anchor-cap",
@@ -209113,11 +208627,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": null,
-    "importChecksum": "8f6f58fd6d660f8f6f901e8f1725c605b4a9a4bf6f8583d2eb385011ac8390ff",
-    "coordinates": {
-      "x": -3155.2,
-      "y": 6963.2
-    }
+    "importChecksum": "8f6f58fd6d660f8f6f901e8f1725c605b4a9a4bf6f8583d2eb385011ac8390ff"
   },
   {
     "id": "wreck-nuestra-senora-de-la-etica-laxa",
