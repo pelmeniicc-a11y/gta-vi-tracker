@@ -28,7 +28,7 @@ function libraries(){
   return ready;
 }
 
-export const project=p=>[-(16384-p.y)/32,(p.x+16384)/32];
+export const project=p=>{if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return[NaN,NaN];return[-(16384-p.y)/32,(p.x+16384)/32];};
 export const unproject=p=>({x:Math.round(p.lng*32-16384),y:Math.round(16384+p.lat*32)});
 const points=r=>r?.coordinates?[r.coordinates,...(r.additionalLocations||[])]:[];
 
@@ -151,11 +151,12 @@ export default function Atlas(props){
   },[]);
 
   useEffect(()=>{
-    if(!loaded)return;
+    if(!loaded||!api.current)return;
     const {L,clusters}=api.current;
     const list=[],icons={};
 
     for(const r of rows){
+      try{
       const badge=badgeFor(r);
       const done=isDone(r);
       const key=`${badge.kind}|${badge.shape}|${badge.bg}|${done?'d':''}${badge.missable?'m':''}${badge.ring?'r':''}`;
@@ -180,7 +181,9 @@ export default function Atlas(props){
       })();
 
       points(r).forEach((p,i)=>{
-        const marker=L.marker(project(p),{
+        const proj=project(p);
+        if(Number.isNaN(proj[0])||Number.isNaN(proj[1]))return;
+        const marker=L.marker(proj,{
           icon:icons[key],title:r.name,alt:r.name,keyboard:true,
         });
         marker.on('click',()=>{
@@ -190,6 +193,7 @@ export default function Atlas(props){
         });
         list.push(marker);
       });
+      }catch(e){console.warn('Atlas marker failed for',r.id,e.message);}
     }
 
     clusters.clearLayers();
@@ -197,7 +201,7 @@ export default function Atlas(props){
   },[rows,loaded]);
 
   useEffect(()=>{
-    if(!loaded||!selected?.coordinates)return;
+    if(!loaded||!selected?.coordinates||!api.current)return;
 
     let useAlt=alt;
     if(!markerClicked.current){
@@ -212,15 +216,16 @@ export default function Atlas(props){
     prevFocus.current=focusToken;
 
     const pos=points(selected)[useAlt]||selected.coordinates;
-    api.current.map.setView(
+    const {L,map}=api.current;
+    map.setView(
       project(pos),
-      Math.max(4,api.current.map.getZoom()),
+      Math.max(4,map.getZoom()),
       {animate:false}
     );
   },[loaded,selected?.id,focusToken,alt]);
 
   useEffect(()=>{
-    if(!loaded)return;
+    if(!loaded||!api.current)return;
     const {L,map,overlay}=api.current;
     overlay.clearLayers();
 
@@ -252,7 +257,7 @@ export default function Atlas(props){
   const selectedDone=selected&&isDone(selected);
 
   useEffect(()=>{
-    if(!loaded||!selected?.coordinates)return;
+    if(!loaded||!selected?.coordinates||!api.current)return;
     const {L,map}=api.current;
     const node=document.createElement('div');
 
