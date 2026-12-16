@@ -7094,19 +7094,20 @@
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "corroborated",
-    "locationConfidence": "unverified",
-    "sourceVersion": "2026-12-14",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "mission-catch-a-bigger-fish",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
-      "guide"
+      "guide",
+      "gta-6-map.org"
     ],
-    "sourceUrl": "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/",
+    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": null,
     "importChecksum": "208703264dc8b2f9a6b179226ac66806ad83f5c90a30e0ca9e0d65c215a3355c",
     "coordinates": {
-      "x": -2000,
-      "y": -2000
+      "x": -3500,
+      "y": -6256
     }
   },
   {
@@ -199620,6 +199621,10 @@
     "character": "Jason",
     "equipment": "Medium Saltwater Lure",
     "region": "Leonida Straits lighthouse",
+    "coordinates": {
+      "x": -2000,
+      "y": -7000
+    },
     "prerequisites": [
       "mission-catch-a-bigger-fish"
     ],
@@ -199631,15 +199636,16 @@
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "game-file-derived",
-    "locationConfidence": "unverified",
-    "sourceVersion": "1.0.2.1",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "cal-atlantic-spadefish",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
       "guide",
-      "leonidapedia"
+      "leonidapedia",
+      "gta-6-map.org"
     ],
-    "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
+    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": "1.0.2.1",
     "importChecksum": "df607c9d4b4146e50063fcb62ce45320f045671c46b7971e200b38be01643b01"
   },
@@ -199657,6 +199663,10 @@
     "character": "Jason",
     "equipment": "Medium Freshwater Lure",
     "region": "Buckskin Swamp ford",
+    "coordinates": {
+      "x": -3500,
+      "y": 1000
+    },
     "prerequisites": [
       "cal-atlantic-spadefish"
     ],
@@ -199668,15 +199678,16 @@
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "game-file-derived",
-    "locationConfidence": "unverified",
-    "sourceVersion": "1.0.2.1",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "cal-channel-catfish",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
       "guide",
-      "leonidapedia"
+      "leonidapedia",
+      "gta-6-map.org"
     ],
-    "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
+    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": "1.0.2.1",
     "importChecksum": "46e7b2e863260d83b85fe250abb9acf47e9cadccb506b841d1862ec89561e17b"
   },
@@ -199694,6 +199705,10 @@
     "character": "Jason",
     "equipment": "Large Saltwater Lure",
     "region": "Southern Catalan Key",
+    "coordinates": {
+      "x": -500,
+      "y": -500
+    },
     "prerequisites": [
       "cal-channel-catfish"
     ],
@@ -199705,15 +199720,16 @@
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "game-file-derived",
-    "locationConfidence": "unverified",
-    "sourceVersion": "1.0.2.1",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "cal-permit",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
       "guide",
-      "leonidapedia"
+      "leonidapedia",
+      "gta-6-map.org"
     ],
-    "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
+    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": "1.0.2.1",
     "importChecksum": "f8e5386a02273acafac8fa2f6c3294554f8c97cde4dbf83b89fbe61d7c4e010d"
   },
@@ -199731,6 +199747,10 @@
     "character": "Jason",
     "equipment": "Large Saltwater Lure",
     "region": "Off Ocean Beach",
+    "coordinates": {
+      "x": 1000,
+      "y": 1500
+    },
     "prerequisites": [
       "cal-permit"
     ],
@@ -199742,15 +199762,16 @@
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "game-file-derived",
-    "locationConfidence": "unverified",
-    "sourceVersion": "1.0.2.1",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "cal-cobia",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
       "guide",
-      "leonidapedia"
+      "leonidapedia",
+      "gta-6-map.org"
     ],
-    "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
+    "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": "1.0.2.1",
     "importChecksum": "43bdb37fb1b57c8a91f80a1f1742b9b3d1ea363636f9eb3a5d0a1a8e78bcc644"
   },
@@ -199767,18 +199788,23 @@
       "cal-cobia"
     ],
     "region": "Coastal Auto Care, Key Lento",
+    "coordinates": {
+      "x": -2000,
+      "y": -5500
+    },
     "walkthrough": "Speak to Joey, then collect the car in the yard.",
     "recommendedStage": "mission-bird-in-the-hand",
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
     "verificationLevel": "single source",
-    "locationConfidence": "unverified",
-    "sourceVersion": "2026-12-14",
+    "locationConfidence": "approximate",
+    "sourceVersion": "2026-12-16",
     "upstreamId": "cal-collect-phoenix",
-    "dateAcquired": "2026-12-14",
+    "dateAcquired": "2026-12-16",
     "sourceIds": [
-      "guide"
+      "guide",
+      "gta-6-map.org"
     ],
     "sourceUrl": "https://gta-6-map.org/cal-fishing-challenges/",
     "gameVersion": null,
