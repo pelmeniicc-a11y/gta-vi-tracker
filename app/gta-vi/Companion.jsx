@@ -7,9 +7,11 @@ import {searchMatch} from './quest-updates.mjs';
 import './companion.css';
 
 const filters=['All','Incomplete','Completed','Main story','Side','Collectibles','Missable','Required 100%'];
-const matchesMapCategory=(row,category)=>category==='Cocaine Flamingos'
-  ? row.subcategory==='Cocaine flamingos'
-  : !category||row.category===category;
+function matchesMapCategory(row,category){
+  if(category==='Cocaine Flamingos')return row.subcategory==='Cocaine flamingos';
+  if(category==='Collectible Weapons')return row.category==='Unique Items' && row.subcategory?.startsWith('Weapons · ');
+  return !category || row.category===category;
+}
 const layers=['Story','Collectibles','Activities','Missable','Completed'];
 const group=r=>missable(r)?'Missable':r.category==='Main Story'?'Story':r.category==='Collectibles'?'Collectibles':'Activities';
 const color=r=>({'Story':'story','Collectibles':'collect','Missable':'risk','Activities':'other'})[group(r)];
@@ -175,7 +177,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
   <div className="cp-filter-group">
    <span className="cp-rail-label">Category</span>
    <button key="all" aria-pressed={!mapCategory} onClick={()=>setMapCategory('')}>All</button>
-   {['Main Story','Side Missions','Collectibles','Cocaine Flamingos','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
+   {['Main Story','Side Missions','Collectibles','Cocaine Flamingos','Collectible Weapons','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
   </div>
   <div className="cp-filter-group">
    <span className="cp-rail-label">Character</span>
