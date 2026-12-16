@@ -442,8 +442,8 @@
     "gameVersion": null,
     "importChecksum": "199292776af48b926f9e62006ca9cd35fde14234ac3a4a6dbebcab98dafe7210",
     "coordinates": {
-      "x": -2500,
-      "y": -6000
+      "x": -2319,
+      "y": -5498
     }
   },
   {
@@ -199625,8 +199625,8 @@
     "equipment": "Medium Saltwater Lure",
     "region": "Leonida Straits lighthouse",
     "coordinates": {
-      "x": -2000,
-      "y": -7000
+      "x": -7056,
+      "y": -5910
     },
     "prerequisites": [
       "mission-catch-a-bigger-fish"
@@ -199667,8 +199667,8 @@
     "equipment": "Medium Freshwater Lure",
     "region": "Buckskin Swamp ford",
     "coordinates": {
-      "x": -3500,
-      "y": 1000
+      "x": -10086,
+      "y": -7605
     },
     "prerequisites": [
       "cal-atlantic-spadefish"
@@ -199709,13 +199709,13 @@
     "equipment": "Large Saltwater Lure",
     "region": "Southern Catalan Key",
     "coordinates": {
-      "x": -500,
-      "y": -500
+      "x": 11368,
+      "y": -11700
     },
     "prerequisites": [
       "cal-channel-catfish"
     ],
-    "trigger": "Open the fishing area in Cal’s latest text.",
+    "trigger": "Open the fishing area in Cal's latest text.",
     "walkthrough": "Catch a Permit heavier than 20 lb 2 oz with the Large Saltwater Lure in the marked water at Southern Catalan Key. Send Cal the photo before releasing the fish.",
     "thresholdGrams": 9128.539,
     "recommendedStage": "mission-safe-word",
@@ -199751,8 +199751,8 @@
     "equipment": "Large Saltwater Lure",
     "region": "Off Ocean Beach",
     "coordinates": {
-      "x": 1000,
-      "y": 1500
+      "x": 7648,
+      "y": -12334
     },
     "prerequisites": [
       "cal-permit"
