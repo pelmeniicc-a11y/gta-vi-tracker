@@ -172,7 +172,7 @@ export default function Atlas(props){
     }
 
     clusters.clearLayers();
-    clusters.addLayers(list);
+    list.forEach(m=>clusters.addLayer(m));
   },[rows,loaded]);
 
   useEffect(()=>{
