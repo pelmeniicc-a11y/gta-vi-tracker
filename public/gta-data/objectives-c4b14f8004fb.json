@@ -30469,23 +30469,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "6b5ae4134d2e380bdf48e2511ee1409bed8296ffc41279dfcd9d264996f40ce3",
-    "coordinates": {
-      "x": -2854.4,
-      "y": -6249.6
-    }
+    "importChecksum": "6b5ae4134d2e380bdf48e2511ee1409bed8296ffc41279dfcd9d264996f40ce3"
   },
   {
     "id": "menu-weapons-weaponspec-shotgun-combat-default",
@@ -33649,22 +33644,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "f1e81a4de301e4928af602448b7da314cb233ed00879ee4212a49ff3236c6023",
-    "coordinates": {
-      "x": -2854.4,
-      "y": -6249.6
-    }
+    "importChecksum": "f1e81a4de301e4928af602448b7da314cb233ed00879ee4212a49ff3236c6023"
   },
   {
     "id": "menu-weapons-weaponkit-shotgun-assault-mission-dtchdt-01",
