@@ -21311,7 +21311,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -21322,11 +21322,7 @@
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "27deb05ac5040a505036129569ba867251d80648b90e91290a3b21ddd64323e8",
-    "coordinates": {
-      "x": 2445,
-      "y": 2819
-    }
+    "importChecksum": "27deb05ac5040a505036129569ba867251d80648b90e91290a3b21ddd64323e8"
   },
   {
     "id": "menu-vehicles-vehiclepreset-supervolito-unique-tequesta-whiteandred-preset1",
@@ -21732,22 +21728,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "fc7a004e8c6a08c7ca697b5cc929afc670354c990f8a1ae73fee09dde1c8c433",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    }
+    "importChecksum": "fc7a004e8c6a08c7ca697b5cc929afc670354c990f8a1ae73fee09dde1c8c433"
   },
   {
     "id": "menu-vehicles-vehiclepreset-emerus-cmp-drug-king-pin-preset1",
@@ -23562,22 +23553,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "237bb5a0e24da001d536de158dbc0649b5034e1528bf298c65dcb7ee23789ab9",
-    "coordinates": {
-      "x": -5471,
-      "y": 4848
-    }
+    "importChecksum": "237bb5a0e24da001d536de158dbc0649b5034e1528bf298c65dcb7ee23789ab9"
   },
   {
     "id": "menu-vehicles-vehiclepreset-golfcarthotrod-unique-waningsands-flames-preset1",
@@ -24611,22 +24597,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "58448ee1ca8271544e80a4cbaa11ba72ccae468d84f2e7c71fcedd03a66e4967",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    }
+    "importChecksum": "58448ee1ca8271544e80a4cbaa11ba72ccae468d84f2e7c71fcedd03a66e4967"
   },
   {
     "id": "menu-vehicles-vehiclepreset-chino-ie-seniorvigilante-preset1",
@@ -24812,22 +24793,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b04423ff7ac06a99ea5df0b3b639abd5c5b5b818d243ed2d0295e7fdae98f8bb",
-    "coordinates": {
-      "x": -5471,
-      "y": 4848
-    }
+    "importChecksum": "b04423ff7ac06a99ea5df0b3b639abd5c5b5b818d243ed2d0295e7fdae98f8bb"
   },
   {
     "id": "menu-vehicles-vehiclepreset-rebel-excon-hunting-preset1",
@@ -32737,22 +32713,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "316371ee44c588586c34ff74eeb773419ebf5b34714321f72071ac60928dccd1",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    }
+    "importChecksum": "316371ee44c588586c34ff74eeb773419ebf5b34714321f72071ac60928dccd1"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-service-excon-puzzbwpb-01",
@@ -32834,22 +32805,16 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
-    "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a579f83c4f6a13905504d03c77168d2e2dea8e0e78522a98dd26ad8e69d2c017",
-    "coordinates": {
-      "x": -3209,
-      "y": -6700
-    }
+    "importChecksum": "a579f83c4f6a13905504d03c77168d2e2dea8e0e78522a98dd26ad8e69d2c017"
   },
   {
     "id": "menu-weapons-weaponkit-pistol-service-excon-secreotrbf-01",
@@ -33317,7 +33282,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -33328,11 +33293,7 @@
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a2ee42024c5d330171b47790eeb53e055ee7f9ee5f764b5e1399b3a3c018d1c5",
-    "coordinates": {
-      "x": -3017,
-      "y": -4114
-    }
+    "importChecksum": "a2ee42024c5d330171b47790eeb53e055ee7f9ee5f764b5e1399b3a3c018d1c5"
   },
   {
     "id": "menu-weapons-weaponkit-revolver-magnum-shop-featured-01",
@@ -35099,22 +35060,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "91709e701a69930e5a0c1ae187bdda3f83180f658ab53713aeae075978d68ed5",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    }
+    "importChecksum": "91709e701a69930e5a0c1ae187bdda3f83180f658ab53713aeae075978d68ed5"
   },
   {
     "id": "menu-weapons-weaponkit-autorifle-carbine-character-raul-02",
@@ -35133,22 +35089,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "1a53afbcba92bbace9d4e1f4401b606a624ee746a5379d1fef82a7dffb8a7f1a",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    }
+    "importChecksum": "1a53afbcba92bbace9d4e1f4401b606a624ee746a5379d1fef82a7dffb8a7f1a"
   },
   {
     "id": "menu-weapons-weaponkit-autorifle-carbine-excon-discopsu-01",
@@ -35571,7 +35522,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -35582,11 +35533,7 @@
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d8e9fe37d786c30fed0b3ed56b494aeaa0820ab579021ff3d70595fafaa2e461",
-    "coordinates": {
-      "x": -3017,
-      "y": -4114
-    }
+    "importChecksum": "d8e9fe37d786c30fed0b3ed56b494aeaa0820ab579021ff3d70595fafaa2e461"
   },
   {
     "id": "menu-weapons-weaponkit-sniper-hunter-shop-featured-01",
@@ -35977,7 +35924,7 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -35988,11 +35935,7 @@
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b0fa7732d3c1c1d9482b749dbf8f7cbe34fc47835231c2b9226770b059f2b876",
-    "coordinates": {
-      "x": -3017,
-      "y": -4114
-    }
+    "importChecksum": "b0fa7732d3c1c1d9482b749dbf8f7cbe34fc47835231c2b9226770b059f2b876"
   },
   {
     "id": "menu-weapons-weaponkit-tacrifle-hunting-shop-featured-01",
@@ -186963,16 +186906,12 @@
     "trackable": false,
     "region": "Balsero, Vice City",
     "upstreamId": "game:standout-vehicles-20f6849b",
-    "coordinates": {
-      "x": -1825,
-      "y": 442
-    },
     "positionEvidence": "Game-file position via GTAVIMap and GTA6Help, rounded to whole game metres.",
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
-    "locationConfidence": "game-file-derived",
+    "verificationLevel": null,
+    "locationConfidence": "unverified",
     "sourceVersion": "2026-12-13",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
