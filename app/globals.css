@@ -6,18 +6,3 @@ body {
   min-height: 100%;
   background: #080b12;
 }
-
-.wiki-frame {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.wiki-frame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}

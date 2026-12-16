@@ -16,7 +16,7 @@ def g(s):return 'https://www.powerpyx.com/gta-6-'+s+'/'
 def lines(s):
  h=(R/'guides'/('gta-6-'+s+'.html')).read_text().split('class="entry-content"')[-1].split('class="entry-footer"')[0];return [' '.join(l.split()) for l in html.unescape(re.sub('<[^>]+>',' ',h)).splitlines() if l.strip()]
 def compact(v):return json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':'))
-data=read(R/'catalog.json');idx={r['id']:r for r in data};base=read(W/'lib/gta/owner-import.json');fields=base['fields'];aliases={}
+data=read(R/'catalog.json');idx={r['id']:r for r in data};aliases={}
 def add(id,name,category,group,sources,**kw):
  if id in idx:return idx[id]
  row=dict(id=id,name=name,category=category,subcategory=group,sources=sources,verification='verified',**kw);idx[id]=row;data.append(row);return row
@@ -29,12 +29,6 @@ for chapter in range(1,6):
   if key=='mission-steal-the-zorrusso-for-randy':key='mission-clonin-keys-makin-gs'
   r=idx[key];r.update(anchorChapter=chapter,anchorOrder=len(anchors)+1,upstreamMission=up['id']);layer(SM,r);anchors.append(r)
 # Check only the main story graph for earlier mandatory missions.
-def infer(id):
- for pre in idx[id].get('prerequisites',[]):
-  if pre not in {r['id'] for r in anchors}:continue
-  if 'done.'+pre not in fields:fields['done.'+pre]={'at':'','source':'Prerequisite inference'}
-  infer(pre)
-infer('mission-feng-shui')
 for k in ['mission-recalibration','mission-tourist-trap','mission-sunset','mission-protective-custody']:
  r=idx[k];r['pnr']= k!='mission-recalibration'
 idx['mission-recalibration']['advanceWarning']='A separate save here gives you a return point before the chapter transition. The documented free-roam cutoff is Tourist Trap.'
@@ -258,7 +252,6 @@ for r in data:
 for r in data:
  if r.get('redirect'):aliases[r['id']]=r['redirect']
 data=[r for r in data if not r.get('redirect')];idx={r['id']:r for r in data}
-fields['pace']='Thorough';fields['edition']='Unknown';fields['units']='lb'
 for m in rowsWith('mission-'):
  if m.get('requirementsNote') and not m.get('trigger') and re.search(r'call|text|wait|reach|time|accept',m['requirementsNote'],re.I):m['trigger']=m['requirementsNote']
 for r in data:
@@ -309,7 +302,6 @@ for p in (R/'map').glob('help-*.json'):
  if name=='categories':continue
  d=read(p);expected=next(x['count'] for x in cats if x['slug']==name);actual=len(d['items']);assert actual==expected==sum(i['category']==name for i in pl);checks[name]={'expected':expected,'actual':actual}
 summed=sum(r['count'] for r in cats);assert summed==len(pl)
-dump(W/'lib/gta/owner-import.json',base);dump((REPORTS/'GTA-VI-Chapter-1.json'),base)
 exp={'Stunt jumps':checks['stunt-jumps']['expected'],'Under the bridges':checks['under-the-bridge']['expected'],'Knife flights':checks['knife-flights']['expected'],'BASE jumps':checks['base-jumps']['expected'],'Trophies':55,'Discoveries':255,'Main story anchors':len(anchors),'Cal’s fishing challenges':5,'Kenton treasures':len(treasures),'Shooting range golds':42,'Drone time trials':42,'Collectible cards':len(rawcards),'Cocaine flamingos':125}
 buckets={k:[r for r in data if r.get('category')==k] for k in sorted(set(r['category'] for r in data))}
 buckets.update({'Main story anchors':anchors,'Cal’s fishing challenges':[r for r in data if r.get('thresholdGrams')],'Kenton treasures':sum(sets.values(),[]),'Shooting range golds':[idx[k] for k in mapped('range-')],'Drone time trials':[idx[k] for k in mapped('drone-')],'Collectible cards':[r for r in data if r.get('cardSet')],'Cocaine flamingos':[idx[k] for k in mapped('place-game-cocaine-flamingos')]})

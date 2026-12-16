@@ -1,108 +1,26 @@
-# vinext-starter
+# GTA VI Completionist Tracker
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+[Open the tracker](https://gta-vi-tracker.pelmeniicc.chatgpt.site/) · [Classic view](https://gta-vi-tracker.pelmeniicc.chatgpt.site/classic) · [Map companion](https://gta-vi-tracker.pelmeniicc.chatgpt.site/route)
 
-## Prerequisites
+A fan-made playthrough planner, individual checklist and interactive atlas for Leonida. The root chooses the desktop companion or the smaller-screen classic layout. Legacy GTA paths redirect to their standalone equivalents.
 
-- Node.js `>=22.13.0`
-- Linux with `flock`, `curl`, and GNU `timeout`
+## Development
 
-## Sites Lifecycle
+Use Node 22.13+ and npm, Bash and GNU timeout (on macOS, add GNU coreutils gnubin to PATH). Run `npm ci`, `npm run dev`, `npm test`, `npx tsc --noEmit` and `npm run validate:artifact`. The test command builds the Worker before exercising server rendering, migrations, save isolation and planner rules.
 
-The Sites lifecycle CLI runs the locked dependency install before returning this checkout. Edit the source under `app/`, then checkpoint when a coherent milestone is ready to inspect or share. The remote Sites builder runs `npm run build` against the pushed commit. Do not repeat install or build as a normal pre-checkpoint step.
+- React 19, Vinext, Vite and TypeScript serve the App Router pages. Shared UI, Leaflet/MarkerCluster, IndexedDB and planning logic live in app/gta-vi.
+- worker/index.ts dispatches /api/gta-vi/progress to lib/gta/progress.ts. Hosting provides the trusted authenticated user header. Never accept client-provided identity headers on a self-hosted proxy.
+- db/schema.ts and drizzle define the D1 table. Generate new schema changes with `npm run db:generate`. After building, initialize an empty local database with `npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_gta_progress.sql`. Apply subsequent migrations in order once.
+- Sites provides DB and sign-in. No application secrets or extra environment variables are required. No R2 bucket is used.
 
-This starter does not use `wrangler.jsonc`.
+## Saves and migration
 
-`install:ci` is intentionally a single, non-retrying `npm ci`. It refuses a concurrent install for the same project, consumes a matching image-seeded npm cache with `--prefer-offline` while retaining registry fallback for a missing cache object, otherwise downloads and verifies the complete vinext tarball recorded in `package-lock.json`, limits npm to one socket, and terminates a stalled install. `build` applies a short timeout and then validates the Sites artifact. These helpers target Linux and use GNU `timeout`; they are not native macOS scripts.
+Guests use IndexedDB on one origin and browser. Signed-in edits queue locally in pelmeniicc.gta.v1.[scope] and sync per account and profile. Each field has a revision. Resolve conflicts in Classic and wait for pending writes before exporting. A single-profile backup can preserve local values while offline. Retain the source browser until all conflicts are resolved.
 
-Scripts that need writable project-scoped home, npm, XDG, and temporary paths use `scripts/sites-env.sh`. The `dev` and `start` scripts honor the caller's runtime environment and keep Wrangler logs inside the checkout. The generated `.sites-runtime/` directory is disposable and ignored by Git.
+On the [old tracker](https://pelmeniicc-wiki.pelmeniicc.chatgpt.site/gta-vi/classic), select Progress and Export all playthroughs. Repeat separately for any guest browsers and accounts. Keep these private files outside Git. On this site, sign in first for cloud storage, then open Classic → Progress → Recover tracker backup. Version 1 pelmeniicc-gta-vi files also work. Imports create new IDs, select the active copy and read back every field. Repeated imports create additional copies. Check sync status, reload and verify each profile before retiring the old save. Site identities differ across origins.
 
-## Included Shape
+## Data and publishing
 
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+Keep public/gta-data/manifest.json and its versioned assets together. Preserve stable IDs and migration aliases. scripts/gta contains offline research and map tools, docs/gta contains calibration and licensed snapshots. Set GTA_RESEARCH_DIR and GTA_REPORT_DIR for external research inputs and output. Never put personal saves in the catalog. Review provenance and run tests before changing datasets. See [asset and license notices](public/gta-data/NOTICE.txt), vendor license files and docs/gta/sources/shipmind/LICENSE. Preserve Open GTA 6 Map attribution and CC BY-SA terms on adapted requirements.
 
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
-```
-
-## Optional Dispatch-Owned ChatGPT Sign-In
-
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
-
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Diagnostic Commands
-
-- `npm run install:ci`: perform the one bounded lockfile install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build and validate the deployable Sites artifact
-- `npm run start`: start the built Vinext application
-- `npm test`: build, validate, and verify the rendered development-preview metadata
-- `npm run validate:artifact`: recheck an existing artifact's manifest and ESM `default.fetch` export
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-Use build and validation commands for targeted diagnosis after a remote failure, not as part of the normal checkpoint path.
-
-The timeout defaults can be overridden for a controlled canary with `SITES_INSTALL_TIMEOUT`, `SITES_INSTALL_KILL_AFTER`, `SITES_BUILD_TIMEOUT`, and `SITES_BUILD_KILL_AFTER`. A timeout fails the command; the helpers never retry an unchanged install or build.
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+Publish a clean main commit only to the project in .openai/hosting.json. Fast-forward the dedicated Sites source, run npm run build and npm run validate:artifact, package dist with the Sites helper and publish the verified SHA via Sites. Hosting applies D1 migrations. Verify the deployment, root, /classic, /route and guest isolation. A GitHub push alone does not publish.

@@ -1,3 +1,4 @@
+declare global { namespace Cloudflare { interface Env { DB: D1Database } } }
 import { env } from "cloudflare:workers";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./schema";

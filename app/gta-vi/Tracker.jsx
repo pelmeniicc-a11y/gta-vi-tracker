@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {connect} from './storage';
 import {createPlan,completion,digits,track,missable,versionNotice,meters} from './planner.mjs';
-import {readBackup,migrateBackup} from '../../lib/gta/save.mjs';
+import {readTransfer} from '../../lib/gta/save.mjs';
 import {Select,Glyph,Links} from './Controls';
 import Atlas from './Atlas';
 import Companion from './Companion';
@@ -60,8 +60,34 @@ export default function Tracker({companion=false,desktopOnly=false}){
  const filtered=useMemo(()=>rows.filter(r=>visible(r)&&(tab==='Map'?point(r):track(r)||r.legacyGroup||r.observation||plan.children.has(r.id))&&(!filters.hide||plan.needsReview(r)||(!done(r.id)&&status(r)!=='Observed'))&&(!filters.category||r.category===filters.category)&&(!filters.region||r.region===filters.region||r.regions?.includes(filters.region))&&(!filters.chapter||String(r.chapter)===filters.chapter)&&(!filters.character||r.character===filters.character)&&(!filters.edition||(r.edition||'Unknown')===filters.edition)&&(!filters.status||(filters.status==='Partial'?plan.partial(r)&&!done(r.id):filters.status==='Incomplete'?track(r)&&!done(r.id):status(r)===filters.status))&&(!filters.type||(filters.type==='Recommended now'?recs.has(r.id):filters.type==='Missable'?missable(r):filters.type==='Official'?r.official:!r.official))&&(!filters.query||searchMatch(r,filters.query,recognition(r)))).sort((a,b)=>filters.sort==='Near my pin'?(meters(fields.location,a.coordinates)-meters(fields.location,b.coordinates)||a.name.localeCompare(b.name)):filters.sort==='Story order'?(a.storyOrder??99999)-(b.storyOrder??99999)||a.name.localeCompare(b.name):a.name.localeCompare(b.name)),[rows,plan,tab,filters]);
  useEffect(()=>{if(!save?.scope)return;try{const id=localStorage.getItem('gta.active.'+save.scope);if(id)setActive(id);}catch{}},[save?.scope]);
  const chooseProfile=id=>{try{localStorage.setItem('gta.active.'+save.scope,id);}catch{}setActive(id);select('');setUndo(null);setGuideStage('');};
- function exportProfile(){const url=URL.createObjectURL(new Blob([JSON.stringify({format:'pelmeniicc-gta-vi',version:1,fields},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='GTA-VI-'+profileId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
- async function recover(file){if(!file)return;try{if(file.size>5e6)throw Error('Backup exceeds 5 MB.');const data=migrateBackup(readBackup(JSON.parse(await file.text())),assets.manifest.aliases);const id=crypto.randomUUID();await storage.current.write(id,data);chooseProfile(id);notice('Recovered as a separate playthrough.');}catch(e){notice(e.message);}restore.current.value='';}
+ function downloadBackup(data,filename){
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+   const a=document.createElement('a');
+   a.href=url;
+   a.download=filename;
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+ function exportProfile(){
+   downloadBackup({format:'pelmeniicc-gta-vi',version:1,fields},'GTA-VI-'+profileId+'.json');
+ }
+ async function exportAll(){
+   try {
+     const transfer=await storage.current.exportAll(profileId);
+     downloadBackup(transfer,'GTA-VI-playthroughs.json');
+   } catch(e){notice(e.message);}
+ }
+ async function recover(file){
+   if(!file)return;
+   try {
+     const {copies,active,theme}=readTransfer(JSON.parse(await file.text()),assets.manifest.aliases);
+     await storage.current.restoreCopies(copies);
+     chooseProfile(copies[active].id);
+     if(theme)try{localStorage.setItem('gta-theme',theme);}catch{}
+     notice('Verified '+copies.length+' imported playthrough(s) on this device. '+(save.cloud?'Check sync status before switching devices.':''));
+   }catch(e){notice(e.message);}
+   finally{restore.current.value='';}
+ }
  const [prefCategory,setPrefCategory]=useState('');
  const [onlyRisk,setOnlyRisk]=useState(false),[skipLimit,setSkipLimit]=useState(40);
  const offered=useMemo(()=>[...new Set(rows.filter(plan.policy.optional).flatMap(categories))].sort(),[rows,plan]);
@@ -96,7 +122,7 @@ export default function Tracker({companion=false,desktopOnly=false}){
  const chapterRows=tracked.filter(r=>r.chapter===plan.chapter),completeReq=totals.filter((n,i)=>n>=assets.reqs[i].target).length;
  const hero=head&&visible(head)?head:null;
  if(companion||(desktopOnly&&desktop))return <Companion {...{rows,plan,fields,save,toggle,write,visible,msg,undo,error,quickSkip}} dismiss={()=>notice('')} revert={()=>{write(undo.before,undo.profile);notice('Edit undone.');}}/>;
- return <main className="gta"><header className="g-header"><a className="g-brand" href="/"><b>PW</b><span>Pelmeniicc Wiki</span></a><span className="g-crumb">/ &nbsp; Game guides</span><div className="g-account">{save?(save.cloud?(save.pending?'Syncing '+save.pending+' edits':'Cloud saved'):<a href="/signin-with-chatgpt?return_to=%2Fgta-vi" target="_top">Sign in to sync</a>):'Opening playthrough…'}</div></header>
+ return <main className="gta"><header className="g-header"><a className="g-brand" href="/"><b>VI</b><span>GTA VI Tracker</span></a><div className="g-account">{save?(save.cloud?(save.pending?'Syncing '+save.pending+' edits':'Cloud saved'):<a href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in to sync</a>):'Opening playthrough…'}</div></header>
  <div className="g-shell"><aside className="g-side"><div className="g-wordmark"><strong>GTA <em>VI</em></strong><span>Completionist tracker</span></div><nav aria-label="Tracker navigation">{NAV.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>go(t)}><Glyph name={t}/>{t==='Map'?'World atlas':t==='Route'?'Recommended route':t}</button>)}</nav><div className="g-sidefoot"><span className="g-dot"/>Unofficial fan tracker</div></aside>
  <div className="g-main"><div className="g-pagehead"><div><div className="g-overline">GTA VI &nbsp;/&nbsp; {tab}</div><h1>{titles[tab]}</h1></div>{save&&<Select label="Playthrough" value={profileId} options={Object.entries(profiles).map(([id,f])=>[id,f.name||'Playthrough'])} onChange={chooseProfile}/>}</div>
  {error&&<div role="alert" className="g-alert">{error} <button onClick={()=>location.reload()}>Retry</button></div>}
@@ -135,10 +161,10 @@ export default function Tracker({companion=false,desktopOnly=false}){
  <Select label="Active mission" value={fields.currentMission} options={storyChoices} empty="Free roam" onChange={v=>{if(!v||warn(idx.get(v)))write({currentMission:v});}}/><Select label="Active character" value={fields.character} options={['Jason','Lucia']} empty="Unspecified" onChange={v=>write({character:v})}/><Select label="Game edition" value={fields.edition||'Unknown'} options={['Unknown','Standard','Ultimate']} onChange={v=>write({edition:v})}/><Select label="Fishing weight" value={fields.units||'kg'} options={['lb','kg']} onChange={v=>write({units:v})}/>
  <FreshInput label="Owned equipment, comma-separated" value={fields.equipment} onSave={v=>write({equipment:v})}/><FreshInput label="PS5 title version" placeholder="e.g. 01.003.001" value={fields.patch} onSave={v=>write({patch:v})}/><FreshInput type="number" label="Official % shown in your game" min="0" max="100" step="any" value={fields.official} onSave={v=>write({official:v===''?null:Number(v)})}/>
  <label className="g-tick"><input type="checkbox" checked={fields.spoilers!==false} onChange={e=>write({spoilers:e.target.checked})}/>Hide future chapters and endings</label></div>
- <div className="g-actions"><button onClick={exportProfile}>Export tracker backup</button><button onClick={()=>restore.current.click()}>Recover tracker backup</button><input ref={restore} type="file" accept=".json,application/json" hidden onChange={e=>recover(e.target.files?.[0])}/>{save.cloud?<button onClick={()=>storage.current.refresh()}>Sync now</button>:<a href="/signin-with-chatgpt?return_to=%2Fgta-vi">Sign in for cross-device saves</a>}</div>{!save.cloud&&<p>This playthrough is stored in this browser. Export it before clearing website data or moving to a signed-in profile.</p>}</section>
+ <div className="g-actions"><p>Moving from the wiki? Choose Recover tracker backup to add all playthroughs as separate copies.</p><button onClick={exportAll}>Export all playthroughs</button><button onClick={exportProfile}>Export tracker backup</button><button onClick={()=>restore.current.click()}>Recover tracker backup</button><input ref={restore} type="file" accept=".json,application/json" hidden onChange={e=>recover(e.target.files?.[0])}/>{save.cloud?<button onClick={()=>storage.current.refresh()}>Sync now</button>:<a href="/signin-with-chatgpt?return_to=%2F">Sign in for cross-device saves</a>}</div>{!save.cloud&&<p>This playthrough is stored in this browser. Export it before clearing website data or moving to a signed-in profile.</p>}</section>
  <section className="g-panel"><div className="g-heading"><h2>Official completion requirements</h2><strong>{completeReq} / {assets.reqs.length}</strong></div><p>Individual objectives and complete sets contribute where their links are verified. Enter a total from your game to override a partial count. Clear the override to resume automatic counting.</p>{assets.reqs.map((r,i)=><div className="g-requirement" key={r.id}><div><strong>{r.name}</strong><small>{r.group} · {r.unit==='dollars'?'Cumulative dollars':'In-game checklist'}</small></div><span>{digits(totals[i])} / {digits(r.target)}</span><FreshInput label="Reported total" type="number" min="0" step="1" value={fields['count.'+r.id]} placeholder="Auto" onSave={v=>write({['count.'+r.id]:v===''?null:Number(v)})}/></div>)}<Links urls={['https://www.powerpyx.com/gta-6-100-completion-checklist-guide/','https://atlasgta.com/data/']}/></section>
  <section className="g-panel"><h2>Handoff and corrections</h2>{checked.filter(r=>fields['done.'+r.id]?.source!=='Player').map(r=>listRow(r))}{!checked.length&&<p>No completed entries in this playthrough.</p>}{done('mission-steal-the-scooter')&&<p>Shirley’s Penumbra · Permission unlocked. Collection and driving history are tracked separately.</p>}</section></>}
  {tab==='Coverage'&&<><section className="g-panel"><h2>Catalog coverage</h2><p>Counts describe this dataset. A recorded coordinate identifies a location, while a sourced prerequisite describes access. Blank targets indicate an unknown total.</p><div className="g-tablewrap"><table><thead><tr>{['Category','Expected','Tracked','Sourced names','Mapped','Access verified','Missing'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{assets.cov.categories.map(c=><tr key={c.name}><th>{c.name}</th>{['expected','tracked','named','mapped','prerequisites','missing'].map(k=><td key={k}>{c[k]==null?'—':digits(c[k])}</td>)}</tr>)}</tbody></table></div></section><section className="g-panel"><h2>Evidence and limitations</h2><p>Item-level gaps include individual WAiNK scans, reading titles, styles, two flamingos, five base vehicles and one standard weapon. Some encounter triggers, landmark descriptions and exact activity screenshots still lack evidence.</p><details><summary>Rockstar reference gallery</summary><p>138 screenshots, 51 Ultimate Edition screenshots, 28 artworks and wallpapers, and 9 clips. The galleries may contain spoilers.</p><Links urls={['https://www.rockstargames.com/VI/media/screenshots','https://www.rockstargames.com/VI/media/artwork-wallpapers']}/></details>{assets.cov.notes.map((s,i)=><p key={i}>{s}</p>)}<p>Map geometry from Open GTA 6 Map, CC BY 4.0. Locations from GTA6Help and GTAVIMap. Completion thresholds cross-checked against GTA Atlas (CC BY-SA 4.0) and PowerPyx.</p><Links urls={['https://github.com/fbritoferreira/gta6','https://creativecommons.org/licenses/by/4.0/','https://gta6help.com/map/data/','https://jeanropke.github.io/GTAVIMap/','https://github.com/shipmindlabs/gta6-companion','https://leonidapedia.wiki/downloads/use-the-data','https://atlasgta.com/data/','https://vifieldguide.com/guides/100-percent-route/']}/><div className="g-links"><a href="/gta-data/NOTICE.txt">Source notices</a><a href="/gta-data/manifest.json">Dataset manifest</a></div></section></>}
  {chosen&&<div className={tab==='Map'?'g-inline-detail':'g-drawer'} role={tab==='Map'?'region':'dialog'} aria-label="Objective detail">{details(chosen)}</div>}
- </>}<footer className="g-footer">Pelmeniicc Wiki <span>GTA VI · Unofficial fan tracker</span></footer></div></div></main>;
+ </>}<footer className="g-footer">GTA VI Tracker <span>GTA VI · Unofficial fan tracker</span></footer></div></div></main>;
 }

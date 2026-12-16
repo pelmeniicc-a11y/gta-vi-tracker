@@ -120,14 +120,6 @@ names=['Gun Collector’s House','Kingfishers gang operations','Repair Jason’s
 for n in names:
  a=add('import-'+slug(n),n,'Playthrough notes','Imported observations');a.update(verification='unverified',sources=[],personal=True,description='Player-reported completion. The individual catalog match has not been established.')
  if n=='Kingfishers gang operations':a['description']='Imported summary. It does not mark any individual gang operation complete.'
-confirmed=['mission-hey-arnold','mission-island-dreams','mission-steal-the-scooter',next(a['id'] for a in data if a['name']=='Kingfishers Laird 350'),next(a['id'] for a in data if a['name']=='Marabunta Grande Hobo')]+['import-'+slug(n) for n in names[:2]]+['mission-feng-shui','mission-pick-up-groceries-drop-off-groceries--buy-groceries','mission-pick-up-groceries-drop-off-groceries--deliver-groceries-to-jasons-kitchen','mission-buy-flowers','mission-buy-lucia-a-necklace','mission-get-the-chop','mission-get-lucias-clothes--collect-lucias-clothes-from-andy','mission-get-lucias-clothes--store-lucias-clothes-in-jasons-vehicle']
-historical=['import-'+slug(n) for n in names[2:]]+['mission-get-shirleys-rum','collect-collectiblecardsnarcosrooksilver']
-assert len(confirmed)==15 and len(historical)==14 and all(i in idx for i in confirmed+historical)
-fields=dict(name='Chapter 1 · BuckMe playthrough',chapter=1,character='Jason',lastMission='mission-feng-shui',currentMission='',target='mission-buck-me',spoilers=True)
-for ids,label in [(confirmed,'Confirmed import'),(historical,'Historical import')]:
- for id in ids:fields['done.'+id]={'source':label,'at':''}
-backup=dict(format='pelmeniicc-gta-vi',version=1,fields=fields)
-dump(W/'lib/gta/owner-import.json',backup);dump((REPORTS/'GTA-VI-Chapter-1.json'),backup)
 data=[r for r in data if not r.get('redirect')]
 dump(OUT/'catalog.json',data);dump(OUT/'official.json',json.loads((R/'official-requirements.json').read_text()))
 print('records',len(data),'tracked',sum(r.get('trackable',True) for r in data),'coordinates',sum(1+len(r.get('additionalLocations',[])) for r in data if r.get('coordinates')));print(collections.Counter(a['category'] for a in data))

@@ -1,0 +1,3 @@
+# GTA VI Completionist Tracker
+
+Keep this repository exclusive to the standalone tracker. Preserve existing React/Vinext conventions, Leaflet calibration, data attribution, objective identities, legacy routes and version 1 backup compatibility. Never commit personal exports, owner emails, runtime credentials or upstream caches. Keep authentication server-side and scope every save operation to the signed-in user. Test migration, guest recovery and account isolation. Append database migrations after publication. Run npm test and npx tsc --noEmit. Verify the standalone project ID before publishing. Never target the personal wiki from this repository.

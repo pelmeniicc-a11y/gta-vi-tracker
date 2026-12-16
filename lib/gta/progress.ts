@@ -1,8 +1,7 @@
 /// <reference types="@cloudflare/workers-types" />
 import { idOK, validField } from './save.mjs';
-import ownerImport from './owner-import.json';
 
-type Binding = { DB:D1Database; PRINTER_OWNER_EMAIL?:string };
+type Binding = { DB:D1Database };
 type Event = {profile:string; key:string; value:unknown; revision:string; base:string|null};
 const json = (data:unknown,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
 const uuid = (x:unknown) => typeof x === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(x);
@@ -12,9 +11,7 @@ export async function trackerProgress(req:Request,env:Binding) {
   const scope = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(who))),b=>b.toString(16).padStart(2,'0')).join('');
   if (req.method === 'GET') {
     const rows = await env.DB.prepare('SELECT profile,key,value,revision FROM gta_progress WHERE owner=?').bind(who).all();
-    const email = req.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();
-    const owner = Boolean(email && email === env.PRINTER_OWNER_EMAIL?.trim().toLowerCase());
-    return json({scope,rows:rows.results,initial:owner ? ownerImport : null});
+    return json({scope,rows:rows.results,initial:null});
   }
   if (req.method !== 'POST') return json({error:'Method unavailable'},405);
   if (req.headers.get('Origin') !== new URL(req.url).origin || req.headers.get('X-Tracker-Request')!=='1' || req.headers.get('Sec-Fetch-Site')==='cross-site') return json({error:'Origin rejected'},403);

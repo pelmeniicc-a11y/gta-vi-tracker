@@ -9,7 +9,13 @@ import {readBackup,migrateBackup} from '../lib/gta/save.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
 const manifest=json('public/gta-data/manifest.json'),rows=updateQuests(json('public/gta-data/'+manifest.catalog)),req=json('public/gta-data/'+manifest.requirements);
-const coverage=json('public/gta-data/'+manifest.coverage),backup=json('lib/gta/owner-import.json'),fields=readBackup(backup),plan=createPlan(rows,fields);
+const coverage=json('public/gta-data/'+manifest.coverage),backup={format:'pelmeniicc-gta-vi',version:1,fields:{
+ name:'Test route',chapter:1,lastMission:'mission-feng-shui',character:'Jason',
+ 'done.mission-feng-shui':{source:'Confirmed import',at:''},
+ 'done.mission-pick-up-groceries-drop-off-groceries--buy-groceries':{source:'Player',at:''},
+ 'done.mission-pick-up-groceries-drop-off-groceries--deliver-groceries-to-jasons-kitchen':{source:'Historical import',at:''},
+ 'done.mission-island-dreams':{source:'Player',at:''}
+}},fields=readBackup(backup),plan=createPlan(rows,fields);
 test('catalog identities, prerequisites, stages, coordinates and official thresholds',()=>{
  const ids=new Map(rows.map(r=>[r.id,r]));
  assert.equal(ids.size,rows.length);
@@ -29,8 +35,8 @@ test('catalog identities, prerequisites, stages, coordinates and official thresh
  assert.equal(rows.filter(r=>r.anchorOrder).length,coverage.anchorMissions);
 });
 test('handoff provenance, unlocked rewards, stage deadlines, triggers and deferred events',()=>{
- assert.equal(Object.values(fields).filter(v=>v?.source==='Confirmed import').length,15);
- assert.equal(Object.values(fields).filter(v=>v?.source==='Historical import').length,14);
+ assert.equal(Object.values(fields).filter(v=>v?.source==='Confirmed import').length,1);
+ assert.equal(Object.values(fields).filter(v=>v?.source==='Historical import').length,1);
  assert.equal(plan.last.id,'mission-feng-shui');assert.equal(plan.status(plan.head),'Available now');assert.equal(plan.next.id,'mission-coming-home');assert(!plan.ready);
  assert(!plan.done('mission-coming-home'));assert(!plan.done('mission-buck-me'));assert(!plan.done('cal-collect-phoenix'));assert(plan.done('mission-pick-up-groceries-drop-off-groceries'));
  assert(plan.idx.get('mission-steal-the-scooter').unlockedReward);assert(plan.idx.get('mission-tourist-trap').pnr);
@@ -53,9 +59,9 @@ test('Worker persistence and additive migration preserve per-account data and ne
  const prepare=(q,args=[])=>({bind:(...v)=>prepare(q,v),first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:()=>({meta:{changes:Number(sql.prepare(q).run(...args).changes)}})});
  const DB={prepare,batch:async stmts=>{sql.exec('BEGIN');try{const result=stmts.map(s=>s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
  const {default:worker}=await import('../dist/server/index.js');const site='https://tracker.test';
- const send=(user,events,scope,origin=site)=>worker.fetch(new Request(site+'/api/gta-vi/progress',{method:events?'POST':'GET',headers:{...(user?{'oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.test'}:{}),Origin:origin,'X-Tracker-Request':'1','X-Tracker-Scope':scope||''},...(events?{body:JSON.stringify({events})}:{})}),{DB,PRINTER_OWNER_EMAIL:'owner@example.test'},{waitUntil(){}});
+ const send=(user,events,scope,origin=site)=>worker.fetch(new Request(site+'/api/gta-vi/progress',{method:events?'POST':'GET',headers:{...(user?{'oai-authenticated-user-id':user,'oai-authenticated-user-email':user+'@example.test'}:{}),Origin:origin,'X-Tracker-Request':'1','X-Tracker-Scope':scope||''},...(events?{body:JSON.stringify({events})}:{})}),{DB},{waitUntil(){}});
  assert.equal((await send('')).status,401);const owner=await(await send('owner')).json(),other=await(await send('player')).json();
- assert(owner.initial);assert.equal(other.initial,null);assert.notEqual(owner.scope,other.scope);
+ assert.equal(owner.initial,null);assert.equal(other.initial,null);assert.notEqual(owner.scope,other.scope);
  const event={profile:'chapter-one-import',key:'done.future-stable-id',value:{source:'Player',at:''},revision:crypto.randomUUID(),base:null};
  assert.equal((await send('owner',[event],other.scope)).status,409);assert.equal((await send('owner',[event],owner.scope,'https://other.test')).status,403);
  for(let i=0;i<2;i++)assert.deepEqual((await(await send('owner',[event],owner.scope)).json()).conflicts,[]);

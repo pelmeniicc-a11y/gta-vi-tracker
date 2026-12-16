@@ -40,3 +40,8 @@ next-env.d.ts
 /.sites-runtime/
 /outputs/
 /work/
+/.cache/
+/.vinext/
+*.tsbuildinfo
+/lib/gta/owner-import.json
+GTA-VI-*.json

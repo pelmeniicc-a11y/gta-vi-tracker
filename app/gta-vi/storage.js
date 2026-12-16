@@ -1,4 +1,4 @@
-import {validField,readBackup} from '../../lib/gta/save.mjs';
+import {validField} from '../../lib/gta/save.mjs';
 const endpoint='/api/gta-vi/progress';
 const valueOf=row=>JSON.parse(row.value);
 const request=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
@@ -69,18 +69,49 @@ export async function connect(onChange, onNotice, aliases={}) {
     }
     if(Object.keys(upgrade).length)await write(p,upgrade,true);
   }
-  if(initial.initial?.format && !existing.some(r=>r.profile==='chapter-one-import'&&r.key==='importVersion')){
-    const fields=readBackup(initial.initial);
-    await write('chapter-one-import',{...fields,importVersion:1},true);
-    onNotice('Chapter 1 handoff merged. Existing edits were preserved. Review the completion sources in Progress.');
-  }
-  else if(!existing.length)await write('playthrough',{name:'My playthrough',chapter:1,spoilers:true},true);
+  if(!existing.length)await write('playthrough',{name:'My playthrough',chapter:1,spoilers:true},true);
   await snapshot();void flush();
   const onFocus=()=>void refresh();
   window.addEventListener('focus',onFocus);window.addEventListener('online',onFocus);
   const timer=setInterval(onFocus,60000);
   if(channel)channel.onmessage=()=>void snapshot();
-  return {write,refresh,async resolve(row,keep){
+  async function restoreCopies(copies) {
+    // All profiles commit together. New IDs keep every existing save intact.
+    await transact(db, store => {
+      for (const {id:profile,fields} of copies) {
+        for (const [key,value] of Object.entries(fields)) {
+          store.add({profile,key,value,revision:crypto.randomUUID(),base:null,pending:cloud});
+        }
+      }
+    });
+    const rows = await request(db.transaction('cells').objectStore('cells').getAll());
+    const restored = new Map(rows.map(row=>[row.profile+'.'+row.key,row.value]));
+    for (const {id,fields} of copies) {
+      for (const [key,value] of Object.entries(fields)) {
+        if (JSON.stringify(restored.get(id+'.'+key)) !== JSON.stringify(value))
+          throw Error('Local verification failed. Keep the original backup and review the imported profiles.');
+      }
+    }
+    await snapshot();
+    channel?.postMessage('changed');
+    void flush();
+  }
+  async function exportAll(activeId) {
+    const rows=await request(db.transaction('cells').objectStore('cells').getAll());
+    if(rows.some(r=>r.conflict || r.pending))
+      throw Error('Resolve conflicts and finish syncing before transferring. For an offline safety copy, export the selected profile.');
+    const profiles=new Map();
+    for(const {profile,key,value} of rows){
+      if(!profiles.has(profile))profiles.set(profile,Object.create(null));
+      profiles.get(profile)[key]=value;
+    }
+    let theme=null;
+    try{theme=localStorage.getItem('gta-theme');}catch{}
+    return {format:'gta-vi-playthroughs',version:1,theme,
+      active:Math.max(0,[...profiles.keys()].indexOf(activeId)),
+      profiles:[...profiles.values()].map(fields=>({format:'pelmeniicc-gta-vi',version:1,fields}))};
+  }
+  return {exportAll,write,refresh,restoreCopies,async resolve(row,keep){
     await transact(db,s=>{const q=s.get([row.profile,row.key]);q.onsuccess=()=>{
       const v=q.result;if(!v?.conflict||v.revision!==row.revision)return;
       s.put({profile:v.profile,key:v.key,value:keep?v.value:v.conflict.value,base:v.conflict.revision,revision:keep?crypto.randomUUID():v.conflict.revision,pending:keep});

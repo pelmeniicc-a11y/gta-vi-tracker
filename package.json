@@ -1,5 +1,5 @@
 {
-  "name": "pelmeniicc-wiki",
+  "name": "gta-vi-tracker",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -16,13 +16,10 @@
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.6",
-    "@react-three/fiber": "^9.3.0",
     "drizzle-orm": "0.45.2",
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "three": "^0.180.0"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
@@ -41,10 +38,11 @@
     "typescript": "5.9.3",
     "vinext": "0.0.50",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.92.0",
+    "sharp": "0.34.5"
   },
   "type": "module",
-  "displayName": "Pelmeniicc Personal Wiki",
+  "displayName": "GTA VI Completionist Tracker",
   "allowScripts": {
     "sharp@0.34.5": true
   }
