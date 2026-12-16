@@ -34841,11 +34841,15 @@
     "verification": "verified",
     "upstreamId": "weaponkit_sniper_country_css_mmgmp_01",
     "uniqueVariant": true,
+    "prerequisites": [
+      "mission-help-kirk-find-mr-mangrove"
+    ],
+    "region": "Unlocked through Kirk's side mission: Help Kirk Find Mr. Mangrove",
     "recommendedStage": "mission-fully-catered",
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
@@ -34856,11 +34860,7 @@
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "637bc73205042609902a9e7872d89ae808d82a346640be49391d969077fc8b03",
-    "coordinates": {
-      "x": -3298,
-      "y": -5100
-    }
+    "importChecksum": "637bc73205042609902a9e7872d89ae808d82a346640be49391d969077fc8b03"
   },
   {
     "id": "menu-weapons-weaponkit-sniper-country-excon-discohs2-01",
