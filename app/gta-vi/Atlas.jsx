@@ -137,21 +137,14 @@ export default function Atlas(props){
       const key=`${badge.kind}|${badge.shape}|${badge.bg}|${done?'d':''}${badge.missable?'m':''}${badge.ring?'r':''}`;
 
       icons[key]??=(()=>{
-        const spec=badge.shape==='pin'
-          ? {size:[34,40],anchor:[17,38]}
-          : badge.shape==='diamond'
-            ? {size:[40,40],anchor:[20,20]}
-            : badge.shape==='card'
-              ? {size:[36,40],anchor:[18,20]}
-              : {size:[34,34],anchor:[17,17]};
         return L.divIcon({
           className:'mg-marker'+(done?' is-done':''),
-          html:`<span class="mg-shape mg-${badge.shape}${badge.ring?' has-ring':''}" style="--badge-bg:${badge.bg}">
+          html:`<span class="mg-shape mg-${badge.shape}" style="--badge-bg:${badge.bg}">
                   ${badge.icon}
                   ${badge.missable?'<span class="mg-dot"></span>':''}
                 </span>`,
-          iconSize:spec.size,
-          iconAnchor:spec.anchor,
+          iconSize:[28,28],
+          iconAnchor:[14,14],
         });
       })();
 
