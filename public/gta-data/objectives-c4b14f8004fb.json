@@ -29050,22 +29050,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a1705021fda44ba12bd39b84428ab976b04d52a4980de41b63bf03dedc9b1026",
-    "coordinates": {
-      "x": -910,
-      "y": 6906
-    }
+    "importChecksum": "a1705021fda44ba12bd39b84428ab976b04d52a4980de41b63bf03dedc9b1026"
   },
   {
     "id": "menu-vehicles-vehiclepreset-schutzen-mis-club-viral-video-preset2",
@@ -29566,23 +29561,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b0ac161d91e10877d9d02e73ad115c75b170f9f9887109eb5d8b9cc04a7a7176",
-    "coordinates": {
-      "x": -2012.8,
-      "y": -5328
-    }
+    "importChecksum": "b0ac161d91e10877d9d02e73ad115c75b170f9f9887109eb5d8b9cc04a7a7176"
   },
   {
     "id": "menu-weapons-weaponspec-pistol-polymer-default",
@@ -29692,23 +29682,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "23d08b7ab712e974ee34b9998eddc73e607aa38e2ed79a4e3ce3df879ee7d6ff",
-    "coordinates": {
-      "x": -2488,
-      "y": -6043
-    }
+    "importChecksum": "23d08b7ab712e974ee34b9998eddc73e607aa38e2ed79a4e3ce3df879ee7d6ff"
   },
   {
     "id": "menu-weapons-weaponspec-pistol-polymer-auto",
@@ -29755,23 +29740,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "a40b6114c9aa8f573b113660ddd4688fbb4351ac415ef3e9999718b7da08e4c3",
-    "coordinates": {
-      "x": -6399,
-      "y": 3239
-    }
+    "importChecksum": "a40b6114c9aa8f573b113660ddd4688fbb4351ac415ef3e9999718b7da08e4c3"
   },
   {
     "id": "menu-weapons-weaponspec-pistol-fiftycal-default",
@@ -29882,23 +29862,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "12f4468f045985ac8ab72a374262b81fce3d0c0302aa7fcff1fae177f880dfb6",
-    "coordinates": {
-      "x": -2832,
-      "y": -6221
-    }
+    "importChecksum": "12f4468f045985ac8ab72a374262b81fce3d0c0302aa7fcff1fae177f880dfb6"
   },
   {
     "id": "menu-weapons-weaponspec-revolver-heavy-default",
@@ -29916,23 +29891,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "271678eca5d5eccd6c90a218e8be422e2bf71e940b5c1cbffd4e9b2006e2d0d8",
-    "coordinates": {
-      "x": -2012.8,
-      "y": -5328
-    }
+    "importChecksum": "271678eca5d5eccd6c90a218e8be422e2bf71e940b5c1cbffd4e9b2006e2d0d8"
   },
   {
     "id": "menu-weapons-weaponspec-smg-compact-default",
@@ -29979,23 +29949,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "e438e8ae0191fa67693b8e1bff14858520c2077d259ad5cac826afce414a4785",
-    "coordinates": {
-      "x": -2209,
-      "y": -5233
-    }
+    "importChecksum": "e438e8ae0191fa67693b8e1bff14858520c2077d259ad5cac826afce414a4785"
   },
   {
     "id": "menu-weapons-weaponspec-smg-machine-default",
@@ -30100,23 +30065,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "9cfc3bad35fc08de8ec5780f8e67f7fd540b21d3431ac865c985893055411765",
-    "coordinates": {
-      "x": -6399,
-      "y": 3239
-    }
+    "importChecksum": "9cfc3bad35fc08de8ec5780f8e67f7fd540b21d3431ac865c985893055411765"
   },
   {
     "id": "menu-weapons-weaponspec-smg-heavy-default",
@@ -30265,23 +30225,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3c4156e417c9bf19902fa4cfd9bcbf4aaa5b514487fd28bfa156011d8e49c787",
-    "coordinates": {
-      "x": -2488,
-      "y": -6043
-    }
+    "importChecksum": "3c4156e417c9bf19902fa4cfd9bcbf4aaa5b514487fd28bfa156011d8e49c787"
   },
   {
     "id": "menu-weapons-weaponspec-shotgun-semiauto-default",
@@ -30299,23 +30254,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "c8e11c9d8b0629d483466ada974be829eae436dc35f4893896163a918fa2031f",
-    "coordinates": {
-      "x": -2488,
-      "y": -6043
-    }
+    "importChecksum": "c8e11c9d8b0629d483466ada974be829eae436dc35f4893896163a918fa2031f"
   },
   {
     "id": "menu-weapons-weaponspec-shotgun-pumpaction-short",
@@ -30367,23 +30317,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "93bb1b8f98512f849927d727011c92fe272941f685529b9947ddcd47530b8ba8",
-    "coordinates": {
-      "x": -2985.6,
-      "y": 4240
-    }
+    "importChecksum": "93bb1b8f98512f849927d727011c92fe272941f685529b9947ddcd47530b8ba8"
   },
   {
     "id": "menu-weapons-weaponspec-shotgun-sbs-short",
@@ -30498,23 +30443,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "636d88caaf2e3e2dbdb7685b6b9ccff9272eaf3b3d8fc74d17da50a9488b7a6f",
-    "coordinates": {
-      "x": -2488,
-      "y": -6043
-    }
+    "importChecksum": "636d88caaf2e3e2dbdb7685b6b9ccff9272eaf3b3d8fc74d17da50a9488b7a6f"
   },
   {
     "id": "menu-weapons-weaponspec-shotgun-auto-default",
@@ -30532,23 +30472,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "749c29e393a534706f17a8f983b56f6fbe71f3b136c3c0cec5b6f9b4103170d7",
-    "coordinates": {
-      "x": -3859.2,
-      "y": -4966.4
-    }
+    "importChecksum": "749c29e393a534706f17a8f983b56f6fbe71f3b136c3c0cec5b6f9b4103170d7"
   },
   {
     "id": "menu-weapons-weaponspec-autorifle-assault-default",
@@ -30600,23 +30535,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3bec611521a2fbd925d4fc5a2ec5daf881caa50190e522f38c2e09de9920e889",
-    "coordinates": {
-      "x": -2657,
-      "y": 1363
-    }
+    "importChecksum": "3bec611521a2fbd925d4fc5a2ec5daf881caa50190e522f38c2e09de9920e889"
   },
   {
     "id": "menu-weapons-weaponspec-autorifle-carbine-default",
@@ -30663,23 +30593,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "60294d69fdd03ea9f9978e8d2fc07e7424a37533bff2e2904c3ccbc400044bb9",
-    "coordinates": {
-      "x": -3859.2,
-      "y": -4966.4
-    }
+    "importChecksum": "60294d69fdd03ea9f9978e8d2fc07e7424a37533bff2e2904c3ccbc400044bb9"
   },
   {
     "id": "menu-weapons-weaponspec-autorifle-special-default",
@@ -30755,23 +30680,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "9bd84a4aea955990467ec940522d1f174b0001454d41d0dc7b4d0c320653cf87",
-    "coordinates": {
-      "x": -2698,
-      "y": -5986
-    }
+    "importChecksum": "9bd84a4aea955990467ec940522d1f174b0001454d41d0dc7b4d0c320653cf87"
   },
   {
     "id": "menu-weapons-weaponspec-tacrifle-marksman-default",
@@ -30789,23 +30709,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "82f9c23fcad600c74af6fcb8a28143659ffa7df501369b0a40c9f373d18dbc8b",
-    "coordinates": {
-      "x": -3041,
-      "y": -1999
-    }
+    "importChecksum": "82f9c23fcad600c74af6fcb8a28143659ffa7df501369b0a40c9f373d18dbc8b"
   },
   {
     "id": "menu-weapons-weaponspec-tacrifle-carbine-default",
@@ -30853,23 +30768,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d73d91557fa01ab684c587c0ceadea82871cb5f62db88a2590880f3cf4429b8f",
-    "coordinates": {
-      "x": -5968,
-      "y": 4567
-    }
+    "importChecksum": "d73d91557fa01ab684c587c0ceadea82871cb5f62db88a2590880f3cf4429b8f"
   },
   {
     "id": "menu-weapons-weaponspec-tacrifle-marksman-adv",
@@ -30887,23 +30797,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d946b8494b0adabede1c474e56a8f4757dd0017c991bc50c88febd85e1cafce2",
-    "coordinates": {
-      "x": -3041,
-      "y": -1999
-    }
+    "importChecksum": "d946b8494b0adabede1c474e56a8f4757dd0017c991bc50c88febd85e1cafce2"
   },
   {
     "id": "menu-weapons-weaponspec-sniper-service-default",
@@ -30921,23 +30826,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "8bce0a72452bcacaecb3ca5b66797b53c7255486921a5b8c3ebde999330f6e0d",
-    "coordinates": {
-      "x": -401,
-      "y": 2283
-    }
+    "importChecksum": "8bce0a72452bcacaecb3ca5b66797b53c7255486921a5b8c3ebde999330f6e0d"
   },
   {
     "id": "menu-weapons-weaponspec-sniper-hunter-default",
@@ -30989,23 +30889,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "0d71c9f29349b78f549497ee9df71ce0e2829f99594bf0fd5529eb7a0bb3f6d8",
-    "coordinates": {
-      "x": -2985.6,
-      "y": 4240
-    }
+    "importChecksum": "0d71c9f29349b78f549497ee9df71ce0e2829f99594bf0fd5529eb7a0bb3f6d8"
   },
   {
     "id": "menu-weapons-weaponspec-sniper-country-default",
@@ -31057,23 +30952,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "3e910fbd70128776f6b1d27640fcfcaa98051e090ee49a4788cdc26a95eea2c9",
-    "coordinates": {
-      "x": -401,
-      "y": 2283
-    }
+    "importChecksum": "3e910fbd70128776f6b1d27640fcfcaa98051e090ee49a4788cdc26a95eea2c9"
   },
   {
     "id": "menu-weapons-weaponspec-heavy-gpmg-default",
@@ -31154,23 +31044,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "6fd6d87649a2f70dda0478c4fc90356bdbee14b83abf5edd4cce2a84c6457cc8",
-    "coordinates": {
-      "x": -2657,
-      "y": 1363
-    }
+    "importChecksum": "6fd6d87649a2f70dda0478c4fc90356bdbee14b83abf5edd4cce2a84c6457cc8"
   },
   {
     "id": "menu-weapons-weaponspec-launched-grenade-default",
@@ -31387,23 +31272,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "official": true,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "d89ab13bb6286e17533c7347b681e11575815ccb31978d6d381c74eb2f0e21bd",
-    "coordinates": {
-      "x": 1484,
-      "y": 2524
-    }
+    "importChecksum": "d89ab13bb6286e17533c7347b681e11575815ccb31978d6d381c74eb2f0e21bd"
   },
   {
     "id": "menu-weapons-weaponspec-melee-machete-default",
@@ -35395,22 +35275,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "gta6help-game-files"
+      "leonidapedia"
     ],
     "sourceUrl": "https://leonidapedia.wiki/downloads/game-data",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "6475b25087311d996e0b8ae582528f12c895d0de6373c706f901a6002ab9406b",
-    "coordinates": {
-      "x": -2578,
-      "y": 1372
-    }
+    "importChecksum": "6475b25087311d996e0b8ae582528f12c895d0de6373c706f901a6002ab9406b"
   },
   {
     "id": "menu-weapons-weaponkit-tacrifle-sporting-excon-discotif-01",
@@ -35527,22 +35402,17 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": "game-file-derived",
+    "verificationLevel": null,
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia",
-      "open-gta-6-map"
+      "leonidapedia"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
-    "importChecksum": "b4ff0b1c37481d4f75e6005c81ecc02ba4f2a3720ae25bb392b8daa1f7f779cf",
-    "coordinates": {
-      "x": -910,
-      "y": 6906
-    }
+    "importChecksum": "b4ff0b1c37481d4f75e6005c81ecc02ba4f2a3720ae25bb392b8daa1f7f779cf"
   },
   {
     "id": "menu-weapons-weaponkit-melee-bat-metal-excon-discodw-01",
