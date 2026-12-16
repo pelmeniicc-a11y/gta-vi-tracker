@@ -7,6 +7,9 @@ import {searchMatch} from './quest-updates.mjs';
 import './companion.css';
 
 const filters=['All','Incomplete','Completed','Main story','Side','Collectibles','Missable','Required 100%'];
+const matchesMapCategory=(row,category)=>category==='Cocaine Flamingos'
+  ? row.subcategory==='Cocaine flamingos'
+  : !category||row.category===category;
 const layers=['Story','Collectibles','Activities','Missable','Completed'];
 const group=r=>missable(r)?'Missable':r.category==='Main Story'?'Story':r.category==='Collectibles'?'Collectibles':'Activities';
 const color=r=>({'Story':'story','Collectibles':'collect','Missable':'risk','Activities':'other'})[group(r)];
@@ -94,7 +97,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
     ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
-  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&(!mapCategory||r.category===mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
@@ -132,6 +135,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  }
 
  function target(r){
+   if(!matchesMapCategory(r,mapCategory))setMapCategory('');
    const g=group(r);
    setDisabled(d=>{
      let next=d.includes(g)?d.filter(x=>x!==g):d;
@@ -164,7 +168,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
   <div className="cp-filter-group">
    <span className="cp-rail-label">Category</span>
    <button key="all" aria-pressed={!mapCategory} onClick={()=>setMapCategory('')}>All</button>
-   {['Main Story','Side Missions','Collectibles','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
+   {['Main Story','Side Missions','Collectibles','Cocaine Flamingos','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
   </div>
   <div className="cp-filter-group">
    <span className="cp-rail-label">Character</span>
