@@ -36,6 +36,8 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const [theme,setTheme]=useState('light');
  const [tab,setTab]=useState('Route'),[filter,setFilter]=useState('All'),[query,search]=useState(''),[disabled,setDisabled]=useState(['Completed']),[limit,more]=useState(40);
  const [selected,select]=useState(null),[detail,inspect]=useState(null),[focus,refocus]=useState(0);
+ const [mapCategory,setMapCategory]=useState('');
+ const [mapCharacter,setMapCharacter]=useState('');
  useEffect(()=>{try{const t=localStorage.getItem('gta-theme');if(t==='dark'||t==='light')setTheme(t);}catch{}},[]);
  useEffect(()=>{try{localStorage.setItem('gta-theme',theme);}catch{}},[theme]);
  const done=r=>Boolean(plan.done(r.id));
@@ -92,7 +94,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
     ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
-  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&(!mapCategory||r.category===mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
@@ -157,8 +159,24 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  useEffect(()=>{if(!detail)return;const key=e=>{if(e.key==='Escape')inspect(null);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[detail]);
  const fullProgress=progress(items);
  return <main className="cp" data-theme={theme}><header><a className="cp-brand" href="/"><b>VI</b> GTA VI Tracker <small>· Leonida Companion</small></a><label className="cp-search">⌕ <input aria-label="Search tracker" value={query} onChange={e=>{search(e.target.value);more(40);}} placeholder="Search missions, places, activities…"/></label><span className="cp-ring" style={{'--progress':fullProgress}}>{fullProgress}</span><div className="cp-metrics" title="Official is the share of verified required catalog entries checked. Game weighting may differ."><small>Official 100% checklist <b>{progress(official)}</b></small><small>Full completion <b>{fullProgress}</b></small></div><button className="cp-theme-btn" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label="Toggle dark mode">{theme==='dark'?'☀ Light':'☾ Dark'}</button>{save?.cloud?<span>{save.pending?'Syncing…':'Cloud saved'}</span>:<a href="/signin-with-chatgpt?return_to=%2F">Sign in to sync</a>}</header>
- <div className="cp-body"><div className="cp-map"><Atlas rows={pins} allRows={rows} selected={pins.includes(selected)?selected:null} focusToken={focus} onSelect={target} onDetails={inspect} onToggle={toggle} onLocate={location=>write({location})} location={fields.location} stops={fields.stops} isDone={done} pinClass={color} describe={describe} theme={theme}/>
- <div className="cp-rail" aria-label="Map layers">{layers.map(l=><button key={l} aria-pressed={!disabled.includes(l)} onClick={()=>setDisabled(disabled.includes(l)?disabled.filter(x=>x!==l):[...disabled,l])}>{l}</button>)}</div><div className="cp-legend">{layers.map((l,i)=><span key={l} style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{l}</span>)}</div></div>
+ <div className="cp-body"> <div className="cp-map"><Atlas rows={pins} allRows={rows} selected={pins.includes(selected)?selected:null} focusToken={focus} onSelect={target} onDetails={inspect} onToggle={toggle} onLocate={location=>write({location})} location={fields.location} stops={fields.stops} isDone={done} pinClass={color} describe={describe} theme={theme}/>
+ <div className="cp-rail" aria-label="Map filters and layers">
+  <div className="cp-filter-group">
+   <span className="cp-rail-label">Category</span>
+   <button key="all" aria-pressed={!mapCategory} onClick={()=>setMapCategory('')}>All</button>
+   {['Main Story','Side Missions','Collectibles','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
+  </div>
+  <div className="cp-filter-group">
+   <span className="cp-rail-label">Character</span>
+   <button key="all" aria-pressed={!mapCharacter} onClick={()=>setMapCharacter('')}>All</button>
+   <button key="Jason" aria-pressed={mapCharacter==='Jason'} onClick={()=>setMapCharacter(mapCharacter==='Jason'?undefined:'Jason')}>Jason</button>
+   <button key="Lucia" aria-pressed={mapCharacter==='Lucia'} onClick={()=>setMapCharacter(mapCharacter==='Lucia'?undefined:'Lucia')}>Lucia</button>
+  </div>
+  <div className="cp-filter-group">
+   <span className="cp-rail-label">Layers</span>
+   {layers.map(l=><button key={l} aria-pressed={!disabled.includes(l)} onClick={()=>setDisabled(disabled.includes(l)?disabled.filter(x=>x!==l):[...disabled,l])}>{l}</button>)}
+  </div>
+ </div><div className="cp-legend">{layers.map((l,i)=><span key={l} style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{l}</span>)}</div></div>
  <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><h1>Recommended Route</h1><p>Chapter {plan.chapter} · {progress(chapter)} complete</p><nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
  <div className="cp-scroll">{error&&<p role="alert">{error}</p>}{(tab==='Overview'&&!query)?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&!query&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
  {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{query?'No matches for "'+query+'".':save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
