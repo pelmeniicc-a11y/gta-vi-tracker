@@ -33644,13 +33644,18 @@
     "knownBug": null,
     "fixedInVersion": null,
     "temporarilyUnavailable": null,
-    "verificationLevel": null,
+    "coordinates": {
+      "x": -2854.4,
+      "y": -6249.6
+    },
+    "verificationLevel": "game-file-derived",
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
-      "leonidapedia"
+      "leonidapedia",
+      "open-gta-6-map"
     ],
     "sourceUrl": "https://gta6.fbritoferreira.com/",
     "gameVersion": "1.0.2.1",
