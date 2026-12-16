@@ -197,11 +197,6 @@ export default function Atlas(props){
 
     clusters.clearLayers();
     clusters.addLayers(list);
-    if(list.length){
-      const {map}=api.current;
-      const bounds=clusters.getBounds();
-      map.fitBounds(bounds,{padding:[40,40],maxZoom:4});
-    }
   },[rows,loaded]);
 
   useEffect(()=>{
