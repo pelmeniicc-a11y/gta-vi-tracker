@@ -83,14 +83,16 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    return r.deadlineEvent==='complete'?`Before finishing ${m}`:`Before starting ${m}`;
  };
 
- // Search bypasses unlocked/locality/encounter/deferred filters so anything in
- // the catalog — including mission-only or locked-in items like Donnie's
- // packages — surfaces when typed. Filter pills still apply.
- const matching=useMemo(()=>rows.filter(r=>query
-   ?searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' '))
-   :unlocked(r)
- ),[rows,plan,query]);
- const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
+  // Search bypasses unlocked/locality/encounter/deferred filters so anything in
+  // the catalog — including mission-only or locked-in items like Donnie's
+  // packages — surfaces when typed. Filter pills still apply.
+  // Map pins filter only by coordinates, ignored encounters, layer toggles,
+  // and completed visibility — NOT unlock/locality/deferred gating.
+  const matching=useMemo(()=>query
+    ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
+    :rows
+  ,[rows,query]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))),[matching,disabled]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
