@@ -110,16 +110,13 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    return r.deadlineEvent==='complete'?`Before finishing ${m}`:`Before starting ${m}`;
  };
 
-  // Search bypasses unlocked/locality/encounter/deferred filters so anything in
-  // the catalog — including mission-only or locked-in items like Donnie's
-  // packages — surfaces when typed. Filter pills still apply.
-  // Map pins filter only by coordinates, ignored encounters, layer toggles,
-  // and completed visibility — NOT unlock/locality/deferred gating.
-  const matching=useMemo(()=>query
+  // Search across chapters and completion states without changing saved filters.
+  const searching=Boolean(query.trim());
+  const matching=useMemo(()=>query.trim()
     ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
-  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(group(r))&&!(hideCompleted&&done(r)&&filter!=='Completed')&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter,view,hideCompleted,filter]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&(searching||(view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(group(r))&&!(hideCompleted&&done(r)&&filter!=='Completed')&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)))),[searching,matching,disabled,mapCategory,mapCharacter,view,hideCompleted,filter]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>{
@@ -131,7 +128,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
 
  const localOnly=r=>missable(r)||protectedItem(r)||(view.focused&&view.story(r))||tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
  const pendingReview=r=>tab==='Route'&&!query&&protectedItem(r)&&!view.story(r)&&view.priority(r)>2;
- const list=matching.filter(r=>track(r)&&view.matches(r)&&allow(r)&&!(filter==='All'&&pendingReview(r))&&
+ const list=searching?matching.filter(track).sort(chronological):matching.filter(r=>track(r)&&view.matches(r)&&allow(r)&&!(filter==='All'&&pendingReview(r))&&
    (tab!=='Route'||!done(r)||!hiddenDone.has(r.id))&&
    (protectedItem(r)||query||tab!=='Route'||plan.status(r)!=='Deferred')&&
    (protectedItem(r)||query||tab!=='Route'||!ignored(r))&&
@@ -139,7 +136,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  ).sort(chronological);
 
  const candidates=view.focused?[...list.filter(protectedItem),...(list.includes(plan.next)?[plan.next]:[]),...list]:[...plan.queue,plan.head,...list].filter(Boolean);
- const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&(!ignored(r)||protectedItem(r))&&localOnly(r))
+ const hero=searching?null:candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&(!ignored(r)||protectedItem(r))&&localOnly(r))
    || candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&(!ignored(r)||protectedItem(r)));
 
  const groups=new Map();
@@ -163,6 +160,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  }
 
  function target(r){
+   if(searching){select(r);refocus(n=>n+1);return;}
    if(mapCharacter&&mapCharacter!==r.character)setMapCharacter('');
    if(!matchesMapCategory(r,mapCategory))setMapCategory('');
    const g=group(r);
@@ -230,6 +228,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  <label className="cp-hide-completed"><input type="checkbox" checked={hideCompleted} onChange={e=>setHideCompleted(e.target.checked)}/>Hide completed</label>
  <nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{if(tab==='Route'&&(f==='All'||f==='Completed'))setHiddenDone(new Set());setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
  <div className="cp-scroll">
+ {searching&&<p role="status">Searching all chapters, including completed objectives. <button onClick={()=>search('')}>Clear search</button></p>}
  {view.focused&&tab==='Route'&&<details className="cp-review" open={plan.mandatory.length>0||plan.during.length>0}>
    <summary>Check before advancing · {view.review.size} risks &amp; prerequisites</summary>
    <p>Includes earlier risks and prerequisites across filters. Undocumented cutoffs may still exist.</p>
