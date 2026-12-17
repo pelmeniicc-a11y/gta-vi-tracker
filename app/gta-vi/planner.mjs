@@ -194,6 +194,12 @@ export function versionNotice(row,version){
 export function chapterView(rows,plan,selection,storyOnly){
   const chapterOf=r=>r?.anchorChapter||r?.chapter;
   const chapter=r=>chapterOf(r)||chapterOf(plan.idx.get(r.inMission))||chapterOf(plan.idx.get(plan.scheduledFor(r)));
+  // Chapter of the mission that locks this missable (latestSafeMission)
+  const deadlineChapter=r=>{
+    if(!r.latestSafeMission)return 99;
+    const m=plan.idx.get(r.latestSafeMission);
+    return m?chapterOf(m):99;
+  };
   const chapters=[...new Set(rows.map(chapter).filter(Boolean))].sort((a,b)=>a-b);
   const selected=selection==='current'?plan.chapter:selection;
   const focused=Boolean(selected||storyOnly);
@@ -208,7 +214,10 @@ export function chapterView(rows,plan,selection,storyOnly){
     if(!missable(r)&&!plan.policy.risk(r))continue;
     const urgent=[plan.next?.id,plan.current?.id].some(id=>id&&(id===r.latestSafeMission||id===r.inMission));
     const futureWindow=r.inMission&&plan.order.get(r.inMission)>plan.order.get(plan.stage);
-    if(urgent||(!futureWindow&&(!chapter(r)||chapter(r)<=plan.chapter||String(chapter(r))===String(selected))))
+    const dc=deadlineChapter(r);
+    // When storyOnly + chapter selected: only show missables that expire at or before selected chapter
+    const expiresInScope=!selected || dc<=selected;
+    if(urgent||(!futureWindow&&expiresInScope))
       include(r,urgent?'Check this mission window':missable(r)?'Missable':'Review mission window');
   }
   if(storyOnly)for(const id of plan.next?.prerequisites||[])if(!plan.known(id))include(plan.idx.get(id),'Story prerequisite');
