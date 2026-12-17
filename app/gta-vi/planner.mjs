@@ -7,13 +7,14 @@ export const track=r=>r.trackable!==false;
 // Verified, permanently missable content in GTA 6 (research-backed).
 // Challenges (Pool Streak, races, stunts, etc.) and the 100% checklist are NOT missable.
 const MISSABLE_PATTERNS=[
-  /donnie.*(revolver|h&l|\.38)/i,
+  /donnie.*(revolver|h&l|\.38|aviator)/i,
   /h&l\s*\.38/i,
+  /aviator sunglasses/i,
   /get shirley'?s rum|shirley'?s rum/i,
   /steal the scooter|shirley'?s scooter/i,
   /clock out/i,
   /tommy'?s necklace|buy lucia a necklace/i,
-  /meditation.*(jason'?s house|key lento)/i,
+  /meditation.*(jason'?s house|key lento)|balcony meditation/i,
   /race against yago/i,
   /monty'?s 1922|monty.*pistol/i,
   /gil'?s karinga|karinga\s*\.50/i,
@@ -23,7 +24,19 @@ const MISSABLE_PATTERNS=[
   /vicki'?s.*(dance|performance)/i,
   /wyman.*(parking|encounter|car)/i,
   /boobie'?s bricks/i,
-  /crest.*kayak|kayak.*crest/i,
+  /francisco'?s lmg-6|lmg-6/i,
+  /this is a free call/i,
+  /pilot pete'?s delivery/i,
+  /dubious provenance/i,
+  /1010.*(mural|snapmatic)|five murals/i,
+  /passion b\.c\./i,
+  /two pricks in the bush/i,
+  /help me help me help me/i,
+  /wizard wang/i,
+  /vicki'?s collectible card|victor maravilla'?s collectible card/i,
+  /jason'?s house magazines|ashes of glory|lethal by design|orca.*animal|off the hook|body copy/i,
+  /macizo cigars/i,
+  /lucia'?s sunglasses/i,
 ];
 
 export const missable=r=>{

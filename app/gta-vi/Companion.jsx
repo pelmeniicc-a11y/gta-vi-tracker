@@ -42,13 +42,9 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const [tab,setTab]=useState('Route'),[filter,setFilter]=useState('All'),[query,search]=useState(''),[disabled,setDisabled]=useState(['Completed']),[limit,more]=useState(40);
  const [selected,select]=useState(null),[detail,inspect]=useState(null),[focus,refocus]=useState(0);
  const [hiddenDone,setHiddenDone]=useState(new Set());
- function refreshRoute(){
-   setHiddenDone(new Set(rows.filter(done).map(r=>r.id)));
-   if(filter==='Completed')setFilter('All');
-   more(40);
- }
  const [chapterFilter,setChapterFilter]=useState('');
  const [storyOnly,setStoryOnly]=useState(false);
+ const [hideCompleted,setHideCompleted]=useState(true);
  const view=useMemo(()=>chapterView(rows,plan,chapterFilter,storyOnly),[rows,plan,chapterFilter,storyOnly]);
  const protectedItem=r=>view.review.has(r.id);
  const [mapCategory,setMapCategory]=useState('');
@@ -56,6 +52,13 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  useEffect(()=>{try{const t=localStorage.getItem('gta-theme');if(t==='dark'||t==='light')setTheme(t);}catch{}},[]);
  useEffect(()=>{try{localStorage.setItem('gta-theme',theme);}catch{}},[theme]);
  const done=r=>Boolean(plan.done(r.id));
+
+ function refreshRoute(){
+   setHiddenDone(new Set(rows.filter(done).map(r=>r.id)));
+   if(filter==='Completed')setFilter('All');
+   more(40);
+ }
+
  const describe=r=>recognition(r)||r.description||'Gameplay details have not been documented.';
  const local=r=>plan.isLocal?plan.isLocal(r):true;
 
@@ -109,12 +112,15 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
     ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
-  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter,view]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(group(r))&&!(hideCompleted&&done(r)&&filter!=='Completed')&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter,view,hideCompleted,filter]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
- const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
+ const allow=r=>{
+   if(hideCompleted&&done(r)&&filter!=='Completed')return false;
+   return filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
+ };
  const order=r=>plan.order.get(plan.scheduledFor(r))??plan.order.get(r.id)??r.storyOrder??99999;
- const chronological=(a,b)=>view.priority(a)-view.priority(b)||(a.chapter??99)-(b.chapter??99)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
+ const chronological=(a,b)=>view.priority(a)-view.priority(b)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
 
  const localOnly=r=>protectedItem(r)||(view.focused&&view.story(r))||tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
  const pendingReview=r=>tab==='Route'&&!query&&protectedItem(r)&&!view.story(r)&&view.priority(r)>2;
@@ -214,6 +220,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    </select>
    <button aria-pressed={storyOnly} onClick={()=>{setStoryOnly(!storyOnly);setFilter('All');search('');more(40);}}>Story + missables</button>
  </div>
+ <label className="cp-hide-completed"><input type="checkbox" checked={hideCompleted} onChange={e=>setHideCompleted(e.target.checked)}/>Hide completed</label>
  <nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{if(tab==='Route'&&(f==='All'||f==='Completed'))setHiddenDone(new Set());setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
  <div className="cp-scroll">
  {view.focused&&tab==='Route'&&<details className="cp-review" open={plan.mandatory.length>0||plan.during.length>0}>
