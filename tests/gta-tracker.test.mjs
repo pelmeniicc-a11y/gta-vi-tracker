@@ -116,3 +116,15 @@ test('chapter focus preserves earlier risks and prerequisites without changing s
  assert.ok(chapterView(data,p,'2',false).matches(data[3]));
  assert.deepEqual(state,{chapter:2});
 });
+
+test('Clock Out remains visible in chapter focus before and after Day Release',()=>{
+ const clock=rows.find(r=>r.id==='mission-clock-out');
+ for(const unlocked of [false,true]){
+   const p=createPlan(rows,{chapter:1,'done.mission-day-release':unlocked});
+   const view=chapterView(rows,p,'current',true);
+   assert.equal(view.matches(clock),true);
+   assert.ok(view.priority(clock)<=2);
+   assert.equal(p.status(clock),unlocked?'Waiting for trigger':'Locked');
+   assert.ok(clock.coordinates);
+ }
+});

@@ -196,7 +196,8 @@ export function chapterView(rows,plan,selection,storyOnly){
   const chapter=r=>chapterOf(r)||chapterOf(plan.idx.get(r.inMission))||chapterOf(plan.idx.get(plan.scheduledFor(r)));
   // Chapter of the mission that locks this missable (latestSafeMission)
   const deadlineChapter=r=>{
-    if(!r.latestSafeMission)return 99;
+    // A timed call can expire without a story cutoff. Keep it in its own and later chapters.
+    if(!r.latestSafeMission)return r.missable===true ? (chapterOf(r)??99) : 99;
     const m=plan.idx.get(r.latestSafeMission);
     return m?chapterOf(m):99;
   };
@@ -223,7 +224,7 @@ export function chapterView(rows,plan,selection,storyOnly){
   if(storyOnly)for(const id of plan.next?.prerequisites||[])if(!plan.known(id))include(plan.idx.get(id),'Story prerequisite');
   const priority=r=>{
     if(plan.mandatory.includes(r)||plan.during.includes(r))return 0;
-    if(review.has(r.id)&&plan.status(r)==='Available now')return 1;
+    if(review.has(r.id)&&(plan.status(r)==='Available now'||(r.missable===true&&r.trigger)))return 1;
     if(story(r))return 2;
     return review.has(r.id)?3:4;
   };

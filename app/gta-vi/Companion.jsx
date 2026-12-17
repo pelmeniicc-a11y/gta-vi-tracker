@@ -59,7 +59,14 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    more(40);
  }
 
- const describe=r=>recognition(r)||r.description||'Gameplay details have not been documented.';
+ const describe=r=>{
+   const cue=recognition(r)||r.description;
+   if(r.missable===true&&r.trigger){
+     const prerequisites=(r.prerequisites||[]).filter(id=>!plan.known(id)).map(id=>plan.idx.get(id)?.name).filter(Boolean);
+     return [prerequisites.length?'Requires '+prerequisites.join(', ')+'.':'',r.id==='mission-clock-out'?'':cue,r.trigger].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' ');
+   }
+   return cue||'Gameplay details have not been documented.';
+ };
  const local=r=>plan.isLocal?plan.isLocal(r):true;
 
  const unlocked=r=>{
@@ -122,7 +129,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  const order=r=>plan.order.get(plan.scheduledFor(r))??plan.order.get(r.id)??r.storyOrder??99999;
  const chronological=(a,b)=>view.priority(a)-view.priority(b)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
 
- const localOnly=r=>protectedItem(r)||(view.focused&&view.story(r))||tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
+ const localOnly=r=>missable(r)||protectedItem(r)||(view.focused&&view.story(r))||tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
  const pendingReview=r=>tab==='Route'&&!query&&protectedItem(r)&&!view.story(r)&&view.priority(r)>2;
  const list=matching.filter(r=>track(r)&&view.matches(r)&&allow(r)&&!(filter==='All'&&pendingReview(r))&&
    (tab!=='Route'||!done(r)||!hiddenDone.has(r.id))&&
