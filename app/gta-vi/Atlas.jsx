@@ -271,6 +271,7 @@ export default function Atlas(props){
     <section ref={wrap} className={'ga-atlas '+(full?'ga-full':'')}>
       <div className="ga-toolbar">
         <strong>Leonida</strong>
+        {props.children}
         <button onClick={()=>{pick.current=!pick.current;setPicking(pick.current);}} aria-pressed={picking}>
           {picking?'Cancel pin placement':'Set my location'}
         </button>

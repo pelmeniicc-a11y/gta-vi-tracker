@@ -172,24 +172,30 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  useEffect(()=>{if(!detail)return;const key=e=>{if(e.key==='Escape')inspect(null);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[detail]);
  const fullProgress=progress(items);
  return <main className="cp" data-theme={theme}><header><a className="cp-brand" href="/"><b>VI</b> GTA VI Tracker <small>· Leonida Companion</small></a><label className="cp-search">⌕ <input aria-label="Search tracker" value={query} onChange={e=>{search(e.target.value);more(40);}} placeholder="Search missions, places, activities…"/></label><span className="cp-ring" style={{'--progress':fullProgress}}>{fullProgress}</span><div className="cp-metrics" title="Official is the share of verified required catalog entries checked. Game weighting may differ."><small>Official 100% checklist <b>{progress(official)}</b></small><small>Full completion <b>{fullProgress}</b></small></div><button className="cp-theme-btn" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label="Toggle dark mode">{theme==='dark'?'☀ Light':'☾ Dark'}</button>{save?.cloud?<span>{save.pending?'Syncing…':'Cloud saved'}</span>:<a href="/signin-with-chatgpt?return_to=%2F">Sign in to sync</a>}</header>
- <div className="cp-body"> <div className="cp-map"><Atlas rows={pins} allRows={rows} selected={pins.includes(selected)?selected:null} focusToken={focus} onSelect={target} onDetails={inspect} onToggle={toggle} onLocate={location=>write({location})} location={fields.location} stops={fields.stops} isDone={done} pinClass={color} describe={describe} theme={theme}/>
- <div className="cp-rail" aria-label="Map filters and layers">
-  <div className="cp-filter-group">
-   <span className="cp-rail-label">Category</span>
-   <button key="all" aria-pressed={!mapCategory} onClick={()=>setMapCategory('')}>All</button>
-   {['Main Story','Side Missions','Collectibles','Cocaine Flamingos','Collectible Weapons','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><button key={c} aria-pressed={mapCategory===c} onClick={()=>setMapCategory(mapCategory===c?'':c)}>{c}</button>)}
-  </div>
-  <div className="cp-filter-group">
-   <span className="cp-rail-label">Character</span>
-   <button key="all" aria-pressed={!mapCharacter} onClick={()=>setMapCharacter('')}>All</button>
-   <button key="Jason" aria-pressed={mapCharacter==='Jason'} onClick={()=>setMapCharacter(mapCharacter==='Jason'?undefined:'Jason')}>Jason</button>
-   <button key="Lucia" aria-pressed={mapCharacter==='Lucia'} onClick={()=>setMapCharacter(mapCharacter==='Lucia'?undefined:'Lucia')}>Lucia</button>
-  </div>
-  <div className="cp-filter-group">
-   <span className="cp-rail-label">Layers</span>
-   {layers.map(l=><button key={l} aria-pressed={!disabled.includes(l)} onClick={()=>setDisabled(disabled.includes(l)?disabled.filter(x=>x!==l):[...disabled,l])}>{l}</button>)}
-  </div>
- </div><div className="cp-legend">{layers.map((l,i)=><span key={l} style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{l}</span>)}</div></div>
+ <div className="cp-body"> <div className="cp-map"><Atlas rows={pins} allRows={rows} selected={pins.includes(selected)?selected:null} focusToken={focus} onSelect={target} onDetails={inspect} onToggle={toggle} onLocate={location=>write({location})} location={fields.location} stops={fields.stops} isDone={done} pinClass={color} describe={describe} theme={theme}>
+   <label>Category
+     <select value={mapCategory} onChange={e=>setMapCategory(e.target.value)}>
+       <option value="">All categories</option>
+       {['Main Story','Side Missions','Collectibles','Cocaine Flamingos','Collectible Weapons','Activities','Random encounters','Unique Items','Discoveries','Trophies','Endings'].map(c=><option key={c}>{c}</option>)}
+     </select>
+   </label>
+   <label>Character
+     <select value={mapCharacter} onChange={e=>setMapCharacter(e.target.value)}>
+       <option value="">All</option>
+       <option>Jason</option>
+       <option>Lucia</option>
+     </select>
+   </label>
+   <details className="cp-layers">
+     <summary>Layers · {layers.length-disabled.length}/{layers.length}</summary>
+     <div className="cp-legend">
+       {layers.map((layer,i)=><button key={layer} aria-pressed={!disabled.includes(layer)}
+         onClick={()=>setDisabled(previous=>previous.includes(layer)?previous.filter(x=>x!==layer):[...previous,layer])}>
+         <span style={{'--dot':['#e74887','#4483cd','#dd961b','#c83244','#338659'][i]}}>{layer}</span>
+       </button>)}
+     </div>
+   </details>
+ </Atlas></div>
  <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><div className="cp-route-title">
    <h1>Recommended Route</h1>
    {tab==='Route'&&<button onClick={refreshRoute} title="Hide checked items from this route">↻ Refresh</button>}

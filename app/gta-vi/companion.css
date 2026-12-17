@@ -80,8 +80,8 @@
 .cp-metrics b{color:var(--cp-text)}
 .cp-theme-btn{white-space:nowrap}
 .cp-body{height:calc(100% - 58px);display:flex}
-.cp-map{flex:1.35;position:relative;min-width:0}
-.cp aside{flex:1;max-width:460px;min-width:370px;display:flex;flex-direction:column;background:var(--cp-surface2);border-left:1px solid var(--cp-border)}
+.cp-map{flex:1;position:relative;min-width:0}
+.cp aside{flex:0 0 clamp(360px,27vw,400px);min-width:0;display:flex;flex-direction:column;background:var(--cp-surface2);border-left:1px solid var(--cp-border)}
 .cp-intro{padding:18px 20px 12px;background:var(--cp-surface);border-bottom:1px solid var(--cp-border2)}
 .cp-intro>small,.cp-hero>small{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--cp-accent-text)}
 .cp h1,.cp h2,.cp h3,.cp p{margin:4px 0 8px;color:var(--cp-text)}
@@ -110,10 +110,19 @@
 .cp-map .ga-atlas{height:100%;display:flex;flex-direction:column;border:0;border-radius:0}
 .cp-map .ga-canvas{flex:1;min-height:0}
 .cp-map .ga-toolbar,.cp-map .ga-attrib,.cp-map .ga-selection{color:var(--cp-map-bar-text);background:var(--cp-map-bar);border-color:var(--cp-border)}
-.cp-rail,.cp-legend{position:absolute;background:var(--cp-rail-bg);border:1px solid var(--cp-border);color:var(--cp-text);padding:6px;border-radius:8px;box-shadow:0 2px 10px #0003}
-.cp-rail{right:12px;top:58px;display:grid;gap:3px}
-.cp-rail button[aria-pressed=false]{opacity:.55}
-.cp-legend{bottom:42px;left:12px;font-size:10px}
+.cp-map .ga-toolbar{padding:7px 10px;gap:8px 12px;border-bottom:1px solid var(--cp-border)}
+.cp-map .ga-toolbar label{display:flex;align-items:center;gap:6px;font-size:12px}
+.cp-map .ga-toolbar select,.cp-layers summary{
+  padding:6px 8px;border:1px solid var(--cp-pill-border);border-radius:6px;
+  color:var(--cp-pill-text);background:var(--cp-pill-bg);font:500 12px/1.35 system-ui;cursor:pointer
+}
+.cp-map .ga-toolbar select{max-width:155px}
+.cp-layers[open]{order:1;flex:1 0 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cp-legend{flex-wrap:wrap;gap:5px}
+.cp-legend button[aria-pressed=false] span{opacity:.65}
+.cp-map .ga-selection>div{flex:1;min-width:180px}
+.cp-map .ga-attrib{font-size:11px;padding:5px 10px}
+@media(max-width:1399px){.cp-map .ga-toolbar strong{display:none}.cp-map .ga-toolbar{gap:6px}}
 .cp-legend span:before{content:'';display:inline-block;background:var(--dot);width:7px;height:7px;border-radius:50%;margin-right:3px}
 .cp .leaflet-popup-content-wrapper,.cp .leaflet-popup-tip{background:var(--cp-surface);color:var(--cp-text)}
 .cp .leaflet-popup-content button{display:block;margin:4px 0}
