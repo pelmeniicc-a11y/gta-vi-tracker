@@ -133,3 +133,9 @@
 .cp-toast{bottom:18px;left:50%;transform:translateX(-50%);background:var(--cp-toast);color:var(--cp-toast-text);border-radius:8px;padding:9px 16px}
 .cp-route-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cp-route-title button{white-space:nowrap}
+
+.cp-chapters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cp-chapters select{background:var(--cp-surface);color:inherit;border:1px solid var(--cp-border2);border-radius:7px;padding:7px;font:inherit;font-size:13px}
+.cp-review{margin-bottom:10px;font-size:13px}
+.cp-review summary{cursor:pointer;color:var(--cp-accent-text);font-weight:700}
+.cp-review button{display:block;text-align:left;margin:4px 0}

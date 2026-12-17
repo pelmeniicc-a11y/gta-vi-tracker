@@ -178,3 +178,33 @@ export function versionNotice(row,version){
  for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)<(b[i]||0))return row.knownBug+' Fixed in '+row.fixedInVersion+'.';if((a[i]||0)>(b[i]||0))return '';}
  return '';
 }
+export function chapterView(rows,plan,selection,storyOnly){
+  const chapterOf=r=>r?.anchorChapter||r?.chapter;
+  const chapter=r=>chapterOf(r)||chapterOf(plan.idx.get(r.inMission))||chapterOf(plan.idx.get(plan.scheduledFor(r)));
+  const chapters=[...new Set(rows.map(chapter).filter(Boolean))].sort((a,b)=>a-b);
+  const selected=selection==='current'?plan.chapter:selection;
+  const focused=Boolean(selected||storyOnly);
+  const story=r=>plan.order.has(r.id)||r.category==='Main Story';
+  const review=new Map();
+  function include(r,reason){
+    if(!r||review.has(r.id)||plan.done(r.id)||plan.status(r)==='Missed')return;
+    review.set(r.id,reason);
+    for(const id of r.prerequisites||[])if(!plan.known(id))include(plan.idx.get(id),'Needed for '+r.name);
+  }
+  if(focused)for(const r of rows){
+    if(!missable(r)&&!plan.policy.risk(r))continue;
+    const urgent=[plan.next?.id,plan.current?.id].some(id=>id&&(id===r.latestSafeMission||id===r.inMission));
+    const futureWindow=r.inMission&&plan.order.get(r.inMission)>plan.order.get(plan.stage);
+    if(urgent||(!futureWindow&&(!chapter(r)||chapter(r)<=plan.chapter||String(chapter(r))===String(selected))))
+      include(r,urgent?'Check this mission window':missable(r)?'Missable':'Review mission window');
+  }
+  if(storyOnly)for(const id of plan.next?.prerequisites||[])if(!plan.known(id))include(plan.idx.get(id),'Story prerequisite');
+  const priority=r=>{
+    if(plan.mandatory.includes(r)||plan.during.includes(r))return 0;
+    if(review.has(r.id)&&plan.status(r)==='Available now')return 1;
+    if(story(r))return 2;
+    return review.has(r.id)?3:4;
+  };
+  const matches=r=>review.has(r.id)||((!selected||String(chapter(r))===String(selected))&&(!storyOnly||story(r)));
+  return {chapters,focused,review,priority,matches,story};
+}

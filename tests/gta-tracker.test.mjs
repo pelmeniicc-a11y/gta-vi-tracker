@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-import {createPlan,completion,versionNotice} from '../app/gta-vi/planner.mjs';
+import {chapterView,createPlan,completion,versionNotice} from '../app/gta-vi/planner.mjs';
 import {readBackup,migrateBackup} from '../lib/gta/save.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const json=p=>JSON.parse(read(p));
@@ -99,4 +99,20 @@ test('category policy, manual skips, risk acknowledgement and deadline resurfaci
  let p=make(fields);assert.equal(p.status(a),'Deferred');assert.equal(p.status(b),'Deferred');assert.equal(p.status(pre),'Available now');assert.equal(p.status(unknown),'Available now');assert(!p.done(a.id));assert.equal(p.status(danger),'Deferred');
  p=make({...fields,[cat]:false});assert.equal(p.status(a),'Available now');assert.equal(p.status(b),'Deferred');
  p=make({...fields,lastMission:'mid','done.mid':true,'done.pre':true});assert.equal(p.status(danger),'Available now');assert.equal(p.head.id,'danger');assert(!p.queue.some(r=>p.status(r)==='Deferred'));
+});
+
+test('chapter focus preserves earlier risks and prerequisites without changing saves',()=>{
+ const data=[
+  {id:'next',chapter:2,anchorOrder:1,category:'Main Story',requirementsKnown:true},
+  {id:'pre',chapter:1,requirementsKnown:true},
+  {id:'risk',chapter:1,latestSafeMission:'next',prerequisites:['pre']},
+  {id:'roam',chapter:2,requirementsKnown:true},
+  {id:'later',chapter:3,category:'Main Story'}
+ ];
+ const state={chapter:2},p=createPlan(data,state);
+ const focus=chapterView(data,p,'current',true);
+ assert.deepEqual(data.filter(focus.matches).map(r=>r.id),['next','pre','risk']);
+ assert.ok(focus.priority(data[2])<focus.priority(data[0]));
+ assert.ok(chapterView(data,p,'2',false).matches(data[3]));
+ assert.deepEqual(state,{chapter:2});
 });

@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import Atlas from './Atlas';
 import {recognition} from './recognition';
-import {missable,track} from './planner.mjs';
+import {missable,track,chapterView} from './planner.mjs';
 import {searchMatch} from './quest-updates.mjs';
 import './companion.css';
 
@@ -47,6 +47,10 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    if(filter==='Completed')setFilter('All');
    more(40);
  }
+ const [chapterFilter,setChapterFilter]=useState('');
+ const [storyOnly,setStoryOnly]=useState(false);
+ const view=useMemo(()=>chapterView(rows,plan,chapterFilter,storyOnly),[rows,plan,chapterFilter,storyOnly]);
+ const protectedItem=r=>view.review.has(r.id);
  const [mapCategory,setMapCategory]=useState('');
  const [mapCharacter,setMapCharacter]=useState('');
  useEffect(()=>{try{const t=localStorage.getItem('gta-theme');if(t==='dark'||t==='light')setTheme(t);}catch{}},[]);
@@ -90,7 +94,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  };
 
  const deadlineText=r=>{
-   if(!missable(r)||!r.latestSafeMission)return '';
+   if(!r.latestSafeMission)return '';
    const m=plan.idx.get(r.latestSafeMission)?.name||r.latestSafeMission;
    if(r.inMission===r.latestSafeMission)return `During ${m}`;
    return r.deadlineEvent==='complete'?`Before finishing ${m}`:`Before starting ${m}`;
@@ -105,29 +109,31 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
     ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
-  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&!ignored(r)&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter]);
+  const pins=useMemo(()=>matching.filter(r=>r.coordinates&&view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(group(r))&&!(done(r)&&disabled.includes('Completed'))&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)),[matching,disabled,mapCategory,mapCharacter,view]);
  const items=rows.filter(track),chapter=items.filter(r=>r.chapter===plan.chapter),official=items.filter(required);
  const progress=list=>percent(list.filter(done).length,list.length);
  const allow=r=>filter==='All'||({'Incomplete':!done(r),'Completed':done(r),'Main story':r.category==='Main Story','Side':/side|contact|stranger/i.test(r.category),'Collectibles':r.category==='Collectibles','Missable':missable(r),'Required 100%':required(r)})[filter];
  const order=r=>plan.order.get(plan.scheduledFor(r))??plan.order.get(r.id)??r.storyOrder??99999;
- const chronological=(a,b)=>(a.chapter??99)-(b.chapter??99)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
+ const chronological=(a,b)=>view.priority(a)-view.priority(b)||(a.chapter??99)-(b.chapter??99)||order(a)-order(b)||Number(missable(b))-Number(missable(a));
 
- const localOnly=r=>tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
- const list=matching.filter(r=>track(r)&&allow(r)&&
+ const localOnly=r=>protectedItem(r)||(view.focused&&view.story(r))||tab!=='Route'||local(r)||r.id===plan.next?.id||r.id===plan.current?.id;
+ const pendingReview=r=>tab==='Route'&&!query&&protectedItem(r)&&!view.story(r)&&view.priority(r)>2;
+ const list=matching.filter(r=>track(r)&&view.matches(r)&&allow(r)&&!(filter==='All'&&pendingReview(r))&&
    (tab!=='Route'||!done(r)||!hiddenDone.has(r.id))&&
-   (query||tab!=='Route'||plan.status(r)!=='Deferred')&&
-   (query||tab!=='Route'||!ignored(r))&&
+   (protectedItem(r)||query||tab!=='Route'||plan.status(r)!=='Deferred')&&
+   (protectedItem(r)||query||tab!=='Route'||!ignored(r))&&
    (query||localOnly(r))
  ).sort(chronological);
 
- const candidates=[...plan.queue,plan.head,...list].filter(Boolean);
- const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&!ignored(r)&&localOnly(r))
-   || candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&!ignored(r));
+ const candidates=view.focused?[...list.filter(protectedItem),...(list.includes(plan.next)?[plan.next]:[]),...list]:[...plan.queue,plan.head,...list].filter(Boolean);
+ const hero=candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&(!ignored(r)||protectedItem(r))&&localOnly(r))
+   || candidates.find(r=>matching.includes(r)&&allow(r)&&!done(r)&&plan.status(r)==='Available now'&&(!ignored(r)||protectedItem(r)));
 
  const groups=new Map();
  for(const r of list.filter(r=>tab!=='Route'||r!==hero).slice(0,limit)){
    let label;
-   if(query||tab==='Checklist')label=r.category;
+   if(protectedItem(r)&&!view.story(r))label=view.review.get(r.id);
+   else if(query||tab==='Checklist')label=r.category;
    else if(tab==='Route'){
      const during=r.inMission&&(r.inMission===plan.next?.id||r.inMission===plan.current?.id);
      const dm=plan.idx.get(r.inMission);
@@ -144,6 +150,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  }
 
  function target(r){
+   if(mapCharacter&&mapCharacter!==r.character)setMapCharacter('');
    if(!matchesMapCategory(r,mapCategory))setMapCategory('');
    const g=group(r);
    setDisabled(d=>{
@@ -155,7 +162,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    refocus(n=>n+1);
  }
  function skipControl(r){
-   if(done(r.id)||!plan.policy.optional(r))return null;
+   if(done(r)||protectedItem(r)||!plan.policy.optional(r))return null;
    const manual='defer.'+r.id,ack='risk.'+r.id,active='active.'+r.id;
    if(plan.status(r)==='Deferred')return <button onClick={()=>write({[manual]:false,[ack]:false,[active]:Boolean(plan.policy.policies(r).length)})}>Restore</button>;
    if(plan.policy.protectedBy.has(r.id))return <small>Needed for {plan.policy.protectedBy.get(r.id).name}</small>;
@@ -199,8 +206,22 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  <aside><div className="cp-intro"><small>LEONIDA COMPANION</small><div className="cp-route-title">
    <h1>Recommended Route</h1>
    {tab==='Route'&&<button onClick={refreshRoute} title="Hide checked items from this route">↻ Refresh</button>}
- </div><p>Chapter {plan.chapter} · {progress(chapter)} complete</p><nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{if(tab==='Route'&&(f==='All'||f==='Completed'))setHiddenDone(new Set());setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
- <div className="cp-scroll">{error&&<p role="alert">{error}</p>}{(tab==='Overview'&&!query)?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&!query&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
+ </div><p>Chapter {plan.chapter} · {progress(chapter)} complete</p>
+ <div className="cp-chapters">
+   <select aria-label="Filter by chapter" value={chapterFilter} onChange={e=>{setChapterFilter(e.target.value);more(40);}}>
+     <option value="">All chapters</option><option value="current">Current chapter</option>
+     {view.chapters.map(n=><option key={n} value={n}>Chapter {n}</option>)}
+   </select>
+   <button aria-pressed={storyOnly} onClick={()=>{setStoryOnly(!storyOnly);setFilter('All');search('');more(40);}}>Story + missables</button>
+ </div>
+ <nav>{['Route','Checklist','Overview'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>{setTab(t);more(40);}}>{t}</button>)}</nav>{tab!=='Overview'&&<div className="cp-filters">{filters.map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{if(tab==='Route'&&(f==='All'||f==='Completed'))setHiddenDone(new Set());setFilter(f);more(40);}}>{f}</button>)}</div>}</div>
+ <div className="cp-scroll">
+ {view.focused&&tab==='Route'&&<details className="cp-review" open={plan.mandatory.length>0||plan.during.length>0}>
+   <summary>Check before advancing · {view.review.size} risks &amp; prerequisites</summary>
+   <p>Includes earlier risks and prerequisites across filters. Undocumented cutoffs may still exist.</p>
+   {[...view.review].map(([id,reason])=>{const r=plan.idx.get(id);return <button key={id} onClick={()=>{setTab('Checklist');setFilter('All');search(r.name);more(40);}}>{r.name} · {deadlineText(r)||reason} · {plan.status(r)}</button>;})}
+ </details>}
+ {error&&<p role="alert">{error}</p>}{(tab==='Overview'&&!query)?<><h2>My playthrough</h2><p>{items.filter(done).length} of {items.length} catalog objectives completed.</p><p>Last mission · {plan.idx.get(fields.lastMission)?.name||'No mission recorded'}</p><p>Chapter {plan.chapter} · {progress(chapter)}</p></>:<>{tab==='Route'&&!query&&hero&&<article className="cp-hero"><small>RECOMMENDED NEXT</small><h2>{hero.name}</h2><p>{describe(hero)}</p><div className="cp-badges">{missable(hero)&&<b>Missable</b>}{deadlineText(hero)&&`${deadlineText(hero)} · `}{required(hero)?'Required 100%':hero.official?'Requirement under review':'Optional'}</div><button disabled={!save} onClick={()=>toggle(hero)}>Mark complete</button>{actions(hero)}</article>}
  {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{query?'No matches for "'+query+'".':save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
  <footer><a href="/classic">Classic tracker · Profiles, route preferences &amp; backups ↗</a></footer></div></aside></div>
  {detail&&<div className="cp-overlay"><section role="dialog" aria-modal="true" aria-label="Objective details"><button autoFocus onClick={()=>inspect(null)}>Close</button><small>{detail.subcategory||detail.category}</small><h2>{detail.name}</h2><p>{describe(detail)}</p>{detail.walkthrough&&<p>{detail.walkthrough}</p>}<p>{[detail.region,detail.character,plan.status(detail)].filter(Boolean).join(' · ')}</p>{detail.coordinates&&<button onClick={()=>{target(detail);inspect(null);}}>Show on map</button>}</section></div>}
