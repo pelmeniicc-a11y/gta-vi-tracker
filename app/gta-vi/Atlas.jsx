@@ -97,7 +97,12 @@ export default function Atlas(props){
         }).addTo(map);
       }
 
-      const clusters=L.layerGroup().addTo(map);
+      const clusters=(props.pinClass&&L.markerClusterGroup?L.markerClusterGroup({
+        disableClusteringAtZoom:3,maxClusterRadius:65,showCoverageOnHover:false,animate:false,
+        iconCreateFunction:cluster=>L.divIcon({
+          className:'ga-cluster',iconSize:[32,32],html:'<span>'+cluster.getChildCount()+'</span>'
+        })
+      }):L.layerGroup()).addTo(map);
 
       const overlay=L.layerGroup().addTo(map);
 
@@ -165,7 +170,8 @@ export default function Atlas(props){
     }
 
     clusters.clearLayers();
-    list.forEach(m=>clusters.addLayer(m));
+    if(clusters.addLayers)clusters.addLayers(list);
+    else list.forEach(m=>clusters.addLayer(m));
   },[rows,loaded]);
 
   useEffect(()=>{
