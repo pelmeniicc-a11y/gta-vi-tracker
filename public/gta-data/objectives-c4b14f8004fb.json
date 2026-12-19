@@ -31105,7 +31105,7 @@
     "verificationLevel": "game-file-derived",
     "locationConfidence": "unverified",
     "sourceVersion": "1.0.2.1",
-    "official": true,
+    "official": false,
     "dateAcquired": "2026-12-14",
     "sourceIds": [
       "guide",
