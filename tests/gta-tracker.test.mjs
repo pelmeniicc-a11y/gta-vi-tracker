@@ -128,3 +128,15 @@ test('Clock Out remains visible in chapter focus before and after Day Release',(
    assert.ok(clock.coordinates);
  }
 });
+
+test('weapon guides reference real catalog IDs without changing completion requirements',()=>{
+ const guides=json('app/gta-vi/weapon-guides.json');
+ for(const [id,g] of Object.entries(guides)){
+   assert.match(rows.find(r=>r.id===id).subcategory,/^Weapons/);
+   assert.ok(Object.values(g.ratings).every(n=>Number.isFinite(n)&&n>=0&&n<=10));
+   assert.match(g.source,/^https:\/\/gta6\.game-log\.net\/wiki\/weapons\//);
+ }
+ const launcher=rows.find(r=>r.name==='Hauners H-AT');
+ assert.equal(launcher.official,false);
+ assert.equal(guides[launcher.id].pickups.length,3);
+});

@@ -1,0 +1,15 @@
+.cp .cp-overlay section{max-height:88dvh;overflow-y:auto;overscroll-behavior:contain}
+.weapon-guide{font-size:14px;line-height:1.55;margin:14px 0;--line:color-mix(in srgb,currentColor 18%,transparent)}
+.weapon-guide h3{margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.weapon-guide small{font:400 13px system-ui;letter-spacing:normal;text-transform:none}
+.weapon-guide ul{padding-left:18px;margin:6px 0}
+.weapon-guide li{margin-bottom:7px}
+.weapon-guide li::marker,.weapon-guide a{color:var(--cp-accent-text,currentColor)}
+.weapon-score{display:grid;grid-template-columns:74px 1fr 32px;align-items:center;gap:8px;margin:5px 0;font-variant-numeric:tabular-nums}
+.weapon-score b{text-align:right}
+.weapon-score meter{width:100%;height:14px}
+.weapon-score meter::-webkit-meter-bar{background:var(--line);border:none}
+.weapon-score meter::-webkit-meter-optimum-value{background:var(--cp-accent,#de3981)}
+.weapon-guide dl{margin:6px 0 12px}
+.weapon-guide dl div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.weapon-guide dd{margin:0;text-align:right;font-weight:600}

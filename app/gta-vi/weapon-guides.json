@@ -1,0 +1,178 @@
+{
+  "menu-weapons-weaponspec-pistol-service-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/duke-1922",
+    "buy": "Sold at any Ammu-Nation store.",
+    "price": "$1,050",
+    "capacity": 8,
+    "ammo": ".45",
+    "ratings": {
+      "Power": 5.5,
+      "Accuracy": 4.8,
+      "Handling": 8.0,
+      "Range": 4.6
+    }
+  },
+  "menu-weapons-weaponspec-revolver-magnum-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/duke-mustang-357",
+    "buy": "Buy two guns first, then check hunting shops or most Ammu-Nation stores.",
+    "price": "$1,800",
+    "capacity": 6,
+    "ammo": ".357 Magnum",
+    "ratings": {
+      "Power": 5.7,
+      "Accuracy": 4.5,
+      "Handling": 8.0,
+      "Range": 5.5
+    }
+  },
+  "menu-weapons-weaponspec-pistol-fiftycal-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/fairview-kalinga-50",
+    "buy": "After Welcome to Vice City in Chapter 3, buy 14 more guns, then check full-stock Ammu-Nation stores.",
+    "price": "$3,100",
+    "capacity": 7,
+    "ammo": ".50 Magnum",
+    "ratings": {
+      "Power": 7.0,
+      "Accuracy": 4.0,
+      "Handling": 7.8,
+      "Range": 5.0
+    }
+  },
+  "menu-weapons-weaponspec-pistol-military-burst": {
+    "source": "https://gta6.game-log.net/wiki/weapons/girardi-es18",
+    "buy": "Check the six full-stock Ammu-Nation stores.",
+    "price": "$1,550",
+    "capacity": 30,
+    "ammo": "9mm",
+    "ratings": {
+      "Power": 4.2,
+      "Accuracy": 4.4,
+      "Handling": 8.2,
+      "Range": 4.8
+    }
+  },
+  "menu-weapons-weaponspec-pistol-military-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/girardi-es9",
+    "buy": "Sold at any Ammu-Nation store.",
+    "price": "$700",
+    "capacity": 15,
+    "ammo": "9mm",
+    "ratings": {
+      "Power": 4.2,
+      "Accuracy": 5.2,
+      "Handling": 8.4,
+      "Range": 4.4
+    }
+  },
+  "menu-weapons-weaponspec-launched-rpg-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/hauners-h-at",
+    "buy": "Check the six full-stock Ammu-Nation stores.",
+    "price": "$16,000",
+    "capacity": 1,
+    "ammo": "66mm rocket",
+    "ratings": {
+      "Power": 9.6,
+      "Accuracy": 4.5,
+      "Handling": 3.0,
+      "Range": 8.0
+    },
+    "type": "Single-shot rocket launcher",
+    "pickups": [
+      "Southwest of Griffin Shooting Range, enter the trailer with the antennas and climb down through the floor.",
+      "At Vice City International Airport, climb the southeast ladder on the Wayfarer Logistics roof. Check the air conditioner.",
+      "At Brooks Boatworks, look in the small room one floor above the safe in the large warehouse."
+    ],
+    "note": "A found launcher can be lost on death or arrest."
+  },
+  "menu-weapons-weaponspec-revolver-civilian-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/hawk-little-38",
+    "buy": "After buying four guns, check most Ammu-Nation stores.",
+    "price": "$1,075",
+    "capacity": 6,
+    "ammo": ".38 Special",
+    "ratings": {
+      "Power": 2.5,
+      "Accuracy": 5.0,
+      "Handling": 8.6,
+      "Range": 4.5
+    }
+  },
+  "menu-weapons-weaponspec-pistol-polymer-auto": {
+    "source": "https://gta6.game-log.net/wiki/weapons/klose-k17-mcd",
+    "buy": "After Welcome to Vice City in Chapter 3, buy nine more guns, then check full-stock Ammu-Nation stores.",
+    "price": "$1,700",
+    "capacity": 24,
+    "ammo": "9mm",
+    "ratings": {
+      "Power": 4.0,
+      "Accuracy": 3.2,
+      "Handling": 8.0,
+      "Range": 4.2
+    }
+  },
+  "menu-weapons-weaponspec-pistol-polymer-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/klose-k17",
+    "buy": "Sold at any Ammu-Nation store.",
+    "price": "$975",
+    "capacity": 17,
+    "ammo": "9mm",
+    "ratings": {
+      "Power": 4.0,
+      "Accuracy": 4.2,
+      "Handling": 8.5,
+      "Range": 3.8
+    }
+  },
+  "menu-weapons-weaponspec-pistol-tactical-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/schlamm-drx",
+    "buy": "Check hunting shops or most Ammu-Nation stores.",
+    "price": "$2,100",
+    "capacity": 17,
+    "ammo": "9mm",
+    "ratings": {
+      "Power": 4.0,
+      "Accuracy": 4.2,
+      "Handling": 8.2,
+      "Range": 4.2
+    }
+  },
+  "menu-weapons-weaponspec-revolver-heavy-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/scorpio-akulus",
+    "buy": "After Welcome to Vice City in Chapter 3, check hunting shops or full-stock Ammu-Nation locations.",
+    "price": "$3,000",
+    "capacity": 6,
+    "ammo": ".44 Magnum",
+    "ratings": {
+      "Power": 7.0,
+      "Accuracy": 4.2,
+      "Handling": 7.6,
+      "Range": 6.0
+    }
+  },
+  "menu-weapons-weaponspec-pistol-civilian-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/scorpio-nipper-38",
+    "buy": "Sold at Ammu-Nation except hunting outlets.",
+    "price": "$550",
+    "capacity": 8,
+    "ammo": ".380",
+    "ratings": {
+      "Power": 2.8,
+      "Accuracy": 3.0,
+      "Handling": 9.0,
+      "Range": 3.0
+    }
+  },
+  "menu-weapons-weaponspec-revolver-compact-default": {
+    "source": "https://gta6.game-log.net/wiki/weapons/wortham-wcr1",
+    "buy": "After buying four guns, check most Ammu-Nation stores.",
+    "price": "$600",
+    "capacity": 5,
+    "ammo": ".38 Special",
+    "ratings": {
+      "Power": 2.2,
+      "Accuracy": 3.8,
+      "Handling": 9.0,
+      "Range": 4.5
+    }
+  }
+}

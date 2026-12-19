@@ -1,4 +1,5 @@
 'use client';
+import WeaponGuide,{guideText} from './WeaponGuide';
 import {useEffect,useMemo,useState} from 'react';
 import Atlas from './Atlas';
 import {recognition} from './recognition';
@@ -124,7 +125,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
   // Search across chapters and completion states without changing saved filters.
   const searching=Boolean(query.trim());
   const matching=useMemo(()=>query.trim()
-    ?rows.filter(r=>searchMatch(r,query,[recognition(r),r.description,r.location,r.regions].join(' ')))
+    ?rows.filter(r=>searchMatch(r,query,[guideText(r),recognition(r),r.description,r.location,r.regions].join(' ')))
     :rows
   ,[rows,query]);
   const pins=useMemo(()=>matching.filter(r=>r.coordinates&&(searching||(view.matches(r)&&(!ignored(r)||protectedItem(r))&&!disabled.includes(mapLayer(r))&&!(hideCompleted&&done(r)&&filter!=='Completed')&&matchesMapCategory(r,mapCategory)&&(!mapCharacter||r.character===mapCharacter)))),[searching,matching,disabled,mapCategory,mapCharacter,view,hideCompleted,filter]);
@@ -252,6 +253,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
    {(deadlineText(featured)||featured.trigger)&&<strong className="cp-alert">{deadlineText(featured)||featured.trigger}</strong>}
    <p>{describe(featured)}</p>
    {featured.walkthrough&&featured.walkthrough!==describe(featured)&&<><h3>Instructions</h3><p>{featured.walkthrough}</p></>}
+   <WeaponGuide row={featured}/>
    <small>{plan.status(featured)} · {required(featured)?'Required 100%':featured.official?'Requirement under review':'Optional'}</small>
    <div className="cp-actions">
    {track(featured)&&<button disabled={!save} onClick={()=>{toggle(featured);select(null);inspect(null);}}>{done(featured)?'Undo completion':'Mark complete'}</button>}
@@ -262,7 +264,7 @@ export default function Companion({rows,plan,fields,save,toggle,write,visible,ms
  </article>}
  {[...groups].map(([label,entries],i)=><section key={label}><h3><span>{String(i+1).padStart(2,'0')}</span> {label}</h3>{entries.map(r=><article key={r.id} className={'cp-card '+(done(r)?'done ':'')+(missable(r)?'risk':'')}><label><input type="checkbox" disabled={!save} checked={done(r)} onChange={()=>toggle(r)}/><strong>{r.name}</strong></label><p>{describe(r)}</p><small>{[r.character,r.region,r.subcategory||r.category,plan.status(r)].filter(Boolean).join(' · ')}</small><div className="cp-badges">{missable(r)&&<b>Missable</b>}{deadlineText(r)&&`${deadlineText(r)} · `}{required(r)?'Required 100%':r.official?'Requirement under review':'Optional'}</div>{actions(r)}</article>)}</section>)}{!list.length&&<p>{query?'No matches for "'+query+'".':save?'No matching objectives.':'Opening playthrough…'}</p>}{list.length>limit&&<button onClick={()=>more(limit+50)}>Show more objectives</button>}</>}
  <footer><a href="/classic">Classic tracker · Profiles, route preferences &amp; backups ↗</a></footer></div></aside></div>
- {detail&&<div className="cp-overlay"><section role="dialog" aria-modal="true" aria-label="Objective details"><button autoFocus onClick={()=>inspect(null)}>Close</button><small>{detail.subcategory||detail.category}</small><h2>{detail.name}</h2><p>{describe(detail)}</p>{detail.walkthrough&&<p>{detail.walkthrough}</p>}<p>{[detail.region,detail.character,plan.status(detail)].filter(Boolean).join(' · ')}</p>{detail.coordinates&&<button onClick={()=>{target(detail);inspect(null);}}>Show on map</button>}</section></div>}
+ {detail&&<div className="cp-overlay"><section role="dialog" aria-modal="true" aria-label="Objective details"><button autoFocus onClick={()=>inspect(null)}>Close</button><small>{detail.subcategory||detail.category}</small><h2>{detail.name}</h2><p>{describe(detail)}</p>{detail.walkthrough&&<p>{detail.walkthrough}</p>}<p>{[detail.region,detail.character,plan.status(detail)].filter(Boolean).join(' · ')}</p><WeaponGuide row={detail}/>{detail.coordinates&&<button onClick={()=>{target(detail);inspect(null);}}>Show on map</button>}</section></div>}
  {msg&&<div className="cp-toast" role="status">{msg} {undo&&<button onClick={revert}>Undo</button>}</div>}
 </main>;
 }
